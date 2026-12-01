@@ -59,14 +59,25 @@ export function GuestShellPagePanel({
         return;
       }
       setState(next);
-      const editing = ensureDefaultTabs(next.editing);
+      const maxEnabledTabs = resolveGuestNavLinkLimit(resolvedPlan);
+      const editing = ensureDefaultTabs(
+        clampGuestShellConfigForPlan(next.editing, {
+          businessFeaturesEnabled: isBusinessPlan,
+          maxEnabledTabs,
+        }),
+      );
       hydratedRef.current = true;
       setConfig(editing);
-      publishConfig(next.effective);
+      publishConfig(
+        clampGuestShellConfigForPlan(next.effective, {
+          businessFeaturesEnabled: isBusinessPlan,
+          maxEnabledTabs,
+        }),
+      );
     } finally {
       setLoading(false);
     }
-  }, [pageId, publishConfig]);
+  }, [pageId, publishConfig, isBusinessPlan, resolvedPlan]);
 
   useEffect(() => {
     hydratedRef.current = false;

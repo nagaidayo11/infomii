@@ -29,6 +29,7 @@ import {
   resolveVisibleGuestShellTabs,
   type GuestShellConfig,
 } from "@/lib/guest-shell";
+import { resolveGuestNavLinkLimit } from "@/lib/plan-limits";
 import type { SupportedLocale } from "@/lib/localized-content";
 import { getBlockStyle, isMediaCardType, usesHeroColumnWidth, type CardType, type EditorCard } from "./types";
 const DEFAULT_W = 280;
@@ -416,7 +417,11 @@ export function FreeformCanvas({
   const shellTabs = guestShell
     ? resolveVisibleGuestShellTabs(guestShell, {
         businessFeaturesEnabled: isBusinessPlan,
-        maxVisibleTabs: guestNavMaxVisible,
+        // Always apply a finite cap so editor preview matches the public shell.
+        maxVisibleTabs:
+          typeof guestNavMaxVisible === "number" && Number.isFinite(guestNavMaxVisible)
+            ? guestNavMaxVisible
+            : resolveGuestNavLinkLimit("free"),
       })
     : [];
 
