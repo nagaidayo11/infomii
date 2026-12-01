@@ -39,10 +39,10 @@ export function useHotelPlanAccess(disabled = false): HotelPlanAccess {
 
     const load = async () => {
       try {
-        const [effective, stored] = await Promise.all([
-          getCurrentHotelSubscription(),
-          getCurrentHotelSubscription({ applyDevOverride: false }),
-        ]);
+        // Effective first so DEV Business override can persist onto DB before
+        // we read the stored plan used for guest-nav caps / public fidelity.
+        const effective = await getCurrentHotelSubscription();
+        const stored = await getCurrentHotelSubscription({ applyDevOverride: false });
         if (!cancelled) {
           setPlanTier(resolvePlanTierFromSubscription(effective?.plan));
           setStoredPlanTier(resolvePlanTierFromSubscription(stored?.plan));

@@ -928,6 +928,106 @@ function createDevBusinessOverrideSubscriptionFallback(): HotelSubscription {
   };
 }
 
+/** Avoid rewriting subscriptions on every plan poll while the editor is open. */
+const recentDevBusinessPersistByHotel = new Map<string, number>();
+const DEV_BUSINESS_PERSIST_TTL_MS = 60_000;
+
+function storedSubscriptionNeedsDevBusinessPersist(
+  subscription: HotelSubscription | null,
+): boolean {
+  if (!subscription) return true;
+  if (subscription.plan !== "business") return true;
+  if (subscription.status !== "active" && subscription.status !== "trialing") return true;
+  if (subscription.maxPublishedPages < resolveLimitByPlan("business")) return true;
+  return false;
+}
+
+/**
+ * Persist DEV Business override onto `subscriptions` so public guest pages
+ * (nav caps, locale toggle, etc.) see the same plan as the editor.
+ */
+async function persistDevBusinessOverrideToStoredSubscription(
+  hotelId: string,
+  existing: HotelSubscription | null,
+): Promise<HotelSubscription | null> {
+  if (!storedSubscriptionNeedsDevBusinessPersist(existing)) {
+    return existing;
+  }
+
+  const last = recentDevBusinessPersistByHotel.get(hotelId) ?? 0;
+  if (Date.now() - last < DEV_BUSINESS_PERSIST_TTL_MS && existing?.plan === "business") {
+    return existing;
+  }
+  recentDevBusinessPersistByHotel.set(hotelId, Date.now());
+
+  const supabase = getBrowserSupabaseClient();
+  if (!supabase) return existing;
+
+  const businessLimit = resolveLimitByPlan("business");
+  const nowIso = new Date().toISOString();
+  const patch = {
+    plan: "business" as const,
+    status: "active" as const,
+    max_published_pages: businessLimit,
+    updated_at: nowIso,
+  };
+
+  if (existing) {
+    const { error } = await supabase
+      .from("subscriptions")
+      .update(patch)
+      .eq("hotel_id", hotelId);
+    if (error) {
+      recentDevBusinessPersistByHotel.delete(hotelId);
+      return existing;
+    }
+  } else {
+    const { error } = await supabase.from("subscriptions").insert({
+      hotel_id: hotelId,
+      ...patch,
+    });
+    if (error) {
+      recentDevBusinessPersistByHotel.delete(hotelId);
+      return existing;
+    }
+  }
+
+  void appendAuditLog({
+    hotelId,
+    action: "subscription.dev_business_override_persisted",
+    message: "DEV Business override を DB 契約へ反映しました（公開ページ用）",
+    targetType: "subscription",
+    metadata: { plan: "business", status: "active" },
+  }).catch(() => {
+    /* best-effort */
+  });
+
+  if (!existing) {
+    return {
+      id: "dev-business-override-persisted",
+      plan: "business",
+      status: "active",
+      maxPublishedPages: businessLimit,
+      cancelAtPeriodEnd: false,
+      cancelAt: null,
+      currentPeriodEnd: null,
+      hasStripeCustomer: false,
+      billingProvider: null,
+      hasAppleSubscription: false,
+      billingInterval: null,
+      updatedAt: nowIso,
+    };
+  }
+
+  return {
+    ...existing,
+    plan: "business",
+    status: "active",
+    maxPublishedPages: Math.max(existing.maxPublishedPages, businessLimit),
+    updatedAt: nowIso,
+  };
+}
+
 export async function isDevBusinessOverrideActiveForCurrentUser(): Promise<boolean> {
   const supabase = getBrowserSupabaseClient();
   if (!supabase) {
@@ -1223,9 +1323,15 @@ export async function getCurrentHotelSubscription(options?: {
   }
 
   const data = rows?.[0] ?? null;
+  const overrideActive =
+    applyDevOverride && (await isDevBusinessOverrideActiveForCurrentUser());
+
   if (!data) {
-    if (applyDevOverride && (await isDevBusinessOverrideActiveForCurrentUser())) {
-      return createDevBusinessOverrideSubscriptionFallback();
+    if (overrideActive) {
+      const persisted = await persistDevBusinessOverrideToStoredSubscription(hotelId, null);
+      return persisted
+        ? applyDevBusinessOverrideToSubscription(persisted)
+        : createDevBusinessOverrideSubscriptionFallback();
     }
     return null;
   }
@@ -1248,7 +1354,7 @@ export async function getCurrentHotelSubscription(options?: {
   const appleProductId = (data as { apple_product_id?: string | null }).apple_product_id ?? null;
   const stripePriceId = (data as { stripe_price_id?: string | null }).stripe_price_id ?? null;
 
-  const subscription: HotelSubscription = {
+  let subscription: HotelSubscription = {
     id: data.id,
     plan: normalizedPlan,
     status: data.status,
@@ -1263,7 +1369,10 @@ export async function getCurrentHotelSubscription(options?: {
     updatedAt: data.updated_at,
   };
 
-  if (applyDevOverride && (await isDevBusinessOverrideActiveForCurrentUser())) {
+  if (overrideActive) {
+    subscription =
+      (await persistDevBusinessOverrideToStoredSubscription(hotelId, subscription)) ??
+      subscription;
     return applyDevBusinessOverrideToSubscription(subscription);
   }
 

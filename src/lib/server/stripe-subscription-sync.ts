@@ -138,17 +138,27 @@ async function upsertStripeSubscription(params: {
   cancelAtPeriodEnd?: boolean;
   cancelAt?: string | null;
   currentPeriodEnd?: string | null;
-}) {
+}): Promise<{ plan: PlanType; status: SubscriptionStatus }> {
   await ensureHotelSubscriptionRpc(params.hotelId);
 
   const admin = getSupabaseAdminServerClient();
+  const { resolvePlanKeepingDevBusinessOverride } = await import(
+    "@/lib/server/dev-business-override-entitlement"
+  );
+  const resolved = await resolvePlanKeepingDevBusinessOverride({
+    admin,
+    hotelId: params.hotelId,
+    mappedPlan: params.plan,
+    mappedStatus: params.status,
+  });
+
   const { error } = await admin
     .from("subscriptions")
     .update({
-      plan: params.plan,
-      status: params.status,
-      max_published_pages: params.maxPublishedPages,
-      billing_provider: params.plan === "free" ? null : "stripe",
+      plan: resolved.plan,
+      status: resolved.status,
+      max_published_pages: resolved.maxPublishedPages,
+      billing_provider: resolved.plan === "free" ? null : params.plan === "free" ? null : "stripe",
       stripe_customer_id: params.stripeCustomerId ?? null,
       stripe_subscription_id: params.stripeSubscriptionId ?? null,
       stripe_price_id: params.stripePriceId ?? null,
@@ -162,6 +172,8 @@ async function upsertStripeSubscription(params: {
   if (error) {
     throw new Error(error.message);
   }
+
+  return { plan: resolved.plan, status: resolved.status };
 }
 
 export async function syncStripeSubscriptionForHotel(
@@ -206,7 +218,7 @@ export async function syncStripeSubscriptionForHotel(
   const mappedPlan = mappedStatus === "canceled" ? "free" : mapPlanByPriceId(stripePriceId);
   const currentPeriodEndIso = await resolveCurrentPeriodEndIso(stripe, stripeSubscription);
 
-  await upsertStripeSubscription({
+  const written = await upsertStripeSubscription({
     hotelId,
     plan: mappedPlan,
     status: mappedStatus,
@@ -223,8 +235,8 @@ export async function syncStripeSubscriptionForHotel(
   });
 
   return {
-    plan: mappedPlan,
-    status: mappedStatus,
+    plan: written.plan,
+    status: written.status,
     currentPeriodEnd: currentPeriodEndIso,
     billingInterval: inferBillingInterval(stripePriceId),
   };

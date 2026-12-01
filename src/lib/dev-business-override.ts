@@ -48,6 +48,19 @@ function resolveAllowEmails(): string[] {
   ];
 }
 
+/** Allowlisted emails that receive DEV Business override (server + client env). */
+export function getDevBusinessOverrideAllowEmails(): string[] {
+  return resolveAllowEmails();
+}
+
+export function isEmailOnDevBusinessOverrideAllowlist(
+  email: string | null | undefined,
+): boolean {
+  const normalized = email?.trim().toLowerCase() ?? "";
+  if (!normalized) return false;
+  return resolveAllowEmails().includes(normalized);
+}
+
 /**
  * Dev / review Business entitlement used by Plan UI and server quotas.
  *
@@ -57,6 +70,9 @@ function resolveAllowEmails(): string[] {
  *    ALLOW_DEV_BUSINESS_OVERRIDE_IN_PROD=true.
  * 3. Then either a known developer role, or (non-production only) any
  *    signed-in user when no allowlist is configured.
+ *
+ * Allowlisted accounts also persist `subscriptions.plan=business` so public
+ * guest pages (nav caps, locale, etc.) match the editor override.
  */
 export function canUseDevBusinessOverride(user: AuthLikeUser | null | undefined): boolean {
   if (!user) return false;

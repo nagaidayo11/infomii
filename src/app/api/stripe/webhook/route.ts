@@ -157,13 +157,25 @@ async function upsertStripeSubscription(params: {
   await ensureHotelSubscriptionRpc(params.hotelId);
 
   const admin = getSupabaseAdminServerClient();
+  const { resolvePlanKeepingDevBusinessOverride } = await import(
+    "@/lib/server/dev-business-override-entitlement"
+  );
+  const resolved = await resolvePlanKeepingDevBusinessOverride({
+    admin,
+    hotelId: params.hotelId,
+    mappedPlan: params.plan,
+    mappedStatus: params.status,
+  });
+
   const { error } = await admin
     .from("subscriptions")
     .update({
-      plan: params.plan,
-      status: params.status,
-      max_published_pages: params.maxPublishedPages,
-      billing_provider: params.plan === "free" ? null : "stripe",
+      plan: resolved.plan,
+      status: resolved.status,
+      max_published_pages: resolved.maxPublishedPages,
+      // Keep billing_provider=stripe only when Stripe still maps to a paid plan.
+      // DEV Business allowlist elevation after cancel must not look like a live Stripe sub.
+      billing_provider: resolved.plan === "free" ? null : params.plan === "free" ? null : "stripe",
       stripe_customer_id: params.stripeCustomerId ?? null,
       stripe_subscription_id: params.stripeSubscriptionId ?? null,
       stripe_price_id: params.stripePriceId ?? null,
