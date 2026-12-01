@@ -89,13 +89,13 @@ export function MenuItemInlineRow({
     <div data-inner-surface className={rowClassName}>
       <MenuItemThumb src={imageSrc} alt={imageAlt} locale={locale} />
       <div className="min-w-0 flex-1">
-        <p className="font-semibold leading-snug text-slate-800" style={getBodyFontSizeStyle()}>
+        <p className="leading-snug text-slate-800" style={getBodyFontSizeStyle()}>
           <InlineEditable
             value={name}
             onSave={onSaveName}
             editable={bind.editable}
             onActivate={bind.onActivate}
-            className="inline font-semibold text-slate-800"
+            className="inline text-slate-800"
             placeholder="メニュー名"
           />
           {onSaveDuration ? (
@@ -121,7 +121,7 @@ export function MenuItemInlineRow({
                   onSave={onSavePrice}
                   editable={bind.editable}
                   onActivate={bind.onActivate}
-                  className="inline font-semibold text-slate-800"
+                  className="inline text-slate-800"
                   placeholder="価格"
                 />
               </span>
@@ -178,7 +178,7 @@ export function MenuItemInlineRow({
             />
           </p>
         ) : null}
-        {onSaveNote ? (
+        {onSaveNote && (note ?? "").trim() ? (
           <p className="mt-1 text-xs text-slate-500" style={getBodyFontSizeStyle()}>
             <InlineEditable
               value={note ?? ""}

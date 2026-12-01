@@ -4,7 +4,8 @@ import { BRAND_ACCENT } from "@/lib/brand-accent";
 
 import { useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import type { EditorCard } from "@/components/editor/types";
+import type {EditorCard} from "@/components/editor/types";
+import { getTitleFontSizeStyle, getBodyFontSizeStyle } from "@/components/editor/types";
 import { InlineEditable } from "@/components/editor/InlineEditable";
 import { useEditor2Store } from "@/components/editor/store";
 import { useClientShell } from "@/components/app-shell/useClientShell";
@@ -14,6 +15,7 @@ import { LineIcon, normalizeIconToken } from "./LineIcon";
 import { AppLinkTileIcon } from "./AppLinkTileIcons";
 import { NativeLinkIcon } from "./native-guest-icons";
 import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
+import { optionalText } from "@/lib/optional-text";
 import {
   PAGE_LINK_ICON_SIZES,
   pageLinkShadowClass,
@@ -50,7 +52,9 @@ function AccordionBody({ body }: { body: string }) {
       transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
     >
       <div className="pres-icon-accordion__body-inner">
-        <p className="whitespace-pre-wrap text-[13px] leading-relaxed text-slate-600">{body}</p>
+        <p className="whitespace-pre-wrap leading-relaxed text-slate-600" style={getBodyFontSizeStyle()}>
+          {body}
+        </p>
       </div>
     </motion.div>
   );
@@ -141,7 +145,7 @@ export function IconAccordionCard({ card, locale = "ja" }: IconAccordionCardProp
       />
     ) : null
   ) : editable || title ? (
-    <h3 className="pres-block__title">
+    <h3 className="pres-block__title" style={getTitleFontSizeStyle()}>
       <InlineEditable
         value={title}
         onSave={(v) => update({ title: v })}
@@ -172,8 +176,10 @@ export function IconAccordionCard({ card, locale = "ja" }: IconAccordionCardProp
   };
 
   const descField = (item: IconAccordionItem, i: number, className?: string) => {
-    const description = getLocalizedContent(item.description as LocalizedString | undefined, locale);
-    if (!description.trim()) return null;
+    const description = optionalText(
+      getLocalizedContent(item.description as LocalizedString | undefined, locale),
+    );
+    if (!description) return null;
     if (editable) {
       return (
         <InlineEditable
@@ -191,7 +197,9 @@ export function IconAccordionCard({ card, locale = "ja" }: IconAccordionCardProp
 
   const renderTriggerContent = (item: IconAccordionItem, i: number, variant: PageLinkStyleVariant): ReactNode => {
     const iconDisplay = normalizeIconToken(item.icon, "info");
-    const description = getLocalizedContent(item.description as LocalizedString | undefined, locale);
+    const description = optionalText(
+      getLocalizedContent(item.description as LocalizedString | undefined, locale),
+    );
 
     if (variant === "circle") {
       const iconSizes = PAGE_LINK_ICON_SIZES.circle[iconSize];
@@ -235,7 +243,7 @@ export function IconAccordionCard({ card, locale = "ja" }: IconAccordionCardProp
           </span>
           <span className="pres-link-list__copy">
             <span className="pres-link-list__label">{labelField(item, i)}</span>
-            {description.trim() ? (
+            {description ? (
               <span className="pres-link-list__desc">{descField(item, i)}</span>
             ) : null}
           </span>
@@ -257,7 +265,7 @@ export function IconAccordionCard({ card, locale = "ja" }: IconAccordionCardProp
             )}
           </span>
           <span className="pres-link-poster__label">{labelField(item, i)}</span>
-          {description.trim() ? (
+          {description ? (
             <span className="pres-link-poster__desc">{descField(item, i)}</span>
           ) : null}
         </>
@@ -276,7 +284,7 @@ export function IconAccordionCard({ card, locale = "ja" }: IconAccordionCardProp
           )}
         </span>
         <span className="pres-card-grid__label">{labelField(item, i)}</span>
-        {description.trim() ? (
+        {description ? (
           <span className="pres-card-grid__desc">{descField(item, i)}</span>
         ) : null}
       </>

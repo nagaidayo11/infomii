@@ -5,6 +5,7 @@ import { CARD_BLOCK_TITLE_CLASS, getTitleFontSizeStyle, getBodyFontSizeStyle } f
 import { InlineEditable } from "@/components/editor/InlineEditable";
 import { getLocalizedContent } from "@/lib/localized-content";
 import type { LocalizedString } from "@/lib/localized-content";
+import { optionalText } from "@/lib/optional-text";
 import { editorInnerRadiusClassName } from "@/components/editor/inner-radius";
 import { Card } from "@/components/ui/Card";
 import { useEditor2Store } from "@/components/editor/store";
@@ -181,7 +182,9 @@ export function ScheduleCard({
               getLocalizedContent(item.day as LocalizedString | undefined, locale) || labels.day;
             const time =
               getLocalizedContent(item.time as LocalizedString | undefined, locale) || "-";
-            const label = getLocalizedContent(item.label as LocalizedString | undefined, locale);
+            const label = optionalText(
+              getLocalizedContent(item.label as LocalizedString | undefined, locale),
+            );
             const active = activeIndices.has(index);
             return (
               <div key={index} className="app-native-schedule-row">
@@ -244,7 +247,9 @@ export function ScheduleCard({
             getLocalizedContent(item.day as LocalizedString | undefined, locale) || labels.day;
           const time =
             getLocalizedContent(item.time as LocalizedString | undefined, locale) || "-";
-          const label = getLocalizedContent(item.label as LocalizedString | undefined, locale);
+          const label = optionalText(
+            getLocalizedContent(item.label as LocalizedString | undefined, locale),
+          );
           const active = activeIndices.has(index);
           return (
             <div
@@ -276,17 +281,19 @@ export function ScheduleCard({
                   placeholder={labels.time}
                 />
               </p>
-              <p className="mt-0.5 text-slate-500" style={getBodyFontSizeStyle()}>
-                <InlineEditable
-                  value={label}
-                  onSave={(v) => updateItem(index, "label", v)}
-                  editable={editable}
-                  onActivate={onActivate}
-                  multiline
-                  className="block w-full min-h-[1lh] text-slate-500"
-                  placeholder={labels.label}
-                />
-              </p>
+              {label ? (
+                <p className="mt-0.5 text-slate-500" style={getBodyFontSizeStyle()}>
+                  <InlineEditable
+                    value={label}
+                    onSave={(v) => updateItem(index, "label", v)}
+                    editable={editable}
+                    onActivate={onActivate}
+                    multiline
+                    className="block w-full min-h-[1lh] text-slate-500"
+                    placeholder={labels.label}
+                  />
+                </p>
+              ) : null}
             </div>
           );
         })}

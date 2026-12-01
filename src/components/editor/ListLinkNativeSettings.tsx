@@ -5,21 +5,18 @@ import { getLocalizedContent, type LocalizedString } from "@/lib/localized-conte
 import {
   AppFieldInput,
   AppFieldLabel,
-  AppListRow,
   AppOptionCard,
   AppOptionCardRow,
   AppSectionHeader,
 } from "@/components/app-shell/primitives";
+import { NativeCollapsibleItemSection } from "@/components/editor/NativeCollapsibleItemSection";
 import {
   SOCIAL_PLATFORM_OPTIONS,
   defaultLabelForPlatform,
   isSocialPlatform,
   resolveSocialPlatform,
 } from "@/components/cards/social-platform-icon";
-import {
-  NativeItemSectionToolbar,
-  moveAndKeepExpanded,
-} from "@/components/editor/NativeItemSectionToolbar";
+import { moveAndKeepExpanded } from "@/components/editor/NativeItemSectionToolbar";
 
 function readJaText(value: unknown): string {
   return getLocalizedContent(value as LocalizedString | undefined, "ja");
@@ -87,52 +84,45 @@ export function NearbyNativeSettings({
             items.map((item, i) => {
               const expanded = expandedIndex === i;
               const name = readJaText(item.name) || `スポット ${i + 1}`;
-              const desc = readJaText(item.description);
               return (
-                <div key={i} className="border-b border-[var(--app-border)] last:border-b-0">
-                  <AppListRow
-                    title={name}
-                    subtitle={desc || readJaText(item.link) || undefined}
-                    onClick={() => setExpandedIndex(expanded ? null : i)}
-                  />
-                  {expanded ? (
-                    <div className="space-y-3 border-t border-[var(--app-border)] bg-[var(--app-surface-muted)] px-4 py-3">
-                      <NativeItemSectionToolbar
-                        index={i}
-                        count={items.length}
-                        onMove={(dir) => moveAndKeepExpanded(items, i, dir, setItems, setExpandedIndex)}
-                        onRemove={() => {
-                          setItems(items.filter((_, idx) => idx !== i));
-                          setExpandedIndex(null);
-                        }}
-                      />
-                      <div>
-                        <AppFieldLabel>名前</AppFieldLabel>
-                        <AppFieldInput
-                          value={readJaText(item.name)}
-                          onChange={(e) => updateItem(i, "name", e.target.value)}
-                          placeholder="スポット名"
-                        />
-                      </div>
-                      <div>
-                        <AppFieldLabel>説明</AppFieldLabel>
-                        <AppFieldInput
-                          value={readJaText(item.description)}
-                          onChange={(e) => updateItem(i, "description", e.target.value)}
-                          placeholder="任意"
-                        />
-                      </div>
-                      <div>
-                        <AppFieldLabel>リンクURL</AppFieldLabel>
-                        <AppFieldInput
-                          value={readJaText(item.link)}
-                          onChange={(e) => updateItem(i, "link", e.target.value)}
-                          placeholder="https://..."
-                        />
-                      </div>
-                    </div>
-                  ) : null}
-                </div>
+                <NativeCollapsibleItemSection
+                  key={i}
+                  label={name}
+                  expanded={expanded}
+                  onToggle={() => setExpandedIndex(expanded ? null : i)}
+                  index={i}
+                  count={items.length}
+                  onMove={(dir) => moveAndKeepExpanded(items, i, dir, setItems, setExpandedIndex)}
+                  onRemove={() => {
+                    setItems(items.filter((_, idx) => idx !== i));
+                    setExpandedIndex(null);
+                  }}
+                >
+                  <div>
+                    <AppFieldLabel>名前</AppFieldLabel>
+                    <AppFieldInput
+                      value={readJaText(item.name)}
+                      onChange={(e) => updateItem(i, "name", e.target.value)}
+                      placeholder="スポット名"
+                    />
+                  </div>
+                  <div>
+                    <AppFieldLabel>説明</AppFieldLabel>
+                    <AppFieldInput
+                      value={readJaText(item.description)}
+                      onChange={(e) => updateItem(i, "description", e.target.value)}
+                      placeholder="任意"
+                    />
+                  </div>
+                  <div>
+                    <AppFieldLabel>リンクURL</AppFieldLabel>
+                    <AppFieldInput
+                      value={readJaText(item.link)}
+                      onChange={(e) => updateItem(i, "link", e.target.value)}
+                      placeholder="https://..."
+                    />
+                  </div>
+                </NativeCollapsibleItemSection>
               );
             })
           )}
@@ -237,67 +227,61 @@ export function SocialLinksNativeSettings({
                 (item.label || "").trim() ||
                 defaultLabelForPlatform(platform);
               return (
-                <div key={i} className="border-b border-[var(--app-border)] last:border-b-0">
-                  <AppListRow
-                    title={rowTitle}
-                    subtitle={defaultLabelForPlatform(platform)}
-                    onClick={() => setExpandedIndex(expanded ? null : i)}
-                  />
-                  {expanded ? (
-                    <div className="space-y-3 border-t border-[var(--app-border)] bg-[var(--app-surface-muted)] px-4 py-3">
-                      <NativeItemSectionToolbar
-                        index={i}
-                        count={items.length}
-                        onMove={(dir) => moveAndKeepExpanded(items, i, dir, setItems, setExpandedIndex)}
-                        onRemove={() => {
-                          setItems(items.filter((_, idx) => idx !== i));
-                          setExpandedIndex(null);
-                        }}
+                <NativeCollapsibleItemSection
+                  key={i}
+                  label={rowTitle}
+                  expanded={expanded}
+                  onToggle={() => setExpandedIndex(expanded ? null : i)}
+                  index={i}
+                  count={items.length}
+                  onMove={(dir) => moveAndKeepExpanded(items, i, dir, setItems, setExpandedIndex)}
+                  onRemove={() => {
+                    setItems(items.filter((_, idx) => idx !== i));
+                    setExpandedIndex(null);
+                  }}
+                >
+                  <div>
+                    <AppFieldLabel>SNS</AppFieldLabel>
+                    <select
+                      aria-label={`SNS ${i + 1}`}
+                      value={platform}
+                      onChange={(e) => updateItem(i, "platform", e.target.value)}
+                      className="app-field-input"
+                    >
+                      {SOCIAL_PLATFORM_OPTIONS.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  {labelStyle === "text" ? (
+                    <div>
+                      <AppFieldLabel>名称</AppFieldLabel>
+                      <AppFieldInput
+                        value={item.label ?? ""}
+                        onChange={(e) => updateItem(i, "label", e.target.value)}
+                        placeholder="Instagram"
                       />
-                      <div>
-                        <AppFieldLabel>SNS</AppFieldLabel>
-                        <select
-                          aria-label={`SNS ${i + 1}`}
-                          value={platform}
-                          onChange={(e) => updateItem(i, "platform", e.target.value)}
-                          className="app-field-input"
-                        >
-                          {SOCIAL_PLATFORM_OPTIONS.map((opt) => (
-                            <option key={opt.value} value={opt.value}>
-                              {opt.label}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                      {labelStyle === "text" ? (
-                        <div>
-                          <AppFieldLabel>名称</AppFieldLabel>
-                          <AppFieldInput
-                            value={item.label ?? ""}
-                            onChange={(e) => updateItem(i, "label", e.target.value)}
-                            placeholder="Instagram"
-                          />
-                        </div>
-                      ) : null}
-                      <div>
-                        <AppFieldLabel>ハンドル</AppFieldLabel>
-                        <AppFieldInput
-                          value={item.handle ?? ""}
-                          onChange={(e) => updateItem(i, "handle", e.target.value)}
-                          placeholder="@example"
-                        />
-                      </div>
-                      <div>
-                        <AppFieldLabel>URL</AppFieldLabel>
-                        <AppFieldInput
-                          value={item.href ?? ""}
-                          onChange={(e) => updateItem(i, "href", e.target.value)}
-                          placeholder="https://..."
-                        />
-                      </div>
                     </div>
                   ) : null}
-                </div>
+                  <div>
+                    <AppFieldLabel>ハンドル</AppFieldLabel>
+                    <AppFieldInput
+                      value={item.handle ?? ""}
+                      onChange={(e) => updateItem(i, "handle", e.target.value)}
+                      placeholder="@example"
+                    />
+                  </div>
+                  <div>
+                    <AppFieldLabel>URL</AppFieldLabel>
+                    <AppFieldInput
+                      value={item.href ?? ""}
+                      onChange={(e) => updateItem(i, "href", e.target.value)}
+                      placeholder="https://..."
+                    />
+                  </div>
+                </NativeCollapsibleItemSection>
               );
             })
           )}
@@ -393,57 +377,50 @@ export function InfoNativeSettings({
             rows.map((row, i) => {
               const expanded = expandedIndex === i;
               const label = readJaText(row.label) || `行 ${i + 1}`;
-              const value = readJaText(row.value);
               return (
-                <div key={i} className="border-b border-[var(--app-border)] last:border-b-0">
-                  <AppListRow
-                    title={label}
-                    subtitle={row.show === false ? "非表示" : value || undefined}
-                    onClick={() => setExpandedIndex(expanded ? null : i)}
-                  />
-                  {expanded ? (
-                    <div className="space-y-3 border-t border-[var(--app-border)] bg-[var(--app-surface-muted)] px-4 py-3">
-                      <NativeItemSectionToolbar
-                        index={i}
-                        count={rows.length}
-                        onMove={(dir) => moveAndKeepExpanded(rows, i, dir, setRows, setExpandedIndex)}
-                        onRemove={() => {
-                          setRows(rows.filter((_, idx) => idx !== i));
-                          setExpandedIndex(null);
-                        }}
-                      />
-                      <label className="flex min-h-[var(--app-tap-min)] items-center gap-3">
-                        <input
-                          type="checkbox"
-                          checked={row.show !== false}
-                          onChange={(e) => updateRow(i, "show", e.target.checked)}
-                          className="h-4 w-4 rounded border-[var(--app-border)] text-[var(--app-accent)]"
+                <NativeCollapsibleItemSection
+                  key={i}
+                  label={label}
+                  expanded={expanded}
+                  onToggle={() => setExpandedIndex(expanded ? null : i)}
+                  index={i}
+                  count={rows.length}
+                  onMove={(dir) => moveAndKeepExpanded(rows, i, dir, setRows, setExpandedIndex)}
+                  onRemove={() => {
+                    setRows(rows.filter((_, idx) => idx !== i));
+                    setExpandedIndex(null);
+                  }}
+                >
+                  <label className="flex min-h-[var(--app-tap-min)] items-center gap-3">
+                    <input
+                      type="checkbox"
+                      checked={row.show !== false}
+                      onChange={(e) => updateRow(i, "show", e.target.checked)}
+                      className="h-4 w-4 rounded border-[var(--app-border)] text-[var(--app-accent)]"
+                    />
+                    <span className="text-sm font-medium text-[var(--app-text)]">この行を表示</span>
+                  </label>
+                  {row.show !== false ? (
+                    <>
+                      <div>
+                        <AppFieldLabel>見出し</AppFieldLabel>
+                        <AppFieldInput
+                          value={readJaText(row.label)}
+                          onChange={(e) => updateRow(i, "label", e.target.value)}
+                          placeholder="例: ネットワーク名"
                         />
-                        <span className="text-sm font-medium text-[var(--app-text)]">この行を表示</span>
-                      </label>
-                      {row.show !== false ? (
-                        <>
-                          <div>
-                            <AppFieldLabel>見出し</AppFieldLabel>
-                            <AppFieldInput
-                              value={readJaText(row.label)}
-                              onChange={(e) => updateRow(i, "label", e.target.value)}
-                              placeholder="例: ネットワーク名"
-                            />
-                          </div>
-                          <div>
-                            <AppFieldLabel>本文</AppFieldLabel>
-                            <AppFieldInput
-                              value={readJaText(row.value)}
-                              onChange={(e) => updateRow(i, "value", e.target.value)}
-                              placeholder="表示する内容"
-                            />
-                          </div>
-                        </>
-                      ) : null}
-                    </div>
+                      </div>
+                      <div>
+                        <AppFieldLabel>本文</AppFieldLabel>
+                        <AppFieldInput
+                          value={readJaText(row.value)}
+                          onChange={(e) => updateRow(i, "value", e.target.value)}
+                          placeholder="表示する内容"
+                        />
+                      </div>
+                    </>
                   ) : null}
-                </div>
+                </NativeCollapsibleItemSection>
               );
             })
           )}

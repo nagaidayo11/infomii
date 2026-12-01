@@ -5,6 +5,7 @@ import { CARD_BLOCK_TITLE_CLASS, getTitleFontSizeStyle, getBodyFontSizeStyle } f
 import { InlineEditable } from "@/components/editor/InlineEditable";
 import { getLocalizedContent } from "@/lib/localized-content";
 import type { LocalizedString } from "@/lib/localized-content";
+import { optionalText } from "@/lib/optional-text";
 import { Card } from "@/components/ui/Card";
 import { useEditor2Store } from "@/components/editor/store";
 import { useGuestPageHref } from "@/lib/use-guest-page-href";
@@ -101,7 +102,9 @@ export function NearbyCard({ card, locale = "ja" }: NearbyCardProps) {
       <NativeHotelSection title={titleNode} icon={<NativePinIcon />} onActivate={onActivate}>
         {items.length > 0 ? (
           <div className="space-y-2">
-            {items.map((item, i) => (
+            {items.map((item, i) => {
+              const description = optionalText(item.description);
+              return (
               <div key={i} className="app-native-schedule-body">
                 {(editable || item.name) ? (
                   <p className="font-semibold text-[var(--app-text)]" style={getBodyFontSizeStyle()}>
@@ -115,10 +118,10 @@ export function NearbyCard({ card, locale = "ja" }: NearbyCardProps) {
                     />
                   </p>
                 ) : null}
-                {(item.description ?? "").trim() ? (
+                {description ? (
                   <p className="mt-0.5 text-[var(--app-text-muted)]" style={getBodyFontSizeStyle()}>
                     <InlineEditable
-                      value={item.description ?? ""}
+                      value={description}
                       onSave={(v) => updateItem(i, "description", v)}
                       editable={editable}
                       onActivate={onActivate}
@@ -149,7 +152,8 @@ export function NearbyCard({ card, locale = "ja" }: NearbyCardProps) {
                   </a>
                 ) : null}
               </div>
-            ))}
+              );
+            })}
           </div>
         ) : (
           <p className="text-sm text-[var(--app-text-muted)]" style={getBodyFontSizeStyle()}>
@@ -176,7 +180,9 @@ export function NearbyCard({ card, locale = "ja" }: NearbyCardProps) {
       ) : null}
       {items.length > 0 ? (
         <LabelItemStack>
-          {items.map((item, i) => (
+          {items.map((item, i) => {
+            const description = optionalText(item.description);
+            return (
             <LabelItemSurface key={i}>
               {(editable || item.name) ? (
                 <p className="font-semibold leading-snug text-slate-800" style={getBodyFontSizeStyle()}>
@@ -190,10 +196,10 @@ export function NearbyCard({ card, locale = "ja" }: NearbyCardProps) {
                   />
                 </p>
               ) : null}
-              {(item.description ?? "").trim() ? (
+              {description ? (
                 <p className="mt-0.5 text-slate-500" style={getBodyFontSizeStyle()}>
                   <InlineEditable
-                    value={item.description ?? ""}
+                    value={description}
                     onSave={(v) => updateItem(i, "description", v)}
                     editable={editable}
                     onActivate={onActivate}
@@ -224,7 +230,8 @@ export function NearbyCard({ card, locale = "ja" }: NearbyCardProps) {
                 </a>
               ) : null}
             </LabelItemSurface>
-          ))}
+            );
+          })}
         </LabelItemStack>
       ) : (
         <p className="mt-2 text-slate-500" style={getBodyFontSizeStyle()}>

@@ -2,7 +2,8 @@
 
 import { BRAND_ACCENT } from "@/lib/brand-accent";
 
-import type { EditorCard } from "@/components/editor/types";
+import type {EditorCard} from "@/components/editor/types";
+import { getTitleFontSizeStyle, getBodyFontSizeStyle } from "@/components/editor/types";
 import { EditorCoverImage } from "@/components/editor/EditorCoverImage";
 import { InlineEditable } from "@/components/editor/InlineEditable";
 import { useEditor2Store } from "@/components/editor/store";
@@ -77,7 +78,7 @@ export function PhotoSplitCard({ card, locale = "ja" }: PhotoSplitCardProps) {
               <div className="pres-photo-split__text">
                 <div className={copyClass}>
                   {(editable || title) && (
-                    <h3 className="pres-photo-split__title">
+                    <h3 className="pres-photo-split__title" style={getTitleFontSizeStyle()}>
                       <InlineEditable
                         value={title}
                         onSave={(v) => updateItem(index, { title: v })}
@@ -110,7 +111,7 @@ export function PhotoSplitCard({ card, locale = "ja" }: PhotoSplitCardProps) {
                       )}
                     </ul>
                   ) : editable || body ? (
-                    <p className="pres-photo-split__body">
+                    <p className="pres-photo-split__body" style={getBodyFontSizeStyle()}>
                       <InlineEditable
                         value={body}
                         onSave={(v) => updateItem(index, { body: v })}

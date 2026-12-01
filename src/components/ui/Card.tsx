@@ -33,7 +33,7 @@ export function Card({
   style,
 }: CardProps) {
   const interactiveClass = hover
-    ? "app-interactive ui-pop-card transition-[transform] duration-200 ease-out hover:-translate-y-0.5"
+    ? "app-interactive ui-pop-card transition-shadow duration-200 ease-out"
     : "";
   return (
     <div

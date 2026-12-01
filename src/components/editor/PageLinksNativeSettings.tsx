@@ -8,13 +8,11 @@ import { IconTokenSelect } from "@/components/editor/IconTokenSelect";
 import {
   AppFieldInput,
   AppFieldLabel,
-  AppListRow,
   AppOptionCard,
   AppOptionCardRow,
   AppSectionHeader,
 } from "@/components/app-shell/primitives";
-import { LineIcon, normalizeIconToken } from "@/components/cards/LineIcon";
-import { NativeItemSectionToolbar } from "@/components/editor/NativeItemSectionToolbar";
+import { NativeCollapsibleItemSection } from "@/components/editor/NativeCollapsibleItemSection";
 import { moveListItem } from "@/lib/editor/move-list-item";
 
 type PageLinksItem = {
@@ -237,133 +235,106 @@ export function PageLinksNativeSettings({
           ) : (
             items.map((item, i) => {
               const label = readJaText(item.label) || "項目";
-              const iconName = normalizeIconToken(item.icon, "link");
               const resolvedPage = resolvePageRef(pages, item.pageSlug);
-              const subtitle =
-                (item.linkType ?? "page") === "url"
-                  ? readJaText(item.link) || "外部URL"
-                  : resolvedPage?.title || readJaText(item.pageSlug) || "ページ連携";
               const expanded = expandedIndex === i;
 
               return (
-                <div key={i} className="border-b border-[var(--app-border)] last:border-b-0">
-                  <AppListRow
-                    title={label}
-                    subtitle={subtitle}
-                    leading={<LineIcon name={iconName} className="h-5 w-5" />}
-                    onClick={() => setExpandedIndex(expanded ? null : i)}
-                    trailing={
-                      <svg
-                        className={
-                          "h-5 w-5 shrink-0 text-[var(--app-text-muted)] opacity-60 transition-transform " +
-                          (expanded ? "rotate-90" : "")
-                        }
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                        strokeWidth={2}
-                        aria-hidden
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                      </svg>
-                    }
-                  />
-                  {expanded ? (
-                    <div className="space-y-3 border-t border-[var(--app-border)] bg-[var(--app-surface-muted)] px-4 py-3">
-                      <NativeItemSectionToolbar
-                        index={i}
-                        count={items.length}
-                        onMove={(dir) => moveItem(i, dir)}
-                        onRemove={() => removeItem(i)}
+                <NativeCollapsibleItemSection
+                  key={i}
+                  label={label}
+                  expanded={expanded}
+                  onToggle={() => setExpandedIndex(expanded ? null : i)}
+                  index={i}
+                  count={items.length}
+                  onMove={(dir) => moveItem(i, dir)}
+                  onRemove={() => removeItem(i)}
+                >
+                  <div>
+                    <AppFieldLabel>ラベル</AppFieldLabel>
+                    <AppFieldInput
+                      value={readJaText(item.label)}
+                      onChange={(e) => updateItem(i, "label", e.target.value)}
+                      placeholder="航空券"
+                    />
+                  </div>
+                  {styleVariant !== "circle" ? (
+                    <div>
+                      <AppFieldLabel>説明（任意）</AppFieldLabel>
+                      <AppFieldInput
+                        value={readJaText(item.description)}
+                        onChange={(e) => updateItem(i, "description", e.target.value)}
+                        placeholder="15:00〜 / 客室・ロビー"
                       />
-                      <div>
-                        <AppFieldLabel>ラベル</AppFieldLabel>
-                        <AppFieldInput
-                          value={readJaText(item.label)}
-                          onChange={(e) => updateItem(i, "label", e.target.value)}
-                          placeholder="航空券"
-                        />
-                      </div>
-                      {styleVariant !== "circle" ? (
-                        <div>
-                          <AppFieldLabel>説明（任意）</AppFieldLabel>
-                          <AppFieldInput
-                            value={readJaText(item.description)}
-                            onChange={(e) => updateItem(i, "description", e.target.value)}
-                            placeholder="15:00〜 / 客室・ロビー"
-                          />
-                        </div>
-                      ) : null}
-                      <IconTokenSelect
-                        label="アイコン"
-                        value={item.icon}
-                        onChange={(next) => updateItem(i, "icon", next)}
-                        className="w-full rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-white px-3 py-2 text-sm"
-                        labelClassName="mb-1.5 block text-xs font-semibold text-[var(--app-text-muted)]"
-                      />
-                      <div>
-                        <AppFieldLabel>リンク先</AppFieldLabel>
-                        <select
-                          value={item.linkType ?? "page"}
-                          onChange={(e) => {
-                            const nextType = e.target.value as "page" | "url";
-                            const next = [...items];
-                            const current = next[i] ?? {};
-                            next[i] = {
-                              ...current,
-                              linkType: nextType,
-                              pageSlug:
-                                nextType === "page"
-                                  ? (typeof current.pageSlug === "string" && current.pageSlug) ||
-                                    defaultPageSlug
-                                  : current.pageSlug,
-                            };
-                            setItems(next);
-                          }}
-                          className="app-field-input"
-                        >
-                          <option value="page">Infomii内のページ</option>
-                          <option value="url">外部URL</option>
-                        </select>
-                      </div>
-                      {(item.linkType ?? "page") === "page" ? (
-                        <div>
-                          <AppFieldLabel>ページを選択</AppFieldLabel>
-                          <select
-                            value={resolvedPage?.slug ?? ""}
-                            onChange={(e) => updateItem(i, "pageSlug", e.target.value)}
-                            className="app-field-input"
-                          >
-                            {pages.length === 0 ? <option value="">ページがありません</option> : null}
-                            {pages.length > 0 ? <option value="">ページを選択</option> : null}
-                            {pages.map((p) => (
-                              <option key={p.id} value={p.slug}>
-                                {p.title || p.slug || ""}
-                              </option>
-                            ))}
-                          </select>
-                          <button
-                            type="button"
-                            onClick={() => openLinkedPageEditor(item.pageSlug)}
-                            disabled={!resolvedPage?.id}
-                            className="mt-2 min-h-[44px] w-full rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-white px-3 py-2 text-sm font-medium text-[var(--app-text)] disabled:opacity-50"
-                          >
-                            リンク先ページを編集する
-                          </button>
-                        </div>
-                      ) : (
-                        <div>
-                          <AppFieldLabel>URL</AppFieldLabel>
-                          <AppFieldInput
-                            value={readJaText(item.link)}
-                            onChange={(e) => updateItem(i, "link", e.target.value)}
-                            placeholder="https://..."
-                          />
-                        </div>
-                      )}
                     </div>
                   ) : null}
-                </div>
+                  <IconTokenSelect
+                    label="アイコン"
+                    value={item.icon}
+                    onChange={(next) => updateItem(i, "icon", next)}
+                    className="w-full rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-white px-3 py-2 text-sm"
+                    labelClassName="mb-1.5 block text-xs font-semibold text-[var(--app-text-muted)]"
+                  />
+                  <div>
+                    <AppFieldLabel>リンク先</AppFieldLabel>
+                    <select
+                      value={item.linkType ?? "page"}
+                      onChange={(e) => {
+                        const nextType = e.target.value as "page" | "url";
+                        const next = [...items];
+                        const current = next[i] ?? {};
+                        next[i] = {
+                          ...current,
+                          linkType: nextType,
+                          pageSlug:
+                            nextType === "page"
+                              ? (typeof current.pageSlug === "string" && current.pageSlug) ||
+                                defaultPageSlug
+                              : current.pageSlug,
+                        };
+                        setItems(next);
+                      }}
+                      className="app-field-input"
+                    >
+                      <option value="page">Infomii内のページ</option>
+                      <option value="url">外部URL</option>
+                    </select>
+                  </div>
+                  {(item.linkType ?? "page") === "page" ? (
+                    <div>
+                      <AppFieldLabel>ページを選択</AppFieldLabel>
+                      <select
+                        value={resolvedPage?.slug ?? ""}
+                        onChange={(e) => updateItem(i, "pageSlug", e.target.value)}
+                        className="app-field-input"
+                      >
+                        {pages.length === 0 ? <option value="">ページがありません</option> : null}
+                        {pages.length > 0 ? <option value="">ページを選択</option> : null}
+                        {pages.map((p) => (
+                          <option key={p.id} value={p.slug}>
+                            {p.title || p.slug || ""}
+                          </option>
+                        ))}
+                      </select>
+                      <button
+                        type="button"
+                        onClick={() => openLinkedPageEditor(item.pageSlug)}
+                        disabled={!resolvedPage?.id}
+                        className="mt-2 min-h-[44px] w-full rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-white px-3 py-2 text-sm font-medium text-[var(--app-text)] disabled:opacity-50"
+                      >
+                        リンク先ページを編集する
+                      </button>
+                    </div>
+                  ) : (
+                    <div>
+                      <AppFieldLabel>URL</AppFieldLabel>
+                      <AppFieldInput
+                        value={readJaText(item.link)}
+                        onChange={(e) => updateItem(i, "link", e.target.value)}
+                        placeholder="https://..."
+                      />
+                    </div>
+                  )}
+                </NativeCollapsibleItemSection>
               );
             })
           )}

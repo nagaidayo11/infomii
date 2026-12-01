@@ -2,11 +2,13 @@
 
 import { BRAND_ACCENT } from "@/lib/brand-accent";
 
-import type { EditorCard } from "@/components/editor/types";
+import type {EditorCard} from "@/components/editor/types";
+import { getTitleFontSizeStyle, getBodyFontSizeStyle } from "@/components/editor/types";
 import { InlineEditable } from "@/components/editor/InlineEditable";
 import { useEditor2Store } from "@/components/editor/store";
 import { useCardInlineEdit } from "./card-inline-edit";
 import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
+import { optionalText } from "@/lib/optional-text";
 
 type TimelineItem = { time?: string; title?: string; description?: string };
 type DayTimelineCardProps = { card: EditorCard; isSelected?: boolean; locale?: string };
@@ -38,7 +40,7 @@ export function DayTimelineCard({ card, locale = "ja" }: DayTimelineCardProps) {
   return (
     <section className="pres-block" style={{ ["--pres-accent" as string]: accent }}>
       {(editable || title) && (
-        <h3 className="pres-block__title">
+        <h3 className="pres-block__title" style={getTitleFontSizeStyle()}>
           <InlineEditable
             value={title}
             onSave={(v) => update({ title: v })}
@@ -53,7 +55,11 @@ export function DayTimelineCard({ card, locale = "ja" }: DayTimelineCardProps) {
         <p className="text-sm text-slate-500">{labels.empty}</p>
       ) : (
         <ol className="pres-timeline">
-          {items.map((item, i) => (
+          {items.map((item, i) => {
+            const desc = optionalText(
+              getLocalizedContent(item.description as LocalizedString | undefined, locale),
+            );
+            return (
             <li key={i} className="pres-timeline__item">
               <div className="pres-timeline__rail" aria-hidden>
                 <span className="pres-timeline__dot" />
@@ -70,7 +76,7 @@ export function DayTimelineCard({ card, locale = "ja" }: DayTimelineCardProps) {
                     placeholder={labels.time}
                   />
                 </p>
-                <p className="pres-timeline__title">
+                <p className="pres-timeline__title" style={getTitleFontSizeStyle()}>
                   <InlineEditable
                     value={getLocalizedContent(item.title as LocalizedString | undefined, locale)}
                     onSave={(v) => updateItem(i, "title", v)}
@@ -81,10 +87,10 @@ export function DayTimelineCard({ card, locale = "ja" }: DayTimelineCardProps) {
                     required={editable}
                   />
                 </p>
-                {getLocalizedContent(item.description as LocalizedString | undefined, locale).trim() ? (
-                  <p className="pres-timeline__desc">
+                {desc ? (
+                  <p className="pres-timeline__desc" style={getBodyFontSizeStyle()}>
                     <InlineEditable
-                      value={getLocalizedContent(item.description as LocalizedString | undefined, locale)}
+                      value={desc}
                       onSave={(v) => updateItem(i, "description", v)}
                       editable={editable}
                       onActivate={onActivate}
@@ -96,7 +102,8 @@ export function DayTimelineCard({ card, locale = "ja" }: DayTimelineCardProps) {
                 ) : null}
               </div>
             </li>
-          ))}
+            );
+          })}
         </ol>
       )}
     </section>

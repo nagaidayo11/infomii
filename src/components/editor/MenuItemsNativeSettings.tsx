@@ -5,14 +5,11 @@ import { getLocalizedContent, type LocalizedString } from "@/lib/localized-conte
 import {
   AppFieldInput,
   AppFieldLabel,
-  AppListRow,
   AppSectionHeader,
 } from "@/components/app-shell/primitives";
 import { ImageUpload } from "@/components/editor/ImageUpload";
-import {
-  NativeItemSectionToolbar,
-  moveAndKeepExpanded,
-} from "@/components/editor/NativeItemSectionToolbar";
+import { NativeCollapsibleItemSection } from "@/components/editor/NativeCollapsibleItemSection";
+import { moveAndKeepExpanded } from "@/components/editor/NativeItemSectionToolbar";
 
 function readJaText(value: unknown): string {
   return getLocalizedContent(value as LocalizedString | undefined, "ja");
@@ -90,117 +87,110 @@ export function MenuItemsNativeSettings({
           items.map((item, i) => {
             const expanded = expandedIndex === i;
             const name = readJaText(item.name) || `項目 ${i + 1}`;
-            const price = readJaText(item.price);
             return (
-              <div key={i} className="border-b border-[var(--app-border)] last:border-b-0">
-                <AppListRow
-                  title={name}
-                  subtitle={price || readJaText(item.description) || undefined}
-                  onClick={() => setExpandedIndex(expanded ? null : i)}
-                />
-                {expanded ? (
-                  <div className="space-y-3 border-t border-[var(--app-border)] bg-[var(--app-surface-muted)] px-4 py-3">
-                    <NativeItemSectionToolbar
-                      index={i}
-                      count={items.length}
-                      onMove={(dir) => moveAndKeepExpanded(items, i, dir, setItems, setExpandedIndex)}
-                      onRemove={() => {
-                        setItems(items.filter((_, idx) => idx !== i));
-                        setExpandedIndex(null);
-                      }}
+              <NativeCollapsibleItemSection
+                key={i}
+                label={name}
+                expanded={expanded}
+                onToggle={() => setExpandedIndex(expanded ? null : i)}
+                index={i}
+                count={items.length}
+                onMove={(dir) => moveAndKeepExpanded(items, i, dir, setItems, setExpandedIndex)}
+                onRemove={() => {
+                  setItems(items.filter((_, idx) => idx !== i));
+                  setExpandedIndex(null);
+                }}
+              >
+                {fields.includes("name") ? (
+                  <div>
+                    <AppFieldLabel>メニュー名</AppFieldLabel>
+                    <AppFieldInput
+                      value={readJaText(item.name)}
+                      onChange={(e) => updateItem(i, "name", e.target.value)}
+                      placeholder="朝食ビュッフェ"
                     />
-                    {fields.includes("name") ? (
-                      <div>
-                        <AppFieldLabel>メニュー名</AppFieldLabel>
-                        <AppFieldInput
-                          value={readJaText(item.name)}
-                          onChange={(e) => updateItem(i, "name", e.target.value)}
-                          placeholder="朝食ビュッフェ"
-                        />
-                      </div>
-                    ) : null}
-                    {fields.includes("price") ? (
-                      <div>
-                        <AppFieldLabel>価格</AppFieldLabel>
-                        <AppFieldInput
-                          value={readJaText(item.price)}
-                          onChange={(e) => updateItem(i, "price", e.target.value)}
-                          placeholder="1,800円"
-                        />
-                      </div>
-                    ) : null}
-                    {fields.includes("description") ? (
-                      <div>
-                        <AppFieldLabel>説明</AppFieldLabel>
-                        <AppFieldInput
-                          value={readJaText(item.description)}
-                          onChange={(e) => updateItem(i, "description", e.target.value)}
-                          placeholder="任意"
-                        />
-                      </div>
-                    ) : null}
-                    {fields.includes("tag") ? (
-                      <div>
-                        <AppFieldLabel>タグ</AppFieldLabel>
-                        <AppFieldInput
-                          value={readJaText(item.tag)}
-                          onChange={(e) => updateItem(i, "tag", e.target.value)}
-                          placeholder="人気 / 新作"
-                        />
-                      </div>
-                    ) : null}
-                    {fields.includes("sizes") ? (
-                      <div>
-                        <AppFieldLabel>サイズ価格</AppFieldLabel>
-                        <AppFieldInput
-                          value={readJaText(item.sizes)}
-                          onChange={(e) => updateItem(i, "sizes", e.target.value)}
-                          placeholder="S 400 / M 500"
-                        />
-                      </div>
-                    ) : null}
-                    {fields.includes("note") ? (
-                      <div>
-                        <AppFieldLabel>備考</AppFieldLabel>
-                        <AppFieldInput
-                          value={readJaText(item.note)}
-                          onChange={(e) => updateItem(i, "note", e.target.value)}
-                          placeholder="任意"
-                        />
-                      </div>
-                    ) : null}
-                    {fields.includes("includes") ? (
-                      <div>
-                        <AppFieldLabel>内容</AppFieldLabel>
-                        <AppFieldInput
-                          value={readJaText(item.includes)}
-                          onChange={(e) => updateItem(i, "includes", e.target.value)}
-                          placeholder="サラダ・スープ付き"
-                        />
-                      </div>
-                    ) : null}
-                    {fields.includes("image") ? (
-                      <>
-                        <div>
-                          <AppFieldLabel>画像</AppFieldLabel>
-                          <ImageUpload
-                            onUploaded={(url) => updateItem(i, "imageSrc", url)}
-                            className="!items-start !rounded-[var(--app-radius-md)] !border !border-[var(--app-border)] !bg-[var(--app-surface)] !p-3"
-                          />
-                        </div>
-                        <div>
-                          <AppFieldLabel>代替テキスト</AppFieldLabel>
-                          <AppFieldInput
-                            value={readJaText(item.imageAlt)}
-                            onChange={(e) => updateItem(i, "imageAlt", e.target.value)}
-                            placeholder="任意"
-                          />
-                        </div>
-                      </>
-                    ) : null}
                   </div>
                 ) : null}
-              </div>
+                {fields.includes("price") ? (
+                  <div>
+                    <AppFieldLabel>価格</AppFieldLabel>
+                    <AppFieldInput
+                      value={readJaText(item.price)}
+                      onChange={(e) => updateItem(i, "price", e.target.value)}
+                      placeholder="1,800円"
+                    />
+                  </div>
+                ) : null}
+                {fields.includes("description") ? (
+                  <div>
+                    <AppFieldLabel>説明</AppFieldLabel>
+                    <AppFieldInput
+                      value={readJaText(item.description)}
+                      onChange={(e) => updateItem(i, "description", e.target.value)}
+                      placeholder="任意"
+                    />
+                  </div>
+                ) : null}
+                {fields.includes("tag") ? (
+                  <div>
+                    <AppFieldLabel>タグ</AppFieldLabel>
+                    <AppFieldInput
+                      value={readJaText(item.tag)}
+                      onChange={(e) => updateItem(i, "tag", e.target.value)}
+                      placeholder="人気 / 新作"
+                    />
+                  </div>
+                ) : null}
+                {fields.includes("sizes") ? (
+                  <div>
+                    <AppFieldLabel>サイズ価格</AppFieldLabel>
+                    <AppFieldInput
+                      value={readJaText(item.sizes)}
+                      onChange={(e) => updateItem(i, "sizes", e.target.value)}
+                      placeholder="S 400 / M 500"
+                    />
+                  </div>
+                ) : null}
+                {fields.includes("note") ? (
+                  <div>
+                    <AppFieldLabel>備考</AppFieldLabel>
+                    <AppFieldInput
+                      value={readJaText(item.note)}
+                      onChange={(e) => updateItem(i, "note", e.target.value)}
+                      placeholder="任意"
+                    />
+                  </div>
+                ) : null}
+                {fields.includes("includes") ? (
+                  <div>
+                    <AppFieldLabel>内容</AppFieldLabel>
+                    <AppFieldInput
+                      value={readJaText(item.includes)}
+                      onChange={(e) => updateItem(i, "includes", e.target.value)}
+                      placeholder="サラダ・スープ付き"
+                    />
+                  </div>
+                ) : null}
+                {fields.includes("image") ? (
+                  <>
+                    <div>
+                      <AppFieldLabel>画像</AppFieldLabel>
+                      <ImageUpload
+                        onUploaded={(url) => updateItem(i, "imageSrc", url)}
+                        className="!items-start !rounded-[var(--app-radius-md)] !border !border-[var(--app-border)] !bg-[var(--app-surface)] !p-3"
+                      />
+                    </div>
+                    <div>
+                      <AppFieldLabel>代替テキスト</AppFieldLabel>
+                      <AppFieldInput
+                        value={readJaText(item.imageAlt)}
+                        onChange={(e) => updateItem(i, "imageAlt", e.target.value)}
+                        placeholder="任意"
+                      />
+                    </div>
+                  </>
+                ) : null}
+              </NativeCollapsibleItemSection>
             );
           })
         )}

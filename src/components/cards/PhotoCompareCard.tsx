@@ -1,11 +1,13 @@
 "use client";
 
-import type { EditorCard } from "@/components/editor/types";
+import type {EditorCard} from "@/components/editor/types";
+import { getTitleFontSizeStyle, getBodyFontSizeStyle } from "@/components/editor/types";
 import { EditorCoverImage } from "@/components/editor/EditorCoverImage";
 import { InlineEditable } from "@/components/editor/InlineEditable";
 import { useEditor2Store } from "@/components/editor/store";
 import { useCardInlineEdit } from "./card-inline-edit";
 import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
+import { optionalText } from "@/lib/optional-text";
 
 type PhotoCompareCardProps = { card: EditorCard; isSelected?: boolean; locale?: string };
 
@@ -14,11 +16,11 @@ export function PhotoCompareCard({ card, locale = "ja" }: PhotoCompareCardProps)
   const updateCard = useEditor2Store((s) => s.updateCard);
   const c = card.content as Record<string, unknown> | undefined;
   const title = getLocalizedContent(c?.title as LocalizedString | undefined, locale);
-  const caption = getLocalizedContent(c?.caption as LocalizedString | undefined, locale);
+  const caption = optionalText(getLocalizedContent(c?.caption as LocalizedString | undefined, locale));
   const leftSrc = typeof c?.leftSrc === "string" ? c.leftSrc : "";
   const rightSrc = typeof c?.rightSrc === "string" ? c.rightSrc : "";
-  const leftLabel = getLocalizedContent(c?.leftLabel as LocalizedString | undefined, locale);
-  const rightLabel = getLocalizedContent(c?.rightLabel as LocalizedString | undefined, locale);
+  const leftLabel = optionalText(getLocalizedContent(c?.leftLabel as LocalizedString | undefined, locale));
+  const rightLabel = optionalText(getLocalizedContent(c?.rightLabel as LocalizedString | undefined, locale));
 
   const update = (patch: Record<string, unknown>) => {
     updateCard(card.id, { content: { ...c, ...patch } });
@@ -43,23 +45,25 @@ export function PhotoCompareCard({ card, locale = "ja" }: PhotoCompareCardProps)
           <div className="pres-photo-compare__empty">{labels.photo}</div>
         )}
       </div>
-      <p className="pres-photo-compare__label">
-        <InlineEditable
-          value={label}
-          onSave={(v) => update({ [labelKey]: v })}
-          editable={editable}
-          onActivate={onActivate}
-          className="pres-photo-compare__label"
-          placeholder={placeholder}
-        />
-      </p>
+      {label ? (
+        <p className="pres-photo-compare__label" style={getTitleFontSizeStyle()}>
+          <InlineEditable
+            value={label}
+            onSave={(v) => update({ [labelKey]: v })}
+            editable={editable}
+            onActivate={onActivate}
+            className="pres-photo-compare__label" style={getTitleFontSizeStyle()}
+            placeholder={placeholder}
+          />
+        </p>
+      ) : null}
     </div>
   );
 
   return (
     <section className="pres-block">
       {(editable || title) && (
-        <h3 className="pres-block__title">
+        <h3 className="pres-block__title" style={getTitleFontSizeStyle()}>
           <InlineEditable
             value={title}
             onSave={(v) => update({ title: v })}
@@ -74,19 +78,19 @@ export function PhotoCompareCard({ card, locale = "ja" }: PhotoCompareCardProps)
         {side(leftSrc, leftLabel, "leftLabel", labels.left)}
         {side(rightSrc, rightLabel, "rightLabel", labels.right)}
       </div>
-      {(editable || caption) && (
-        <p className="pres-photo-compare__caption">
+      {caption ? (
+        <p className="pres-photo-compare__caption" style={getBodyFontSizeStyle()}>
           <InlineEditable
             value={caption}
             onSave={(v) => update({ caption: v })}
             editable={editable}
             onActivate={onActivate}
             multiline
-            className="pres-photo-compare__caption"
+            className="pres-photo-compare__caption" style={getBodyFontSizeStyle()}
             placeholder={labels.caption}
           />
         </p>
-      )}
+      ) : null}
     </section>
   );
 }

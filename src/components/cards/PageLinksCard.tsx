@@ -26,6 +26,7 @@ import { LineIcon, normalizeIconToken } from "./LineIcon";
 import { AppLinkTileIcon } from "./AppLinkTileIcons";
 import { NativeLinkIcon } from "./native-guest-icons";
 import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
+import { optionalText } from "@/lib/optional-text";
 import {
   PAGE_LINK_ICON_SIZES,
   pageLinkShadowClass,
@@ -132,6 +133,11 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
     update({ items: next });
   };
 
+  const itemLabel = (item: PageLinksItem) =>
+    optionalText(getLocalizedContent(item.label as LocalizedString | undefined, locale));
+  const itemDesc = (item: PageLinksItem) =>
+    optionalText(getLocalizedContent(item.description as LocalizedString | undefined, locale));
+
   if (isNativeUi) {
     const gridCols = columns >= 3 ? 3 : columns === 1 ? 1 : 2;
     const oddLastSpans = gridCols === 2 && items.length % 2 === 1;
@@ -170,9 +176,7 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
               {items.map((item, i) => {
                 const href = getHref(item);
                 const iconName = getIconDisplay(item.icon);
-                const label =
-                  getLocalizedContent(item.label as LocalizedString | undefined, locale) ||
-                  labels.labelPlaceholder;
+                const label = itemLabel(item);
                 const inner = (
                   <div className="flex flex-col items-center gap-2 py-1">
                     <span
@@ -185,19 +189,21 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
                     >
                       <AppLinkTileIcon name={iconName} size={20} className="!bg-transparent" />
                     </span>
-                    <span className="app-native-link-circle__label w-full text-center text-sm font-semibold leading-snug text-[var(--app-text)] break-words [word-break:keep-all]">
-                      {editable ? (
-                        <InlineEditable
-                          value={item.label ?? ""}
-                          onSave={(v) => saveLabel(i, v)}
-                          editable={editable}
-                          onActivate={onActivate}
-                          placeholder={labels.labelPlaceholder}
-                        />
-                      ) : (
-                        label
-                      )}
-                    </span>
+                    {label ? (
+                      <span className="app-native-link-circle__label w-full text-center text-sm font-semibold leading-snug text-[var(--app-text)] break-words [word-break:keep-all]">
+                        {editable ? (
+                          <InlineEditable
+                            value={label}
+                            onSave={(v) => saveLabel(i, v)}
+                            editable={editable}
+                            onActivate={onActivate}
+                            placeholder={labels.labelPlaceholder}
+                          />
+                        ) : (
+                          label
+                        )}
+                      </span>
+                    ) : null}
                   </div>
                 );
 
@@ -269,10 +275,8 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
               {items.map((item, i) => {
                 const href = getHref(item);
                 const iconDisplay = getIconDisplay(item.icon);
-                const description = getLocalizedContent(
-                  item.description as LocalizedString | undefined,
-                  locale,
-                );
+                const label = itemLabel(item);
+                const description = itemDesc(item);
                 const inner = (
                   <>
                     <span
@@ -282,17 +286,19 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
                       <LineIcon name={iconDisplay} className={listIconSizes.icon} />
                     </span>
                     <span className="pres-link-list__copy">
-                      <span className="pres-link-list__label">
-                        <InlineEditable
-                          value={item.label ?? ""}
-                          onSave={(v) => saveLabel(i, v)}
-                          editable={editable}
-                          onActivate={onActivate}
-                          placeholder={labels.labelPlaceholder}
-                        />
-                      </span>
-                      {description.trim() ? (
-                        <span className="pres-link-list__desc">
+                      {label ? (
+                        <span className="pres-link-list__label" style={getTitleFontSizeStyle()}>
+                          <InlineEditable
+                            value={label}
+                            onSave={(v) => saveLabel(i, v)}
+                            editable={editable}
+                            onActivate={onActivate}
+                            placeholder={labels.labelPlaceholder}
+                          />
+                        </span>
+                      ) : null}
+                      {description ? (
+                        <span className="pres-link-list__desc" style={getBodyFontSizeStyle()}>
                           <InlineEditable
                             value={description}
                             onSave={(v) => saveDescription(i, v)}
@@ -333,26 +339,26 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
               {items.map((item, i) => {
                 const href = getHref(item);
                 const iconDisplay = getIconDisplay(item.icon);
-                const description = getLocalizedContent(
-                  item.description as LocalizedString | undefined,
-                  locale,
-                );
+                const label = itemLabel(item);
+                const description = itemDesc(item);
                 const inner = (
                   <>
                     <span className="pres-link-poster__icon" aria-hidden>
                       <LineIcon name={iconDisplay} className="h-5 w-5" />
                     </span>
-                    <span className="pres-link-poster__label">
-                      <InlineEditable
-                        value={item.label ?? ""}
-                        onSave={(v) => saveLabel(i, v)}
-                        editable={editable}
-                        onActivate={onActivate}
-                        placeholder={labels.labelPlaceholder}
-                      />
-                    </span>
-                    {description.trim() ? (
-                      <span className="pres-link-poster__desc">
+                    {label ? (
+                      <span className="pres-link-poster__label" style={getTitleFontSizeStyle()}>
+                        <InlineEditable
+                          value={label}
+                          onSave={(v) => saveLabel(i, v)}
+                          editable={editable}
+                          onActivate={onActivate}
+                          placeholder={labels.labelPlaceholder}
+                        />
+                      </span>
+                    ) : null}
+                    {description ? (
+                      <span className="pres-link-poster__desc" style={getBodyFontSizeStyle()}>
                         <InlineEditable
                           value={description}
                           onSave={(v) => saveDescription(i, v)}
@@ -424,9 +430,7 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
             {items.map((item, i) => {
               const href = getHref(item);
               const iconName = getIconDisplay(item.icon);
-              const label =
-                getLocalizedContent(item.label as LocalizedString | undefined, locale) ||
-                labels.labelPlaceholder;
+              const label = itemLabel(item);
               const icon = <AppLinkTileIcon name={iconName} />;
               const span = oddLastSpans && i === items.length - 1;
 
@@ -506,26 +510,26 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
             {items.map((item, i) => {
               const href = getHref(item);
               const iconDisplay = getIconDisplay(item.icon);
-              const description = getLocalizedContent(
-                item.description as LocalizedString | undefined,
-                locale,
-              );
+              const label = itemLabel(item);
+              const description = itemDesc(item);
               const inner = (
                 <>
                   <span className="pres-card-grid__icon" aria-hidden>
                     <LineIcon name={iconDisplay} className={tileIconSizes.icon} />
                   </span>
-                  <span className="pres-card-grid__label">
-                    <InlineEditable
-                      value={item.label ?? ""}
-                      onSave={(v) => saveLabel(i, v)}
-                      editable={editable}
-                      onActivate={onActivate}
-                      placeholder={labels.labelPlaceholder}
-                    />
-                  </span>
-                  {description.trim() ? (
-                    <span className="pres-card-grid__desc">
+                  {label ? (
+                    <span className="pres-card-grid__label" style={getTitleFontSizeStyle()}>
+                      <InlineEditable
+                        value={label}
+                        onSave={(v) => saveLabel(i, v)}
+                        editable={editable}
+                        onActivate={onActivate}
+                        placeholder={labels.labelPlaceholder}
+                      />
+                    </span>
+                  ) : null}
+                  {description ? (
+                    <span className="pres-card-grid__desc" style={getBodyFontSizeStyle()}>
                       <InlineEditable
                         value={description}
                         onSave={(v) => saveDescription(i, v)}
@@ -590,10 +594,8 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
             {items.map((item, i) => {
               const href = getHref(item);
               const iconDisplay = getIconDisplay(item.icon);
-              const description = getLocalizedContent(
-                item.description as LocalizedString | undefined,
-                locale,
-              );
+              const label = itemLabel(item);
+              const description = itemDesc(item);
               const inner = (
                 <>
                   <span
@@ -603,17 +605,19 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
                     <LineIcon name={iconDisplay} className={listIconSizes.icon} />
                   </span>
                   <span className="pres-link-list__copy">
-                    <span className="pres-link-list__label">
-                      <InlineEditable
-                        value={item.label ?? ""}
-                        onSave={(v) => saveLabel(i, v)}
-                        editable={editable}
-                        onActivate={onActivate}
-                        placeholder={labels.labelPlaceholder}
-                      />
-                    </span>
-                    {description.trim() ? (
-                      <span className="pres-link-list__desc">
+                    {label ? (
+                      <span className="pres-link-list__label" style={getTitleFontSizeStyle()}>
+                        <InlineEditable
+                          value={label}
+                          onSave={(v) => saveLabel(i, v)}
+                          editable={editable}
+                          onActivate={onActivate}
+                          placeholder={labels.labelPlaceholder}
+                        />
+                      </span>
+                    ) : null}
+                    {description ? (
+                      <span className="pres-link-list__desc" style={getBodyFontSizeStyle()}>
                         <InlineEditable
                           value={description}
                           onSave={(v) => saveDescription(i, v)}
@@ -682,26 +686,26 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
             {items.map((item, i) => {
               const href = getHref(item);
               const iconDisplay = getIconDisplay(item.icon);
-              const description = getLocalizedContent(
-                item.description as LocalizedString | undefined,
-                locale,
-              );
+              const label = itemLabel(item);
+              const description = itemDesc(item);
               const inner = (
                 <>
                   <span className="pres-link-poster__icon" aria-hidden>
                     <LineIcon name={iconDisplay} className="h-5 w-5" />
                   </span>
-                  <span className="pres-link-poster__label">
-                    <InlineEditable
-                      value={item.label ?? ""}
-                      onSave={(v) => saveLabel(i, v)}
-                      editable={editable}
-                      onActivate={onActivate}
-                      placeholder={labels.labelPlaceholder}
-                    />
-                  </span>
-                  {description.trim() ? (
-                    <span className="pres-link-poster__desc">
+                  {label ? (
+                    <span className="pres-link-poster__label" style={getTitleFontSizeStyle()}>
+                      <InlineEditable
+                        value={label}
+                        onSave={(v) => saveLabel(i, v)}
+                        editable={editable}
+                        onActivate={onActivate}
+                        placeholder={labels.labelPlaceholder}
+                      />
+                    </span>
+                  ) : null}
+                  {description ? (
+                    <span className="pres-link-poster__desc" style={getBodyFontSizeStyle()}>
                       <InlineEditable
                         value={description}
                         onSave={(v) => saveDescription(i, v)}
@@ -778,6 +782,7 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
           items.map((item, i) => {
             const href = getHref(item);
             const iconDisplay = getIconDisplay(item.icon);
+            const label = itemLabel(item);
             const content = (
               <div
                 data-inner-surface
@@ -789,19 +794,21 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
                 >
                   <LineIcon name={iconDisplay} className={iconClass} />
                 </span>
-                <span
-                  className={`w-full text-center ${CARD_BLOCK_CAPTION_CLASS} text-slate-700 break-words [word-break:keep-all]`}
-                  style={getBodyFontSizeStyle()}
-                >
-                  <InlineEditable
-                    value={item.label ?? ""}
-                    onSave={(v) => saveLabel(i, v)}
-                    editable={editable}
-                    onActivate={onActivate}
-                    className="text-slate-700"
-                    placeholder={labels.labelPlaceholder}
-                  />
-                </span>
+                {label ? (
+                  <span
+                    className={`w-full text-center ${CARD_BLOCK_CAPTION_CLASS} text-slate-700 break-words [word-break:keep-all]`}
+                    style={getBodyFontSizeStyle()}
+                  >
+                    <InlineEditable
+                      value={label}
+                      onSave={(v) => saveLabel(i, v)}
+                      editable={editable}
+                      onActivate={onActivate}
+                      className="text-slate-700"
+                      placeholder={labels.labelPlaceholder}
+                    />
+                  </span>
+                ) : null}
               </div>
             );
 

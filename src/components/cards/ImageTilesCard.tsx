@@ -17,6 +17,7 @@ import { useGuestPageHref } from "@/lib/use-guest-page-href";
 import { AppSectionHeader } from "@/components/app-shell/primitives";
 import { useClientShell } from "@/components/app-shell/useClientShell";
 import { useCardInlineEdit } from "./card-inline-edit";
+import { optionalText } from "@/lib/optional-text";
 import { NativeTilesIcon } from "./native-guest-icons";
 
 type TileItem = {
@@ -87,7 +88,19 @@ export function ImageTilesCard({ card, locale = "ja" }: ImageTilesCardProps) {
     return href.startsWith("http://") || href.startsWith("https://") || href.startsWith("tel:");
   };
 
+  const resolveItemLabel = (item: TileItem) =>
+    optionalText(
+      getLocalizedContent(item.label as LocalizedString | undefined, locale) ||
+        getLocalizedContent(item.alt as LocalizedString | undefined, locale) ||
+        "",
+    );
+
   const renderTileBody = (item: TileItem, i: number, label: string) => {
+    const hasLabel = label.length > 0;
+    // Empty labels stay hidden on the canvas (including editor); edit via settings.
+    const showLabelRow = showLabels && hasLabel;
+    const imageAlt = hasLabel ? label : labels.emptyImage;
+
     if (isPoster) {
       return (
         <div className="pres-photo-poster">
@@ -95,7 +108,7 @@ export function ImageTilesCard({ card, locale = "ja" }: ImageTilesCardProps) {
             {item?.src ? (
               <EditorCoverImage
                 src={item.src}
-                alt={label}
+                alt={imageAlt}
                 sizes="46vw"
                 className="object-cover object-center"
                 priority={i < 4}
@@ -105,77 +118,77 @@ export function ImageTilesCard({ card, locale = "ja" }: ImageTilesCardProps) {
                 {labels.emptyImage}
               </div>
             )}
-            {showLabels ? <span className="pres-photo-poster__label">{label}</span> : null}
+            {showLabelRow ? <span className="pres-photo-poster__label">{label}</span> : null}
           </div>
         </div>
       );
     }
 
     return (
-    <>
-      <div
-        data-inner-surface={!isNativeUi ? true : undefined}
-        className={
-          isNativeUi
-            ? "app-native-tile-media"
-            : `relative aspect-[4/3] overflow-hidden ${editorInnerRadiusClassName} bg-slate-100`
-        }
-      >
-        {item?.src ? (
-          <EditorCoverImage
-            src={item.src}
-            alt={label}
-            sizes="200px"
-            className="object-cover object-center"
-            priority={i < 4}
-          />
-        ) : (
-          <div
-            className={
-              isNativeUi
-                ? "flex h-full items-center justify-center text-[var(--app-text-muted)]"
-                : "flex h-full items-center justify-center text-slate-400"
-            }
-            style={getBodyFontSizeStyle()}
-          >
-            {labels.emptyImage}
-          </div>
-        )}
-      </div>
-      {showLabels ? (
-        <div className={isNativeUi ? "app-native-tile-label" : "mt-1.5 px-0.5"}>
-          {editable ? (
-            <InlineEditable
-              value={label}
-              onSave={(v) => {
-                const next = [...items];
-                next[i] = { ...item, label: v };
-                updateItems(next);
-              }}
-              editable={editable}
-              onActivate={onActivate}
-              className={
-                isNativeUi
-                  ? "text-sm font-semibold text-[var(--app-text)]"
-                  : "text-sm font-medium text-slate-800"
-              }
-              placeholder={labels.labelPlaceholder}
+      <>
+        <div
+          data-inner-surface={!isNativeUi ? true : undefined}
+          className={
+            isNativeUi
+              ? "app-native-tile-media"
+              : `relative aspect-[4/3] overflow-hidden ${editorInnerRadiusClassName} bg-slate-100`
+          }
+        >
+          {item?.src ? (
+            <EditorCoverImage
+              src={item.src}
+              alt={imageAlt}
+              sizes="200px"
+              className="object-cover object-center"
+              priority={i < 4}
             />
           ) : (
-            <p
+            <div
               className={
                 isNativeUi
-                  ? "truncate text-sm font-semibold text-[var(--app-text)]"
-                  : "truncate text-sm font-medium text-slate-800"
+                  ? "flex h-full items-center justify-center text-[var(--app-text-muted)]"
+                  : "flex h-full items-center justify-center text-slate-400"
               }
               style={getBodyFontSizeStyle()}
             >
-              {label}
-            </p>
+              {labels.emptyImage}
+            </div>
           )}
         </div>
-      ) : null}
-    </>
+        {showLabelRow ? (
+          <div className={isNativeUi ? "app-native-tile-label" : "mt-1.5 px-0.5"}>
+            {editable ? (
+              <InlineEditable
+                value={label}
+                onSave={(v) => {
+                  const next = [...items];
+                  next[i] = { ...item, label: v };
+                  updateItems(next);
+                }}
+                editable={editable}
+                onActivate={onActivate}
+                className={
+                  isNativeUi
+                    ? "text-sm font-semibold text-[var(--app-text)]"
+                    : "text-sm font-medium text-slate-800"
+                }
+                placeholder={labels.labelPlaceholder}
+              />
+            ) : (
+              <p
+                className={
+                  isNativeUi
+                    ? "truncate text-sm font-semibold text-[var(--app-text)]"
+                    : "truncate text-sm font-medium text-slate-800"
+                }
+                style={getBodyFontSizeStyle()}
+              >
+                {label}
+              </p>
+            )}
+          </div>
+        ) : null}
+      </>
     );
   };
 
@@ -209,10 +222,7 @@ export function ImageTilesCard({ card, locale = "ja" }: ImageTilesCardProps) {
         >
           {items.slice(0, 12).map((item, i) => {
             const href = getHref(item);
-            const label =
-              getLocalizedContent(item.label as LocalizedString | undefined, locale) ||
-              getLocalizedContent(item.alt as LocalizedString | undefined, locale) ||
-              labels.labelPlaceholder;
+            const label = resolveItemLabel(item);
             const tile = renderTileBody(item, i, label);
 
             if (editable || href === "#") {
@@ -275,10 +285,7 @@ export function ImageTilesCard({ card, locale = "ja" }: ImageTilesCardProps) {
       >
         {items.slice(0, 12).map((item, i) => {
           const href = getHref(item);
-          const label =
-            getLocalizedContent(item.label as LocalizedString | undefined, locale) ||
-            getLocalizedContent(item.alt as LocalizedString | undefined, locale) ||
-            labels.labelPlaceholder;
+          const label = resolveItemLabel(item);
           const tile = renderTileBody(item, i, label);
 
           if (editable || href === "#") {

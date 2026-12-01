@@ -109,7 +109,8 @@ export function InlineEditable({
   if (editing) {
     /** 16px+ avoids iOS Safari auto-zoom on focus */
     const baseClass =
-      "editor-inline-field w-full resize-none border-0 bg-transparent p-0 outline-none rounded px-0.5 py-px text-base leading-normal transition-[box-shadow] duration-150 ease-out focus:ring-0 focus:shadow-[0_0_0_2px_rgba(37,99,235,0.2)] " +
+      // No leading-* here — inherit block line-height from parent / guest-card-* classes.
+      "editor-inline-field w-full resize-none border-0 bg-transparent p-0 outline-none rounded px-0.5 py-px text-base transition-[box-shadow] duration-150 ease-out focus:ring-0 focus:shadow-[0_0_0_2px_rgba(37,99,235,0.2)] " +
       className;
     const field = multiline ? (
       <textarea

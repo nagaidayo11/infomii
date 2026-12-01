@@ -1452,25 +1452,11 @@ export function FreeformCanvas({
                       data-card-content-id={card.id}
                       className={
                         "flex h-full w-full min-h-0 flex-col items-stretch overflow-x-hidden p-0 [&>*]:shrink-0 " +
-                        (isOverflowing ||
-                        card.type === "map" ||
-                        card.type === "tabs_info" ||
-                        card.type === "accordion_info" ||
-                        card.type === "faq" ||
-                        card.type === "dayTimeline" ||
-                        card.type === "steps" ||
-                        card.type === "checklist" ||
-                        card.type === "iconAccordion" ||
-                        card.type === "progress_steps" ||
-                        card.type === "hero" ||
-                        card.type === "hero_slider" ||
-                        card.type === "welcome" ||
-                        card.type === "storyBand" ||
-                        card.type === "photoSplit" ||
-                        card.type === "pageLinks" ||
-                        card.type === "editorialCover"
+                        // Keep content vertically centered in the selection shell when the
+                        // frame is taller than the block; only top-align when overflowing.
+                        (isOverflowing
                           ? "justify-start overflow-y-visible"
-                          : "justify-center overflow-y-hidden")
+                          : "justify-center overflow-y-visible")
                       }
                     >
                       {unframed ? (

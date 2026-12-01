@@ -15,6 +15,7 @@ import { useCardInlineEdit } from "./card-inline-edit";
 import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
 import { readCardWidthMode, GUEST_HERO_FLUSH_TOP_CLASS } from "@/lib/editor/card-width-mode";
 import { readHeroLayout } from "@/lib/editor/hero-layout";
+import { optionalText } from "@/lib/optional-text";
 
 type HeroCardProps = { card: EditorCard; isSelected?: boolean; locale?: string };
 
@@ -28,16 +29,17 @@ export function HeroCard({ card, locale = "ja" }: HeroCardProps) {
   const framing = readImageFraming(c);
   const framingStyle = imageFramingStyle(framing);
   const framingClass = imageFramingClassName(framing);
-  const subtitle = getLocalizedContent(c?.subtitle as LocalizedString | undefined, locale);
+  const subtitle = optionalText(getLocalizedContent(c?.subtitle as LocalizedString | undefined, locale));
   const overlayAlign = c?.overlayAlign === "center" ? "center" : "bottom";
   const layout = readHeroLayout(c?.layout);
   const accent =
     typeof c?.accentColor === "string" && c.accentColor.trim() ? c.accentColor.trim() : BRAND_ACCENT;
   const fullBleed = readCardWidthMode(c, "full") === "full";
   const squareCorners = c?.cornerStyle === "square" || fullBleed;
+  // Inset keeps all four corners rounded. Flush-top only for full-bleed / square style.
   const radiusClass = squareCorners
     ? `rounded-none ${GUEST_HERO_FLUSH_TOP_CLASS}`
-    : `${editorInnerRadiusClassName} ${GUEST_HERO_FLUSH_TOP_CLASS}`;
+    : editorInnerRadiusClassName;
   const labels =
     locale === "ko"
       ? { titlePlaceholder: "제목", subtitlePlaceholder: "부제" }
@@ -60,9 +62,9 @@ export function HeroCard({ card, locale = "ja" }: HeroCardProps) {
     <div
       className={
         "relative w-full overflow-hidden " +
-        GUEST_HERO_FLUSH_TOP_CLASS +
-        " " +
-        (squareCorners ? "rounded-none " : "") +
+        (squareCorners
+          ? `rounded-none ${GUEST_HERO_FLUSH_TOP_CLASS} `
+          : `${editorInnerRadiusClassName} `) +
         (isNativeUi ? "bg-[var(--app-surface-muted)] " : "bg-slate-800 ") +
         mediaAspect
       }
@@ -115,7 +117,7 @@ export function HeroCard({ card, locale = "ja" }: HeroCardProps) {
     ) : null;
 
   const subtitleField = (className: string, style?: CSSProperties) =>
-    subtitle.trim() ? (
+    subtitle ? (
       <p className={className} style={style}>
         <InlineEditable
           value={subtitle}
@@ -184,8 +186,7 @@ export function HeroCard({ card, locale = "ja" }: HeroCardProps) {
     <div
       data-inner-surface
       className={
-        "app-interactive relative w-full overflow-hidden bg-transparent transition-transform duration-200 ease-out " +
-        (fullBleed ? "" : "hover:-translate-y-0.5 ") +
+        "app-interactive relative w-full overflow-hidden bg-transparent " +
         radiusClass
       }
     >
@@ -200,17 +201,13 @@ export function HeroCard({ card, locale = "ja" }: HeroCardProps) {
       >
         {titleField(
           "leading-snug break-words [overflow-wrap:anywhere] " +
-            (overlayAlign === "center"
-              ? "text-[15px] font-semibold tracking-wide sm:text-base"
-              : "leading-tight"),
-          overlayAlign === "center" ? undefined : getTitleFontSizeStyle(),
+            (overlayAlign === "center" ? "tracking-wide" : "leading-tight"),
+          getTitleFontSizeStyle(),
         )}
         {subtitleField(
           "opacity-95 break-words [overflow-wrap:anywhere] " +
-            (overlayAlign === "center"
-              ? "mt-2 text-[13px] font-medium tracking-wide sm:text-sm"
-              : "mt-1"),
-          overlayAlign === "center" ? undefined : getBodyFontSizeStyle(),
+            (overlayAlign === "center" ? "mt-2 tracking-wide" : "mt-1"),
+          getBodyFontSizeStyle(),
         )}
       </div>
     </div>

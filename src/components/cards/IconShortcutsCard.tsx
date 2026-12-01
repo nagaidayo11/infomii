@@ -23,6 +23,7 @@ import { LineIcon, normalizeIconToken } from "./LineIcon";
 import { AppLinkTileIcon } from "./AppLinkTileIcons";
 import { NativeLinkIcon } from "./native-guest-icons";
 import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
+import { optionalText } from "@/lib/optional-text";
 import {
   PAGE_LINK_ICON_SIZES,
   pageLinkShadowClass,
@@ -131,9 +132,9 @@ export function IconShortcutsCard({ card, locale = "ja" }: IconShortcutsCardProp
           >
             {items.map((item, index) => {
               const href = getHref(item);
-              const label =
-                getLocalizedContent(item.label as LocalizedString | undefined, locale) ||
-                labels.labelPlaceholder;
+              const label = optionalText(
+                getLocalizedContent(item.label as LocalizedString | undefined, locale),
+              );
               const iconName = normalizeIconToken(item.icon, "link");
               const icon = <AppLinkTileIcon name={iconName} />;
               const span = oddLastSpans && index === items.length - 1;
@@ -203,7 +204,9 @@ export function IconShortcutsCard({ card, locale = "ja" }: IconShortcutsCardProp
         >
           {items.map((item, index) => {
             const href = getHref(item);
-            const label = getLocalizedContent(item.label as LocalizedString | undefined, locale) || labels.labelPlaceholder;
+            const label = optionalText(
+              getLocalizedContent(item.label as LocalizedString | undefined, locale),
+            );
             const icon = normalizeIconToken(item.icon, "link");
             const iconWrap = (
               <span
@@ -221,24 +224,29 @@ export function IconShortcutsCard({ card, locale = "ja" }: IconShortcutsCardProp
             const content = (
               <>
                 {iconWrap}
-                <span className={`mt-1.5 w-full truncate text-center font-medium ${CARD_BLOCK_CAPTION_CLASS} text-slate-700`}>
-                  {editable ? (
-                    <InlineEditable
-                      value={label}
-                      onSave={(v) => {
-                        const next = [...items];
-                        next[index] = { ...item, label: v };
-                        update({ items: next });
-                      }}
-                      editable={editable}
-                      onActivate={onActivate}
-                      className={`text-center font-medium ${CARD_BLOCK_CAPTION_CLASS} text-slate-700`}
-                      placeholder={labels.labelPlaceholder}
-                    />
-                  ) : (
-                    label
-                  )}
-                </span>
+                {label ? (
+                  <span
+                    className="mt-1.5 w-full truncate text-center text-slate-700"
+                    style={getBodyFontSizeStyle()}
+                  >
+                    {editable ? (
+                      <InlineEditable
+                        value={label}
+                        onSave={(v) => {
+                          const next = [...items];
+                          next[index] = { ...item, label: v };
+                          update({ items: next });
+                        }}
+                        editable={editable}
+                        onActivate={onActivate}
+                        className="text-center text-slate-700"
+                        placeholder={labels.labelPlaceholder}
+                      />
+                    ) : (
+                      label
+                    )}
+                  </span>
+                ) : null}
               </>
             );
 

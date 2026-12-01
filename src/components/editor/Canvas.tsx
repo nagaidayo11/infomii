@@ -239,10 +239,10 @@ function SortableCardWrapper({
             (isNewlyAdded ? "editor-card-enter " : "") +
             (isTemplateHighlighted ? "ring-2 ring-emerald-400/60 bg-emerald-50/40 " : "") +
             (isSelected
-              ? "editor-card-selected--active border border-blue-200/80 bg-blue-50/30 shadow-[0_6px_20px_-4px_rgba(0,0,0,0.08),0_2px_8px_-2px_rgba(0,0,0,0.04)] ring-[3px] ring-blue-200/40 ring-inset -translate-y-0.5"
+              ? "editor-card-selected--active border border-blue-200/80 bg-blue-50/30 shadow-[0_6px_20px_-4px_rgba(0,0,0,0.08),0_2px_8px_-2px_rgba(0,0,0,0.04)] ring-[3px] ring-blue-200/40 ring-inset"
               : mediaOrStatus || layoutOnly
                 ? ""
-                : "lg:hover:border-slate-300 lg:hover:shadow-[0_8px_20px_-6px_rgba(0,0,0,0.1)] lg:hover:-translate-y-1 lg:hover:scale-[1.005]")
+                : "lg:hover:border-slate-300 lg:hover:shadow-[0_8px_20px_-6px_rgba(0,0,0,0.1)]")
           }
         >
           <button

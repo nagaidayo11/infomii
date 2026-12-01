@@ -2,11 +2,12 @@
 
 import { BRAND_ACCENT } from "@/lib/brand-accent";
 
-import type { EditorCard } from "@/components/editor/types";
-import { getBodyFontSizeStyle } from "@/components/editor/types";
+import type {EditorCard} from "@/components/editor/types";
+import { getTitleFontSizeStyle, getBodyFontSizeStyle } from "@/components/editor/types";
 import { InlineEditable } from "@/components/editor/InlineEditable";
 import { getLocalizedContent } from "@/lib/localized-content";
 import type { LocalizedString } from "@/lib/localized-content";
+import { optionalText } from "@/lib/optional-text";
 import { useEditor2Store } from "@/components/editor/store";
 import { useCardInlineEdit } from "./card-inline-edit";
 import { LineIcon } from "./LineIcon";
@@ -109,7 +110,7 @@ export function MapCard({ card, locale = "ja" }: MapCardProps) {
       onClick={editable ? onActivate : undefined}
     >
       {(editable || title) ? (
-        <h3 className="pres-block__title">
+        <h3 className="pres-block__title" style={getTitleFontSizeStyle()}>
           <InlineEditable
             value={title}
             onSave={(v) => updateKey("title", v)}
@@ -153,13 +154,17 @@ export function MapCard({ card, locale = "ja" }: MapCardProps) {
           <div className="pres-map__pins">
             {pins.map((pin, i) => {
               const name = getLocalizedContent(pin.name as LocalizedString | undefined, locale);
-              const walk = getLocalizedContent(pin.walk as LocalizedString | undefined, locale);
-              const note = getLocalizedContent(pin.note as LocalizedString | undefined, locale);
+              const walk = optionalText(
+                getLocalizedContent(pin.walk as LocalizedString | undefined, locale),
+              );
+              const note = optionalText(
+                getLocalizedContent(pin.note as LocalizedString | undefined, locale),
+              );
               return (
                 <div key={i} className="pres-map__pin">
                   <span className="pres-map__pin-dot" aria-hidden />
                   <div>
-                    <div className="pres-map__pin-name">
+                    <div className="pres-map__pin-name" style={getTitleFontSizeStyle()}>
                       <InlineEditable
                         value={name}
                         onSave={(v) => updatePin(i, "name", v)}
@@ -168,8 +173,8 @@ export function MapCard({ card, locale = "ja" }: MapCardProps) {
                         placeholder="スポット名"
                       />
                     </div>
-                    {(editable || note) ? (
-                      <div className="pres-map__pin-meta">
+                    {note ? (
+                      <div className="pres-map__pin-meta" style={getBodyFontSizeStyle()}>
                         <InlineEditable
                           value={note}
                           onSave={(v) => updatePin(i, "note", v)}
@@ -180,7 +185,7 @@ export function MapCard({ card, locale = "ja" }: MapCardProps) {
                       </div>
                     ) : null}
                   </div>
-                  {(editable || walk) ? (
+                  {walk ? (
                     <div className="pres-map__pin-walk">
                       <InlineEditable
                         value={walk}

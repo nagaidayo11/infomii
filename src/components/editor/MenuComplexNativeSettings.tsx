@@ -5,17 +5,14 @@ import { getLocalizedContent, type LocalizedString } from "@/lib/localized-conte
 import {
   AppFieldInput,
   AppFieldLabel,
-  AppListRow,
   AppOptionCard,
   AppOptionCardRow,
   AppSectionHeader,
 } from "@/components/app-shell/primitives";
 import { ImageUpload } from "@/components/editor/ImageUpload";
 import { MenuTagItemsNativeSettings } from "./MenuItemsNativeSettings";
-import {
-  NativeItemSectionToolbar,
-  moveAndKeepExpanded,
-} from "@/components/editor/NativeItemSectionToolbar";
+import { NativeCollapsibleItemSection } from "@/components/editor/NativeCollapsibleItemSection";
+import { moveAndKeepExpanded } from "@/components/editor/NativeItemSectionToolbar";
 
 function readJaText(value: unknown): string {
   return getLocalizedContent(value as LocalizedString | undefined, "ja");
@@ -95,77 +92,70 @@ export function MenuCategoriesNativeSettings({
           categories.map((cat, ci) => {
             const expanded = expandedIndex === ci;
             const title = readJaText(cat.title) || `カテゴリ ${ci + 1}`;
-            const count = Array.isArray(cat.items) ? cat.items.length : 0;
             return (
-              <div key={ci} className="border-b border-[var(--app-border)] last:border-b-0">
-                <AppListRow
-                  title={title}
-                  subtitle={`${count}品`}
-                  onClick={() => setExpandedIndex(expanded ? null : ci)}
+              <NativeCollapsibleItemSection
+                key={ci}
+                label={title}
+                expanded={expanded}
+                onToggle={() => setExpandedIndex(expanded ? null : ci)}
+                index={ci}
+                count={categories.length}
+                onMove={(dir) => moveAndKeepExpanded(categories, ci, dir, setCategories, setExpandedIndex)}
+                onRemove={() => {
+                  setCategories(categories.filter((_, i) => i !== ci));
+                  setExpandedIndex(null);
+                }}
+              >
+                <div>
+                  <AppFieldLabel>カテゴリ名</AppFieldLabel>
+                  <AppFieldInput
+                    value={readJaText(cat.title)}
+                    onChange={(e) => {
+                      const next = [...categories];
+                      next[ci] = {
+                        ...cat,
+                        title: writeJaTextPreserving(cat.title, e.target.value),
+                      };
+                      setCategories(next);
+                    }}
+                    placeholder="フード / ドリンク"
+                  />
+                </div>
+                <div>
+                  <AppFieldLabel>カテゴリ画像</AppFieldLabel>
+                  <ImageUpload
+                    onUploaded={(url) => {
+                      const next = [...categories];
+                      next[ci] = { ...cat, imageSrc: url };
+                      setCategories(next);
+                    }}
+                    className="!items-start !rounded-[var(--app-radius-md)] !border !border-[var(--app-border)] !bg-[var(--app-surface)] !p-3"
+                  />
+                </div>
+                <div>
+                  <AppFieldLabel>代替テキスト</AppFieldLabel>
+                  <AppFieldInput
+                    value={readJaText(cat.imageAlt)}
+                    onChange={(e) => {
+                      const next = [...categories];
+                      next[ci] = {
+                        ...cat,
+                        imageAlt: writeJaTextPreserving(cat.imageAlt, e.target.value),
+                      };
+                      setCategories(next);
+                    }}
+                    placeholder="任意"
+                  />
+                </div>
+                <MenuTagItemsNativeSettings
+                  items={Array.isArray(cat.items) ? cat.items : []}
+                  onChange={(items) => {
+                    const next = [...categories];
+                    next[ci] = { ...cat, items };
+                    setCategories(next);
+                  }}
                 />
-                {expanded ? (
-                  <div className="space-y-3 border-t border-[var(--app-border)] bg-[var(--app-surface-muted)] px-4 py-3">
-                    <NativeItemSectionToolbar
-                      index={ci}
-                      count={categories.length}
-                      onMove={(dir) => moveAndKeepExpanded(categories, ci, dir, setCategories, setExpandedIndex)}
-                      onRemove={() => {
-                        setCategories(categories.filter((_, i) => i !== ci));
-                        setExpandedIndex(null);
-                      }}
-                    />
-                    <div>
-                      <AppFieldLabel>カテゴリ名</AppFieldLabel>
-                      <AppFieldInput
-                        value={readJaText(cat.title)}
-                        onChange={(e) => {
-                          const next = [...categories];
-                          next[ci] = {
-                            ...cat,
-                            title: writeJaTextPreserving(cat.title, e.target.value),
-                          };
-                          setCategories(next);
-                        }}
-                        placeholder="フード / ドリンク"
-                      />
-                    </div>
-                    <div>
-                      <AppFieldLabel>カテゴリ画像</AppFieldLabel>
-                      <ImageUpload
-                        onUploaded={(url) => {
-                          const next = [...categories];
-                          next[ci] = { ...cat, imageSrc: url };
-                          setCategories(next);
-                        }}
-                        className="!items-start !rounded-[var(--app-radius-md)] !border !border-[var(--app-border)] !bg-[var(--app-surface)] !p-3"
-                      />
-                    </div>
-                    <div>
-                      <AppFieldLabel>代替テキスト</AppFieldLabel>
-                      <AppFieldInput
-                        value={readJaText(cat.imageAlt)}
-                        onChange={(e) => {
-                          const next = [...categories];
-                          next[ci] = {
-                            ...cat,
-                            imageAlt: writeJaTextPreserving(cat.imageAlt, e.target.value),
-                          };
-                          setCategories(next);
-                        }}
-                        placeholder="任意"
-                      />
-                    </div>
-                    <MenuTagItemsNativeSettings
-                      items={Array.isArray(cat.items) ? cat.items : []}
-                      onChange={(items) => {
-                        const next = [...categories];
-                        next[ci] = { ...cat, items };
-                        setCategories(next);
-                      }}
-                    />
-                  </div>
-                ) : null}
-              </div>
+              </NativeCollapsibleItemSection>
             );
           })
         )}
@@ -248,74 +238,67 @@ export function MenuTimeBandNativeSettings({
             slots.map((slot, si) => {
               const expanded = expandedIndex === si;
               const label = slot.label?.trim() || `スロット ${si + 1}`;
-              const range = `${slot.start || "—"}–${slot.end || "—"}`;
               return (
-                <div key={si} className="border-b border-[var(--app-border)] last:border-b-0">
-                  <AppListRow
-                    title={label}
-                    subtitle={range}
-                    onClick={() => setExpandedIndex(expanded ? null : si)}
-                  />
-                  {expanded ? (
-                    <div className="space-y-3 border-t border-[var(--app-border)] bg-[var(--app-surface-muted)] px-4 py-3">
-                      <NativeItemSectionToolbar
-                        index={si}
-                        count={slots.length}
-                        onMove={(dir) => moveAndKeepExpanded(slots, si, dir, setSlots, setExpandedIndex)}
-                        onRemove={() => {
-                          setSlots(slots.filter((_, i) => i !== si));
-                          setExpandedIndex(null);
-                        }}
-                      />
-                      <div>
-                        <AppFieldLabel>表示名</AppFieldLabel>
-                        <AppFieldInput
-                          value={slot.label ?? ""}
-                          onChange={(e) => {
-                            const next = [...slots];
-                            next[si] = { ...slot, label: e.target.value };
-                            setSlots(next);
-                          }}
-                        />
-                      </div>
-                      <div className="grid grid-cols-2 gap-2">
-                        <div>
-                          <AppFieldLabel>開始</AppFieldLabel>
-                          <AppFieldInput
-                            value={slot.start ?? ""}
-                            onChange={(e) => {
-                              const next = [...slots];
-                              next[si] = { ...slot, start: e.target.value };
-                              setSlots(next);
-                            }}
-                            placeholder="11:00"
-                          />
-                        </div>
-                        <div>
-                          <AppFieldLabel>終了</AppFieldLabel>
-                          <AppFieldInput
-                            value={slot.end ?? ""}
-                            onChange={(e) => {
-                              const next = [...slots];
-                              next[si] = { ...slot, end: e.target.value };
-                              setSlots(next);
-                            }}
-                            placeholder="14:00"
-                          />
-                        </div>
-                      </div>
-                      <p className="text-xs text-[var(--app-text-muted)]">同日の範囲のみ（終了は含まない）</p>
-                      <MenuTagItemsNativeSettings
-                        items={Array.isArray(slot.items) ? slot.items : []}
-                        onChange={(items) => {
+                <NativeCollapsibleItemSection
+                  key={si}
+                  label={label}
+                  expanded={expanded}
+                  onToggle={() => setExpandedIndex(expanded ? null : si)}
+                  index={si}
+                  count={slots.length}
+                  onMove={(dir) => moveAndKeepExpanded(slots, si, dir, setSlots, setExpandedIndex)}
+                  onRemove={() => {
+                    setSlots(slots.filter((_, i) => i !== si));
+                    setExpandedIndex(null);
+                  }}
+                >
+                  <div>
+                    <AppFieldLabel>表示名</AppFieldLabel>
+                    <AppFieldInput
+                      value={slot.label ?? ""}
+                      onChange={(e) => {
+                        const next = [...slots];
+                        next[si] = { ...slot, label: e.target.value };
+                        setSlots(next);
+                      }}
+                    />
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <AppFieldLabel>開始</AppFieldLabel>
+                      <AppFieldInput
+                        value={slot.start ?? ""}
+                        onChange={(e) => {
                           const next = [...slots];
-                          next[si] = { ...slot, items };
+                          next[si] = { ...slot, start: e.target.value };
                           setSlots(next);
                         }}
+                        placeholder="11:00"
                       />
                     </div>
-                  ) : null}
-                </div>
+                    <div>
+                      <AppFieldLabel>終了</AppFieldLabel>
+                      <AppFieldInput
+                        value={slot.end ?? ""}
+                        onChange={(e) => {
+                          const next = [...slots];
+                          next[si] = { ...slot, end: e.target.value };
+                          setSlots(next);
+                        }}
+                        placeholder="14:00"
+                      />
+                    </div>
+                  </div>
+                  <p className="text-xs text-[var(--app-text-muted)]">同日の範囲のみ（終了は含まない）</p>
+                  <MenuTagItemsNativeSettings
+                    items={Array.isArray(slot.items) ? slot.items : []}
+                    onChange={(items) => {
+                      const next = [...slots];
+                      next[si] = { ...slot, items };
+                      setSlots(next);
+                    }}
+                  />
+                </NativeCollapsibleItemSection>
               );
             })
           )}
@@ -451,76 +434,46 @@ export function MenuGridNativeSettings({
             rows.map((row, ri) => {
               const expanded = expandedRow === ri;
               const preview = row.filter(Boolean).slice(0, 2).join(" / ") || `行 ${ri + 1}`;
+              const label = hasHeader && ri === 0 ? `ヘッダー: ${preview}` : preview;
               return (
-                <div key={ri} className="border-b border-[var(--app-border)] last:border-b-0">
-                  <AppListRow
-                    title={hasHeader && ri === 0 ? `ヘッダー: ${preview}` : preview}
-                    subtitle={`${row.length}セル`}
-                    onClick={() => setExpandedRow(expanded ? null : ri)}
-                  />
-                  {expanded ? (
-                    <div className="space-y-3 border-t border-[var(--app-border)] bg-[var(--app-surface-muted)] px-4 py-3">
-                      <div className="flex flex-wrap justify-end gap-2">
-                        <button
-                          type="button"
-                          className="app-native-settings-action"
-                          disabled={ri === 0}
-                          onClick={() => {
-                            if (ri === 0) return;
-                            const next = [...rows];
-                            const [picked] = next.splice(ri, 1);
-                            next.splice(ri - 1, 0, picked);
-                            setRows(next);
-                            setExpandedRow(ri - 1);
-                          }}
-                        >
-                          ↑
-                        </button>
-                        <button
-                          type="button"
-                          className="app-native-settings-action"
-                          disabled={ri >= rows.length - 1}
-                          onClick={() => {
-                            if (ri >= rows.length - 1) return;
-                            const next = [...rows];
-                            const [picked] = next.splice(ri, 1);
-                            next.splice(ri + 1, 0, picked);
-                            setRows(next);
-                            setExpandedRow(ri + 1);
-                          }}
-                        >
-                          ↓
-                        </button>
-                        <button
-                          type="button"
-                          className="app-native-settings-action app-native-settings-action--danger"
-                          onClick={() => {
-                            setRows(rows.filter((_, i) => i !== ri));
-                            setExpandedRow(null);
-                          }}
-                        >
-                          削除
-                        </button>
-                      </div>
-                      {row.map((cell, ci) => (
-                        <div key={ci}>
-                          <AppFieldLabel>
-                            {hasHeader && ri === 0 ? `列${ci + 1}（ヘッダー）` : `列${ci + 1}`}
-                          </AppFieldLabel>
-                          <AppFieldInput
-                            value={cell}
-                            onChange={(e) => {
-                              const next = rows.map((r) => [...r]);
-                              next[ri][ci] = e.target.value;
-                              setRows(next);
-                            }}
-                            placeholder="—"
-                          />
-                        </div>
-                      ))}
+                <NativeCollapsibleItemSection
+                  key={ri}
+                  label={label}
+                  expanded={expanded}
+                  onToggle={() => setExpandedRow(expanded ? null : ri)}
+                  index={ri}
+                  count={rows.length}
+                  onMove={(dir) => {
+                    const to = ri + dir;
+                    if (to < 0 || to >= rows.length) return;
+                    const next = [...rows];
+                    const [picked] = next.splice(ri, 1);
+                    next.splice(to, 0, picked);
+                    setRows(next);
+                    setExpandedRow(to);
+                  }}
+                  onRemove={() => {
+                    setRows(rows.filter((_, i) => i !== ri));
+                    setExpandedRow(null);
+                  }}
+                >
+                  {row.map((cell, ci) => (
+                    <div key={ci}>
+                      <AppFieldLabel>
+                        {hasHeader && ri === 0 ? `列${ci + 1}（ヘッダー）` : `列${ci + 1}`}
+                      </AppFieldLabel>
+                      <AppFieldInput
+                        value={cell}
+                        onChange={(e) => {
+                          const next = rows.map((r) => [...r]);
+                          next[ri][ci] = e.target.value;
+                          setRows(next);
+                        }}
+                        placeholder="—"
+                      />
                     </div>
-                  ) : null}
-                </div>
+                  ))}
+                </NativeCollapsibleItemSection>
               );
             })
           )}

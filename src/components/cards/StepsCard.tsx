@@ -11,6 +11,7 @@ import { AppSectionHeader } from "@/components/app-shell/primitives";
 import { useCardInlineEdit } from "./card-inline-edit";
 import { NativeStepsIcon } from "./native-guest-icons";
 import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
+import { optionalText } from "@/lib/optional-text";
 
 type StepsItem = { title?: string; description?: string };
 
@@ -86,10 +87,14 @@ export function StepsCard({ card, isSelected = false, locale = "ja" }: StepsCard
                       required={editable}
                     />
                   </p>
-                  {getLocalizedContent(item.description as LocalizedString | undefined, locale).trim() ? (
+                  {optionalText(
+                    getLocalizedContent(item.description as LocalizedString | undefined, locale),
+                  ) ? (
                     <p className="mt-0.5 text-[var(--app-text-muted)]">
                       <InlineEditable
-                        value={getLocalizedContent(item.description as LocalizedString | undefined, locale)}
+                        value={optionalText(
+                          getLocalizedContent(item.description as LocalizedString | undefined, locale),
+                        )}
                         onSave={(v) => updateItem(i, "description", v)}
                         editable={editable}
                         onActivate={onActivate}
@@ -141,10 +146,14 @@ export function StepsCard({ card, isSelected = false, locale = "ja" }: StepsCard
                     required={editable}
                   />
                 </p>
-                {getLocalizedContent(item.description as LocalizedString | undefined, locale).trim() ? (
+                {optionalText(
+                  getLocalizedContent(item.description as LocalizedString | undefined, locale),
+                ) ? (
                   <p className="mt-0.5 font-normal text-slate-600">
                     <InlineEditable
-                      value={getLocalizedContent(item.description as LocalizedString | undefined, locale)}
+                      value={optionalText(
+                        getLocalizedContent(item.description as LocalizedString | undefined, locale),
+                      )}
                       onSave={(v) => updateItem(i, "description", v)}
                       editable={editable}
                       onActivate={onActivate}

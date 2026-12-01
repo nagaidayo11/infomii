@@ -1,12 +1,13 @@
 "use client";
 
 import type { EditorCard } from "@/components/editor/types";
+import { getTitleFontSizeStyle, getBodyFontSizeStyle } from "@/components/editor/types";
 import { EditorCoverImage } from "@/components/editor/EditorCoverImage";
-import { getBodyFontSizeStyle } from "@/components/editor/types";
 import { InlineEditable } from "@/components/editor/InlineEditable";
 import { getLocalizedContent } from "@/lib/localized-content";
 import type { LocalizedString } from "@/lib/localized-content";
 import { useEditor2Store } from "@/components/editor/store";
+import { optionalText } from "@/lib/optional-text";
 import { useCardInlineEdit } from "./card-inline-edit";
 
 type GalleryItem = { src?: string; alt?: string; caption?: string };
@@ -52,7 +53,7 @@ export function GalleryCard({ card, locale = "ja" }: GalleryCardProps) {
   return (
     <section className="pres-block" onClick={editable ? onActivate : undefined}>
       {(editable || title) ? (
-        <h3 className="pres-block__title">
+        <h3 className="pres-block__title" style={getTitleFontSizeStyle()}>
           <InlineEditable
             value={title}
             onSave={(v) => updateKey("title", v)}
@@ -65,7 +66,9 @@ export function GalleryCard({ card, locale = "ja" }: GalleryCardProps) {
       ) : null}
       <div className="pres-gallery" data-cols={String(columns)}>
         {items.slice(0, 12).map((item, i) => {
-          const caption = getLocalizedContent(item.caption as LocalizedString | undefined, locale);
+          const caption = optionalText(
+            getLocalizedContent(item.caption as LocalizedString | undefined, locale),
+          );
           return (
             <div key={i} className="pres-gallery__cell">
               {item?.src ? (
@@ -83,8 +86,8 @@ export function GalleryCard({ card, locale = "ja" }: GalleryCardProps) {
                   {labels.emptyImage}
                 </div>
               )}
-              {editable || caption ? (
-                <div className="pres-gallery__caption">
+              {caption ? (
+                <div className="pres-gallery__caption" style={getBodyFontSizeStyle()}>
                   <InlineEditable
                     value={caption}
                     onSave={(v) => updateCaption(i, v)}

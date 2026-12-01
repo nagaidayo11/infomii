@@ -784,6 +784,54 @@ body.lux-shell:has(.lp-page)::before {
   border-color: var(--editor-inner-surface-border, currentColor) !important;
 }
 
+/* Discrete style step sliders (font size / weight) in the settings panel */
+.style-step-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 1.75rem;
+  background: transparent;
+}
+.style-step-slider:focus {
+  outline: none;
+}
+.style-step-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgb(15 23 42 / 0.16);
+}
+.style-step-slider:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 3px rgb(15 23 42 / 0.16);
+}
+.style-step-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+.style-step-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 999px;
+  border: 2px solid #0f172a;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.12);
+  cursor: pointer;
+}
+.style-step-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+.style-step-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 2px solid #0f172a;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.12);
+  cursor: pointer;
+}
+
 
 @keyframes app-shell-drift {
   0% {
@@ -1416,7 +1464,7 @@ body.lux-shell:has(.lp-page)::before {
   /* 3-step guest card typography (title / body / caption) */
   --guest-title-size: 1rem;
   --guest-title-leading: 1.35;
-  --guest-title-weight: 600;
+  --guest-title-weight: 700;
   --guest-title-color: #1e293b; /* slate-800 */
   --guest-body-size: 0.875rem;
   --guest-body-leading: 1.5;
@@ -1493,7 +1541,7 @@ body.lux-shell:has(.lp-page)::before {
   overflow: hidden;
 }
 
-/* Hero photos should meet the header with a square top edge (full or inset). */
+/* Full-bleed heroes: square top edge where the photo meets the guest header. */
 .guest-hero-flush-top.guest-hero-flush-top {
   border-top-left-radius: 0;
   border-top-right-radius: 0;
@@ -1515,21 +1563,23 @@ body.lux-shell:has(.lp-page)::before {
  */
 .guest-card-title {
   font-size: var(--block-title-font-size, var(--block-font-size, var(--guest-title-size, 1rem)));
-  line-height: var(--guest-title-leading, 1.35);
+  line-height: var(--block-line-height, var(--guest-title-leading, 1.35));
   font-weight: var(
     --block-title-font-weight,
-    var(--block-font-weight, var(--guest-title-weight, 600))
+    var(--block-font-weight, var(--guest-title-weight, 700))
   );
+  -webkit-text-stroke: var(--block-title-embolden, 0);
   color: var(--guest-title-color, #1e293b);
 }
 
 .guest-card-body {
   font-size: var(--block-body-font-size, var(--block-font-size, var(--guest-body-size, 0.875rem)));
-  line-height: var(--guest-body-leading, 1.5);
+  line-height: var(--block-line-height, var(--guest-body-leading, 1.5));
   font-weight: var(
     --block-body-font-weight,
     var(--block-font-weight, 400)
   );
+  opacity: var(--block-body-thin-opacity, 1);
   color: var(--guest-body-color, #475569);
 }
 
@@ -1619,8 +1669,8 @@ body.lux-shell:has(.lp-page)::before {
   overflow: visible !important;
 }
 
-/* Hero selection ring: same radius on all four corners.
- * Image clip (square top) lives on the inner photo, not this chrome. */
+/* Hero selection ring: same radius on all four corners when inset.
+ * Full-bleed heroes still square the top on the inner frame via guest-hero-flush-top. */
 [data-editor-layout] .editor-hero-shell.guest-card-surface-media {
   overflow: visible;
   border-radius: var(--guest-card-radius, 0.75rem);

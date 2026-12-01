@@ -12,6 +12,7 @@ import { useCardInlineEdit } from "./card-inline-edit";
 import { VideoUpload } from "@/components/editor/VideoUpload";
 import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
 import { parseVideoEmbed } from "@/lib/video-embed";
+import { optionalText } from "@/lib/optional-text";
 import { NativeTilesIcon } from "./native-guest-icons";
 
 type VideoCardProps = {
@@ -31,7 +32,7 @@ export function VideoCard({ card, isSelected = false, locale = "ja" }: VideoCard
   const c = card.content as Record<string, unknown> | undefined;
   const videoUrl = typeof c?.videoUrl === "string" ? c.videoUrl.trim() : "";
   const title = getLocalizedContent(c?.title as LocalizedString | undefined, locale);
-  const caption = getLocalizedContent(c?.caption as LocalizedString | undefined, locale);
+  const caption = optionalText(getLocalizedContent(c?.caption as LocalizedString | undefined, locale));
 
   const labels =
     locale === "ko"
@@ -132,7 +133,7 @@ export function VideoCard({ card, isSelected = false, locale = "ja" }: VideoCard
           />
         ) : null}
         <div className="app-native-media relative aspect-video w-full">{mediaBody}</div>
-        {(caption || isSelected) ? (
+        {caption ? (
           <p className="app-native-media-caption">
             <InlineEditable
               value={caption}
@@ -148,10 +149,12 @@ export function VideoCard({ card, isSelected = false, locale = "ja" }: VideoCard
     );
   }
 
+  const textInset = "px-[var(--guest-card-pad-x,0.75rem)]";
+
   return (
-    <Card padding="md">
+    <Card padding="none" style={{ backgroundColor: "transparent" }} className="overflow-hidden">
       {(title || isSelected) && (
-        <p className={CARD_BLOCK_TITLE_CLASS} style={getTitleFontSizeStyle()}>
+        <p className={`${textInset} pt-[var(--guest-card-pad-y,0.75rem)] ${CARD_BLOCK_TITLE_CLASS}`} style={getTitleFontSizeStyle()}>
           <InlineEditable
             value={title}
             onSave={(v) => updateKey("title", v)}
@@ -194,8 +197,8 @@ export function VideoCard({ card, isSelected = false, locale = "ja" }: VideoCard
         )}
       </div>
 
-      {(caption || isSelected) && (
-        <p className="mt-2 text-xs text-slate-500" style={getBodyFontSizeStyle()}>
+      {caption ? (
+        <p className={`mt-2 ${textInset} pb-[var(--guest-card-pad-y,0.75rem)] text-xs text-slate-500`} style={getBodyFontSizeStyle()}>
           <InlineEditable
             value={caption}
             onSave={(v) => updateKey("caption", v)}
@@ -205,7 +208,7 @@ export function VideoCard({ card, isSelected = false, locale = "ja" }: VideoCard
             placeholder={labels.capPh}
           />
         </p>
-      )}
+      ) : null}
     </Card>
   );
 }

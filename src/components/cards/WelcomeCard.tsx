@@ -18,6 +18,7 @@ import { useEditor2Store } from "@/components/editor/store";
 import { GUEST_CARD_PAD_SM_CLASS } from "@/lib/editor/card-width-mode";
 import { useClientShell } from "@/components/app-shell/useClientShell";
 import { readWelcomeLayout } from "@/lib/editor/welcome-layout";
+import { optionalText } from "@/lib/optional-text";
 import { useCardInlineEdit } from "./card-inline-edit";
 import { NativeHotelSection } from "./native-hotel-ui";
 
@@ -39,7 +40,7 @@ export function WelcomeCard({ card, locale = "ja" }: WelcomeCardProps) {
   const layout = readWelcomeLayout(c?.layout);
   const accent =
     typeof c?.accentColor === "string" && c.accentColor.trim() ? c.accentColor.trim() : BRAND_ACCENT;
-  const message = getLocalizedContent(c?.message as LocalizedString | undefined, locale);
+  const message = optionalText(getLocalizedContent(c?.message as LocalizedString | undefined, locale));
   const labels =
     locale === "ko"
       ? { messagePlaceholder: "환영 메시지" }
@@ -69,26 +70,32 @@ export function WelcomeCard({ card, locale = "ja" }: WelcomeCardProps) {
       title
     );
 
-  const messageEditable = (className: string) => (
+  const messageNode = message ? (
     <InlineEditable
       value={message}
       onSave={(v) => updateKey("message", v)}
       editable={editable}
       onActivate={onActivate}
       multiline
-      className={className}
+      className="block w-full min-h-[1lh]"
       placeholder={labels.messagePlaceholder}
     />
-  );
+  ) : null;
 
   if (isNativeUi) {
     if (layout === "plain") {
       return (
         <section className="pres-welcome pres-welcome--plain" onClick={onActivate}>
           {(editable || title) ? (
-            <h3 className="pres-welcome__title">{titleEditable("pres-welcome__title")}</h3>
+            <h3 className="pres-welcome__title" style={getTitleFontSizeStyle()}>
+              {titleEditable("pres-welcome__title")}
+            </h3>
           ) : null}
-          <div className="pres-welcome__body">{messageEditable("block w-full min-h-[1lh]")}</div>
+          {messageNode ? (
+            <div className="pres-welcome__body" style={getBodyFontSizeStyle()}>
+              {messageNode}
+            </div>
+          ) : null}
         </section>
       );
     }
@@ -100,15 +107,25 @@ export function WelcomeCard({ card, locale = "ja" }: WelcomeCardProps) {
           onClick={onActivate}
         >
           {(editable || title) ? (
-            <h3 className="pres-welcome__title">{titleEditable("pres-welcome__title")}</h3>
+            <h3 className="pres-welcome__title" style={getTitleFontSizeStyle()}>
+              {titleEditable("pres-welcome__title")}
+            </h3>
           ) : null}
-          <div className="pres-welcome__body">{messageEditable("block w-full min-h-[1lh]")}</div>
+          {messageNode ? (
+            <div className="pres-welcome__body" style={getBodyFontSizeStyle()}>
+              {messageNode}
+            </div>
+          ) : null}
         </section>
       );
     }
     return (
       <NativeHotelSection title={titleEditable("app-section-header__title")} onActivate={onActivate}>
-        <div className="app-native-text-block">{messageEditable("block w-full min-h-[1lh]")}</div>
+        {messageNode ? (
+          <div className="app-native-text-block" style={getBodyFontSizeStyle()}>
+            {messageNode}
+          </div>
+        ) : null}
       </NativeHotelSection>
     );
   }
@@ -121,9 +138,19 @@ export function WelcomeCard({ card, locale = "ja" }: WelcomeCardProps) {
             {titleEditable(CARD_BLOCK_TITLE_CLASS)}
           </h3>
         ) : null}
-        <div className={`mt-2 ${CARD_BLOCK_BODY_CLASS}`} style={getBodyFontSizeStyle()}>
-          {messageEditable(`block w-full min-h-[1lh] ${CARD_BLOCK_BODY_CLASS}`)}
-        </div>
+        {messageNode ? (
+          <div className={`mt-2 ${CARD_BLOCK_BODY_CLASS}`} style={getBodyFontSizeStyle()}>
+            <InlineEditable
+              value={message}
+              onSave={(v) => updateKey("message", v)}
+              editable={editable}
+              onActivate={onActivate}
+              multiline
+              className={`block w-full min-h-[1lh] ${CARD_BLOCK_BODY_CLASS}`}
+              placeholder={labels.messagePlaceholder}
+            />
+          </div>
+        ) : null}
       </section>
     );
   }
@@ -139,9 +166,19 @@ export function WelcomeCard({ card, locale = "ja" }: WelcomeCardProps) {
             {titleEditable("pres-welcome__title")}
           </h3>
         ) : null}
-        <div className="pres-welcome__body" style={getBodyFontSizeStyle()}>
-          {messageEditable("block w-full min-h-[1lh] pres-welcome__body")}
-        </div>
+        {messageNode ? (
+          <div className="pres-welcome__body" style={getBodyFontSizeStyle()}>
+            <InlineEditable
+              value={message}
+              onSave={(v) => updateKey("message", v)}
+              editable={editable}
+              onActivate={onActivate}
+              multiline
+              className="block w-full min-h-[1lh] pres-welcome__body"
+              placeholder={labels.messagePlaceholder}
+            />
+          </div>
+        ) : null}
       </section>
     );
   }
@@ -153,13 +190,23 @@ export function WelcomeCard({ card, locale = "ja" }: WelcomeCardProps) {
           {titleEditable(CARD_BLOCK_TITLE_CLASS)}
         </p>
       ) : null}
-      <div
-        data-inner-surface
-        className={`mt-2 ${GUEST_CARD_PAD_SM_CLASS} ${editorInnerRadiusClassName} bg-slate-50/80 ${CARD_BLOCK_BODY_CLASS}`}
-        style={getBodyFontSizeStyle()}
-      >
-        {messageEditable(`block w-full min-h-[1lh] ${CARD_BLOCK_BODY_CLASS}`)}
-      </div>
+      {messageNode ? (
+        <div
+          data-inner-surface
+          className={`mt-2 ${GUEST_CARD_PAD_SM_CLASS} ${editorInnerRadiusClassName} bg-slate-50/80 ${CARD_BLOCK_BODY_CLASS}`}
+          style={getBodyFontSizeStyle()}
+        >
+          <InlineEditable
+            value={message}
+            onSave={(v) => updateKey("message", v)}
+            editable={editable}
+            onActivate={onActivate}
+            multiline
+            className={`block w-full min-h-[1lh] ${CARD_BLOCK_BODY_CLASS}`}
+            placeholder={labels.messagePlaceholder}
+          />
+        </div>
+      ) : null}
     </Card>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import type { EditorCard } from "@/components/editor/types";
+import type {EditorCard} from "@/components/editor/types";
+import { getTitleFontSizeStyle, getBodyFontSizeStyle } from "@/components/editor/types";
 import { EditorCoverImage } from "@/components/editor/EditorCoverImage";
 import { InlineEditable } from "@/components/editor/InlineEditable";
 import { useEditor2Store } from "@/components/editor/store";
@@ -55,7 +56,7 @@ export function ScrollCardsCard({ card, locale = "ja" }: ScrollCardsCardProps) {
   return (
     <section className="pres-block">
       {(editable || title) && (
-        <h3 className="pres-block__title">
+        <h3 className="pres-block__title" style={getTitleFontSizeStyle()}>
           <InlineEditable
             value={title}
             onSave={(v) => update({ title: v })}
@@ -89,18 +90,20 @@ export function ScrollCardsCard({ card, locale = "ja" }: ScrollCardsCardProps) {
                   )}
                 </div>
                 <div className="pres-scroll-cards__body">
-                  <p className="pres-scroll-cards__label">
-                    <InlineEditable
-                      value={label}
-                      onSave={(v) => updateItem(i, "label", v)}
-                      editable={editable}
-                      onActivate={onActivate}
-                      className="pres-scroll-cards__label"
-                      placeholder={labels.label}
-                    />
-                  </p>
+                  {label.trim() ? (
+                    <p className="pres-scroll-cards__label" style={getTitleFontSizeStyle()}>
+                      <InlineEditable
+                        value={label}
+                        onSave={(v) => updateItem(i, "label", v)}
+                        editable={editable}
+                        onActivate={onActivate}
+                        className="pres-scroll-cards__label"
+                        placeholder={labels.label}
+                      />
+                    </p>
+                  ) : null}
                   {description.trim() ? (
-                    <p className="pres-scroll-cards__desc">
+                    <p className="pres-scroll-cards__desc" style={getBodyFontSizeStyle()}>
                       <InlineEditable
                         value={description}
                         onSave={(v) => updateItem(i, "description", v)}

@@ -1,10 +1,10 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { BRAND_ACCENT } from "@/lib/brand-accent";
 import { readHeroLayout } from "@/lib/editor/hero-layout";
 import { readWelcomeLayout } from "@/lib/editor/welcome-layout";
-import { NativeItemSectionToolbar } from "@/components/editor/NativeItemSectionToolbar";
+import { NativeCollapsibleItemSection } from "@/components/editor/NativeCollapsibleItemSection";
 import { moveListItem } from "@/lib/editor/move-list-item";
 import {
   AppFieldInput,
@@ -230,6 +230,7 @@ export function MapNativeSettings({
     walk?: string;
     note?: string;
   }>;
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(pins.length > 0 ? 0 : null);
 
   const setPins = (next: typeof pins) => onUpdate("pins", next);
   const updatePin = (index: number, field: "name" | "walk" | "note", value: string) => {
@@ -273,54 +274,66 @@ export function MapNativeSettings({
           trailing={
             <button
               type="button"
-              onClick={() => setPins([...pins, { name: "新規スポット", walk: "", note: "" }])}
+              onClick={() => {
+                const next = [...pins, { name: "新規スポット", walk: "", note: "" }];
+                setPins(next);
+                setExpandedIndex(next.length - 1);
+              }}
               className="app-native-add-btn ui-pop-tap"
             >
               + 追加
             </button>
           }
         />
-        <div className="mt-2 space-y-3">
+        <div className="mt-2 overflow-hidden rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-surface)]">
           {pins.length === 0 ? (
-            <p className="text-sm text-[var(--app-text-muted)]">周辺スポットを追加できます</p>
+            <p className="px-4 py-3 text-sm text-[var(--app-text-muted)]">周辺スポットを追加できます</p>
           ) : (
-            pins.map((pin, i) => (
-              <div
-                key={i}
-                className="space-y-2 rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-surface)] p-3"
-              >
-                <NativeItemSectionToolbar
+            pins.map((pin, i) => {
+              const expanded = expandedIndex === i;
+              return (
+                <NativeCollapsibleItemSection
+                  key={i}
+                  label={pin.name?.trim() || `スポット ${i + 1}`}
+                  expanded={expanded}
+                  onToggle={() => setExpandedIndex(expanded ? null : i)}
                   index={i}
                   count={pins.length}
                   onMove={(dir) => {
                     const next = moveListItem(pins, i, dir);
-                    if (next) setPins(next);
+                    if (!next) return;
+                    setPins(next);
+                    setExpandedIndex(i + dir);
                   }}
-                  onRemove={() => setPins(pins.filter((_, idx) => idx !== i))}
-                />
-                <NativeField label="スポット名">
-                  <AppFieldInput
-                    value={pin.name ?? ""}
-                    onChange={(e) => updatePin(i, "name", e.target.value)}
-                    placeholder="コンビニ"
-                  />
-                </NativeField>
-                <NativeField label="徒歩目安">
-                  <AppFieldInput
-                    value={pin.walk ?? ""}
-                    onChange={(e) => updatePin(i, "walk", e.target.value)}
-                    placeholder="徒歩2分"
-                  />
-                </NativeField>
-                <NativeField label="補足">
-                  <AppFieldInput
-                    value={pin.note ?? ""}
-                    onChange={(e) => updatePin(i, "note", e.target.value)}
-                    placeholder="24時間営業"
-                  />
-                </NativeField>
-              </div>
-            ))
+                  onRemove={() => {
+                    setPins(pins.filter((_, idx) => idx !== i));
+                    setExpandedIndex(null);
+                  }}
+                >
+                  <NativeField label="スポット名">
+                    <AppFieldInput
+                      value={pin.name ?? ""}
+                      onChange={(e) => updatePin(i, "name", e.target.value)}
+                      placeholder="コンビニ"
+                    />
+                  </NativeField>
+                  <NativeField label="徒歩目安">
+                    <AppFieldInput
+                      value={pin.walk ?? ""}
+                      onChange={(e) => updatePin(i, "walk", e.target.value)}
+                      placeholder="徒歩2分"
+                    />
+                  </NativeField>
+                  <NativeField label="補足">
+                    <AppFieldInput
+                      value={pin.note ?? ""}
+                      onChange={(e) => updatePin(i, "note", e.target.value)}
+                      placeholder="24時間営業"
+                    />
+                  </NativeField>
+                </NativeCollapsibleItemSection>
+              );
+            })
           )}
         </div>
       </div>
@@ -345,14 +358,15 @@ export function WelcomeNativeSettings({
           placeholder="ようこそ"
         />
       </NativeField>
-      <NativeField label="メッセージ">
+      <NativeField label="メッセージ（任意）">
         <AppFieldTextarea
           value={display("message")}
           onChange={(e) => updateLocalized("message", e.target.value)}
-          placeholder="おもてなしメッセージ"
+          placeholder="空欄にすると表示しません"
           rows={3}
         />
       </NativeField>
+      <p className="text-[11px] leading-snug text-slate-400">空欄にするとページ上では非表示になります</p>
       {readWelcomeLayout(content?.layout) === "quote" ? (
       <AccentColorNativeField
         content={content}
@@ -586,13 +600,14 @@ export function ImageNativeSettings({
   return (
     <div className="app-native-settings space-y-5">
       {children}
-      <NativeField label="代替テキスト">
+      <NativeField label="キャプション（任意）">
         <AppFieldInput
           value={display("alt")}
           onChange={(e) => updateLocalized("alt", e.target.value)}
-          placeholder="画像の説明"
+          placeholder="空欄にすると表示しません"
         />
       </NativeField>
+      <p className="text-[11px] leading-snug text-slate-400">空欄にするとページ上では非表示になります</p>
     </div>
   );
 }
@@ -616,13 +631,14 @@ export function HeroNativeSettings({
           placeholder="Infomii Hotel"
         />
       </NativeField>
-      <NativeField label="サブタイトル">
+      <NativeField label="サブタイトル（任意）">
         <AppFieldInput
           value={display("subtitle")}
           onChange={(e) => updateLocalized("subtitle", e.target.value)}
-          placeholder="任意"
+          placeholder="空欄にすると表示しません"
         />
       </NativeField>
+      <p className="text-[11px] leading-snug text-slate-400">空欄にするとページ上では非表示になります</p>
       {readHeroLayout(content?.layout) === "split" ? (
       <AccentColorNativeField
         content={content}

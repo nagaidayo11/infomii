@@ -299,14 +299,14 @@ export function InfoCard({ card, locale = "ja" }: InfoCardProps) {
             const telHref = !editable && row.tel ? toTelHref(value) : null;
             return (
               <LabelItemSurface key={row.key ?? index} tone={toneKey}>
-                <p className={`font-semibold leading-snug ${tone.title}`} style={getBodyFontSizeStyle()}>
+                <p className={`leading-snug ${tone.title}`} style={getBodyFontSizeStyle()}>
                   <LabelNode
                     value={row.label ?? ""}
                     editable={editable}
                     onActivate={onActivate}
                     onSave={(v) => patchRow(index, { label: v })}
                     placeholder={localeLabels.label}
-                    className={`font-semibold ${tone.title}`}
+                    className={tone.title}
                   />
                 </p>
                 <div className="mt-0.5 text-slate-500" style={getBodyFontSizeStyle()}>
@@ -334,14 +334,14 @@ export function InfoCard({ card, locale = "ja" }: InfoCardProps) {
           const telHref = !editable && row.tel ? toTelHref(value) : null;
           return (
             <LabelItemSurface key={row.key ?? index} tone={toneKey}>
-              <p className={`font-semibold leading-snug ${tone.title}`} style={getBodyFontSizeStyle()}>
+              <p className={`leading-snug ${tone.title}`} style={getBodyFontSizeStyle()}>
                 <LabelNode
                   value={row.label ?? ""}
                   editable={editable}
                   onActivate={onActivate}
                   onSave={(v) => patchRow(index, { label: v })}
                   placeholder={localeLabels.label}
-                  className={`font-semibold ${tone.title}`}
+                  className={tone.title}
                 />
               </p>
               <div className="mt-0.5 text-slate-500" style={getBodyFontSizeStyle()}>

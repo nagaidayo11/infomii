@@ -5,13 +5,10 @@ import { getLocalizedContent, type LocalizedString } from "@/lib/localized-conte
 import {
   AppFieldInput,
   AppFieldLabel,
-  AppListRow,
   AppSectionHeader,
 } from "@/components/app-shell/primitives";
-import {
-  NativeItemSectionToolbar,
-  moveAndKeepExpanded,
-} from "@/components/editor/NativeItemSectionToolbar";
+import { NativeCollapsibleItemSection } from "@/components/editor/NativeCollapsibleItemSection";
+import { moveAndKeepExpanded } from "@/components/editor/NativeItemSectionToolbar";
 
 function readJaText(value: unknown): string {
   return getLocalizedContent(value as LocalizedString | undefined, "ja");
@@ -61,49 +58,43 @@ export function ChecklistNativeSettings({
           {items.map((item, i) => {
             const expanded = expandedIndex === i;
             return (
-              <div key={i} className="border-b border-[var(--app-border)] last:border-b-0">
-                <AppListRow
-                  title={readJaText(item.text) || `項目 ${i + 1}`}
-                  subtitle={item.checked ? "チェック済み" : "未チェック"}
-                  onClick={() => setExpandedIndex(expanded ? null : i)}
-                />
-                {expanded ? (
-                  <div className="space-y-3 border-t border-[var(--app-border)] bg-[var(--app-surface-muted)] px-4 py-3">
-                    <NativeItemSectionToolbar
-                      index={i}
-                      count={items.length}
-                      onMove={(dir) => moveAndKeepExpanded(items, i, dir, setItems, setExpandedIndex)}
-                      onRemove={() => {
-                        setItems(items.filter((_, idx) => idx !== i));
-                        setExpandedIndex(null);
-                      }}
-                    />
-                    <div>
-                      <AppFieldLabel>テキスト</AppFieldLabel>
-                      <AppFieldInput
-                        value={readJaText(item.text)}
-                        onChange={(e) => {
-                          const next = [...items];
-                          next[i] = { ...next[i], text: e.target.value };
-                          setItems(next);
-                        }}
-                      />
-                    </div>
-                    <label className="inline-flex items-center gap-2 text-sm text-[var(--app-text)]">
-                      <input
-                        type="checkbox"
-                        checked={item.checked === true}
-                        onChange={(e) => {
-                          const next = [...items];
-                          next[i] = { ...next[i], checked: e.target.checked };
-                          setItems(next);
-                        }}
-                      />
-                      初期チェック
-                    </label>
-                  </div>
-                ) : null}
-              </div>
+              <NativeCollapsibleItemSection
+                key={i}
+                label={readJaText(item.text) || `項目 ${i + 1}`}
+                expanded={expanded}
+                onToggle={() => setExpandedIndex(expanded ? null : i)}
+                index={i}
+                count={items.length}
+                onMove={(dir) => moveAndKeepExpanded(items, i, dir, setItems, setExpandedIndex)}
+                onRemove={() => {
+                  setItems(items.filter((_, idx) => idx !== i));
+                  setExpandedIndex(null);
+                }}
+              >
+                <div>
+                  <AppFieldLabel>テキスト</AppFieldLabel>
+                  <AppFieldInput
+                    value={readJaText(item.text)}
+                    onChange={(e) => {
+                      const next = [...items];
+                      next[i] = { ...next[i], text: e.target.value };
+                      setItems(next);
+                    }}
+                  />
+                </div>
+                <label className="inline-flex items-center gap-2 text-sm text-[var(--app-text)]">
+                  <input
+                    type="checkbox"
+                    checked={item.checked === true}
+                    onChange={(e) => {
+                      const next = [...items];
+                      next[i] = { ...next[i], checked: e.target.checked };
+                      setItems(next);
+                    }}
+                  />
+                  初期チェック
+                </label>
+              </NativeCollapsibleItemSection>
             );
           })}
         </div>
@@ -157,50 +148,44 @@ export function FaqNativeSettings({
             const expanded = expandedIndex === i;
             const q = readJaText(item.q) || `質問 ${i + 1}`;
             return (
-              <div key={i} className="border-b border-[var(--app-border)] last:border-b-0">
-                <AppListRow
-                  title={q}
-                  subtitle={readJaText(item.a) ? readJaText(item.a).slice(0, 40) : "回答未設定"}
-                  onClick={() => setExpandedIndex(expanded ? null : i)}
-                />
-                {expanded ? (
-                  <div className="space-y-3 border-t border-[var(--app-border)] bg-[var(--app-surface-muted)] px-4 py-3">
-                    <NativeItemSectionToolbar
-                      index={i}
-                      count={items.length}
-                      onMove={(dir) => moveAndKeepExpanded(items, i, dir, setItems, setExpandedIndex)}
-                      onRemove={() => {
-                        setItems(items.filter((_, idx) => idx !== i));
-                        setExpandedIndex(null);
-                      }}
-                    />
-                    <div>
-                      <AppFieldLabel>質問</AppFieldLabel>
-                      <AppFieldInput
-                        value={readJaText(item.q)}
-                        onChange={(e) => {
-                          const next = [...items];
-                          next[i] = { ...next[i], q: e.target.value };
-                          setItems(next);
-                        }}
-                      />
-                    </div>
-                    <div>
-                      <AppFieldLabel>回答</AppFieldLabel>
-                      <textarea
-                        className="app-field-input min-h-[5rem] py-2"
-                        rows={3}
-                        value={readJaText(item.a)}
-                        onChange={(e) => {
-                          const next = [...items];
-                          next[i] = { ...next[i], a: e.target.value };
-                          setItems(next);
-                        }}
-                      />
-                    </div>
-                  </div>
-                ) : null}
-              </div>
+              <NativeCollapsibleItemSection
+                key={i}
+                label={q}
+                expanded={expanded}
+                onToggle={() => setExpandedIndex(expanded ? null : i)}
+                index={i}
+                count={items.length}
+                onMove={(dir) => moveAndKeepExpanded(items, i, dir, setItems, setExpandedIndex)}
+                onRemove={() => {
+                  setItems(items.filter((_, idx) => idx !== i));
+                  setExpandedIndex(null);
+                }}
+              >
+                <div>
+                  <AppFieldLabel>質問</AppFieldLabel>
+                  <AppFieldInput
+                    value={readJaText(item.q)}
+                    onChange={(e) => {
+                      const next = [...items];
+                      next[i] = { ...next[i], q: e.target.value };
+                      setItems(next);
+                    }}
+                  />
+                </div>
+                <div>
+                  <AppFieldLabel>回答</AppFieldLabel>
+                  <textarea
+                    className="app-field-input min-h-[5rem] py-2"
+                    rows={3}
+                    value={readJaText(item.a)}
+                    onChange={(e) => {
+                      const next = [...items];
+                      next[i] = { ...next[i], a: e.target.value };
+                      setItems(next);
+                    }}
+                  />
+                </div>
+              </NativeCollapsibleItemSection>
             );
           })}
         </div>
@@ -253,51 +238,44 @@ export function StepsNativeSettings({
           {items.map((item, i) => {
             const expanded = expandedIndex === i;
             return (
-              <div key={i} className="border-b border-[var(--app-border)] last:border-b-0">
-                <AppListRow
-                  title={readJaText(item.title) || `ステップ ${i + 1}`}
-                  subtitle={readJaText(item.description) || "説明未設定"}
-                  leading={<span className="app-native-step-num !h-7 !w-7 text-[0.7rem]">{i + 1}</span>}
-                  onClick={() => setExpandedIndex(expanded ? null : i)}
-                />
-                {expanded ? (
-                  <div className="space-y-3 border-t border-[var(--app-border)] bg-[var(--app-surface-muted)] px-4 py-3">
-                    <NativeItemSectionToolbar
-                      index={i}
-                      count={items.length}
-                      onMove={(dir) => moveAndKeepExpanded(items, i, dir, setItems, setExpandedIndex)}
-                      onRemove={() => {
-                        setItems(items.filter((_, idx) => idx !== i));
-                        setExpandedIndex(null);
-                      }}
-                    />
-                    <div>
-                      <AppFieldLabel>ステップ名</AppFieldLabel>
-                      <AppFieldInput
-                        value={readJaText(item.title)}
-                        onChange={(e) => {
-                          const next = [...items];
-                          next[i] = { ...next[i], title: e.target.value };
-                          setItems(next);
-                        }}
-                      />
-                    </div>
-                    <div>
-                      <AppFieldLabel>説明</AppFieldLabel>
-                      <textarea
-                        className="app-field-input min-h-[4rem] py-2"
-                        rows={2}
-                        value={readJaText(item.description)}
-                        onChange={(e) => {
-                          const next = [...items];
-                          next[i] = { ...next[i], description: e.target.value };
-                          setItems(next);
-                        }}
-                      />
-                    </div>
-                  </div>
-                ) : null}
-              </div>
+              <NativeCollapsibleItemSection
+                key={i}
+                label={readJaText(item.title) || `ステップ ${i + 1}`}
+                expanded={expanded}
+                onToggle={() => setExpandedIndex(expanded ? null : i)}
+                index={i}
+                count={items.length}
+                onMove={(dir) => moveAndKeepExpanded(items, i, dir, setItems, setExpandedIndex)}
+                onRemove={() => {
+                  setItems(items.filter((_, idx) => idx !== i));
+                  setExpandedIndex(null);
+                }}
+              >
+                <div>
+                  <AppFieldLabel>ステップ名</AppFieldLabel>
+                  <AppFieldInput
+                    value={readJaText(item.title)}
+                    onChange={(e) => {
+                      const next = [...items];
+                      next[i] = { ...next[i], title: e.target.value };
+                      setItems(next);
+                    }}
+                  />
+                </div>
+                <div>
+                  <AppFieldLabel>説明</AppFieldLabel>
+                  <textarea
+                    className="app-field-input min-h-[4rem] py-2"
+                    rows={2}
+                    value={readJaText(item.description)}
+                    onChange={(e) => {
+                      const next = [...items];
+                      next[i] = { ...next[i], description: e.target.value };
+                      setItems(next);
+                    }}
+                  />
+                </div>
+              </NativeCollapsibleItemSection>
             );
           })}
         </div>

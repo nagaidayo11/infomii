@@ -1,7 +1,7 @@
 export const PHOTO_SPLIT_MAX_ITEMS = 8;
 
 export type PhotoSplitMediaSize = "sm" | "md" | "lg";
-export type PhotoSplitAlign = "left" | "center" | "right";
+export type PhotoSplitAlign = "left" | "center";
 export type PhotoSplitVAlign = "start" | "center" | "end";
 export type PhotoSplitMark = "none" | "bar" | "dots";
 
@@ -22,7 +22,7 @@ export function isPhotoSplitMediaSize(value: unknown): value is PhotoSplitMediaS
 }
 
 export function isPhotoSplitAlign(value: unknown): value is PhotoSplitAlign {
-  return value === "left" || value === "center" || value === "right";
+  return value === "left" || value === "center";
 }
 
 export function isPhotoSplitVAlign(value: unknown): value is PhotoSplitVAlign {

@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import type { EditorCard } from "@/components/editor/types";
+import type {EditorCard} from "@/components/editor/types";
+import { getTitleFontSizeStyle, getBodyFontSizeStyle } from "@/components/editor/types";
 import { InlineEditable } from "@/components/editor/InlineEditable";
 import { useCardContentEditor } from "./card-content-edit";
 import { PlainInline } from "./card-inline-fields";
@@ -28,7 +29,7 @@ export function AccordionInfoCard({ card }: { card: EditorCard; isSelected?: boo
       onClick={bind.editable ? bind.onActivate : undefined}
     >
       {(bind.editable || title.trim()) ? (
-        <h3 className="pres-block__title">
+        <h3 className="pres-block__title" style={getTitleFontSizeStyle()}>
           <InlineEditable
             value={title}
             onSave={(v) => editor.setPlainField("title", v)}
@@ -47,7 +48,7 @@ export function AccordionInfoCard({ card }: { card: EditorCard; isSelected?: boo
             <div key={idx} className="pres-accordion__item" data-open={open ? "true" : "false"}>
               <button
                 type="button"
-                className="pres-accordion__trigger"
+                className="pres-accordion__trigger" style={getTitleFontSizeStyle()}
                 aria-expanded={open}
                 onClick={(e) => {
                   e.stopPropagation();
@@ -59,15 +60,15 @@ export function AccordionInfoCard({ card }: { card: EditorCard; isSelected?: boo
                     value={item.title ?? ""}
                     onSave={(v) => editor.setArrayItemField("items", idx, "title", v, false)}
                     bind={bind}
-                    className="text-inherit font-bold"
+                    className="text-inherit"
                     placeholder={`項目 ${idx + 1}`}
                     required={bind.editable}
                   />
                 </span>
                 <ChevronDown className="pres-accordion__chevron h-4 w-4" />
               </button>
-              {open && (bind.editable || (item.body ?? "").trim()) ? (
-                <div className="pres-accordion__body">
+              {open && (item.body ?? "").trim() ? (
+                <div className="pres-accordion__body" style={getBodyFontSizeStyle()}>
                   <PlainInline
                     value={item.body ?? ""}
                     onSave={(v) => editor.setArrayItemField("items", idx, "body", v, false)}

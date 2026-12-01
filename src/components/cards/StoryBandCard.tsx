@@ -2,12 +2,14 @@
 
 import { BRAND_ACCENT } from "@/lib/brand-accent";
 
-import type { EditorCard } from "@/components/editor/types";
+import type {EditorCard} from "@/components/editor/types";
+import { getTitleFontSizeStyle, getBodyFontSizeStyle } from "@/components/editor/types";
 import { EditorCoverImage } from "@/components/editor/EditorCoverImage";
 import { InlineEditable } from "@/components/editor/InlineEditable";
 import { useEditor2Store } from "@/components/editor/store";
 import { useCardInlineEdit } from "./card-inline-edit";
 import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
+import { optionalText } from "@/lib/optional-text";
 
 type StoryBandCardProps = { card: EditorCard; isSelected?: boolean; locale?: string };
 
@@ -15,9 +17,9 @@ export function StoryBandCard({ card, locale = "ja" }: StoryBandCardProps) {
   const { editable, onActivate } = useCardInlineEdit(card.id);
   const updateCard = useEditor2Store((s) => s.updateCard);
   const c = card.content as Record<string, unknown> | undefined;
-  const eyebrow = getLocalizedContent(c?.eyebrow as LocalizedString | undefined, locale);
+  const eyebrow = optionalText(getLocalizedContent(c?.eyebrow as LocalizedString | undefined, locale));
   const title = getLocalizedContent(c?.title as LocalizedString | undefined, locale);
-  const caption = getLocalizedContent(c?.caption as LocalizedString | undefined, locale);
+  const caption = optionalText(getLocalizedContent(c?.caption as LocalizedString | undefined, locale));
   const image = typeof c?.image === "string" ? c.image : "";
   const imageAlt = typeof c?.imageAlt === "string" ? c.imageAlt : title || "イメージ";
   const overlay = c?.overlay !== false;
@@ -36,7 +38,7 @@ export function StoryBandCard({ card, locale = "ja" }: StoryBandCardProps) {
 
   const textBlock = (
     <div className={overlay ? "pres-story-band__copy" : "pres-story-band__copy-below"}>
-      {(editable || eyebrow) && (
+      {eyebrow ? (
         <p className="pres-story-band__eyebrow" style={{ color: overlay ? undefined : accent }}>
           <InlineEditable
             value={eyebrow}
@@ -47,9 +49,9 @@ export function StoryBandCard({ card, locale = "ja" }: StoryBandCardProps) {
             placeholder={placeholders.eyebrow}
           />
         </p>
-      )}
+      ) : null}
       {(editable || title) && (
-        <h3 className="pres-story-band__title">
+        <h3 className="pres-story-band__title" style={getTitleFontSizeStyle()}>
           <InlineEditable
             value={title}
             onSave={(v) => update({ title: v })}
@@ -60,8 +62,8 @@ export function StoryBandCard({ card, locale = "ja" }: StoryBandCardProps) {
           />
         </h3>
       )}
-      {(editable || caption) && (
-        <p className="pres-story-band__caption">
+      {caption ? (
+        <p className="pres-story-band__caption" style={getBodyFontSizeStyle()}>
           <InlineEditable
             value={caption}
             onSave={(v) => update({ caption: v })}
@@ -72,7 +74,7 @@ export function StoryBandCard({ card, locale = "ja" }: StoryBandCardProps) {
             placeholder={placeholders.caption}
           />
         </p>
-      )}
+      ) : null}
     </div>
   );
 

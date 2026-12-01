@@ -9,6 +9,7 @@ import { editorInnerRadiusClassName } from "@/components/editor/inner-radius";
 import { readCardWidthMode, GUEST_HERO_FLUSH_TOP_CLASS } from "@/lib/editor/card-width-mode";
 import { useCardContentEditor } from "./card-content-edit";
 import { CardTitleInline, PlainInline } from "./card-inline-fields";
+import { optionalText } from "@/lib/optional-text";
 import { useGuestPageHref } from "@/lib/use-guest-page-href";
 
 type SlideItem = {
@@ -156,9 +157,10 @@ export function HeroSliderCard({ card }: { card: EditorCard; isSelected?: boolea
         ? "h-72 sm:h-80"
         : "h-56 sm:h-64";
   const fullBleed = readCardWidthMode(content, "full") === "full";
+  // Inset keeps all four corners rounded. Flush-top is only for edge-to-edge under the header.
   const frameRadiusClass = fullBleed
     ? `rounded-none ${GUEST_HERO_FLUSH_TOP_CLASS}`
-    : `${editorInnerRadiusClassName} ${GUEST_HERO_FLUSH_TOP_CLASS}`;
+    : editorInnerRadiusClassName;
 
   const currentIndex = normalizedSlides.length === 0 ? 0 : index % normalizedSlides.length;
   const current = normalizedSlides[currentIndex];
@@ -168,9 +170,10 @@ export function HeroSliderCard({ card }: { card: EditorCard; isSelected?: boolea
       ? { ...rawLink, href: resolveGuestHref(rawLink.href) }
       : rawLink;
   const canMove = normalizedSlides.length > 1;
-  const hasCaption = showCaptions && current.caption.trim().length > 0;
+  const captionText = optionalText(current.caption);
+  const hasCaption = showCaptions && captionText.length > 0;
   const shouldAnimate = transitionEnabled && !reducedMotion;
-  const dotBottomClass = hasCaption || bind.editable ? "bottom-1.5 sm:bottom-2" : "bottom-2";
+  const dotBottomClass = hasCaption ? "bottom-1.5 sm:bottom-2" : "bottom-2";
   const titleFontWeight = getTitleFontSizeStyle().fontWeight;
   const rawSlideIndex = rawSlides.findIndex(
     (s) => typeof s?.src === "string" && s.src.trim() === current.src,
@@ -418,7 +421,7 @@ export function HeroSliderCard({ card }: { card: EditorCard; isSelected?: boolea
             }}
           />
         ) : null}
-        {showCaptions && (hasCaption || bind.editable) ? (
+        {hasCaption ? (
           <div
             className={
               "absolute inset-x-0 bottom-0 z-20 flex min-h-14 items-end bg-gradient-to-t from-black/65 to-transparent px-3 pb-4 pt-2 text-sm text-white sm:pb-5 " +
@@ -428,14 +431,14 @@ export function HeroSliderCard({ card }: { card: EditorCard; isSelected?: boolea
           >
             {bind.editable ? (
               <PlainInline
-                value={current.caption}
+                value={captionText}
                 onSave={(v) => editor.setArrayItemField("slides", captionSlideIndex, "caption", v, false)}
                 bind={bind}
                 className="block w-full text-sm text-white"
                 placeholder="キャプション"
               />
             ) : (
-              current.caption
+              captionText
             )}
           </div>
         ) : null}

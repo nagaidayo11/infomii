@@ -15,10 +15,51 @@
 
 .pres-block__title {
   margin: 0 0 0.75rem;
-  font-size: 0.9375rem;
-  font-weight: 700;
+  font-size: var(--block-title-font-size, var(--block-font-size, 0.9375rem));
+  line-height: var(--block-line-height, 1.45);
+  font-weight: var(--block-title-font-weight, var(--block-font-weight, 700));
   letter-spacing: -0.01em;
   color: var(--pres-text);
+}
+
+/* Title embolden (太字) — inherited --block-title-embolden from block wrapper */
+.pres-block__title,
+.pres-section-title__heading,
+.pres-welcome__title,
+.pres-hero__title,
+.pres-hero__band-title,
+.pres-story-band__title,
+.pres-timeline__title,
+.pres-scroll-cards__label,
+.pres-photo-split__title,
+.pres-link-list__label,
+.pres-link-poster__label,
+.pres-card-grid__label,
+.pres-accordion__trigger {
+  -webkit-text-stroke: var(--block-title-embolden, 0);
+  paint-order: stroke fill;
+}
+
+/* Body 細字 — inherited --block-body-thin-opacity (JP fonts often lack a true 300 face) */
+.pres-tabs__body,
+.pres-section-title__sub,
+.pres-accordion__body,
+.pres-welcome__body,
+.pres-hero__subtitle,
+.pres-hero__band-subtitle,
+.pres-story-band__caption,
+.pres-timeline__desc,
+.pres-scroll-cards__desc,
+.pres-photo-split__body,
+.pres-link-list__desc,
+.pres-link-poster__desc,
+.pres-card-grid__desc,
+.pres-map__address,
+.pres-map__pin-meta,
+.pres-gallery__caption,
+.pres-photo-compare__caption,
+.pres-editorial-cover__fact {
+  opacity: var(--block-body-thin-opacity, 1);
 }
 
 /* 1 — Card grid
@@ -88,8 +129,8 @@
 .pres-card-grid__label {
   width: 100%;
   min-width: 0;
-  font-size: 0.8125rem;
-  font-weight: 700;
+  font-size: var(--block-title-font-size, var(--block-font-size, 0.8125rem));
+  font-weight: var(--block-title-font-weight, var(--block-font-weight, 700));
   line-height: 1.3;
   color: #334155;
   word-break: keep-all;
@@ -109,19 +150,19 @@
 }
 
 .pres-card-grid[data-cols="3"] .pres-card-grid__label {
-  font-size: 0.75rem;
+  font-size: var(--block-title-font-size, var(--block-font-size, 0.75rem));
   line-height: 1.25;
 }
 
 .pres-card-grid[data-cols="4"] .pres-card-grid__label {
-  font-size: 0.6875rem;
+  font-size: var(--block-title-font-size, var(--block-font-size, 0.6875rem));
   line-height: 1.25;
 }
 
 .pres-card-grid__desc {
   width: 100%;
   min-width: 0;
-  font-size: 0.6875rem;
+  font-size: var(--block-body-font-size, var(--block-font-size, 0.6875rem));
   line-height: 1.35;
   color: var(--pres-muted);
   text-align: center;
@@ -140,12 +181,12 @@
 }
 
 .pres-card-grid[data-cols="3"] .pres-card-grid__desc {
-  font-size: 0.625rem;
+  font-size: var(--block-body-font-size, var(--block-font-size, 0.625rem));
   line-height: 1.3;
 }
 
 .pres-card-grid[data-cols="4"] .pres-card-grid__desc {
-  font-size: 0.5625rem;
+  font-size: var(--block-body-font-size, var(--block-font-size, 0.5625rem));
   line-height: 1.3;
 }
 
@@ -210,8 +251,8 @@
 
 .pres-icon-accordion__circle-label {
   width: 100%;
-  font-size: 0.8125rem;
-  font-weight: 700;
+  font-size: var(--block-title-font-size, var(--block-font-size, 0.8125rem));
+  font-weight: var(--block-title-font-weight, var(--block-font-weight, 700));
   line-height: 1.3;
   color: #334155;
   text-align: center;
@@ -258,8 +299,9 @@
   background: var(--pres-surface);
   color: var(--pres-text);
   text-decoration: none;
-  font-size: 0.875rem;
-  font-weight: 650;
+  font-size: var(--block-title-font-size, var(--block-font-size, 0.875rem));
+  line-height: var(--block-line-height, 1.45);
+  font-weight: var(--block-title-font-weight, var(--block-font-weight, 650));
   box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
 }
 
@@ -276,8 +318,9 @@
 }
 
 .pres-btn-list__desc {
-  font-size: 0.6875rem;
-  font-weight: 500;
+  font-size: var(--block-body-font-size, var(--block-font-size, 0.6875rem));
+  line-height: var(--block-line-height, 1.45);
+  font-weight: var(--block-body-font-weight, var(--block-font-weight, 500));
   color: var(--pres-muted);
 }
 
@@ -319,8 +362,9 @@
   border: 0;
   border-bottom: 2px solid transparent;
   background: transparent;
-  font-size: 0.8125rem;
-  font-weight: 600;
+  font-size: var(--block-title-font-size, var(--block-font-size, 0.8125rem));
+  line-height: var(--block-line-height, 1.45);
+  font-weight: var(--block-title-font-weight, var(--block-font-weight, 600));
   color: var(--pres-muted);
   white-space: nowrap;
   cursor: pointer;
@@ -338,6 +382,10 @@
   gap: 0.75rem;
 }
 
+.pres-tabs__panel--bleed {
+  gap: 0.875rem;
+}
+
 .pres-tabs__media {
   position: relative;
   overflow: hidden;
@@ -345,6 +393,12 @@
   /* explicit height so EditorCoverImage (position:absolute fill) has a box to fill */
   aspect-ratio: 16 / 10;
   background: #e2e8f0;
+  width: 100%;
+}
+
+/* Block-level full-bleed images (shared by every tab). */
+.pres-tabs__media--bleed {
+  border-radius: 0;
   width: 100%;
 }
 
@@ -362,11 +416,22 @@
   object-fit: cover;
 }
 
+/* Keep chrome/text on the content column when the card itself is edge-to-edge. */
+.pres-tabs__text-inset {
+  padding-left: var(--guest-gutter, 1rem);
+  padding-right: var(--guest-gutter, 1rem);
+}
+
+.pres-tabs--image-bleed .pres-block__title {
+  margin-top: 0.75rem;
+}
+
 .pres-tabs__body {
   margin: 0;
   white-space: pre-line;
-  font-size: 0.875rem;
-  line-height: 1.55;
+  font-size: var(--block-body-font-size, var(--block-font-size, 0.875rem));
+  font-weight: var(--block-body-font-weight, var(--block-font-weight, 400));
+  line-height: var(--block-line-height, 1.55);
   color: #334155;
 }
 
@@ -394,8 +459,9 @@
   border: 0;
   background: transparent;
   text-align: left;
-  font-size: 0.875rem;
-  font-weight: 700;
+  font-size: var(--block-title-font-size, var(--block-font-size, 0.875rem));
+  line-height: var(--block-line-height, 1.45);
+  font-weight: var(--block-title-font-weight, var(--block-font-weight, 700));
   color: var(--pres-text);
   cursor: pointer;
 }
@@ -412,7 +478,7 @@
 
 .pres-accordion__body {
   padding: 0 1rem 0.875rem;
-  font-size: 0.8125rem;
+  font-size: var(--block-body-font-size, var(--block-font-size, 0.8125rem));
   line-height: 1.55;
   color: #475569;
   white-space: pre-line;
@@ -441,7 +507,8 @@
 
 .pres-map__address {
   margin: 0;
-  font-size: 0.8125rem;
+  font-size: var(--block-body-font-size, var(--block-font-size, 0.8125rem));
+  line-height: var(--block-line-height, 1.45);
   color: var(--pres-muted);
 }
 
@@ -471,14 +538,16 @@
 }
 
 .pres-map__pin-name {
-  font-size: 0.8125rem;
-  font-weight: 700;
+  font-size: var(--block-title-font-size, var(--block-font-size, 0.8125rem));
+  line-height: var(--block-line-height, 1.45);
+  font-weight: var(--block-title-font-weight, var(--block-font-weight, 700));
   color: var(--pres-text);
 }
 
 .pres-map__pin-meta {
   margin-top: 0.125rem;
-  font-size: 0.75rem;
+  font-size: var(--block-body-font-size, var(--block-font-size, 0.75rem));
+  line-height: var(--block-line-height, 1.45);
   color: var(--pres-muted);
 }
 
@@ -528,8 +597,9 @@
   padding: 0.5rem 0.625rem;
   background: linear-gradient(transparent, rgb(15 23 42 / 0.55));
   color: #fff;
-  font-size: 0.6875rem;
-  font-weight: 600;
+  font-size: var(--block-body-font-size, var(--block-font-size, 0.6875rem));
+  line-height: var(--block-line-height, 1.45);
+  font-weight: var(--block-body-font-weight, var(--block-font-weight, 600));
 }
 
 /* Story band */
@@ -584,8 +654,9 @@
 
 .pres-story-band__eyebrow {
   margin: 0 0 0.35rem;
-  font-size: 0.6875rem;
-  font-weight: 700;
+  font-size: var(--block-body-font-size, var(--block-font-size, 0.6875rem));
+  line-height: var(--block-line-height, 1.45);
+  font-weight: var(--block-body-font-weight, var(--block-font-weight, 700));
   letter-spacing: 0.06em;
   text-transform: uppercase;
   opacity: 0.9;
@@ -593,15 +664,15 @@
 
 .pres-story-band__title {
   margin: 0;
-  font-size: 1.125rem;
-  font-weight: 800;
+  font-size: var(--block-title-font-size, var(--block-font-size, 1.125rem));
+  font-weight: var(--block-title-font-weight, var(--block-font-weight, 800));
   line-height: 1.3;
   letter-spacing: -0.02em;
 }
 
 .pres-story-band__caption {
   margin: 0.4rem 0 0;
-  font-size: 0.8125rem;
+  font-size: var(--block-body-font-size, var(--block-font-size, 0.8125rem));
   line-height: 1.45;
   opacity: 0.92;
 }
@@ -671,14 +742,15 @@
 
 .pres-timeline__title {
   margin: 0.15rem 0 0;
-  font-size: 0.9375rem;
-  font-weight: 700;
+  font-size: var(--block-title-font-size, var(--block-font-size, 0.9375rem));
+  line-height: var(--block-line-height, 1.45);
+  font-weight: var(--block-title-font-weight, var(--block-font-weight, 700));
   color: var(--pres-text);
 }
 
 .pres-timeline__desc {
   margin: 0.25rem 0 0;
-  font-size: 0.8125rem;
+  font-size: var(--block-body-font-size, var(--block-font-size, 0.8125rem));
   line-height: 1.45;
   color: var(--pres-muted);
 }
@@ -734,14 +806,15 @@
 
 .pres-scroll-cards__label {
   margin: 0;
-  font-size: 0.875rem;
-  font-weight: 700;
+  font-size: var(--block-title-font-size, var(--block-font-size, 0.875rem));
+  line-height: var(--block-line-height, 1.45);
+  font-weight: var(--block-title-font-weight, var(--block-font-weight, 700));
   color: var(--pres-text);
 }
 
 .pres-scroll-cards__desc {
   margin: 0.2rem 0 0;
-  font-size: 0.75rem;
+  font-size: var(--block-body-font-size, var(--block-font-size, 0.75rem));
   line-height: 1.4;
   color: var(--pres-muted);
 }
@@ -796,16 +869,16 @@
 
 .pres-info-table__label {
   margin: 0;
-  font-size: 0.8125rem;
-  font-weight: 600;
+  font-size: var(--block-title-font-size, var(--block-font-size, 0.8125rem));
+  font-weight: var(--block-title-font-weight, var(--block-font-weight, 600));
   line-height: 1.4;
   color: #64748b;
 }
 
 .pres-info-table__value {
   margin: 0;
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: var(--block-body-font-size, var(--block-font-size, 0.875rem));
+  font-weight: var(--block-body-font-weight, var(--block-font-weight, 500));
   line-height: 1.45;
   color: #334155;
   min-width: 0;
@@ -834,8 +907,8 @@
 
 .pres-info-inline__label {
   margin: 0;
-  font-size: 0.6875rem;
-  font-weight: 700;
+  font-size: var(--block-title-font-size, var(--block-font-size, 0.6875rem));
+  font-weight: var(--block-title-font-weight, var(--block-font-weight, 700));
   letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1.35;
@@ -844,8 +917,8 @@
 
 .pres-info-inline__value {
   margin: 0.35rem 0 0;
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: var(--block-body-font-size, var(--block-font-size, 1rem));
+  font-weight: var(--block-body-font-weight, var(--block-font-weight, 600));
   line-height: 1.45;
   color: #0f172a;
   min-width: 0;
@@ -869,13 +942,13 @@
   margin: 0;
   font-size: 1rem;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: var(--block-line-height, 1.35);
 }
 
 .pres-welcome--plain .pres-welcome__body {
   margin-top: 0.45rem;
   font-size: 0.9375rem;
-  line-height: 1.65;
+  line-height: var(--block-line-height, 1.65);
   color: #475569;
 }
 
@@ -890,14 +963,14 @@
   margin: 0;
   font-size: 0.9375rem;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: var(--block-line-height, 1.35);
   color: #0f172a;
 }
 
 .pres-welcome--quote .pres-welcome__body {
   margin-top: 0.45rem;
   font-size: 1rem;
-  line-height: 1.7;
+  line-height: var(--block-line-height, 1.7);
   color: #334155;
 }
 
@@ -940,14 +1013,14 @@
 }
 
 .pres-link-list__label {
-  font-size: 0.875rem;
-  font-weight: 700;
+  font-size: var(--block-title-font-size, var(--block-font-size, 0.875rem));
+  font-weight: var(--block-title-font-weight, var(--block-font-weight, 700));
   line-height: 1.35;
   color: #0f172a;
 }
 
 .pres-link-list__desc {
-  font-size: 0.75rem;
+  font-size: var(--block-body-font-size, var(--block-font-size, 0.75rem));
   line-height: 1.4;
   color: #64748b;
 }
@@ -996,8 +1069,8 @@
 }
 
 .pres-link-poster__label {
-  font-size: 1rem;
-  font-weight: 800;
+  font-size: var(--block-title-font-size, var(--block-font-size, 1rem));
+  font-weight: var(--block-title-font-weight, var(--block-font-weight, 800));
   letter-spacing: -0.02em;
   line-height: 1.25;
   color: #0f172a;
@@ -1006,7 +1079,7 @@
 }
 
 .pres-link-poster__desc {
-  font-size: 0.75rem;
+  font-size: var(--block-body-font-size, var(--block-font-size, 0.75rem));
   line-height: 1.4;
   color: #64748b;
 }
@@ -1023,8 +1096,8 @@
 
 .pres-hero__title {
   margin: 0;
-  font-size: 1.125rem;
-  font-weight: 800;
+  font-size: var(--block-title-font-size, var(--block-font-size, 1.125rem));
+  font-weight: var(--block-title-font-weight, var(--block-font-weight, 800));
   letter-spacing: -0.02em;
   line-height: 1.3;
   color: #0f172a;
@@ -1034,7 +1107,7 @@
 
 .pres-hero__subtitle {
   margin: 0.35rem 0 0;
-  font-size: 0.875rem;
+  font-size: var(--block-body-font-size, var(--block-font-size, 0.875rem));
   line-height: 1.5;
   color: #64748b;
 }
@@ -1047,8 +1120,8 @@
 
 .pres-hero__band-title {
   margin: 0;
-  font-size: 1.0625rem;
-  font-weight: 800;
+  font-size: var(--block-title-font-size, var(--block-font-size, 1.0625rem));
+  font-weight: var(--block-title-font-weight, var(--block-font-weight, 800));
   letter-spacing: -0.015em;
   line-height: 1.3;
   color: #fff;
@@ -1056,7 +1129,7 @@
 
 .pres-hero__band-subtitle {
   margin: 0.3rem 0 0;
-  font-size: 0.8125rem;
+  font-size: var(--block-body-font-size, var(--block-font-size, 0.8125rem));
   line-height: 1.45;
   color: rgb(255 255 255 / 0.88);
 }
@@ -1070,16 +1143,13 @@
   text-align: center;
 }
 
-.pres-section-title[data-align="center"] .pres-section-title__line {
-  margin-inline: auto;
-}
-
 .pres-section-title__heading {
   margin: 0;
-  font-size: 1.25rem;
-  font-weight: 800;
+  font-size: var(--block-title-font-size, var(--block-font-size, 1.25rem));
+  font-weight: var(--block-title-font-weight, var(--block-font-weight, 700));
+  -webkit-text-stroke: var(--block-title-embolden, 0);
   letter-spacing: -0.025em;
-  line-height: 1.25;
+  line-height: var(--block-line-height, 1.25);
   color: var(--pres-text);
   overflow-wrap: anywhere;
   word-break: break-word;
@@ -1089,14 +1159,21 @@
   width: 2.25rem;
   height: 3px;
   margin-top: 0.55rem;
+  margin-right: auto;
   border-radius: 999px;
   background: var(--pres-accent);
 }
 
+.pres-section-title[data-align="center"] .pres-section-title__line {
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .pres-section-title__sub {
   margin: 0.55rem 0 0;
-  font-size: 0.8125rem;
-  line-height: 1.45;
+  font-size: var(--block-body-font-size, var(--block-font-size, 0.8125rem));
+  font-weight: var(--block-body-font-weight, var(--block-font-weight, 400));
+  line-height: var(--block-line-height, 1.45);
   color: var(--pres-muted);
 }
 
@@ -1132,15 +1209,16 @@
 
 .pres-photo-compare__label {
   margin: 0.45rem 0 0;
-  font-size: 0.8125rem;
-  font-weight: 700;
+  font-size: var(--block-title-font-size, var(--block-font-size, 0.8125rem));
+  line-height: var(--block-line-height, 1.45);
+  font-weight: var(--block-title-font-weight, var(--block-font-weight, 700));
   text-align: center;
   color: var(--pres-text);
 }
 
 .pres-photo-compare__caption {
   margin: 0.7rem 0 0;
-  font-size: 0.8125rem;
+  font-size: var(--block-body-font-size, var(--block-font-size, 0.8125rem));
   line-height: 1.45;
   color: var(--pres-muted);
   text-align: center;
@@ -1212,15 +1290,15 @@
 .pres-editorial-cover__title {
   margin: 0;
   max-width: 14ch;
-  font-size: clamp(1.85rem, 8vw, 2.75rem);
-  font-weight: 800;
+  font-size: var(--block-title-font-size, var(--block-font-size, clamp(1.85rem, 8vw, 2.75rem)));
+  font-weight: var(--block-title-font-weight, var(--block-font-weight, 800));
   line-height: 1.15;
   letter-spacing: -0.04em;
 }
 
 .pres-editorial-cover__fact {
   margin: 0.85rem 0 0;
-  font-size: 0.8125rem;
+  font-size: var(--block-body-font-size, var(--block-font-size, 0.8125rem));
   line-height: 1.5;
   opacity: 0.9;
 }
@@ -1257,8 +1335,9 @@
   padding: 3rem 0.85rem 0.9rem;
   background: linear-gradient(transparent, rgb(12 8 6 / 0.88));
   color: #f7efe6;
-  font-size: 1.05rem;
-  font-weight: 800;
+  font-size: var(--block-title-font-size, var(--block-font-size, 1.05rem));
+  line-height: var(--block-line-height, 1.45);
+  font-weight: var(--block-title-font-weight, var(--block-font-weight, 800));
   letter-spacing: 0.01em;
 }
 
@@ -1627,8 +1706,8 @@
 
 .pres-photo-split__title {
   margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 700;
+  font-size: var(--block-title-font-size, var(--block-font-size, 0.9375rem));
+  font-weight: var(--block-title-font-weight, var(--block-font-weight, 700));
   line-height: 1.35;
   letter-spacing: -0.01em;
   color: var(--pres-text);
@@ -1636,7 +1715,7 @@
 
 .pres-photo-split__body {
   margin: 0.35rem 0 0;
-  font-size: 0.8125rem;
+  font-size: var(--block-body-font-size, var(--block-font-size, 0.8125rem));
   line-height: 1.55;
   color: #334155;
   white-space: pre-line;
@@ -1652,7 +1731,7 @@
   position: relative;
   margin: 0;
   padding-inline-start: 0.9rem;
-  font-size: 0.8125rem;
+  font-size: var(--block-body-font-size, var(--block-font-size, 0.8125rem));
   line-height: 1.5;
   color: #334155;
 }

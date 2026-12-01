@@ -101,12 +101,17 @@ const FONT_SIZE_MAP: Record<string, string> = {
   "2xl": "1.5rem",
 };
 
-/** Optional font-weight keys for block style (maps to numeric CSS weight). */
+/**
+ * Optional font-weight keys for block style (maps to numeric CSS weight).
+ * Title 標準 is often already ~700–800, so 太字 must go to 900.
+ * Body 細字 cannot rely on 300 (JP fonts ≈400) — use optical thin via --block-body-thin-opacity.
+ */
 const FONT_WEIGHT_MAP: Record<string, string> = {
+  light: "400",
   normal: "400",
-  medium: "500",
-  semibold: "600",
-  bold: "700",
+  medium: "700",
+  semibold: "700",
+  bold: "900",
 };
 
 /** CSS variable names for title/body font sizes (set on block wrapper, used by card components). */
@@ -118,8 +123,11 @@ export const BLOCK_FONT_WEIGHT_VAR = "--block-font-weight";
 export const BLOCK_TITLE_FONT_WEIGHT_VAR = "--block-title-font-weight";
 export const BLOCK_BODY_FONT_WEIGHT_VAR = "--block-body-font-weight";
 
+/** Block-level line-height (unitless). Consumed by title/body utilities. */
+export const BLOCK_LINE_HEIGHT_VAR = "--block-line-height";
+
 /** Default title/body weights when block style does not set CSS vars (600 / 400). */
-export const DEFAULT_BLOCK_TITLE_FONT_WEIGHT = "600";
+export const DEFAULT_BLOCK_TITLE_FONT_WEIGHT = "700";
 export const DEFAULT_BLOCK_BODY_FONT_WEIGHT = "400";
 
 /** Resolve font size key to CSS value. */
@@ -132,12 +140,25 @@ export function resolveFontWeight(key: string | undefined): string | undefined {
   return key && FONT_WEIGHT_MAP[key] ? FONT_WEIGHT_MAP[key] : undefined;
 }
 
+/** Resolve line-height token to a unitless CSS number string. */
+export function resolveLineHeight(value: unknown): string | undefined {
+  if (typeof value === "number" && Number.isFinite(value) && value > 0) {
+    return String(value);
+  }
+  if (typeof value === "string" && value.trim()) {
+    const n = Number(value.trim());
+    if (Number.isFinite(n) && n > 0) return String(n);
+  }
+  return undefined;
+}
+
 /** Style for title elements — block style CSS vars, then guest type tokens. */
 export function getTitleFontSizeStyle(): import("react").CSSProperties {
   return {
     fontSize:
       "var(--block-title-font-size, var(--block-font-size, var(--guest-title-size, 1rem)))",
     fontWeight: `var(${BLOCK_TITLE_FONT_WEIGHT_VAR}, var(${BLOCK_FONT_WEIGHT_VAR}, var(--guest-title-weight, ${DEFAULT_BLOCK_TITLE_FONT_WEIGHT})))`,
+    lineHeight: `var(${BLOCK_LINE_HEIGHT_VAR}, var(--guest-title-leading, 1.35))`,
   };
 }
 
@@ -147,6 +168,9 @@ export function getBodyFontSizeStyle(): import("react").CSSProperties {
     fontSize:
       "var(--block-body-font-size, var(--block-font-size, var(--guest-body-size, 0.875rem)))",
     fontWeight: `var(${BLOCK_BODY_FONT_WEIGHT_VAR}, var(${BLOCK_FONT_WEIGHT_VAR}, ${DEFAULT_BLOCK_BODY_FONT_WEIGHT}))`,
+    lineHeight: `var(${BLOCK_LINE_HEIGHT_VAR}, var(--guest-body-leading, 1.5))`,
+    // 細字 uses opacity — JP fonts rarely distinguish 300 vs 400 by weight alone.
+    opacity: "var(--block-body-thin-opacity, 1)",
   };
 }
 
@@ -172,7 +196,14 @@ export const CARD_CONTENT_INSET_X = "px-3" as const;
 export const CARD_CONTENT_INSET_Y = "py-3" as const;
 export const CARD_CONTENT_INSET = "guest-card-pad" as const;
 
-const DEFAULT_TRANSPARENT_MEDIA_TYPES: readonly CardType[] = ["hero", "hero_slider", "image", "gallery", "editorialCover"] as const;
+const DEFAULT_TRANSPARENT_MEDIA_TYPES: readonly CardType[] = [
+  "hero",
+  "hero_slider",
+  "image",
+  "video",
+  "gallery",
+  "editorialCover",
+] as const;
 export const TRANSPARENT_MEDIA_CARD_TYPES = new Set<CardType>(DEFAULT_TRANSPARENT_MEDIA_TYPES);
 
 export function isMediaCardType(type: CardType | undefined): type is CardType {
@@ -244,7 +275,8 @@ export function getBlockStyle(card: { style?: CardStyle; type?: CardType }): imp
   const fontWeightKey = s.fontWeight as string | undefined;
   const fontWeight = resolveFontWeight(fontWeightKey);
   const titleFontWeight = resolveFontWeight(s.titleFontWeight as string | undefined);
-  const bodyFontWeight = resolveFontWeight(s.bodyFontWeight as string | undefined);
+  const bodyWeightKey = s.bodyFontWeight as string | undefined;
+  const bodyFontWeight = resolveFontWeight(bodyWeightKey);
   const innerR = (s as Record<string, unknown>).innerBorderRadius;
   const innerRadiusPx =
     typeof innerR === "number" && Number.isFinite(innerR)
@@ -264,18 +296,13 @@ export function getBlockStyle(card: { style?: CardStyle; type?: CardType }): imp
             : undefined,
     color: typeof s.textColor === "string" ? s.textColor : undefined,
     textAlign:
-      s.textAlign === "left" || s.textAlign === "center" || s.textAlign === "right"
+      s.textAlign === "left" || s.textAlign === "center"
         ? s.textAlign
         : undefined,
-    lineHeight:
-      typeof s.lineHeight === "number"
-        ? String(s.lineHeight)
-        : typeof s.lineHeight === "string"
-          ? s.lineHeight
-          : undefined,
     fontFamily: typeof s.fontFamily === "string" ? s.fontFamily : undefined,
     fontSize,
   };
+  const lineHeight = resolveLineHeight(s.lineHeight);
   if (typeof s.fontFamily === "string") {
     (style as Record<string, string>)["--editor-card-font-family"] = s.fontFamily;
   }
@@ -283,8 +310,23 @@ export function getBlockStyle(card: { style?: CardStyle; type?: CardType }): imp
   if (titleFontSize) style[BLOCK_TITLE_FONT_SIZE_VAR] = titleFontSize;
   if (bodyFontSize) style[BLOCK_BODY_FONT_SIZE_VAR] = bodyFontSize;
   if (fontWeight) (style as Record<string, string>)[BLOCK_FONT_WEIGHT_VAR] = fontWeight;
-  if (titleFontWeight) (style as Record<string, string>)[BLOCK_TITLE_FONT_WEIGHT_VAR] = titleFontWeight;
+  if (titleFontWeight) {
+    (style as Record<string, string>)[BLOCK_TITLE_FONT_WEIGHT_VAR] = titleFontWeight;
+    // Optical embolden so 太字 stays heavier than 標準 on fonts that only ship 400/700.
+    if (Number(titleFontWeight) >= 800) {
+      (style as Record<string, string>)["--block-title-embolden"] = "0.45px";
+    }
+  }
   if (bodyFontWeight) (style as Record<string, string>)[BLOCK_BODY_FONT_WEIGHT_VAR] = bodyFontWeight;
+  // 細字: optical thin — weight 300≈400 on typical JP faces, so fade the ink instead.
+  if (bodyWeightKey === "light") {
+    (style as Record<string, string>)["--block-body-thin-opacity"] = "0.55";
+  }
+  if (lineHeight) {
+    (style as Record<string, string>)[BLOCK_LINE_HEIGHT_VAR] = lineHeight;
+    // Also set inherited line-height for elements without guest-card-* utilities.
+    style.lineHeight = lineHeight;
+  }
   if (innerRadiusPx) {
     (style as Record<string, string>)["--editor-inner-border-radius"] = innerRadiusPx;
   }
@@ -885,6 +927,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
         title: "施設のご案内",
         defaultIndex: 0,
         accentColor: BRAND_ACCENT,
+        imageWidthMode: "inset",
         tabs: [
           {
             label: "朝食",

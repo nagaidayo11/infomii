@@ -1,7 +1,7 @@
 "use client";
 
 import { BRAND_ACCENT } from "@/lib/brand-accent";
-import { useRef, useEffect, useState, type ReactNode } from "react";
+import { useRef, useEffect, useState } from "react";
 import { EDITOR_FONT_OPTIONS } from "@/lib/editor-font-options";
 import { getLocalizedContent } from "@/lib/localized-content";
 import { listPagesForHotel, type PageRow } from "@/lib/storage";
@@ -18,10 +18,9 @@ import { BUSINESS_ONLY_CARD_TYPES, PRO_AND_ABOVE_CARD_TYPES } from "./types";
 import { getCardTypeLabel, type LibraryAudience } from "@/lib/editor/card-library-config";
 import { HERO_SLIDER_MAX_ITEMS, createDefaultHeroSliderSlide } from "./types";
 import { createPersonalHeroSliderSlide } from "@/lib/editor/card-defaults-personal";
-import { readCardWidthMode } from "@/lib/editor/card-width-mode";
+import { readCardWidthMode, readTabsInfoImageWidthMode } from "@/lib/editor/card-width-mode";
 import { readHeroLayout } from "@/lib/editor/hero-layout";
 import { readWelcomeLayout } from "@/lib/editor/welcome-layout";
-import { moveListItem } from "@/lib/editor/move-list-item";
 import { isFacilityInfoType } from "@/lib/editor/facility-info-presets";
 import {
   PHOTO_SPLIT_MAX_ITEMS,
@@ -101,6 +100,24 @@ import {
   MenuGridNativeSettings,
 } from "./MenuComplexNativeSettings";
 
+import { CollapsibleItemSection, useCollapsibleItemIndex } from "./CollapsibleItemSection";
+import {
+  StyleChoiceBar,
+  StyleStepSlider,
+  TEXT_ALIGN_CHOICES,
+  FONT_SIZE_CHOICES,
+  FONT_SIZE_BODY_CHOICES,
+  FONT_WEIGHT_TITLE_CHOICES,
+  FONT_WEIGHT_BODY_CHOICES,
+  normalizeFontSizeChoice,
+  normalizeBodyFontSizeChoice,
+  normalizeFontWeightChoice,
+  normalizeBodyFontWeightChoice,
+  normalizeLineHeightChoice,
+  normalizeTextAlignChoice,
+  LINE_HEIGHT_CHOICES,
+} from "./StyleChoiceBar";
+
 const inputClass =
   "w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none transition-[border-color,box-shadow] duration-150 ease-out placeholder:text-slate-400 focus:border-ds-primary focus:ring-2 focus:ring-ds-primary/20 focus:shadow-[0_0_0_3px_rgba(37,99,235,0.08)]";
 const labelClass = "mb-1.5 block text-xs font-medium text-slate-500";
@@ -112,60 +129,6 @@ const removeButtonClass =
   "rounded-md border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700 hover:bg-rose-100 min-h-[34px]";
 const reorderButtonClass =
   "rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 min-h-[34px] min-w-[34px]";
-
-function ItemSectionToolbar<T>({
-  items,
-  index,
-  onChange,
-  removeLabel = "削除",
-  leading,
-}: {
-  items: T[];
-  index: number;
-  onChange: (next: T[]) => void;
-  removeLabel?: string;
-  leading?: ReactNode;
-}) {
-  const count = items.length;
-  return (
-    <div className={`flex items-center gap-2 ${leading ? "justify-between" : "justify-end"}`}>
-      {leading}
-      <div className="flex items-center justify-end gap-2">
-        <button
-          type="button"
-          onClick={() => {
-            const next = moveListItem(items, index, -1);
-            if (next) onChange(next);
-          }}
-          disabled={index === 0}
-          className={`${reorderButtonClass} disabled:opacity-40`}
-          aria-label="上へ"
-        >
-          ↑
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            const next = moveListItem(items, index, 1);
-            if (next) onChange(next);
-          }}
-          disabled={index === count - 1}
-          className={`${reorderButtonClass} disabled:opacity-40`}
-          aria-label="下へ"
-        >
-          ↓
-        </button>
-        <button
-          type="button"
-          onClick={() => onChange(items.filter((_, i) => i !== index))}
-          className={removeButtonClass}
-        >
-          {removeLabel}
-        </button>
-      </div>
-    </div>
-  );
-}
 
 const webToolBtnClass =
   "inline-flex h-8 min-w-8 items-center justify-center rounded-lg px-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 disabled:cursor-not-allowed disabled:opacity-35";
@@ -610,12 +573,17 @@ function GalleryItemsEditor({
   const rawColumns = typeof content.columns === "number" ? content.columns : Number(content.columns);
   const columns = rawColumns === 2 || rawColumns === 3 || rawColumns === 4 ? rawColumns : 2;
   const setItems = (next: GalleryImageItem[]) => onUpdate("items", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof GalleryImageItem, value: string) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value) };
     setItems(next);
   };
-  const addItem = () => setItems([...items, { src: "", alt: "" }]);
+  const addItem = () => {
+    const next = [...items, { src: "", alt: "" }];
+    setItems(next);
+    expandLast(next.length);
+  };
 
   return (
     <div className="space-y-3">
@@ -642,9 +610,21 @@ function GalleryItemsEditor({
         </button>
       </div>
       {items.slice(0, 12).map((_, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-          <ItemSectionToolbar items={items} index={i} onChange={setItems} />
-          <ImageUpload
+        <CollapsibleItemSection
+            key={i}
+            label={items[i]?.caption || items[i]?.alt || `画像 ${i + 1}`}
+            expanded={expandedIndex === i}
+            onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+            index={i}
+            count={items.length}
+            onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
+            onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onRemove={() => {
+              setItems(items.filter((_, idx) => idx !== i));
+              afterRemove(i, items.length - 1);
+            }}
+          >
+            <ImageUpload
             onUploaded={(url) => updateItem(i, "src", url)}
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
@@ -655,12 +635,13 @@ function GalleryItemsEditor({
             placeholder="任意"
           />
           <Input
-            label="キャプション"
+            label="キャプション（任意）"
             value={items[i]?.caption ?? ""}
             onChange={(e) => updateItem(i, "caption", e.target.value)}
-            placeholder="任意（写真下に表示）"
+            placeholder="空欄にすると表示しません"
           />
-        </div>
+          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+          </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -706,6 +687,7 @@ function IconShortcutsItemsEditor({
       ? rawTileShadow
       : "md";
   const setItems = (next: IconShortcutItem[]) => onUpdate("items", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof IconShortcutItem, value: string) => {
     const next = [...items];
     next[index] = {
@@ -715,8 +697,14 @@ function IconShortcutsItemsEditor({
     setItems(next);
   };
   const defaultPageSlug = pages[0]?.slug ?? "";
-  const addItem = () =>
-    setItems([...items, { label: "新規", icon: "info", linkType: "page", pageSlug: defaultPageSlug, link: "" }]);
+  const addItem = () => {
+    const next = [
+      ...items,
+      { label: "新規", icon: "info", linkType: "page" as const, pageSlug: defaultPageSlug, link: "" },
+    ];
+    setItems(next);
+    expandLast(next.length);
+  };
 
   return (
     <div className="space-y-3">
@@ -797,14 +785,27 @@ function IconShortcutsItemsEditor({
         </button>
       </div>
       {items.map((item, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-          <ItemSectionToolbar items={items} index={i} onChange={setItems} />
-          <Input
-            label="ラベル"
+        <CollapsibleItemSection
+            key={i}
+            label={readJaText(item.label)}
+            expanded={expandedIndex === i}
+            onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+            index={i}
+            count={items.length}
+            onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
+            onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onRemove={() => {
+              setItems(items.filter((_, idx) => idx !== i));
+              afterRemove(i, items.length - 1);
+            }}
+          >
+            <Input
+            label="ラベル（任意）"
             value={readJaText(item.label)}
             onChange={(e) => updateItem(i, "label", e.target.value)}
-            placeholder="WiFi"
+            placeholder="空欄にすると表示しません"
           />
+          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
           <IconTokenSelect
             label="アイコン"
             value={item.icon}
@@ -860,7 +861,7 @@ function IconShortcutsItemsEditor({
               placeholder="https://..."
             />
           )}
-        </div>
+          </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -891,6 +892,7 @@ function ImageTilesItemsEditor({
   const rawColumns = typeof content.columns === "number" ? content.columns : Number(content.columns);
   const columns = rawColumns === 2 || rawColumns === 3 ? rawColumns : 2;
   const setItems = (next: ImageTileItem[]) => onUpdate("items", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof ImageTileItem, value: string) => {
     const next = [...items];
     next[index] = {
@@ -900,11 +902,14 @@ function ImageTilesItemsEditor({
     setItems(next);
   };
   const defaultPageSlug = pages[0]?.slug ?? "";
-  const addItem = () =>
-    setItems([
+  const addItem = () => {
+    const next = [
       ...items,
-      { src: "", label: "新規", linkType: "page", pageSlug: defaultPageSlug, link: "" },
-    ]);
+      { src: "", label: "", linkType: "page" as const, pageSlug: defaultPageSlug, link: "" },
+    ];
+    setItems(next);
+    expandLast(next.length);
+  };
 
   return (
     <div className="space-y-3">
@@ -928,6 +933,7 @@ function ImageTilesItemsEditor({
         />
         ラベルを表示する
       </label>
+      <p className={hintClass}>オフにするとすべての写真下のラベルを非表示にします。各ラベルは空欄でも非表示です。</p>
       <div className="flex items-center justify-between">
         <span className="text-xs font-medium text-slate-500">写真</span>
         <button type="button" onClick={addItem} className={addButtonClass}>
@@ -935,18 +941,31 @@ function ImageTilesItemsEditor({
         </button>
       </div>
       {items.slice(0, 12).map((item, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-          <ItemSectionToolbar items={items} index={i} onChange={setItems} />
-          <ImageUpload
+        <CollapsibleItemSection
+            key={i}
+            label={readJaText(item.label) || readJaText(item.alt) || `写真 ${i + 1}`}
+            expanded={expandedIndex === i}
+            onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+            index={i}
+            count={items.length}
+            onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
+            onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onRemove={() => {
+              setItems(items.filter((_, idx) => idx !== i));
+              afterRemove(i, items.length - 1);
+            }}
+          >
+            <ImageUpload
             onUploaded={(url) => updateItem(i, "src", url)}
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
           <Input
-            label="ラベル"
+            label="ラベル（任意）"
             value={readJaText(item.label) || readJaText(item.alt)}
             onChange={(e) => updateItem(i, "label", e.target.value)}
-            placeholder="レストラン"
+            placeholder="空欄にすると表示しません"
           />
+          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
           <div className="w-full">
             <label className={labelClass}>リンク先</label>
             <select
@@ -995,7 +1014,7 @@ function ImageTilesItemsEditor({
               placeholder="https://..."
             />
           )}
-        </div>
+          </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -1014,6 +1033,7 @@ function DayTimelineItemsEditor({
     description?: string;
   }>;
   const setItems = (next: typeof items) => onUpdate("items", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: "time" | "title" | "description", value: string) => {
     const next = [...items];
     next[index] = {
@@ -1028,19 +1048,35 @@ function DayTimelineItemsEditor({
         <span className="text-xs font-medium text-slate-500">項目</span>
         <button
           type="button"
-          onClick={() => setItems([...items, { time: "", title: "新規", description: "" }])}
+          onClick={() => {
+            const next = [...items, { time: "", title: "新規", description: "" }];
+            setItems(next);
+            expandLast(next.length);
+          }}
           className={addButtonClass}
         >
           + 追加
         </button>
       </div>
       {items.map((item, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-          <ItemSectionToolbar items={items} index={i} onChange={setItems} />
-          <Input label="時刻" value={readJaText(item.time)} onChange={(e) => updateItem(i, "time", e.target.value)} placeholder="15:00" />
+        <CollapsibleItemSection
+            key={i}
+            label={readJaText(item.title) || readJaText(item.time) || `項目 ${i + 1}`}
+            expanded={expandedIndex === i}
+            onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+            index={i}
+            count={items.length}
+            onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
+            onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onRemove={() => {
+              setItems(items.filter((_, idx) => idx !== i));
+              afterRemove(i, items.length - 1);
+            }}
+          >
+            <Input label="時刻" value={readJaText(item.time)} onChange={(e) => updateItem(i, "time", e.target.value)} placeholder="15:00" />
           <Input label="タイトル" value={readJaText(item.title)} onChange={(e) => updateItem(i, "title", e.target.value)} placeholder="チェックイン" />
           <div className="w-full">
-            <label className={labelClass}>説明</label>
+            <label className={labelClass}>説明（任意）</label>
             <textarea
               value={readJaText(item.description)}
               onChange={(e) => updateItem(i, "description", e.target.value)}
@@ -1050,7 +1086,7 @@ function DayTimelineItemsEditor({
             />
             <p className={hintClass}>空欄にするとページ上では非表示になります</p>
           </div>
-        </div>
+          </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -1065,6 +1101,7 @@ function PhotoSplitItemsEditor({
 }) {
   const items = normalizePhotoSplitItems(content.items);
   const setItems = (next: PhotoSplitItem[]) => onUpdate("items", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, patch: Partial<PhotoSplitItem>) => {
     const next = items.map((item, i) => (i === index ? { ...item, ...patch } : item));
     setItems(next);
@@ -1077,21 +1114,32 @@ function PhotoSplitItemsEditor({
         <button
           type="button"
           disabled={items.length >= PHOTO_SPLIT_MAX_ITEMS}
-          onClick={() => setItems([...items, createEmptyPhotoSplitItem()])}
+          onClick={() => {
+            const next = [...items, createEmptyPhotoSplitItem()];
+            setItems(next);
+            expandLast(next.length);
+          }}
           className={addButtonClass}
         >
           + 列を追加
         </button>
       </div>
       {items.map((item, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-          <ItemSectionToolbar
-            items={items}
+        <CollapsibleItemSection
+            key={i}
+            label={readJaText(item.title) || `${i + 1}列目`}
+            expanded={expandedIndex === i}
+            onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
             index={i}
-            onChange={setItems}
-            leading={<span className="text-xs font-medium text-slate-500">{i + 1}列目</span>}
-          />
-          <ImageUpload
+            count={items.length}
+            onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
+            onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onRemove={() => {
+              setItems(items.filter((_, idx) => idx !== i));
+              afterRemove(i, items.length - 1);
+            }}
+          >
+            <ImageUpload
             onUploaded={(url) => updateItem(i, { image: url })}
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
@@ -1152,7 +1200,6 @@ function PhotoSplitItemsEditor({
               >
                 <option value="left">左揃え</option>
                 <option value="center">中央</option>
-                <option value="right">右揃え</option>
               </select>
             </div>
             <div className="w-full">
@@ -1188,7 +1235,7 @@ function PhotoSplitItemsEditor({
               <option value="dots">箇条書きドット</option>
             </select>
           </div>
-        </div>
+          </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -1210,6 +1257,7 @@ function ScrollCardsItemsEditor({
     link?: string;
   }>;
   const setItems = (next: typeof items) => onUpdate("items", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: string, value: string) => {
     const next = [...items];
     next[index] = {
@@ -1227,24 +1275,47 @@ function ScrollCardsItemsEditor({
         <span className="text-xs font-medium text-slate-500">カード</span>
         <button
           type="button"
-          onClick={() =>
-            setItems([...items, { src: "", label: "新規", description: "", linkType: "url", pageSlug: "", link: "" }])
-          }
+          onClick={() => {
+            const next = [
+              ...items,
+              { src: "", label: "新規", description: "", linkType: "url" as const, pageSlug: "", link: "" },
+            ];
+            setItems(next);
+            expandLast(next.length);
+          }}
           className={addButtonClass}
         >
           + 追加
         </button>
       </div>
       {items.map((item, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-          <ItemSectionToolbar items={items} index={i} onChange={setItems} />
-          <ImageUpload
+        <CollapsibleItemSection
+            key={i}
+            label={readJaText(item.label)}
+            expanded={expandedIndex === i}
+            onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+            index={i}
+            count={items.length}
+            onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
+            onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onRemove={() => {
+              setItems(items.filter((_, idx) => idx !== i));
+              afterRemove(i, items.length - 1);
+            }}
+          >
+            <ImageUpload
             onUploaded={(url) => updateItem(i, "src", url)}
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
-          <Input label="ラベル" value={readJaText(item.label)} onChange={(e) => updateItem(i, "label", e.target.value)} placeholder="朝食" />
           <Input
-            label="説明"
+            label="ラベル（任意）"
+            value={readJaText(item.label)}
+            onChange={(e) => updateItem(i, "label", e.target.value)}
+            placeholder="空欄にすると表示しません"
+          />
+          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+          <Input
+            label="説明（任意）"
             value={readJaText(item.description)}
             onChange={(e) => updateItem(i, "description", e.target.value)}
             placeholder="空欄にすると表示しません"
@@ -1260,7 +1331,7 @@ function ScrollCardsItemsEditor({
             }}
             placeholder="https://..."
           />
-        </div>
+          </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -1278,6 +1349,8 @@ function HeroSliderItemsEditor({
   const items = (Array.isArray(content.slides) ? content.slides : []) as HeroSliderItem[];
   const visibleItems = items.slice(0, HERO_SLIDER_MAX_ITEMS);
   const setItems = (next: HeroSliderItem[]) => onUpdate("slides", next.slice(0, HERO_SLIDER_MAX_ITEMS));
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } =
+    useCollapsibleItemIndex(visibleItems.length);
   const updateItem = (index: number, field: keyof HeroSliderItem, value: unknown) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: value };
@@ -1289,16 +1362,9 @@ function HeroSliderItemsEditor({
       libraryAudience === "personal"
         ? createPersonalHeroSliderSlide(items.length)
         : createDefaultHeroSliderSlide(items.length);
-    setItems([...items, slide as HeroSliderItem]);
-  };
-  const removeItem = (index: number) => setItems(items.filter((_, i) => i !== index));
-  const moveItem = (index: number, dir: -1 | 1) => {
-    const to = index + dir;
-    if (to < 0 || to >= items.length) return;
-    const next = [...items];
-    const [row] = next.splice(index, 1);
-    next.splice(to, 0, row);
+    const next = [...items, slide as HeroSliderItem];
     setItems(next);
+    expandLast(Math.min(next.length, HERO_SLIDER_MAX_ITEMS));
   };
   return (
     <div className="space-y-3">
@@ -1315,15 +1381,41 @@ function HeroSliderItemsEditor({
       </div>
       <p className="text-[11px] text-slate-500">最大 {HERO_SLIDER_MAX_ITEMS} 枚まで。3〜5枚目はテンプレ画像と既定キャプションを自動で追加します。</p>
       {visibleItems.map((_, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-          <div className="flex items-center justify-end gap-2">
-            <button type="button" onClick={() => moveItem(i, -1)} className={reorderButtonClass}>↑</button>
-            <button type="button" onClick={() => moveItem(i, 1)} className={reorderButtonClass}>↓</button>
-            <button type="button" onClick={() => removeItem(i)} className={removeButtonClass}>削除</button>
-          </div>
-          <ImageUpload onUploaded={(url) => updateItem(i, "src", url)} className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3" />
-          <Input label="代替テキスト" value={items[i]?.alt ?? ""} onChange={(e) => updateItem(i, "alt", e.target.value)} placeholder="任意" />
-          <Input label="キャプション" value={items[i]?.caption ?? ""} onChange={(e) => updateItem(i, "caption", e.target.value)} placeholder="任意" />
+        <CollapsibleItemSection
+          key={i}
+          label={
+            (items[i]?.caption ?? "").trim() ||
+            (items[i]?.alt ?? "").trim() ||
+            `スライド ${i + 1}`
+          }
+          expanded={expandedIndex === i}
+          onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+          index={i}
+          count={visibleItems.length}
+          onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
+          onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+          onRemove={() => {
+            setItems(items.filter((_, idx) => idx !== i));
+            afterRemove(i, visibleItems.length - 1);
+          }}
+        >
+          <ImageUpload
+            onUploaded={(url) => updateItem(i, "src", url)}
+            className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
+          />
+          <Input
+            label="代替テキスト"
+            value={items[i]?.alt ?? ""}
+            onChange={(e) => updateItem(i, "alt", e.target.value)}
+            placeholder="任意"
+          />
+          <Input
+            label="キャプション（任意）"
+            value={items[i]?.caption ?? ""}
+            onChange={(e) => updateItem(i, "caption", e.target.value)}
+            placeholder="空欄にすると表示しません"
+          />
+          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
           <label className={checkboxRowClass}>
             <input
               type="checkbox"
@@ -1339,7 +1431,9 @@ function HeroSliderItemsEditor({
                 <label className={labelClass}>リンク種別</label>
                 <select
                   value={items[i]?.linkType === "external" ? "external" : "internal"}
-                  onChange={(e) => updateItem(i, "linkType", e.target.value === "external" ? "external" : "internal")}
+                  onChange={(e) =>
+                    updateItem(i, "linkType", e.target.value === "external" ? "external" : "internal")
+                  }
                   className={inputClass}
                 >
                   <option value="internal">内部ページ</option>
@@ -1350,13 +1444,17 @@ function HeroSliderItemsEditor({
                 label="遷移先"
                 value={items[i]?.href ?? ""}
                 onChange={(e) => updateItem(i, "href", e.target.value)}
-                placeholder={items[i]?.linkType === "external" ? "https://example.com" : "/p/sample または /v/sample"}
+                placeholder={
+                  items[i]?.linkType === "external" ? "https://example.com" : "/p/sample または /v/sample"
+                }
               />
               {(() => {
                 const validation = getHeroSlideLinkValidation(items[i] ?? {});
                 if (!validation) return null;
                 return (
-                  <p className={`text-xs ${validation.level === "error" ? "text-rose-600" : "text-amber-600"}`}>
+                  <p
+                    className={`text-xs ${validation.level === "error" ? "text-rose-600" : "text-amber-600"}`}
+                  >
                     {validation.message}
                   </p>
                 );
@@ -1374,7 +1472,7 @@ function HeroSliderItemsEditor({
               ) : null}
             </>
           ) : null}
-        </div>
+        </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -1389,12 +1487,17 @@ function NearbyItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as NearbyItem[];
   const setItems = (next: NearbyItem[]) => onUpdate("items", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof NearbyItem, value: string) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value) };
     setItems(next);
   };
-  const addItem = () => setItems([...items, { name: "", description: "", link: "" }]);
+  const addItem = () => {
+    const next = [...items, { name: "", description: "", link: "" }];
+    setItems(next);
+    expandLast(next.length);
+  };
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
@@ -1408,16 +1511,28 @@ function NearbyItemsEditor({
         </button>
       </div>
       {items.map((item, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-          <ItemSectionToolbar items={items} index={i} onChange={setItems} />
-          <Input
+        <CollapsibleItemSection
+            key={i}
+            label={readJaText(item.name)}
+            expanded={expandedIndex === i}
+            onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+            index={i}
+            count={items.length}
+            onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
+            onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onRemove={() => {
+              setItems(items.filter((_, idx) => idx !== i));
+              afterRemove(i, items.length - 1);
+            }}
+          >
+            <Input
             label="名前"
             value={readJaText(item.name)}
             onChange={(e) => updateItem(i, "name", e.target.value)}
             placeholder="スポット名"
           />
           <Input
-            label="説明"
+            label="説明（任意）"
             value={readJaText(item.description)}
             onChange={(e) => updateItem(i, "description", e.target.value)}
             placeholder="空欄にすると表示しません"
@@ -1429,7 +1544,7 @@ function NearbyItemsEditor({
             onChange={(e) => updateItem(i, "link", e.target.value)}
             placeholder="https://..."
           />
-        </div>
+          </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -1444,12 +1559,17 @@ function FaqItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as FaqItem[];
   const setItems = (next: FaqItem[]) => onUpdate("items", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof FaqItem, value: string) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value) };
     setItems(next);
   };
-  const addItem = () => setItems([...items, { q: "", a: "" }]);
+  const addItem = () => {
+    const next = [...items, { q: "", a: "" }];
+    setItems(next);
+    expandLast(next.length);
+  };
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
@@ -1463,9 +1583,21 @@ function FaqItemsEditor({
         </button>
       </div>
       {items.map((item, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-          <ItemSectionToolbar items={items} index={i} onChange={setItems} />
-          <Input
+        <CollapsibleItemSection
+            key={i}
+            label={readJaText(item.q)}
+            expanded={expandedIndex === i}
+            onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+            index={i}
+            count={items.length}
+            onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
+            onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onRemove={() => {
+              setItems(items.filter((_, idx) => idx !== i));
+              afterRemove(i, items.length - 1);
+            }}
+          >
+            <Input
             label="質問"
             value={readJaText(item.q)}
             onChange={(e) => updateItem(i, "q", e.target.value)}
@@ -1483,7 +1615,7 @@ function FaqItemsEditor({
             />
             <p className={hintClass}>空欄にするとページ上では非表示になります</p>
           </div>
-        </div>
+          </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -1498,20 +1630,20 @@ function TabsInfoItemsEditor({
 }) {
   const items = (Array.isArray(content.tabs) ? content.tabs : []) as TabsInfoItem[];
   const setItems = (next: TabsInfoItem[]) => onUpdate("tabs", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } =
+    useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof TabsInfoItem, value: string) => {
     const next = [...items];
-    next[index] = { ...(next[index] ?? {}), [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value) };
+    next[index] = {
+      ...(next[index] ?? {}),
+      [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value),
+    };
     setItems(next);
   };
-  const addItem = () => setItems([...items, { label: "", body: "" }]);
-  const removeItem = (index: number) => setItems(items.filter((_, i) => i !== index));
-  const moveItem = (index: number, dir: -1 | 1) => {
-    const to = index + dir;
-    if (to < 0 || to >= items.length) return;
-    const next = [...items];
-    const [row] = next.splice(index, 1);
-    next.splice(to, 0, row);
+  const addItem = () => {
+    const next = [...items, { label: "", body: "" }];
     setItems(next);
+    expandLast(next.length);
   };
   return (
     <div className="space-y-3">
@@ -1522,12 +1654,20 @@ function TabsInfoItemsEditor({
         </button>
       </div>
       {items.map((item, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-          <div className="flex items-center justify-end gap-2">
-            <button type="button" onClick={() => moveItem(i, -1)} className={reorderButtonClass}>↑</button>
-            <button type="button" onClick={() => moveItem(i, 1)} className={reorderButtonClass}>↓</button>
-            <button type="button" onClick={() => removeItem(i)} className={removeButtonClass}>削除</button>
-          </div>
+        <CollapsibleItemSection
+          key={i}
+          label={readJaText(item.label) || `タブ ${i + 1}`}
+          expanded={expandedIndex === i}
+          onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+          index={i}
+          count={items.length}
+          onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
+          onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+          onRemove={() => {
+            setItems(items.filter((_, idx) => idx !== i));
+            afterRemove(i, items.length - 1);
+          }}
+        >
           <Input
             label="タブラベル"
             value={readJaText(item.label)}
@@ -1557,7 +1697,7 @@ function TabsInfoItemsEditor({
               className={inputClass}
             />
           </div>
-        </div>
+        </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -1572,20 +1712,17 @@ function TickerItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as string[];
   const setItems = (next: string[]) => onUpdate("items", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } =
+    useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, value: string) => {
     const next = [...items];
     next[index] = value;
     setItems(next);
   };
-  const addItem = () => setItems([...items, ""]);
-  const removeItem = (index: number) => setItems(items.filter((_, i) => i !== index));
-  const moveItem = (index: number, dir: -1 | 1) => {
-    const to = index + dir;
-    if (to < 0 || to >= items.length) return;
-    const next = [...items];
-    const [row] = next.splice(index, 1);
-    next.splice(to, 0, row);
+  const addItem = () => {
+    const next = [...items, ""];
     setItems(next);
+    expandLast(next.length);
   };
   return (
     <div className="space-y-3">
@@ -1596,19 +1733,27 @@ function TickerItemsEditor({
         </button>
       </div>
       {items.map((item, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-          <div className="flex items-center justify-end gap-2">
-            <button type="button" onClick={() => moveItem(i, -1)} className={reorderButtonClass}>↑</button>
-            <button type="button" onClick={() => moveItem(i, 1)} className={reorderButtonClass}>↓</button>
-            <button type="button" onClick={() => removeItem(i)} className={removeButtonClass}>削除</button>
-          </div>
+        <CollapsibleItemSection
+          key={i}
+          label={(item ?? "").trim() || `メッセージ ${i + 1}`}
+          expanded={expandedIndex === i}
+          onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+          index={i}
+          count={items.length}
+          onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
+          onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+          onRemove={() => {
+            setItems(items.filter((_, idx) => idx !== i));
+            afterRemove(i, items.length - 1);
+          }}
+        >
           <Input
             label={`メッセージ ${i + 1}`}
             value={item ?? ""}
             onChange={(e) => updateItem(i, e.target.value)}
             placeholder="流すお知らせ文"
           />
-        </div>
+        </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -1623,6 +1768,7 @@ function AccordionItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as Array<{ title?: string; body?: string }>;
   const setItems = (next: Array<{ title?: string; body?: string }>) => onUpdate("items", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: "title" | "body", value: string) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value) };
@@ -1632,12 +1778,28 @@ function AccordionItemsEditor({
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <span className="text-xs font-medium text-slate-500">項目</span>
-        <button type="button" onClick={() => setItems([...items, { title: "", body: "" }])} className={addButtonClass}>+ 追加</button>
+        <button type="button" onClick={() => {
+          const next = [...items, { title: "", body: "" }];
+          setItems(next);
+          expandLast(next.length);
+        }} className={addButtonClass}>+ 追加</button>
       </div>
       {items.map((item, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-          <ItemSectionToolbar items={items} index={i} onChange={setItems} />
-          <Input
+        <CollapsibleItemSection
+            key={i}
+            label={readJaText(item.title)}
+            expanded={expandedIndex === i}
+            onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+            index={i}
+            count={items.length}
+            onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
+            onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onRemove={() => {
+              setItems(items.filter((_, idx) => idx !== i));
+              afterRemove(i, items.length - 1);
+            }}
+          >
+            <Input
             label="見出し"
             value={readJaText(item.title)}
             onChange={(e) => updateItem(i, "title", e.target.value)}
@@ -1655,7 +1817,7 @@ function AccordionItemsEditor({
             />
             <p className={hintClass}>空欄にするとページ上では非表示になります</p>
           </div>
-        </div>
+          </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -1677,6 +1839,7 @@ function IconAccordionItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as IconAccordionItem[];
   const setItems = (next: IconAccordionItem[]) => onUpdate("items", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof IconAccordionItem, value: string) => {
     const next = [...items];
     next[index] = {
@@ -1691,16 +1854,32 @@ function IconAccordionItemsEditor({
         <span className="text-xs font-medium text-slate-500">項目</span>
         <button
           type="button"
-          onClick={() => setItems([...items, { label: "新規", description: "", icon: "info", body: "" }])}
+          onClick={() => {
+            const next = [...items, { label: "新規", description: "", icon: "info", body: "" }];
+            setItems(next);
+            expandLast(next.length);
+          }}
           className={addButtonClass}
         >
           + 追加
         </button>
       </div>
       {items.map((item, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-          <ItemSectionToolbar items={items} index={i} onChange={setItems} />
-          <IconTokenSelect
+        <CollapsibleItemSection
+            key={i}
+            label={readJaText(item.label)}
+            expanded={expandedIndex === i}
+            onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+            index={i}
+            count={items.length}
+            onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
+            onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onRemove={() => {
+              setItems(items.filter((_, idx) => idx !== i));
+              afterRemove(i, items.length - 1);
+            }}
+          >
+            <IconTokenSelect
             label="アイコン"
             value={typeof item.icon === "string" ? item.icon : "info"}
             onChange={(next) => updateItem(i, "icon", next || "info")}
@@ -1714,12 +1893,12 @@ function IconAccordionItemsEditor({
             placeholder={`項目 ${i + 1}`}
           />
           <Input
-            label="説明（カード上）"
+            label="説明（任意）"
             value={readJaText(item.description)}
             onChange={(e) => updateItem(i, "description", e.target.value)}
-            placeholder="短い補足"
+            placeholder="空欄にすると表示しません"
           />
-          <p className={hintClass}>空欄にするとカード上では表示しません</p>
+          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
           <div className="w-full">
             <label className={labelClass}>開いたときの本文</label>
             <textarea
@@ -1730,7 +1909,7 @@ function IconAccordionItemsEditor({
               placeholder="タップで表示する詳しい案内"
             />
           </div>
-        </div>
+          </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -1749,6 +1928,7 @@ function MapPinsEditor({
     note?: string;
   }>;
   const setPins = (next: typeof pins) => onUpdate("pins", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(pins.length);
   const updatePin = (index: number, field: "name" | "walk" | "note", value: string) => {
     const next = [...pins];
     next[index] = {
@@ -1764,34 +1944,52 @@ function MapPinsEditor({
         <span className="text-xs font-medium text-slate-500">周辺ピン</span>
         <button
           type="button"
-          onClick={() => setPins([...pins, { name: "", walk: "", note: "" }])}
+          onClick={() => {
+            const next = [...pins, { name: "", walk: "", note: "" }];
+            setPins(next);
+            expandLast(next.length);
+          }}
           className={addButtonClass}
         >
           + 追加
         </button>
       </div>
       {pins.map((pin, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-          <ItemSectionToolbar items={pins} index={i} onChange={setPins} />
-          <Input
+        <CollapsibleItemSection
+            key={i}
+            label={readJaText(pin.name)}
+            expanded={expandedIndex === i}
+            onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+            index={i}
+            count={pins.length}
+            onMoveUp={() => moveKeepingExpanded(pins, i, -1, setPins)}
+            onMoveDown={() => moveKeepingExpanded(pins, i, 1, setPins)}
+            onRemove={() => {
+              setPins(pins.filter((_, idx) => idx !== i));
+              afterRemove(i, pins.length - 1);
+            }}
+          >
+            <Input
             label="スポット名"
             value={readJaText(pin.name)}
             onChange={(e) => updatePin(i, "name", e.target.value)}
             placeholder="コンビニ"
           />
           <Input
-            label="徒歩目安"
+            label="徒歩目安（任意）"
             value={readJaText(pin.walk)}
             onChange={(e) => updatePin(i, "walk", e.target.value)}
-            placeholder="徒歩2分"
+            placeholder="空欄にすると表示しません"
           />
+          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
           <Input
-            label="補足"
+            label="補足（任意）"
             value={readJaText(pin.note)}
             onChange={(e) => updatePin(i, "note", e.target.value)}
-            placeholder="24時間営業"
+            placeholder="空欄にすると表示しません"
           />
-        </div>
+          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+          </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -1814,6 +2012,8 @@ function SocialLinksItemsEditor({
   const setItems = (
     next: Array<{ platform?: string; label?: string; href?: string; handle?: string }>,
   ) => onUpdate("items", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } =
+    useCollapsibleItemIndex(items.length);
   const updateItem = (
     index: number,
     field: "platform" | "label" | "href" | "handle",
@@ -1861,7 +2061,11 @@ function SocialLinksItemsEditor({
         <span className="text-xs font-medium text-slate-500">SNS項目</span>
         <button
           type="button"
-          onClick={() => setItems([...items, { platform: "other", label: "", href: "", handle: "" }])}
+          onClick={() => {
+            const next = [...items, { platform: "other", label: "", href: "", handle: "" }];
+            setItems(next);
+            expandLast(next.length);
+          }}
           className={addButtonClass}
         >
           + 追加
@@ -1870,8 +2074,20 @@ function SocialLinksItemsEditor({
       {items.map((item, i) => {
         const platform = resolveSocialPlatform(item);
         return (
-          <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-            <ItemSectionToolbar items={items} index={i} onChange={setItems} />
+          <CollapsibleItemSection
+            key={i}
+            label={(item.label ?? "").trim() || defaultLabelForPlatform(platform)}
+            expanded={expandedIndex === i}
+            onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+            index={i}
+            count={items.length}
+            onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
+            onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onRemove={() => {
+              setItems(items.filter((_, idx) => idx !== i));
+              afterRemove(i, items.length - 1);
+            }}
+          >
             <div className="w-full">
               <label className={labelClass}>SNS</label>
               <select
@@ -1907,7 +2123,7 @@ function SocialLinksItemsEditor({
               onChange={(e) => updateItem(i, "href", e.target.value)}
               placeholder="https://..."
             />
-          </div>
+          </CollapsibleItemSection>
         );
       })}
     </div>
@@ -1923,16 +2139,33 @@ function ProgressItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as Array<{ label?: string; done?: boolean }>;
   const setItems = (next: Array<{ label?: string; done?: boolean }>) => onUpdate("items", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <span className="text-xs font-medium text-slate-500">ステップ</span>
-        <button type="button" onClick={() => setItems([...items, { label: "", done: false }])} className={addButtonClass}>+ 追加</button>
+        <button type="button" onClick={() => {
+          const next = [...items, { label: "", done: false }];
+          setItems(next);
+          expandLast(next.length);
+        }} className={addButtonClass}>+ 追加</button>
       </div>
       {items.map((item, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-          <ItemSectionToolbar items={items} index={i} onChange={setItems} />
-          <Input label="ラベル" value={readJaText(item.label)} onChange={(e) => {
+        <CollapsibleItemSection
+            key={i}
+            label={readJaText(item.label)}
+            expanded={expandedIndex === i}
+            onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+            index={i}
+            count={items.length}
+            onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
+            onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onRemove={() => {
+              setItems(items.filter((_, idx) => idx !== i));
+              afterRemove(i, items.length - 1);
+            }}
+          >
+            <Input label="ラベル" value={readJaText(item.label)} onChange={(e) => {
             const next = [...items];
             next[i] = { ...(next[i] ?? {}), label: writeJaTextPreserving((next[i] as Record<string, unknown> | undefined)?.label, e.target.value) };
             setItems(next);
@@ -1945,7 +2178,7 @@ function ProgressItemsEditor({
             }} className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary" />
             完了済み
           </label>
-        </div>
+          </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -1990,14 +2223,21 @@ function PageLinksItemsEditor({
       ? content.accentColor.trim()
       : BRAND_ACCENT;
   const setItems = (next: PageLinksItem[]) => onUpdate("items", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof PageLinksItem, value: string) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value) };
     setItems(next);
   };
   const defaultPageSlug = pages[0]?.slug ?? "";
-  const addItem = () =>
-    setItems([...items, { label: "新規", icon: "info", linkType: "page", pageSlug: defaultPageSlug, link: "" }]);
+  const addItem = () => {
+    const next = [
+      ...items,
+      { label: "新規", icon: "info", linkType: "page" as const, pageSlug: defaultPageSlug, link: "" },
+    ];
+    setItems(next);
+    expandLast(next.length);
+  };
   const openLinkedPageEditor = (slug: string) => {
     if (typeof window === "undefined") return;
     const target = pages.find((p) => p.slug === slug);
@@ -2114,21 +2354,37 @@ function PageLinksItemsEditor({
         </button>
       </div>
       {items.map((item, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-          <ItemSectionToolbar items={items} index={i} onChange={setItems} />
-          <Input
-            label={(item.linkType ?? "page") === "url" ? "URLラベル" : "ラベル"}
+        <CollapsibleItemSection
+            key={i}
+            label={readJaText(item.label)}
+            expanded={expandedIndex === i}
+            onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+            index={i}
+            count={items.length}
+            onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
+            onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onRemove={() => {
+              setItems(items.filter((_, idx) => idx !== i));
+              afterRemove(i, items.length - 1);
+            }}
+          >
+            <Input
+            label={(item.linkType ?? "page") === "url" ? "URLラベル（任意）" : "ラベル（任意）"}
             value={readJaText(item.label)}
             onChange={(e) => updateItem(i, "label", e.target.value)}
-            placeholder="WiFi"
+            placeholder="空欄にすると表示しません"
           />
+          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
           {styleVariant !== "circle" ? (
-            <Input
-              label="説明（任意）"
-              value={readJaText(item.description)}
-              onChange={(e) => updateItem(i, "description", e.target.value)}
-              placeholder="15:00〜 / 客室・ロビー"
-            />
+            <>
+              <Input
+                label="説明（任意）"
+                value={readJaText(item.description)}
+                onChange={(e) => updateItem(i, "description", e.target.value)}
+                placeholder="空欄にすると表示しません"
+              />
+              <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+            </>
           ) : null}
           <IconTokenSelect
             label="アイコン"
@@ -2201,7 +2457,7 @@ function PageLinksItemsEditor({
               />
             </>
           )}
-        </div>
+          </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -2216,12 +2472,17 @@ function ChecklistItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as ChecklistItem[];
   const setItems = (next: ChecklistItem[]) => onUpdate("items", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof ChecklistItem, value: string | boolean) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value) };
     setItems(next);
   };
-  const addItem = () => setItems([...items, { text: "", checked: false }]);
+  const addItem = () => {
+    const next = [...items, { text: "", checked: false }];
+    setItems(next);
+    expandLast(next.length);
+  };
 
   return (
     <div className="space-y-3">
@@ -2232,9 +2493,21 @@ function ChecklistItemsEditor({
         </button>
       </div>
       {items.map((item, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-          <ItemSectionToolbar items={items} index={i} onChange={setItems} />
-          <Input
+        <CollapsibleItemSection
+            key={i}
+            label={readJaText(item.text)}
+            expanded={expandedIndex === i}
+            onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+            index={i}
+            count={items.length}
+            onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
+            onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onRemove={() => {
+              setItems(items.filter((_, idx) => idx !== i));
+              afterRemove(i, items.length - 1);
+            }}
+          >
+            <Input
             label="項目"
             value={readJaText(item.text)}
             onChange={(e) => updateItem(i, "text", e.target.value)}
@@ -2249,7 +2522,7 @@ function ChecklistItemsEditor({
             />
             <span className="text-sm text-slate-700">初期状態を完了にする</span>
           </label>
-        </div>
+          </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -2264,6 +2537,7 @@ function StepsItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as StepsItem[];
   const setItems = (next: StepsItem[]) => onUpdate("items", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof StepsItem, value: string) => {
     const next = [...items];
     const current = (next[index] ?? {}) as Record<string, unknown>;
@@ -2272,7 +2546,11 @@ function StepsItemsEditor({
     next[index] = { ...(next[index] ?? {}), [field]: localizedValue };
     setItems(next);
   };
-  const addItem = () => setItems([...items, { title: "", description: "" }]);
+  const addItem = () => {
+    const next = [...items, { title: "", description: "" }];
+    setItems(next);
+    expandLast(next.length);
+  };
 
   return (
     <div className="space-y-3">
@@ -2283,9 +2561,21 @@ function StepsItemsEditor({
         </button>
       </div>
       {items.map((item, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-          <ItemSectionToolbar items={items} index={i} onChange={setItems} />
-          <Input
+        <CollapsibleItemSection
+            key={i}
+            label={getLocalizedContent(item.title as LocalizedString | undefined, "ja") || `Step ${i + 1}`}
+            expanded={expandedIndex === i}
+            onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+            index={i}
+            count={items.length}
+            onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
+            onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onRemove={() => {
+              setItems(items.filter((_, idx) => idx !== i));
+              afterRemove(i, items.length - 1);
+            }}
+          >
+            <Input
             label={`Step ${i + 1} タイトル`}
             value={getLocalizedContent(item.title as LocalizedString | undefined, "ja")}
             onChange={(e) => updateItem(i, "title", e.target.value)}
@@ -2293,7 +2583,7 @@ function StepsItemsEditor({
             error={getLocalizedContent(item.title as LocalizedString | undefined, "ja").trim() ? undefined : "必須項目です"}
           />
           <div className="w-full">
-            <label className={labelClass}>説明</label>
+            <label className={labelClass}>説明（任意）</label>
             <textarea
               value={getLocalizedContent(item.description as LocalizedString | undefined, "ja")}
               onChange={(e) => updateItem(i, "description", e.target.value)}
@@ -2303,7 +2593,7 @@ function StepsItemsEditor({
             />
             <p className={hintClass}>空欄にするとページ上では非表示になります</p>
           </div>
-        </div>
+          </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -2318,12 +2608,17 @@ function KpiItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as KpiItem[];
   const setItems = (next: KpiItem[]) => onUpdate("items", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof KpiItem, value: string) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value) };
     setItems(next);
   };
-  const addItem = () => setItems([...items, { label: "", value: "" }]);
+  const addItem = () => {
+    const next = [...items, { label: "", value: "" }];
+    setItems(next);
+    expandLast(next.length);
+  };
 
   return (
     <div className="space-y-3">
@@ -2334,9 +2629,21 @@ function KpiItemsEditor({
         </button>
       </div>
       {items.map((item, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-          <ItemSectionToolbar items={items} index={i} onChange={setItems} />
-          <Input
+        <CollapsibleItemSection
+            key={i}
+            label={readJaText(item.label)}
+            expanded={expandedIndex === i}
+            onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+            index={i}
+            count={items.length}
+            onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
+            onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onRemove={() => {
+              setItems(items.filter((_, idx) => idx !== i));
+              afterRemove(i, items.length - 1);
+            }}
+          >
+            <Input
             label="ラベル"
             value={readJaText(item.label)}
             onChange={(e) => updateItem(i, "label", e.target.value)}
@@ -2348,7 +2655,7 @@ function KpiItemsEditor({
             onChange={(e) => updateItem(i, "value", e.target.value)}
             placeholder="15:00 / 120 / 95%"
           />
-        </div>
+          </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -2717,11 +3024,12 @@ function ScheduleItemsEditor({
             placeholder="7:00-22:00"
           />
           <Input
-            label="補足"
+            label="補足（任意）"
             value={item.label ?? ""}
             onChange={(e) => updateItem(i, "label", e.target.value)}
-            placeholder="最終入場 21:30"
+            placeholder="空欄にすると表示しません"
           />
+          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
         </div>
       ))}
       <div className="rounded-xl border border-slate-200 bg-white p-3">
@@ -2904,12 +3212,17 @@ function MenuItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as MenuItem[];
   const setItems = (next: MenuItem[]) => onUpdate("items", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof MenuItem, value: string) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value) };
     setItems(next);
   };
-  const addItem = () => setItems([...items, { name: "", price: "", description: "", imageSrc: "", imageAlt: "" }]);
+  const addItem = () => {
+    const next = [...items, { name: "", price: "", description: "", imageSrc: "", imageAlt: "" }];
+    setItems(next);
+    expandLast(next.length);
+  };
 
   return (
     <div className="space-y-3">
@@ -2920,9 +3233,21 @@ function MenuItemsEditor({
         </button>
       </div>
       {items.map((item, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-          <ItemSectionToolbar items={items} index={i} onChange={setItems} />
-          <Input
+        <CollapsibleItemSection
+            key={i}
+            label={item.name || `メニュー ${i + 1}`}
+            expanded={expandedIndex === i}
+            onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+            index={i}
+            count={items.length}
+            onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
+            onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onRemove={() => {
+              setItems(items.filter((_, idx) => idx !== i));
+              afterRemove(i, items.length - 1);
+            }}
+          >
+            <Input
             label="メニュー名"
             value={item.name ?? ""}
             onChange={(e) => updateItem(i, "name", e.target.value)}
@@ -2935,11 +3260,12 @@ function MenuItemsEditor({
             placeholder="1,800円"
           />
           <Input
-            label="説明"
+            label="説明（任意）"
             value={item.description ?? ""}
             onChange={(e) => updateItem(i, "description", e.target.value)}
-            placeholder="任意"
+            placeholder="空欄にすると表示しません"
           />
+          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
           <ImageUpload
             onUploaded={(url) => updateItem(i, "imageSrc", url)}
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
@@ -2950,7 +3276,7 @@ function MenuItemsEditor({
             onChange={(e) => updateItem(i, "imageAlt", e.target.value)}
             placeholder="任意"
           />
-        </div>
+          </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -2963,12 +3289,18 @@ function MenuTagItemsEditor({
   items: MenuTagItem[];
   onChange: (next: MenuTagItem[]) => void;
 }) {
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } =
+    useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof MenuTagItem, value: string) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value) };
     onChange(next);
   };
-  const addItem = () => onChange([...items, { name: "", price: "", description: "", tag: "", imageSrc: "", imageAlt: "" }]);
+  const addItem = () => {
+    const next = [...items, { name: "", price: "", description: "", tag: "", imageSrc: "", imageAlt: "" }];
+    onChange(next);
+    expandLast(next.length);
+  };
 
   return (
     <div className="space-y-3">
@@ -2979,11 +3311,29 @@ function MenuTagItemsEditor({
         </button>
       </div>
       {items.map((item, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-          <ItemSectionToolbar items={items} index={i} onChange={onChange} />
+        <CollapsibleItemSection
+          key={i}
+          label={item.name || `品目 ${i + 1}`}
+          expanded={expandedIndex === i}
+          onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+          index={i}
+          count={items.length}
+          onMoveUp={() => moveKeepingExpanded(items, i, -1, onChange)}
+          onMoveDown={() => moveKeepingExpanded(items, i, 1, onChange)}
+          onRemove={() => {
+            onChange(items.filter((_, idx) => idx !== i));
+            afterRemove(i, items.length - 1);
+          }}
+        >
           <Input label="名前" value={item.name ?? ""} onChange={(e) => updateItem(i, "name", e.target.value)} />
           <Input label="価格" value={item.price ?? ""} onChange={(e) => updateItem(i, "price", e.target.value)} />
-          <Input label="説明" value={item.description ?? ""} onChange={(e) => updateItem(i, "description", e.target.value)} />
+          <Input
+            label="説明（任意）"
+            value={item.description ?? ""}
+            onChange={(e) => updateItem(i, "description", e.target.value)}
+            placeholder="空欄にすると表示しません"
+          />
+          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
           <Input label="タグ（任意）" value={item.tag ?? ""} onChange={(e) => updateItem(i, "tag", e.target.value)} placeholder="人気 / 新作" />
           <ImageUpload
             onUploaded={(url) => updateItem(i, "imageSrc", url)}
@@ -2995,7 +3345,7 @@ function MenuTagItemsEditor({
             onChange={(e) => updateItem(i, "imageAlt", e.target.value)}
             placeholder="任意"
           />
-        </div>
+        </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -3010,6 +3360,7 @@ function MenuCategoriesGroupsEditor({
 }) {
   const categories = (Array.isArray(content.categories) ? content.categories : []) as MenuCategoryRow[];
   const setCategories = (next: MenuCategoryRow[]) => onUpdate("categories", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(categories.length);
   const updateCatTitle = (ci: number, title: string) => {
     const next = [...categories];
     next[ci] = { ...(next[ci] ?? {}), title };
@@ -3025,8 +3376,8 @@ function MenuCategoriesGroupsEditor({
     next[ci] = { ...(next[ci] ?? {}), items };
     setCategories(next);
   };
-  const addCategory = () =>
-    setCategories([
+  const addCategory = () => {
+    const next = [
       ...categories,
       {
         title: "新規カテゴリ",
@@ -3034,7 +3385,10 @@ function MenuCategoriesGroupsEditor({
         imageAlt: "",
         items: [{ name: "", price: "", description: "", tag: "", imageSrc: "", imageAlt: "" }],
       },
-    ]);
+    ];
+    setCategories(next);
+    expandLast(next.length);
+  };
 
   return (
     <div className="space-y-4">
@@ -3045,14 +3399,22 @@ function MenuCategoriesGroupsEditor({
         </button>
       </div>
       {categories.map((cat, ci) => (
-        <div key={ci} className="rounded-xl border border-slate-200 bg-white p-3">
-          <ItemSectionToolbar
-            items={categories}
+        <CollapsibleItemSection
+            key={ci}
+            label={cat.title || `カテゴリ ${ci + 1}`}
+            expanded={expandedIndex === ci}
+            onToggle={() => setExpandedIndex(expandedIndex === ci ? null : ci)}
             index={ci}
-            onChange={setCategories}
+            count={categories.length}
+            onMoveUp={() => moveKeepingExpanded(categories, ci, -1, setCategories)}
+            onMoveDown={() => moveKeepingExpanded(categories, ci, 1, setCategories)}
+            onRemove={() => {
+              setCategories(categories.filter((_, idx) => idx !== ci));
+              afterRemove(ci, categories.length - 1);
+            }}
             removeLabel="カテゴリを削除"
-          />
-          <Input
+          >
+            <Input
             label="カテゴリ名"
             value={cat.title ?? ""}
             onChange={(e) => updateCatTitle(ci, e.target.value)}
@@ -3075,7 +3437,7 @@ function MenuCategoriesGroupsEditor({
               onChange={(items) => updateCatItems(ci, items)}
             />
           </div>
-        </div>
+          </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -3090,12 +3452,17 @@ function DrinkItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as DrinkItem[];
   const setItems = (next: DrinkItem[]) => onUpdate("items", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof DrinkItem, value: string) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value) };
     setItems(next);
   };
-  const addItem = () => setItems([...items, { name: "", sizes: "", note: "", imageSrc: "", imageAlt: "" }]);
+  const addItem = () => {
+    const next = [...items, { name: "", sizes: "", note: "", imageSrc: "", imageAlt: "" }];
+    setItems(next);
+    expandLast(next.length);
+  };
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
@@ -3105,9 +3472,21 @@ function DrinkItemsEditor({
         </button>
       </div>
       {items.map((item, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-          <ItemSectionToolbar items={items} index={i} onChange={setItems} />
-          <Input label="名称" value={item.name ?? ""} onChange={(e) => updateItem(i, "name", e.target.value)} />
+        <CollapsibleItemSection
+            key={i}
+            label={item.name || `ドリンク ${i + 1}`}
+            expanded={expandedIndex === i}
+            onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+            index={i}
+            count={items.length}
+            onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
+            onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onRemove={() => {
+              setItems(items.filter((_, idx) => idx !== i));
+              afterRemove(i, items.length - 1);
+            }}
+          >
+            <Input label="名称" value={item.name ?? ""} onChange={(e) => updateItem(i, "name", e.target.value)} />
           <Input label="サイズ・価格" value={item.sizes ?? ""} onChange={(e) => updateItem(i, "sizes", e.target.value)} placeholder="S 350円 / L 450円" />
           <Input label="備考" value={item.note ?? ""} onChange={(e) => updateItem(i, "note", e.target.value)} placeholder="ICE/HOT" />
           <ImageUpload
@@ -3115,7 +3494,7 @@ function DrinkItemsEditor({
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
           <Input label="品目画像の代替テキスト" value={item.imageAlt ?? ""} onChange={(e) => updateItem(i, "imageAlt", e.target.value)} placeholder="任意" />
-        </div>
+          </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -3130,12 +3509,17 @@ function SalonItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as SalonItem[];
   const setItems = (next: SalonItem[]) => onUpdate("items", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof SalonItem, value: string) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value) };
     setItems(next);
   };
-  const addItem = () => setItems([...items, { name: "", duration: "", price: "", description: "", imageSrc: "", imageAlt: "" }]);
+  const addItem = () => {
+    const next = [...items, { name: "", duration: "", price: "", description: "", imageSrc: "", imageAlt: "" }];
+    setItems(next);
+    expandLast(next.length);
+  };
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
@@ -3145,18 +3529,36 @@ function SalonItemsEditor({
         </button>
       </div>
       {items.map((item, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-          <ItemSectionToolbar items={items} index={i} onChange={setItems} />
-          <Input label="施術名" value={item.name ?? ""} onChange={(e) => updateItem(i, "name", e.target.value)} />
+        <CollapsibleItemSection
+            key={i}
+            label={item.name || `施術 ${i + 1}`}
+            expanded={expandedIndex === i}
+            onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+            index={i}
+            count={items.length}
+            onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
+            onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onRemove={() => {
+              setItems(items.filter((_, idx) => idx !== i));
+              afterRemove(i, items.length - 1);
+            }}
+          >
+            <Input label="施術名" value={item.name ?? ""} onChange={(e) => updateItem(i, "name", e.target.value)} />
           <Input label="所要時間" value={item.duration ?? ""} onChange={(e) => updateItem(i, "duration", e.target.value)} placeholder="60分" />
           <Input label="価格" value={item.price ?? ""} onChange={(e) => updateItem(i, "price", e.target.value)} />
-          <Input label="説明" value={item.description ?? ""} onChange={(e) => updateItem(i, "description", e.target.value)} />
+          <Input
+            label="説明（任意）"
+            value={item.description ?? ""}
+            onChange={(e) => updateItem(i, "description", e.target.value)}
+            placeholder="空欄にすると表示しません"
+          />
+          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
           <ImageUpload
             onUploaded={(url) => updateItem(i, "imageSrc", url)}
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
           <Input label="品目画像の代替テキスト" value={item.imageAlt ?? ""} onChange={(e) => updateItem(i, "imageAlt", e.target.value)} placeholder="任意" />
-        </div>
+          </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -3171,12 +3573,17 @@ function ComboItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as ComboItem[];
   const setItems = (next: ComboItem[]) => onUpdate("items", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof ComboItem, value: string) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value) };
     setItems(next);
   };
-  const addItem = () => setItems([...items, { name: "", includes: "", price: "", imageSrc: "", imageAlt: "" }]);
+  const addItem = () => {
+    const next = [...items, { name: "", includes: "", price: "", imageSrc: "", imageAlt: "" }];
+    setItems(next);
+    expandLast(next.length);
+  };
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
@@ -3186,9 +3593,21 @@ function ComboItemsEditor({
         </button>
       </div>
       {items.map((item, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-          <ItemSectionToolbar items={items} index={i} onChange={setItems} />
-          <Input label="セット名" value={item.name ?? ""} onChange={(e) => updateItem(i, "name", e.target.value)} />
+        <CollapsibleItemSection
+            key={i}
+            label={item.name || `セット ${i + 1}`}
+            expanded={expandedIndex === i}
+            onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+            index={i}
+            count={items.length}
+            onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
+            onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onRemove={() => {
+              setItems(items.filter((_, idx) => idx !== i));
+              afterRemove(i, items.length - 1);
+            }}
+          >
+            <Input label="セット名" value={item.name ?? ""} onChange={(e) => updateItem(i, "name", e.target.value)} />
           <Input label="内容" value={item.includes ?? ""} onChange={(e) => updateItem(i, "includes", e.target.value)} />
           <Input label="価格" value={item.price ?? ""} onChange={(e) => updateItem(i, "price", e.target.value)} />
           <ImageUpload
@@ -3196,7 +3615,7 @@ function ComboItemsEditor({
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
           <Input label="品目画像の代替テキスト" value={item.imageAlt ?? ""} onChange={(e) => updateItem(i, "imageAlt", e.target.value)} placeholder="任意" />
-        </div>
+          </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -3211,14 +3630,15 @@ function MenuTimeBandSlotsEditor({
 }) {
   const slots = (Array.isArray(content.slots) ? content.slots : []) as TimeSlotRow[];
   const setSlots = (next: TimeSlotRow[]) => onUpdate("slots", next);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(slots.length);
   const updateSlot = (si: number, patch: Partial<TimeSlotRow>) => {
     const next = [...slots];
     next[si] = { ...(next[si] ?? {}), ...patch };
     setSlots(next);
   };
   const updateSlotItems = (si: number, items: MenuTagItem[]) => updateSlot(si, { items });
-  const addSlot = () =>
-    setSlots([
+  const addSlot = () => {
+    const next = [
       ...slots,
       {
         label: "ランチ",
@@ -3226,7 +3646,10 @@ function MenuTimeBandSlotsEditor({
         end: "14:00",
         items: [{ name: "", price: "", description: "", tag: "", imageSrc: "", imageAlt: "" }],
       },
-    ]);
+    ];
+    setSlots(next);
+    expandLast(next.length);
+  };
 
   return (
     <div className="space-y-4">
@@ -3237,9 +3660,22 @@ function MenuTimeBandSlotsEditor({
         </button>
       </div>
       {slots.map((slot, si) => (
-        <div key={si} className="rounded-xl border border-slate-200 bg-white p-3">
-          <ItemSectionToolbar items={slots} index={si} onChange={setSlots} removeLabel="スロット削除" />
-          <Input label="表示名" value={slot.label ?? ""} onChange={(e) => updateSlot(si, { label: e.target.value })} />
+        <CollapsibleItemSection
+            key={si}
+            label={slot.label || `スロット ${si + 1}`}
+            expanded={expandedIndex === si}
+            onToggle={() => setExpandedIndex(expandedIndex === si ? null : si)}
+            index={si}
+            count={slots.length}
+            onMoveUp={() => moveKeepingExpanded(slots, si, -1, setSlots)}
+            onMoveDown={() => moveKeepingExpanded(slots, si, 1, setSlots)}
+            onRemove={() => {
+              setSlots(slots.filter((_, idx) => idx !== si));
+              afterRemove(si, slots.length - 1);
+            }}
+            removeLabel="スロット削除"
+          >
+            <Input label="表示名" value={slot.label ?? ""} onChange={(e) => updateSlot(si, { label: e.target.value })} />
           <div className="mt-2 grid grid-cols-2 gap-2">
             <Input label="開始 (HH:MM)" value={slot.start ?? ""} onChange={(e) => updateSlot(si, { start: e.target.value })} />
             <Input label="終了 (HH:MM)" value={slot.end ?? ""} onChange={(e) => updateSlot(si, { end: e.target.value })} />
@@ -3251,7 +3687,7 @@ function MenuTimeBandSlotsEditor({
               onChange={(items) => updateSlotItems(si, items)}
             />
           </div>
-        </div>
+          </CollapsibleItemSection>
       ))}
     </div>
   );
@@ -3330,6 +3766,15 @@ export function CardSettings({
     const next = value === undefined || value === "" ? undefined : value;
     const nextStyle = next != null ? { ...style, [key]: next } : { ...style };
     if (next === undefined) delete nextStyle[key];
+    // Keep sectionTitle content.align in sync so the accent bar follows 寄せ.
+    if (card.type === "sectionTitle" && key === "textAlign") {
+      const align = next === "center" || next === "left" ? next : "left";
+      onUpdate(card.id, {
+        style: nextStyle,
+        content: { ...content, align },
+      } as CardUpdatePatch);
+      return;
+    }
     onUpdate(card.id, { style: nextStyle } as CardUpdatePatch);
   };
   const updateStyles = (patch: Record<string, unknown>) => {
@@ -3388,10 +3833,9 @@ export function CardSettings({
   const supportsTextFormatting = !noTextFormattingCardTypes.includes(card.type);
   const supportsTextAlign = !noTextAlignCardTypes.includes(card.type);
   const supportsLineHeight = !noLineHeightCardTypes.includes(card.type);
-  const supportsGlobalFontSize = supportsTextFormatting;
+  // Size/weight are per title & body only — no block-wide「全体」bulk control.
   const supportsTitleFontSize = !noTitleTypographyCardTypes.includes(card.type);
   const supportsBodyFontSize = !noBodyTypographyCardTypes.includes(card.type);
-  const supportsGlobalFontWeight = supportsGlobalFontSize;
   const supportsTitleFontWeight = supportsTitleFontSize;
   const supportsBodyFontWeight = supportsBodyFontSize;
   const canEditCard = Boolean(onDuplicateCard || onRemoveCard);
@@ -3780,14 +4224,15 @@ export function CardSettings({
                 placeholder="ようこそ"
               />
               <div className="w-full">
-                <label className={labelClass}>メッセージ</label>
+                <label className={labelClass}>メッセージ（任意）</label>
                 <textarea
                   value={display("message")}
                   onChange={(e) => updateLocalized("message", e.target.value)}
-                  placeholder="おもてなしメッセージ"
+                  placeholder="空欄にすると表示しません"
                   rows={3}
                   className={inputClass}
                 />
+                <p className={hintClass}>空欄にするとページ上では非表示になります</p>
               </div>
               {readWelcomeLayout(content.layout) === "quote" ? (
               <div className="w-full">
@@ -3867,7 +4312,7 @@ export function CardSettings({
                 placeholder="Infomii Hotel"
               />
               <Input
-                label="サブタイトル"
+                label="サブタイトル（任意）"
                 value={display("subtitle")}
                 onChange={(e) => updateLocalized("subtitle", e.target.value)}
                 placeholder="空欄にすると表示しません"
@@ -4223,11 +4668,12 @@ export function CardSettings({
                   </div>
                 ) : null}
                 <Input
-                  label="代替テキスト"
+                  label="キャプション（任意）"
                   value={display("alt")}
                   onChange={(e) => updateLocalized("alt", e.target.value)}
-                  placeholder="画像の説明"
+                  placeholder="空欄にすると表示しません"
                 />
+                <p className={hintClass}>空欄にするとページ上では非表示になります</p>
             </SettingsSection>
             )
           )}
@@ -4268,11 +4714,12 @@ export function CardSettings({
                 </button>
               ) : null}
               <Input
-                label="キャプション"
+                label="キャプション（任意）"
                 value={display("caption")}
                 onChange={(e) => updateLocalized("caption", e.target.value)}
-                placeholder="任意"
+                placeholder="空欄にすると表示しません"
               />
+              <p className={hintClass}>空欄にするとページ上では非表示になります</p>
             </SettingsSection>
           )}
 
@@ -4292,11 +4739,12 @@ export function CardSettings({
                 placeholder="ラベル"
               />
               <Input
-                label="補足"
+                label="補足（任意）"
                 value={display("description")}
                 onChange={(e) => updateLocalized("description", e.target.value)}
-                placeholder="任意"
+                placeholder="空欄にすると表示しません"
               />
+              <p className={hintClass}>空欄にするとページ上では非表示になります</p>
             </SettingsSection>
           )}
 
@@ -4575,11 +5023,12 @@ export function CardSettings({
           {card.type === "storyBand" && (
             <SettingsSection title="コンテンツ">
               <Input
-                label="短い見出し"
+                label="短い見出し（任意）"
                 value={display("eyebrow")}
                 onChange={(e) => updateLocalized("eyebrow", e.target.value)}
-                placeholder="館内の雰囲気"
+                placeholder="空欄にすると表示しません"
               />
+              <p className={hintClass}>空欄にするとページ上では非表示になります</p>
               <Input
                 label="タイトル"
                 value={display("title")}
@@ -4587,14 +5036,15 @@ export function CardSettings({
                 placeholder="静かな時間をお過ごしください"
               />
               <div className="w-full">
-                <label className={labelClass}>キャプション</label>
+                <label className={labelClass}>キャプション（任意）</label>
                 <textarea
                   value={display("caption")}
                   onChange={(e) => updateLocalized("caption", e.target.value)}
                   rows={2}
                   className={inputClass}
-                  placeholder="短い説明文"
+                  placeholder="空欄にすると表示しません"
                 />
+                <p className={hintClass}>空欄にするとページ上では非表示になります</p>
               </div>
               <ImageUpload onUploaded={(url) => update("image", url)} className="mt-1.5" />
               <label className={checkboxInlineRowClass}>
@@ -4705,17 +5155,6 @@ export function CardSettings({
                 placeholder="空欄にすると表示しません"
               />
               <p className={hintClass}>空欄にするとページ上では非表示になります</p>
-              <div className="w-full">
-                <label className={labelClass}>配置</label>
-                <select
-                  value={content.align === "center" ? "center" : "left"}
-                  onChange={(e) => update("align", e.target.value)}
-                  className={inputClass}
-                >
-                  <option value="left">左揃え</option>
-                  <option value="center">中央</option>
-                </select>
-              </div>
               <label className={checkboxInlineRowClass}>
                 <input
                   type="checkbox"
@@ -4758,20 +5197,20 @@ export function CardSettings({
                 <p className="text-xs font-medium text-slate-500">左側</p>
                 <ImageUpload onUploaded={(url) => update("leftSrc", url)} />
                 <Input
-                  label="ラベル"
+                  label="ラベル（任意）"
                   value={display("leftLabel")}
                   onChange={(e) => updateLocalized("leftLabel", e.target.value)}
-                  placeholder="シングル"
+                  placeholder="空欄にすると表示しません"
                 />
               </div>
               <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
                 <p className="text-xs font-medium text-slate-500">右側</p>
                 <ImageUpload onUploaded={(url) => update("rightSrc", url)} />
                 <Input
-                  label="ラベル"
+                  label="ラベル（任意）"
                   value={display("rightLabel")}
                   onChange={(e) => updateLocalized("rightLabel", e.target.value)}
-                  placeholder="ツイン"
+                  placeholder="空欄にすると表示しません"
                 />
               </div>
               <div className="w-full">
@@ -4781,8 +5220,9 @@ export function CardSettings({
                   onChange={(e) => updateLocalized("caption", e.target.value)}
                   rows={2}
                   className={inputClass}
-                  placeholder="短い補足"
+                  placeholder="空欄にすると表示しません"
                 />
+                <p className={hintClass}>空欄にするとページ上では非表示になります</p>
               </div>
             </SettingsSection>
           )}
@@ -5288,6 +5728,20 @@ export function CardSettings({
                       className={inputClass + " flex-1"}
                     />
                   </div>
+                </div>
+                <div className="w-full">
+                  <label className={labelClass}>画像の幅</label>
+                  <select
+                    value={readTabsInfoImageWidthMode(content)}
+                    onChange={(e) => update("imageWidthMode", e.target.value)}
+                    className={inputClass}
+                  >
+                    <option value="inset">余白あり</option>
+                    <option value="full">画面いっぱい</option>
+                  </select>
+                  <p className={hintClass}>
+                    すべてのタブ画像に共通です。画面いっぱいだと、ページ左右の余白を超えて写真が端まで広がります。
+                  </p>
                 </div>
                 <TabsInfoItemsEditor content={content} onUpdate={update} />
               </SettingsSection>
@@ -6474,161 +6928,93 @@ export function CardSettings({
               <p className={hintMutedClass}>このブロックは文字スタイル設定の対象外です。</p>
             )}
                   </StyleGroup>
-                  <StyleGroup summary="細かい調整（サイズ・太さ）" defaultOpen={false}>
-              <>
-                <div id={appearanceSpacingId} className={compactGridClass}>
-                {supportsGlobalFontSize || supportsTitleFontSize || supportsBodyFontSize ? (
-                  <div className="w-full rounded-lg border border-slate-200 bg-slate-50/60 p-2.5 md:col-span-2">
-                    <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500">サイズ</p>
-                    <div className={compactGridClass}>
-                {supportsGlobalFontSize ? (
-                  <div className="w-full">
-                    <label className={labelClass}>フォントサイズ（全体）</label>
-                    <select
-                      value={(style.fontSize as string) ?? ""}
-                      onChange={(e) => updateStyle("fontSize", e.target.value || undefined)}
-                      className={inputClass}
-                    >
-                      <option value="">標準</option>
-                      <option value="xs">12px</option>
-                      <option value="sm">14px</option>
-                      <option value="base">16px</option>
-                      <option value="lg">18px</option>
-                      <option value="xl">20px</option>
-                      <option value="2xl">24px</option>
-                    </select>
+                  <div id={appearanceSpacingId} className="space-y-2">
+                  {supportsTitleFontSize || supportsBodyFontSize ? (
+                    <StyleGroup summary="サイズ" defaultOpen={false}>
+                      {supportsTitleFontSize ? (
+                        <div className="w-full">
+                          <label className={labelClass}>タイトル</label>
+                          <StyleStepSlider
+                            ariaLabel="タイトルサイズ"
+                            options={FONT_SIZE_CHOICES}
+                            value={normalizeFontSizeChoice(style.titleFontSize)}
+                            onChange={(next) => updateStyle("titleFontSize", next)}
+                          />
+                        </div>
+                      ) : null}
+                      {supportsBodyFontSize ? (
+                        <div className="w-full">
+                          <label className={labelClass}>サブテキスト</label>
+                          <StyleStepSlider
+                            ariaLabel="サブテキストサイズ"
+                            options={FONT_SIZE_BODY_CHOICES}
+                            value={normalizeBodyFontSizeChoice(style.bodyFontSize)}
+                            onChange={(next) => updateStyle("bodyFontSize", next)}
+                          />
+                        </div>
+                      ) : null}
+                    </StyleGroup>
+                  ) : null}
+                  {supportsTitleFontWeight || supportsBodyFontWeight ? (
+                    <StyleGroup summary="ウェイト" defaultOpen={false}>
+                      {supportsTitleFontWeight ? (
+                        <div className="w-full">
+                          <label className={labelClass}>タイトル</label>
+                          <StyleStepSlider
+                            ariaLabel="タイトルウェイト"
+                            options={FONT_WEIGHT_TITLE_CHOICES}
+                            value={normalizeFontWeightChoice(style.titleFontWeight)}
+                            onChange={(next) => updateStyle("titleFontWeight", next)}
+                            showAllLabels
+                          />
+                        </div>
+                      ) : null}
+                      {supportsBodyFontWeight ? (
+                        <div className="w-full">
+                          <label className={labelClass}>サブテキスト</label>
+                          <StyleStepSlider
+                            ariaLabel="サブテキストウェイト"
+                            options={FONT_WEIGHT_BODY_CHOICES}
+                            value={normalizeBodyFontWeightChoice(style.bodyFontWeight)}
+                            onChange={(next) => updateStyle("bodyFontWeight", next)}
+                            showAllLabels
+                          />
+                        </div>
+                      ) : null}
+                    </StyleGroup>
+                  ) : null}
+                  {supportsTextAlign || supportsLineHeight ? (
+                    <StyleGroup summary="配置・行間" defaultOpen={false}>
+                      {supportsTextAlign ? (
+                        <div className="w-full">
+                          <label className={labelClass}>寄せ</label>
+                          <StyleChoiceBar
+                            ariaLabel="寄せ"
+                            options={TEXT_ALIGN_CHOICES}
+                            value={normalizeTextAlignChoice(
+                              (style.textAlign as string) ||
+                                (card.type === "sectionTitle" ? content.align : undefined),
+                            )}
+                            onChange={(next) =>
+                              updateStyle("textAlign", next === "center" ? "center" : "left")
+                            }
+                          />
+                        </div>
+                      ) : null}
+                      {supportsLineHeight ? (
+                        <div className="w-full">
+                          <label className={labelClass}>行間</label>
+                          <StyleChoiceBar
+                            ariaLabel="行間"
+                            options={LINE_HEIGHT_CHOICES}
+                            value={normalizeLineHeightChoice(style.lineHeight)}
+                            onChange={(next) => updateStyle("lineHeight", next || undefined)}
+                          />
+                        </div>
+                      ) : null}
+                    </StyleGroup>
+                  ) : null}
                   </div>
-                ) : null}
-                {supportsTitleFontSize ? (
-                  <div className="w-full">
-                    <label className={labelClass}>タイトルサイズ</label>
-                    <select
-                      value={(style.titleFontSize as string) ?? ""}
-                      onChange={(e) => updateStyle("titleFontSize", e.target.value || undefined)}
-                      className={inputClass}
-                    >
-                      <option value="">自動</option>
-                      <option value="xs">12px</option>
-                      <option value="sm">14px</option>
-                      <option value="base">16px</option>
-                      <option value="lg">18px</option>
-                      <option value="xl">20px</option>
-                      <option value="2xl">24px</option>
-                    </select>
-                  </div>
-                ) : null}
-                {supportsBodyFontSize ? (
-                  <div className="w-full">
-                    <label className={labelClass}>本文サイズ</label>
-                    <select
-                      value={(style.bodyFontSize as string) ?? ""}
-                      onChange={(e) => updateStyle("bodyFontSize", e.target.value || undefined)}
-                      className={inputClass}
-                    >
-                      <option value="">自動</option>
-                      <option value="xs">12px</option>
-                      <option value="sm">14px</option>
-                      <option value="base">16px</option>
-                      <option value="lg">18px</option>
-                      <option value="xl">20px</option>
-                      <option value="2xl">24px</option>
-                    </select>
-                  </div>
-                ) : null}
-                    </div>
-                  </div>
-                ) : null}
-                {supportsGlobalFontWeight || supportsTitleFontWeight || supportsBodyFontWeight ? (
-                  <div className="w-full rounded-lg border border-slate-200 bg-slate-50/60 p-2.5 md:col-span-2">
-                    <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500">ウェイト</p>
-                    <div className={compactGridClass}>
-                {supportsGlobalFontWeight ? (
-                  <div className="w-full">
-                    <label className={labelClass}>フォントウェイト（全体）</label>
-                    <select
-                      value={(style.fontWeight as string) ?? ""}
-                      onChange={(e) => updateStyle("fontWeight", e.target.value || undefined)}
-                      className={inputClass}
-                    >
-                      <option value="">標準</option>
-                      <option value="normal">400</option>
-                      <option value="medium">500</option>
-                      <option value="semibold">600</option>
-                      <option value="bold">700</option>
-                    </select>
-                  </div>
-                ) : null}
-                {supportsTitleFontWeight ? (
-                  <div className="w-full">
-                    <label className={labelClass}>タイトルウェイト</label>
-                    <select
-                      value={(style.titleFontWeight as string) ?? ""}
-                      onChange={(e) => updateStyle("titleFontWeight", e.target.value || undefined)}
-                      className={inputClass}
-                    >
-                      <option value="">自動</option>
-                      <option value="normal">400</option>
-                      <option value="medium">500</option>
-                      <option value="semibold">600</option>
-                      <option value="bold">700</option>
-                    </select>
-                  </div>
-                ) : null}
-                {supportsBodyFontWeight ? (
-                  <div className="w-full">
-                    <label className={labelClass}>本文ウェイト</label>
-                    <select
-                      value={(style.bodyFontWeight as string) ?? ""}
-                      onChange={(e) => updateStyle("bodyFontWeight", e.target.value || undefined)}
-                      className={inputClass}
-                    >
-                      <option value="">自動</option>
-                      <option value="normal">400</option>
-                      <option value="medium">500</option>
-                      <option value="semibold">600</option>
-                      <option value="bold">700</option>
-                    </select>
-                  </div>
-                ) : null}
-                    </div>
-                  </div>
-                ) : null}
-                </div>
-                {supportsTextAlign ? (
-                  <div className={compactGridClass}>
-                    <div className="w-full">
-                      <label className={labelClass}>寄せ</label>
-                      <select
-                        value={(style.textAlign as string) ?? ""}
-                        onChange={(e) => updateStyle("textAlign", e.target.value || undefined)}
-                        className={inputClass}
-                      >
-                        <option value="">標準</option>
-                        <option value="left">左寄せ</option>
-                        <option value="center">中央寄せ</option>
-                        <option value="right">右寄せ</option>
-                      </select>
-                    </div>
-                    {supportsLineHeight ? (
-                      <div className="w-full">
-                        <label className={labelClass}>行間</label>
-                        <select
-                          value={(style.lineHeight as string) ?? ""}
-                          onChange={(e) => updateStyle("lineHeight", e.target.value || undefined)}
-                          className={inputClass}
-                        >
-                          <option value="">標準</option>
-                          <option value="1.3">狭め</option>
-                          <option value="1.5">標準</option>
-                          <option value="1.7">広め</option>
-                          <option value="2">広い</option>
-                        </select>
-                      </div>
-                    ) : null}
-                  </div>
-                ) : null}
-              </>
-                  </StyleGroup>
                 </div>
               </>
             )}

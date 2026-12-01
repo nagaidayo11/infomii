@@ -38,10 +38,23 @@ export function normalizeCardWidthModeContent(
   return { ...content, widthMode: mode };
 }
 
+/**
+ * Tabs-info image width (block-level, shared by every tab).
+ * Defaults to inset so existing pages keep their card gutter.
+ */
+export function readTabsInfoImageWidthMode(content: unknown): CardWidthMode {
+  if (!content || typeof content !== "object") return "inset";
+  const raw = (content as { imageWidthMode?: unknown }).imageWidthMode;
+  return coerceWidthModeToken(raw) ?? "inset";
+}
+
 export function isCardFullBleed(card: Pick<EditorCard, "type" | "content">): boolean {
   if (card.type === "editorialCover") return true;
   if (card.type === "image_tiles" && (card.content as { layout?: unknown } | undefined)?.layout === "poster") {
     return true;
+  }
+  if (card.type === "tabs_info") {
+    return readTabsInfoImageWidthMode(card.content) === "full";
   }
   if (card.type !== "hero" && card.type !== "hero_slider") return false;
   // Heroes default to full-bleed (same as defaultContent / marketplace seeds).
@@ -96,8 +109,9 @@ export function guestCardChromeClass(card: Pick<EditorCard, "type" | "content">)
   if (isCardFullBleed(card)) return CARD_FULL_BLEED_CLASS;
   if (LAYOUT_ONLY_CARD_TYPES.has(card.type)) return CARD_INSET_GUTTER_CLASS;
   if (isMediaCardType(card.type) || STATUS_BAND_CARD_TYPES.has(card.type)) {
-    const flushTop = isHeroCardType(card.type) ? ` ${GUEST_HERO_FLUSH_TOP_CLASS}` : "";
-    return `${CARD_INSET_GUTTER_CLASS} ${GUEST_CARD_SURFACE_MEDIA_CLASS}${flushTop}`;
+    // Inset media keeps rounded corners on all sides. Full-bleed heroes use
+    // CARD_FULL_BLEED_CLASS above (square / flush-top handled on the frame itself).
+    return `${CARD_INSET_GUTTER_CLASS} ${GUEST_CARD_SURFACE_MEDIA_CLASS}`;
   }
   return `${CARD_INSET_GUTTER_CLASS} ${GUEST_CARD_SURFACE_CLASS}`;
 }

@@ -12,6 +12,7 @@ import {
 } from "@/components/app-shell/primitives";
 import { PageHelp } from "@/components/help/PageHelp";
 import { FIELD_HELP } from "@/lib/page-help-content";
+import { readTabsInfoImageWidthMode } from "@/lib/editor/card-width-mode";
 
 type TabsInfoItem = { label?: string; body?: string; imageSrc?: string };
 
@@ -125,6 +126,22 @@ export function TabsInfoNativeSettings({
             placeholder={BRAND_ACCENT}
           />
         </div>
+      </div>
+
+      <div>
+        <AppFieldLabel htmlFor="native-tabs-image-width">画像の幅</AppFieldLabel>
+        <select
+          id="native-tabs-image-width"
+          value={readTabsInfoImageWidthMode(content)}
+          onChange={(e) => onUpdate("imageWidthMode", e.target.value)}
+          className="app-field-input"
+        >
+          <option value="inset">余白あり</option>
+          <option value="full">画面いっぱい</option>
+        </select>
+        <p className="mt-1.5 text-[11px] leading-snug text-[var(--app-text-muted)]">
+          すべてのタブ画像に共通です。画面いっぱいだと写真が端まで広がります。
+        </p>
       </div>
 
       <div>

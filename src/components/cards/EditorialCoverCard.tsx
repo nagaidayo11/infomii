@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import type { EditorCard } from "@/components/editor/types";
+import type {EditorCard} from "@/components/editor/types";
+import { getTitleFontSizeStyle, getBodyFontSizeStyle } from "@/components/editor/types";
 import { EditorCoverImage } from "@/components/editor/EditorCoverImage";
 import { InlineEditable } from "@/components/editor/InlineEditable";
 import { useEditor2Store } from "@/components/editor/store";
 import { useCardInlineEdit } from "./card-inline-edit";
 import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
+import { optionalText } from "@/lib/optional-text";
 
 type EditorialCoverCardProps = {
   card: EditorCard;
@@ -20,9 +22,9 @@ export function EditorialCoverCard({ card, locale = "ja" }: EditorialCoverCardPr
   const { editable, onActivate } = useCardInlineEdit(card.id);
   const updateCard = useEditor2Store((s) => s.updateCard);
   const c = card.content as Record<string, unknown> | undefined;
-  const kicker = getLocalizedContent(c?.kicker as LocalizedString | undefined, locale);
+  const kicker = optionalText(getLocalizedContent(c?.kicker as LocalizedString | undefined, locale));
   const title = getLocalizedContent(c?.title as LocalizedString | undefined, locale);
-  const fact = getLocalizedContent(c?.fact as LocalizedString | undefined, locale);
+  const fact = optionalText(getLocalizedContent(c?.fact as LocalizedString | undefined, locale));
   const image = typeof c?.image === "string" ? c.image : "";
   const imageAlt = typeof c?.imageAlt === "string" ? c.imageAlt : title || "カバー";
   const href = typeof c?.href === "string" ? c.href.trim() : "";
@@ -39,7 +41,7 @@ export function EditorialCoverCard({ card, locale = "ja" }: EditorialCoverCardPr
 
   const copy = (
     <div className="pres-editorial-cover__copy">
-      {(editable || kicker) && (
+      {kicker ? (
         <p className="pres-editorial-cover__kicker">
           <InlineEditable
             value={kicker}
@@ -50,9 +52,9 @@ export function EditorialCoverCard({ card, locale = "ja" }: EditorialCoverCardPr
             placeholder={placeholders.kicker}
           />
         </p>
-      )}
+      ) : null}
       {(editable || title) && (
-        <h2 className="pres-editorial-cover__title">
+        <h2 className="pres-editorial-cover__title" style={getTitleFontSizeStyle()}>
           <InlineEditable
             value={title}
             onSave={(v) => update({ title: v })}
@@ -63,8 +65,8 @@ export function EditorialCoverCard({ card, locale = "ja" }: EditorialCoverCardPr
           />
         </h2>
       )}
-      {(editable || fact) && (
-        <p className="pres-editorial-cover__fact">
+      {fact ? (
+        <p className="pres-editorial-cover__fact" style={getBodyFontSizeStyle()}>
           <InlineEditable
             value={fact}
             onSave={(v) => update({ fact: v })}
@@ -74,7 +76,7 @@ export function EditorialCoverCard({ card, locale = "ja" }: EditorialCoverCardPr
             placeholder={placeholders.fact}
           />
         </p>
-      )}
+      ) : null}
     </div>
   );
 

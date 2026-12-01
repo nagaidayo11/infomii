@@ -1,6 +1,7 @@
 "use client";
 
 import type { EditorCard } from "@/components/editor/types";
+import { getBodyFontSizeStyle } from "@/components/editor/types";
 import { EditorCoverImage } from "@/components/editor/EditorCoverImage";
 import { InlineEditable } from "@/components/editor/InlineEditable";
 import { ImageUpload } from "@/components/editor/ImageUpload";
@@ -11,6 +12,7 @@ import { editorInnerRadiusClassName } from "@/components/editor/inner-radius";
 import { Card } from "@/components/ui/Card";
 import { useEditor2Store } from "@/components/editor/store";
 import { useClientShell } from "@/components/app-shell/useClientShell";
+import { optionalText } from "@/lib/optional-text";
 import { useCardInlineEdit } from "./card-inline-edit";
 
 type ImageCardProps = {
@@ -29,7 +31,7 @@ export function ImageCard({ card, isSelected, locale = "ja" }: ImageCardProps) {
   const updateCard = useEditor2Store((s) => s.updateCard);
   const c = card.content as Record<string, unknown> | undefined;
   const src = (c?.src as string | undefined) ?? "";
-  const alt = getLocalizedContent(c?.alt as LocalizedString | undefined, locale);
+  const alt = optionalText(getLocalizedContent(c?.alt as LocalizedString | undefined, locale));
   const framing = readImageFraming(c);
   const framingStyle = imageFramingStyle(framing);
   const framingClass = imageFramingClassName(framing);
@@ -61,7 +63,7 @@ export function ImageCard({ card, isSelected, locale = "ja" }: ImageCardProps) {
             <ImageUpload onUploaded={updateSrc} className="h-full min-h-[120px]" />
           </div>
         )}
-        {(src || isSelected) && (isSelected || alt.trim().length > 0) ? (
+        {alt ? (
           <p className="app-native-media-caption">
             <InlineEditable
               value={alt}
@@ -78,9 +80,12 @@ export function ImageCard({ card, isSelected, locale = "ja" }: ImageCardProps) {
   }
 
   return (
-    <Card padding="md" className="">
+    <Card padding="none" style={{ backgroundColor: "transparent" }} className="overflow-hidden">
       {src ? (
-        <div data-inner-surface className={`relative aspect-video w-full overflow-hidden ${editorInnerRadiusClassName} bg-transparent`}>
+        <div
+          data-inner-surface
+          className={`relative aspect-video w-full overflow-hidden ${editorInnerRadiusClassName} bg-transparent`}
+        >
           <EditorCoverImage src={src} alt={alt} sizes="420px" className={framingClass} style={framingStyle} />
         </div>
       ) : (
@@ -88,11 +93,21 @@ export function ImageCard({ card, isSelected, locale = "ja" }: ImageCardProps) {
           <ImageUpload onUploaded={updateSrc} className="h-full min-h-[120px]" />
         </div>
       )}
-      {(src || isSelected) && (isSelected || alt.trim().length > 0) && (
-        <p className="mt-2 text-xs text-slate-500">
-          <InlineEditable value={alt} onSave={(v) => updateKey("alt", v)} editable={editable} onActivate={onActivate} className="text-xs text-slate-500" placeholder={labels.altPlaceholder} />
+      {alt ? (
+        <p
+          className="mt-2 px-[var(--guest-card-pad-x,0.75rem)] text-slate-500"
+          style={getBodyFontSizeStyle()}
+        >
+          <InlineEditable
+            value={alt}
+            onSave={(v) => updateKey("alt", v)}
+            editable={editable}
+            onActivate={onActivate}
+            className="text-slate-500"
+            placeholder={labels.altPlaceholder}
+          />
         </p>
-      )}
+      ) : null}
     </Card>
   );
 }
