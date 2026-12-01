@@ -6,7 +6,6 @@ import type { LineIconName } from "@/components/cards/LineIcon";
 export const LINE_ICON_EDITOR_OPTIONS: { value: LineIconName; label: string }[] = [
   { value: "wifi", label: "Wi‑Fi" },
   { value: "breakfast", label: "朝食" },
-  { value: "utensils", label: "食事（カトラリー）" },
   { value: "checkout", label: "チェックアウト" },
   { value: "clock", label: "時計・時間" },
   { value: "restaurant", label: "レストラン" },
@@ -22,7 +21,6 @@ export const LINE_ICON_EDITOR_OPTIONS: { value: LineIconName; label: string }[] 
   { value: "emergency", label: "緊急" },
   { value: "phone", label: "電話" },
   { value: "laundry", label: "ランドリー" },
-  { value: "washing-machine", label: "洗濯機" },
   { value: "taxi", label: "タクシー" },
   { value: "train", label: "電車" },
   { value: "bus", label: "バス" },

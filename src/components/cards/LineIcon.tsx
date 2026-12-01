@@ -73,7 +73,8 @@ const ICON_ALIASES: Record<string, LineIconName> = {
   "wi-fi": "wifi",
   internet: "wifi",
   breakfast: "breakfast",
-  utensils: "utensils",
+  // Same glyph as restaurant — keep one canonical token in the editor picker.
+  utensils: "restaurant",
   morning: "breakfast",
   checkout: "checkout",
   clock: "clock",
@@ -95,7 +96,8 @@ const ICON_ALIASES: Record<string, LineIconName> = {
   emergency: "emergency",
   phone: "phone",
   laundry: "laundry",
-  "washing-machine": "washing-machine",
+  // Same glyph as laundry — keep one canonical token in the editor picker.
+  "washing-machine": "laundry",
   taxi: "taxi",
   train: "train",
   bus: "bus",
