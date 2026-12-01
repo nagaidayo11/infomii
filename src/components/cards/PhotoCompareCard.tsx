@@ -52,7 +52,7 @@ export function PhotoCompareCard({ card, locale = "ja" }: PhotoCompareCardProps)
             onSave={(v) => update({ [labelKey]: v })}
             editable={editable}
             onActivate={onActivate}
-            className="pres-photo-compare__label" style={getTitleFontSizeStyle()}
+            className="pres-photo-compare__label"
             placeholder={placeholder}
           />
         </p>
@@ -86,7 +86,7 @@ export function PhotoCompareCard({ card, locale = "ja" }: PhotoCompareCardProps)
             editable={editable}
             onActivate={onActivate}
             multiline
-            className="pres-photo-compare__caption" style={getBodyFontSizeStyle()}
+            className="pres-photo-compare__caption"
             placeholder={labels.caption}
           />
         </p>
