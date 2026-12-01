@@ -6,7 +6,13 @@ import { getCurrentHotelSubscription } from "@/lib/storage";
 import { getBrowserSupabaseClient } from "@/lib/supabase-browser";
 
 export type HotelPlanAccess = {
+  /** Effective plan for editor feature gates (may include DEV Business override). */
   planTier: PlanLimitTier;
+  /**
+   * Stored subscriptions.plan only — matches public guest pages.
+   * Use this for guest-nav caps so the editor preview cannot outrun production.
+   */
+  storedPlanTier: PlanLimitTier;
   isBusiness: boolean;
   /** First subscription fetch finished (success or failure). */
   resolved: boolean;
@@ -18,11 +24,13 @@ export type HotelPlanAccess = {
  */
 export function useHotelPlanAccess(disabled = false): HotelPlanAccess {
   const [planTier, setPlanTier] = useState<PlanLimitTier>("free");
+  const [storedPlanTier, setStoredPlanTier] = useState<PlanLimitTier>("free");
   const [resolved, setResolved] = useState(disabled);
 
   useEffect(() => {
     if (disabled) {
       setPlanTier("free");
+      setStoredPlanTier("free");
       setResolved(true);
       return;
     }
@@ -31,9 +39,13 @@ export function useHotelPlanAccess(disabled = false): HotelPlanAccess {
 
     const load = async () => {
       try {
-        const sub = await getCurrentHotelSubscription();
+        const [effective, stored] = await Promise.all([
+          getCurrentHotelSubscription(),
+          getCurrentHotelSubscription({ applyDevOverride: false }),
+        ]);
         if (!cancelled) {
-          setPlanTier(resolvePlanTierFromSubscription(sub?.plan));
+          setPlanTier(resolvePlanTierFromSubscription(effective?.plan));
+          setStoredPlanTier(resolvePlanTierFromSubscription(stored?.plan));
           setResolved(true);
         }
       } catch {
@@ -64,6 +76,7 @@ export function useHotelPlanAccess(disabled = false): HotelPlanAccess {
 
   return {
     planTier,
+    storedPlanTier,
     isBusiness: planTier === "business",
     resolved,
   };

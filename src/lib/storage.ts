@@ -1165,7 +1165,14 @@ export async function setHotelCustomDomain(domain: string | null): Promise<void>
   if (error) throw toError(error, "カスタムドメインの更新に失敗しました");
 }
 
-export async function getCurrentHotelSubscription(): Promise<HotelSubscription | null> {
+export async function getCurrentHotelSubscription(options?: {
+  /**
+   * When false, return the stored subscriptions row only.
+   * Guest chrome / public nav caps must use this so editor preview matches guests.
+   */
+  applyDevOverride?: boolean;
+}): Promise<HotelSubscription | null> {
+  const applyDevOverride = options?.applyDevOverride !== false;
   const supabase = getBrowserSupabaseClient();
   if (!supabase) {
     return null;
@@ -1217,7 +1224,7 @@ export async function getCurrentHotelSubscription(): Promise<HotelSubscription |
 
   const data = rows?.[0] ?? null;
   if (!data) {
-    if (await isDevBusinessOverrideActiveForCurrentUser()) {
+    if (applyDevOverride && (await isDevBusinessOverrideActiveForCurrentUser())) {
       return createDevBusinessOverrideSubscriptionFallback();
     }
     return null;
@@ -1256,7 +1263,7 @@ export async function getCurrentHotelSubscription(): Promise<HotelSubscription |
     updatedAt: data.updated_at,
   };
 
-  if (await isDevBusinessOverrideActiveForCurrentUser()) {
+  if (applyDevOverride && (await isDevBusinessOverrideActiveForCurrentUser())) {
     return applyDevBusinessOverrideToSubscription(subscription);
   }
 

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { EDITOR_FONT_OPTIONS } from "@/lib/editor-font-options";
 import { resolveGuestNavLinkLimit } from "@/lib/plan-limits";
-import { useHotelPlanTier } from "@/lib/hooks/use-hotel-plan-tier";
+import { useHotelPlanAccess } from "@/lib/hooks/use-hotel-plan-tier";
 import { LocaleProvider } from "@/components/locale-context";
 import { EditorAppTopBar } from "@/components/app-shell/EditorAppTopBar";
 import { AppBottomSheet } from "@/components/app-shell/primitives/AppBottomSheet";
@@ -180,7 +180,9 @@ export function Editor2({
   const [bulkFontAnchor, setBulkFontAnchor] = useState<{ top: number; left: number } | null>(null);
   const editorLocale: SupportedLocale = "ja";
   const [localeTranslating, setLocaleTranslating] = useState(false);
-  const planTier = useHotelPlanTier(isDemoMode) as EditorPlanTier;
+  const { planTier: effectivePlanTier, storedPlanTier } = useHotelPlanAccess(isDemoMode);
+  const planTier = effectivePlanTier as EditorPlanTier;
+  const guestNavPlanTier = storedPlanTier as EditorPlanTier;
   const isBusinessPlan = planTier === "business";
   const canUseProBlocks = planTier === "pro" || planTier === "business";
   const canUseBusinessBlocks = planTier === "business";
@@ -1641,7 +1643,7 @@ export function Editor2({
                   pageSlug={pageMeta.slug}
                   pageTitle={pageMeta.title}
                   isBusinessPlan={isBusinessPlan}
-                  guestNavMaxVisible={resolveGuestNavLinkLimit(planTier)}
+                  guestNavMaxVisible={resolveGuestNavLinkLimit(guestNavPlanTier)}
                   unframed={useAppEditorChrome}
                   lastAddedCardId={lastAddedCardId}
                 />
@@ -1670,7 +1672,7 @@ export function Editor2({
                   <GuestShellPagePanel
                     pageId={pageId}
                     isBusinessPlan={isBusinessPlan}
-                    planTier={planTier}
+                    planTier={guestNavPlanTier}
                     onConfigChange={setPreviewGuestShell}
                   />
                 </div>

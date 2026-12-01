@@ -114,7 +114,7 @@ export const HOTEL_PLANS: HotelPlanDefinition[] = [
       "QR公開・共有URL",
       `基本ページ（最大${PLAN_PAGE_LIMITS.free}本）`,
       "ホテル向けテンプレ利用",
-      "ゲストナビ",
+      "ゲストナビ（リンク少数）",
       "下書き / 公開切り替え",
     ],
     ctaLabel: "無料ではじめる",

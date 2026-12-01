@@ -26,11 +26,9 @@ export const LEGACY_FREE_PAGE_LIMIT = 3;
 /**
  * Max enabled guest-nav items (tabs or hamburger rows) when chrome is on.
  * Locale tab counts toward the cap only when multilingual is available (Business).
- * Free matches the hard nav slot cap so connected page sets are not silently clipped
- * on the public shell while still visible in the editor.
  */
 export const PLAN_GUEST_NAV_LINK_LIMITS = {
-  free: 5,
+  free: 3,
   pro: 5,
   business: 5,
 } as const satisfies Record<PlanLimitTier, number>;
@@ -144,7 +142,7 @@ export const PLAN_FEATURE_BULLETS: Record<PlanLimitTier, string[]> = {
   free: [
     `${PLAN_PAGE_LIMITS.free}ページ公開`,
     "基本編集・テンプレ",
-    "ゲストナビ",
+    "ゲストナビ（リンク少数）",
     "QR共有 / 下書き切替",
   ],
   pro: [

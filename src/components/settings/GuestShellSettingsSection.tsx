@@ -9,7 +9,7 @@ import {
   type GuestShellConfig,
 } from "@/lib/guest-shell";
 import { resolveGuestNavLinkLimit } from "@/lib/plan-limits";
-import { useHotelPlanTier } from "@/lib/hooks/use-hotel-plan-tier";
+import { useHotelPlanAccess } from "@/lib/hooks/use-hotel-plan-tier";
 import {
   getCurrentHotelGuestShell,
   isGuestShellColumnAvailable,
@@ -30,8 +30,9 @@ export function GuestShellSettingsSection() {
   const [messageTone, setMessageTone] = useState<"success" | "error">("success");
   const [columnReady, setColumnReady] = useState(true);
   const [open, setOpen] = useState(false);
-  const planTier = useHotelPlanTier();
-  const isBusinessPlan = planTier === "business";
+  const { planTier: effectivePlanTier, storedPlanTier } = useHotelPlanAccess();
+  const isBusinessPlan = effectivePlanTier === "business";
+  const guestNavPlanTier = storedPlanTier;
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -58,7 +59,7 @@ export function GuestShellSettingsSection() {
     try {
       const clamped = clampGuestShellConfigForPlan(config, {
         businessFeaturesEnabled: isBusinessPlan,
-        maxEnabledTabs: resolveGuestNavLinkLimit(planTier),
+        maxEnabledTabs: resolveGuestNavLinkLimit(guestNavPlanTier),
       });
       const toSave = isBusinessPlan
         ? await ensureGuestShellLabelsTranslated(clamped)
@@ -109,7 +110,7 @@ export function GuestShellSettingsSection() {
               columnReady={columnReady}
               migrationScope="hotel"
               isBusinessPlan={isBusinessPlan}
-              planTier={planTier}
+              planTier={guestNavPlanTier}
               secondaryActions={
                 <button
                   type="button"
