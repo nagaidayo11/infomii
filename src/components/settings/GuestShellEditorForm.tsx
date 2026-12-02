@@ -10,6 +10,7 @@ import {
   GUEST_SHELL_MIGRATION_SQL,
   GUEST_SHELL_TAB_ICON_CHOICES,
   resolveGuestShellTabIcon,
+  withGuestShellLabelTranslation,
   withGuestShellNavStyle,
   writeGuestShellLabelJa,
   type GuestShellConfig,
@@ -19,7 +20,7 @@ import {
   type GuestShellTabType,
 } from "@/lib/guest-shell";
 import { resolveGuestNavLinkLimit, type PlanLimitTier } from "@/lib/plan-limits";
-import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
+import { getLocalizedContent } from "@/lib/localized-content";
 import { PAGE_GUEST_SHELL_MIGRATION_SQL } from "@/lib/page-guest-shell";
 import { listPagesForHotel, type PageRow } from "@/lib/storage";
 import { getBrowserSupabaseClient } from "@/lib/supabase-browser";
@@ -89,23 +90,12 @@ export async function ensureGuestShellLabelsTranslated(
 ): Promise<GuestShellConfig> {
   const tabs = await Promise.all(
     config.tabs.map(async (tab) => {
-      if (!guestShellLabelNeedsTranslation(tab.label)) return tab;
+      if (!guestShellLabelNeedsTranslation(tab.label, tab.labelTranslatedFrom)) return tab;
       const ja = getGuestShellLabelJa(tab.label).trim();
       if (!ja) return tab;
       const result = await translateJaToEnZhKo(ja);
       if (!result) return tab;
-      const prev =
-        typeof tab.label === "object" && tab.label ? tab.label : ({ ja } as LocalizedString);
-      return {
-        ...tab,
-        label: {
-          ...(typeof prev === "object" ? prev : { ja }),
-          ja,
-          en: result.en.slice(0, 20),
-          zh: result.zh.slice(0, 20),
-          ko: result.ko.slice(0, 20),
-        },
-      };
+      return withGuestShellLabelTranslation(tab, result);
     }),
   );
   return { ...config, tabs };
@@ -178,7 +168,12 @@ export function GuestShellEditorForm({
   }
 
   function handleLabelChange(tab: GuestShellTab, value: string) {
-    updateTab(tab.id, { label: writeGuestShellLabelJa(tab.label, value) });
+    const nextLabel = writeGuestShellLabelJa(tab.label, value);
+    const jaChanged = getGuestShellLabelJa(nextLabel) !== getGuestShellLabelJa(tab.label);
+    updateTab(tab.id, {
+      label: nextLabel,
+      ...(jaChanged ? { labelTranslatedFrom: null } : {}),
+    });
   }
 
   function addLink() {

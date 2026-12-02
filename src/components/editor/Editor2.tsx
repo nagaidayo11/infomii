@@ -61,6 +61,8 @@ import {
   getCurrentHotelTranslationUsage,
   trackCurrentHotelTranslationRun,
   listPagesForHotel,
+  updateCurrentHotelGuestShell,
+  updatePageGuestShell,
 } from "@/lib/storage";
 import {
   getStarterCardTypes,
@@ -76,7 +78,8 @@ import {
   openGuestPreviewPlaceholderTab,
 } from "@/lib/app-href";
 import { canResumeEditorPage } from "@/lib/editor-resume";
-import { createDefaultGuestShellConfig } from "@/lib/guest-shell";
+import { createDefaultGuestShellConfig, type GuestShellConfig } from "@/lib/guest-shell";
+import type { GuestShellOwner } from "@/lib/page-guest-shell";
 import { GuestShellPagePanel } from "@/components/settings/GuestShellPagePanel";
 import {
   batchTranslateEditorCards,
@@ -195,6 +198,11 @@ export function Editor2({
   const [qrModalPreparing, setQrModalPreparing] = useState(false);
   const [previewBusy, setPreviewBusy] = useState(false);
   const [previewGuestShell, setPreviewGuestShell] = useState(() => createDefaultGuestShellConfig());
+  const [previewIsChildPage, setPreviewIsChildPage] = useState(false);
+  const previewGuestShellRef = useRef(previewGuestShell);
+  previewGuestShellRef.current = previewGuestShell;
+  const shellOwnerRef = useRef<GuestShellOwner>(null);
+  const panelPublishedShellRef = useRef(false);
   const [openSettingsNonce, setOpenSettingsNonce] = useState(0);
   const [isMobileViewport, setIsMobileViewport] = useState(false);
   const [initialEditorLoading, setInitialEditorLoading] = useState(false);
@@ -545,22 +553,40 @@ export function Editor2({
 
   useEffect(() => {
     if (isDemoMode || !pageId) {
+      panelPublishedShellRef.current = false;
+      shellOwnerRef.current = null;
+      setPreviewIsChildPage(false);
       setPreviewGuestShell(createDefaultGuestShellConfig());
       return;
     }
+    panelPublishedShellRef.current = false;
     let cancelled = false;
     getPageGuestShellEditorState(pageId)
       .then((state) => {
-        if (cancelled || !state) return;
+        if (cancelled || !state || panelPublishedShellRef.current) return;
+        shellOwnerRef.current = state.shellOwner;
+        setPreviewIsChildPage(!state.isRootPage);
         setPreviewGuestShell(state.effective);
       })
       .catch(() => {
-        if (!cancelled) setPreviewGuestShell(createDefaultGuestShellConfig());
+        if (!cancelled && !panelPublishedShellRef.current) {
+          setPreviewGuestShell(createDefaultGuestShellConfig());
+        }
       });
     return () => {
       cancelled = true;
     };
   }, [isDemoMode, pageId]);
+
+  const handlePreviewGuestShell = useCallback((config: GuestShellConfig) => {
+    panelPublishedShellRef.current = true;
+    setPreviewGuestShell(config);
+  }, []);
+
+  const handleShellMeta = useCallback((meta: { isChildPage: boolean; shellOwner: GuestShellOwner }) => {
+    shellOwnerRef.current = meta.shellOwner;
+    setPreviewIsChildPage(meta.isChildPage);
+  }, []);
 
   useEffect(() => {
     if (isDemoMode) {
@@ -829,7 +855,8 @@ export function Editor2({
       if (!isBusinessPlan) return null;
       const flow = opts?.translationSource === "preview" ? "preview" : "publish";
       const latestCards = useEditor2Store.getState().cards;
-      const targets = collectMissingTranslationTargets(latestCards);
+      const shellForTranslation = previewGuestShellRef.current;
+      const targets = collectMissingTranslationTargets(latestCards, shellForTranslation);
       if (targets.length === 0) return null;
 
       const usage = await getCurrentHotelTranslationUsage().catch(() => null);
@@ -841,9 +868,21 @@ export function Editor2({
 
       setLocaleTranslating(true);
       try {
-        const { cards: nextCards, translatedCount } = await batchTranslateEditorCards(latestCards);
+        const { cards: nextCards, guestShell: nextShell, translatedCount } = await batchTranslateEditorCards(
+          latestCards,
+          shellForTranslation,
+        );
         if (translatedCount > 0) {
           setCards(nextCards);
+          if (nextShell) {
+            setPreviewGuestShell(nextShell);
+            const owner = shellOwnerRef.current;
+            if (owner?.kind === "page") {
+              await updatePageGuestShell(owner.pageId, nextShell).catch(() => undefined);
+            } else if (owner?.kind === "hotel") {
+              await updateCurrentHotelGuestShell(nextShell).catch(() => undefined);
+            }
+          }
           await trackCurrentHotelTranslationRun({
             translatedItems: translatedCount,
             source: flow === "preview" ? "preview" : "pre_publish",
@@ -863,7 +902,10 @@ export function Editor2({
             }).catch(() => undefined);
           }
         }
-        const remaining = collectMissingTranslationTargets(useEditor2Store.getState().cards);
+        const remaining = collectMissingTranslationTargets(
+          useEditor2Store.getState().cards,
+          nextShell ?? shellForTranslation,
+        );
         if (remaining.length > 0) {
           // Soft continue: warn but don't hard-block so UX stays natural if API partially fails.
           console.warn("[translate] remaining targets", remaining.length);
@@ -1640,6 +1682,7 @@ export function Editor2({
                     angle: pageGradientAngle,
                   }}
                   guestShell={previewGuestShell}
+                  showChildBack={previewIsChildPage}
                   pageSlug={pageMeta.slug}
                   pageTitle={pageMeta.title}
                   isBusinessPlan={isBusinessPlan}
@@ -1673,7 +1716,8 @@ export function Editor2({
                     pageId={pageId}
                     isBusinessPlan={isBusinessPlan}
                     planTier={guestNavPlanTier}
-                    onConfigChange={setPreviewGuestShell}
+                    onConfigChange={handlePreviewGuestShell}
+                    onShellMeta={handleShellMeta}
                   />
                 </div>
                 {selectedCard ? (

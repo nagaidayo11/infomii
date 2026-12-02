@@ -5,6 +5,7 @@
 
 import {
   getLocalizedContent,
+  normalizeLocale,
   type LocalizedContent,
   type LocalizedString,
   type SupportedLocale,
@@ -68,6 +69,11 @@ export type GuestShellTab = {
   type: GuestShellTabType;
   /** Plain string (legacy) or { ja, en, zh, ko } for Business multilingual. */
   label: LocalizedString;
+  /**
+   * Japanese source that `label.en/zh/ko` were translated from.
+   * When this differs from the current Japanese label, those translations are stale.
+   */
+  labelTranslatedFrom?: string | null;
   enabled: boolean;
   /** Target page slug for home / page tabs */
   pageSlug?: string | null;
@@ -94,6 +100,21 @@ const DEFAULT_LABELS: Record<GuestShellTabType, LocalizedContent> = {
   page: { ja: "FAQ", en: "FAQ", zh: "FAQ", ko: "FAQ" },
   locale: { ja: "言語", en: "Language", zh: "语言", ko: "언어" },
 };
+
+/** Label seeded by "add link" before the user renames it. */
+const NEW_LINK_LABEL: LocalizedContent = { ja: "新規", en: "New", zh: "新", ko: "신규" };
+
+/**
+ * Built-in footer copy. If Japanese was edited but en/zh/ko still match one of
+ * these sets, the translation belongs to the old default — not the current label.
+ */
+const CANNED_GUEST_SHELL_LABELS: LocalizedContent[] = [
+  DEFAULT_LABELS.home,
+  DEFAULT_LABELS.phone,
+  DEFAULT_LABELS.page,
+  DEFAULT_LABELS.locale,
+  NEW_LINK_LABEL,
+];
 
 export const DEFAULT_GUEST_SHELL_PHONE = "01234567890";
 
@@ -223,10 +244,47 @@ export function normalizeGuestShellLabel(
   return localized;
 }
 
+function cannedLabelMatchingLocales(label: LocalizedString): LocalizedContent | null {
+  if (!label || typeof label !== "object") return null;
+  const en = typeof label.en === "string" ? label.en.trim() : "";
+  const zh = typeof label.zh === "string" ? label.zh.trim() : "";
+  const ko = typeof label.ko === "string" ? label.ko.trim() : "";
+  if (!en || !zh || !ko) return null;
+  return (
+    CANNED_GUEST_SHELL_LABELS.find((canned) => en === canned.en && zh === canned.zh && ko === canned.ko) ??
+    null
+  );
+}
+
+/**
+ * True when en/zh/ko are still the stock ホーム / フロント / FAQ / 新規 translations
+ * (or were produced for an older Japanese string) and must not be shown.
+ */
+export function guestShellLocaleTextIsStale(
+  label: LocalizedString,
+  translatedFrom?: string | null,
+): boolean {
+  const ja = getLocalizedContent(label, "ja").trim();
+  if (!ja || typeof label !== "object" || !label) return false;
+  const from = typeof translatedFrom === "string" ? translatedFrom.trim() : "";
+  if (from) return from !== ja;
+  const canned = cannedLabelMatchingLocales(label);
+  return Boolean(canned && canned.ja !== ja);
+}
+
 export function getGuestShellTabLabel(
-  tab: Pick<GuestShellTab, "label" | "type">,
+  tab: Pick<GuestShellTab, "label" | "type" | "labelTranslatedFrom">,
   locale: SupportedLocale | string,
 ): string {
+  const preferred = normalizeLocale(String(locale));
+  if (
+    preferred &&
+    preferred !== "ja" &&
+    guestShellLocaleTextIsStale(tab.label, tab.labelTranslatedFrom)
+  ) {
+    const ja = getLocalizedContent(tab.label, "ja").trim();
+    if (ja) return ja;
+  }
   const text = getLocalizedContent(tab.label, locale);
   if (text) return text;
   return getLocalizedContent(DEFAULT_LABELS[tab.type], locale) || DEFAULT_LABELS[tab.type].ja || "";
@@ -333,27 +391,55 @@ export function getGuestShellLabelJa(label: LocalizedString): string {
   return getLocalizedContent(label, "ja");
 }
 
-/** Write Japanese label while preserving other locales when possible. */
+/**
+ * Write the Japanese label.
+ * Changing the text drops en/zh/ko so they are translated again from the new source,
+ * the same way block fields are. Unchanged Japanese keeps existing translations.
+ */
 export function writeGuestShellLabelJa(
   prev: LocalizedString | undefined,
   ja: string,
 ): LocalizedString {
   const trimmed = ja.trim().slice(0, 20);
-  if (typeof prev === "object" && prev) {
+  const prevJa = prev ? getLocalizedContent(prev, "ja").trim() : "";
+  if (typeof prev === "object" && prev && prevJa === trimmed) {
     return { ...prev, ja: trimmed };
   }
-  return trimmed;
+  return { ja: trimmed };
 }
 
-/** True when Business should fill missing en/zh/ko via translate API. */
-export function guestShellLabelNeedsTranslation(label: LocalizedString): boolean {
+/** True when Business should fill en/zh/ko from the current Japanese label. */
+export function guestShellLabelNeedsTranslation(
+  label: LocalizedString,
+  translatedFrom?: string | null,
+): boolean {
   const ja = getLocalizedContent(label, "ja").trim();
-  if (ja.length < 1) return false;
+  if (ja.length < 2) return false;
   if (typeof label === "string") return true;
+  if (guestShellLocaleTextIsStale(label, translatedFrom)) return true;
   const en = typeof label.en === "string" ? label.en.trim() : "";
   const zh = typeof label.zh === "string" ? label.zh.trim() : "";
   const ko = typeof label.ko === "string" ? label.ko.trim() : "";
   return !en || !zh || !ko;
+}
+
+/** Apply one JA → EN/ZH/KO result onto a footer tab (max 20 chars, same as the editor). */
+export function withGuestShellLabelTranslation(
+  tab: GuestShellTab,
+  translated: { en: string; zh: string; ko: string },
+): GuestShellTab {
+  const ja = getGuestShellLabelJa(tab.label).trim().slice(0, 20);
+  if (!ja) return tab;
+  return {
+    ...tab,
+    label: {
+      ja,
+      en: translated.en.trim().slice(0, 20),
+      zh: translated.zh.trim().slice(0, 20),
+      ko: translated.ko.trim().slice(0, 20),
+    },
+    labelTranslatedFrom: ja,
+  };
 }
 
 function normalizeTab(raw: unknown, index: number): GuestShellTab | null {
@@ -378,7 +464,11 @@ function normalizeTab(raw: unknown, index: number): GuestShellTab | null {
         ? DEFAULT_GUEST_SHELL_PHONE
         : null;
   const icon = normalizeTabIcon(obj.icon);
-  return { id, type, label, enabled, pageSlug, phone, icon };
+  const labelTranslatedFrom =
+    typeof obj.labelTranslatedFrom === "string" && obj.labelTranslatedFrom.trim()
+      ? obj.labelTranslatedFrom.trim().slice(0, 20)
+      : null;
+  return { id, type, label, enabled, pageSlug, phone, icon, labelTranslatedFrom };
 }
 
 /** Parse DB jsonb into a safe config. Missing/invalid → defaults (disabled). */
@@ -475,12 +565,13 @@ export function toTelHref(phone: string): string | null {
 
 export function buildGuestPagePath(
   slug: string,
-  opts?: { preview?: boolean; clientApp?: boolean; lang?: string | null },
+  opts?: { preview?: boolean; clientApp?: boolean; lang?: string | null; returnEditor?: string | null },
 ): string {
   const params = new URLSearchParams();
   if (opts?.preview) params.set("preview", "1");
   if (opts?.clientApp) params.set("client", "app");
   if (opts?.lang) params.set("lang", opts.lang);
+  if (opts?.returnEditor) params.set("returnEditor", opts.returnEditor);
   const qs = params.toString();
   return qs ? `/v/${encodeURIComponent(slug)}?${qs}` : `/v/${encodeURIComponent(slug)}`;
 }

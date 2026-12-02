@@ -3,14 +3,15 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { GuestCardPageView } from "@/components/guest/GuestCardPageView";
-import { GuestPageBackButton } from "@/components/guest/GuestPageBackButton";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, SEO_APP_URL } from "@/lib/seo/structured-data";
 import type { EditorCard, CardType } from "@/components/editor/types";
 import { getVisitorLocaleFromHeader, normalizeLocale, type SupportedLocale } from "@/lib/localized-content";
-import { buildGuestPreviewBackLink } from "@/lib/app-href";
 import { guestParentSlugFromReferer } from "@/lib/guest-page-link";
+import { buildGuestPagePath } from "@/lib/guest-shell";
+import { resolveGuestChildBackTarget } from "@/lib/page-guest-shell";
 import { fetchResolvedGuestShellForPage } from "@/lib/server/guest-shell-resolve";
+import { healStoredGuestShellLabels } from "@/lib/server/guest-shell-translate";
 import { resolveGuestNavLinkLimit } from "@/lib/plan-limits";
 import { getSupabaseAdminServerClient } from "@/lib/server/supabase-server";
 import { normalizeCardWidthModeContent } from "@/lib/editor/card-width-mode";
@@ -217,13 +218,25 @@ export default async function PublicCardPageBySlug({ params, searchParams }: Pag
   const { cards: cardsWithOps } = applyLiveOpsByKeyToCards(cards, liveOps);
   const hasMultilingualContent = cardsWithOps.some((card) => hasLocalizedPayload(card.content));
   const showLocaleToggle = canShowLocaleToggle || hasMultilingualContent;
-  const backLink = buildGuestPreviewBackLink({
-    fromSlug: fromSlug || undefined,
-    returnEditorPageId: returnEditorPageId || undefined,
-    isPreview: isPreviewRequest,
-    lang: typeof query.lang === "string" && query.lang.trim() ? query.lang.trim() : undefined,
-    isAppClient,
-  });
+  let resolvedGuestShell = guestShell;
+  if (canShowLocaleToggle) {
+    resolvedGuestShell = await healStoredGuestShellLabels(
+      supabase,
+      { id: page.id, hotel_id: hotelIdForLocaleToggle },
+      guestShell,
+    );
+  }
+  const parentTarget = hotelIdForLocaleToggle
+    ? await resolveGuestChildBackTarget(supabase, hotelIdForLocaleToggle, page.id, fromSlug || null)
+    : null;
+  const parentHref = parentTarget
+    ? buildGuestPagePath(parentTarget.slug, {
+        preview: isPreviewRequest,
+        clientApp: isAppClient,
+        lang: typeof query.lang === "string" && query.lang.trim() ? query.lang.trim() : null,
+        returnEditor: returnEditorPageId || null,
+      })
+    : null;
 
   const showStructuredData = isPublished && !isPreviewRequest;
 
@@ -248,25 +261,11 @@ export default async function PublicCardPageBySlug({ params, searchParams }: Pag
       businessFeaturesEnabled={canShowLocaleToggle}
       guestNavMaxVisible={guestNavMaxVisible}
       localeToggleHint={null}
-      guestShell={guestShell}
+      guestShell={resolvedGuestShell}
       currentSlug={page.slug}
       preview={isPreviewRequest}
       clientApp={isAppClient}
-      backButton={
-        <GuestPageBackButton
-          currentSlug={page.slug}
-          serverBack={
-            backLink ? (
-              <a
-                href={backLink.href}
-                className="guest-page-link inline-flex min-h-[32px] items-center rounded-md border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-700 shadow-sm"
-              >
-                {backLink.label}
-              </a>
-            ) : null
-          }
-        />
-      }
+      parentHref={parentHref}
       />
     </>
   );

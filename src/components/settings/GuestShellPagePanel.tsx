@@ -4,13 +4,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   clampGuestShellConfigForPlan,
   createDefaultGuestShellConfig,
+  guestShellLabelNeedsTranslation,
   type GuestShellConfig,
 } from "@/lib/guest-shell";
 import { resolveGuestNavLinkLimit, type PlanLimitTier } from "@/lib/plan-limits";
-import type { PageGuestShellEditorState } from "@/lib/page-guest-shell";
+import type { GuestShellOwner, PageGuestShellEditorState } from "@/lib/page-guest-shell";
 import {
   clearPageGuestShellOverride,
   getPageGuestShellEditorState,
+  updateCurrentHotelGuestShell,
   updatePageGuestShell,
 } from "@/lib/storage";
 import {
@@ -24,13 +26,25 @@ type GuestShellPagePanelProps = {
   isBusinessPlan?: boolean;
   planTier?: PlanLimitTier;
   onConfigChange?: (config: GuestShellConfig) => void;
+  /** Child pages show a header back control; owner is where footer translations are stored. */
+  onShellMeta?: (meta: { isChildPage: boolean; shellOwner: GuestShellOwner }) => void;
 };
+
+async function persistTranslatedShell(owner: GuestShellOwner, config: GuestShellConfig): Promise<void> {
+  if (!owner) return;
+  if (owner.kind === "page") {
+    await updatePageGuestShell(owner.pageId, config);
+    return;
+  }
+  await updateCurrentHotelGuestShell(config);
+}
 
 export function GuestShellPagePanel({
   pageId,
   isBusinessPlan = false,
   planTier,
   onConfigChange,
+  onShellMeta,
 }: GuestShellPagePanelProps) {
   const resolvedPlan: PlanLimitTier =
     planTier ?? (isBusinessPlan ? "business" : "free");
@@ -44,6 +58,8 @@ export function GuestShellPagePanel({
   const hydratedRef = useRef(false);
   const onConfigChangeRef = useRef(onConfigChange);
   onConfigChangeRef.current = onConfigChange;
+  const onShellMetaRef = useRef(onShellMeta);
+  onShellMetaRef.current = onShellMeta;
 
   const publishConfig = useCallback((next: GuestShellConfig) => {
     onConfigChangeRef.current?.(next);
@@ -59,21 +75,32 @@ export function GuestShellPagePanel({
         return;
       }
       setState(next);
+      onShellMetaRef.current?.({
+        isChildPage: !next.isRootPage,
+        shellOwner: next.shellOwner,
+      });
       const maxEnabledTabs = resolveGuestNavLinkLimit(resolvedPlan);
+      let stored = ensureDefaultTabs(next.editing);
+      const needsFooterTranslation = stored.tabs.some((tab) =>
+        guestShellLabelNeedsTranslation(tab.label, tab.labelTranslatedFrom),
+      );
+      if (isBusinessPlan && needsFooterTranslation) {
+        try {
+          stored = ensureDefaultTabs(await ensureGuestShellLabelsTranslated(stored));
+          await persistTranslatedShell(next.shellOwner, stored).catch(() => undefined);
+        } catch {
+          /* Keep the Japanese labels visible until the next preview translation. */
+        }
+      }
       const editing = ensureDefaultTabs(
-        clampGuestShellConfigForPlan(next.editing, {
+        clampGuestShellConfigForPlan(stored, {
           businessFeaturesEnabled: isBusinessPlan,
           maxEnabledTabs,
         }),
       );
       hydratedRef.current = true;
       setConfig(editing);
-      publishConfig(
-        clampGuestShellConfigForPlan(next.effective, {
-          businessFeaturesEnabled: isBusinessPlan,
-          maxEnabledTabs,
-        }),
-      );
+      publishConfig(editing);
     } finally {
       setLoading(false);
     }

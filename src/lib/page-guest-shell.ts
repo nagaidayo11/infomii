@@ -11,6 +11,11 @@ add column if not exists guest_shell jsonb;`;
 
 export type PageGuestShellInheritMode = "root" | "inherited" | "override";
 
+export type GuestShellOwner =
+  | { kind: "page"; pageId: string }
+  | { kind: "hotel" }
+  | null;
+
 export type PageGuestShellEditorState = {
   effective: GuestShellConfig;
   editing: GuestShellConfig;
@@ -21,6 +26,8 @@ export type PageGuestShellEditorState = {
   isRootPage: boolean;
   hasPageOverride: boolean;
   columnReady: boolean;
+  /** Row that stores the shell currently shown. Null for unsaved defaults. */
+  shellOwner: GuestShellOwner;
 };
 
 type PageRow = { id: string; title: string; slug: string; guest_shell?: unknown };
@@ -122,65 +129,75 @@ function pickConnectionRootId(
   })[0]!;
 }
 
-/** Resolve connection-set root page id for a page (falls back to the page itself). */
-export async function getConnectionRootPageIdForPage(
+type BuiltPageGraph = {
+  pages: PageRow[];
+  graph: DirectedPageGraph;
+  idToPage: Map<string, PageRow>;
+  slugToId: Map<string, string>;
+};
+
+async function readHotelPages(
   supabase: SupabaseClient,
   hotelId: string,
-  pageId: string,
-): Promise<{ rootPageId: string; rootPageTitle: string }> {
+): Promise<PageRow[] | null> {
   const withShell = await supabase
     .from("pages")
     .select("id,title,slug,guest_shell")
     .eq("hotel_id", hotelId)
     .order("title", { ascending: true });
 
-  let pages = (withShell.data ?? []) as PageRow[];
-  if (withShell.error) {
-    const message = typeof withShell.error.message === "string" ? withShell.error.message : "";
-    if (!message.includes("guest_shell")) {
-      return { rootPageId: pageId, rootPageTitle: "" };
-    }
-    const fallback = await supabase
-      .from("pages")
-      .select("id,title,slug")
-      .eq("hotel_id", hotelId)
-      .order("title", { ascending: true });
-    pages = (fallback.data ?? []) as PageRow[];
-  }
-  if (pages.length === 0) {
-    return { rootPageId: pageId, rootPageTitle: "" };
-  }
+  if (!withShell.error) return (withShell.data ?? []) as PageRow[];
+  const message = typeof withShell.error.message === "string" ? withShell.error.message : "";
+  if (!message.includes("guest_shell")) return null;
+  const fallback = await supabase
+    .from("pages")
+    .select("id,title,slug")
+    .eq("hotel_id", hotelId)
+    .order("title", { ascending: true });
+  return (fallback.data ?? []) as PageRow[];
+}
 
-  const pageIds = pages.map((p) => p.id);
+function buildPageGraph(pages: PageRow[]): BuiltPageGraph {
   const slugToId = new Map(pages.map((p) => [p.slug, p.id]));
   const idToPage = new Map(pages.map((p) => [p.id, p]));
   const undirected = new Map<string, Set<string>>();
   const directedOut = new Map<string, Set<string>>();
   const directedIn = new Map<string, Set<string>>();
   const graph: DirectedPageGraph = { undirected, directedOut, directedIn };
-
-  for (const p of pages) {
-    undirected.set(p.id, new Set<string>());
-    directedOut.set(p.id, new Set<string>());
-    directedIn.set(p.id, new Set<string>());
+  for (const page of pages) {
+    undirected.set(page.id, new Set<string>());
+    directedOut.set(page.id, new Set<string>());
+    directedIn.set(page.id, new Set<string>());
   }
+  return { pages, graph, idToPage, slugToId };
+}
 
+async function connectHotelPages(
+  supabase: SupabaseClient,
+  built: BuiltPageGraph,
+): Promise<void> {
+  const pageIds = built.pages.map((page) => page.id);
+  if (pageIds.length === 0) return;
   const { data: linkCards } = await supabase
     .from("cards")
     .select("page_id,content")
     .eq("type", "pageLinks")
     .in("page_id", pageIds);
-
   for (const row of (linkCards ?? []) as CardLinkRow[]) {
-    linkPageLinksCard(graph, row.page_id, row.content, slugToId);
+    linkPageLinksCard(built.graph, row.page_id, row.content, built.slugToId);
   }
-  for (const page of pages) {
-    linkActiveGuestShell(graph, page.id, page.guest_shell, slugToId);
+  for (const page of built.pages) {
+    linkActiveGuestShell(built.graph, page.id, page.guest_shell, built.slugToId);
   }
+}
 
+function connectionGroup(
+  built: BuiltPageGraph,
+  pageId: string,
+): { groupIds: string[]; rootId: string } | null {
+  const pageIds = built.pages.map((page) => page.id);
   const visited = new Set<string>();
-  const sortedIds = [...pageIds].sort((a, b) => comparePageTitle(idToPage.get(a), idToPage.get(b)));
-
+  const sortedIds = [...pageIds].sort((a, b) => comparePageTitle(built.idToPage.get(a), built.idToPage.get(b)));
   for (const startId of sortedIds) {
     if (visited.has(startId)) continue;
     const stack = [startId];
@@ -189,20 +206,77 @@ export async function getConnectionRootPageIdForPage(
     while (stack.length > 0) {
       const cur = stack.pop() as string;
       groupIds.push(cur);
-      for (const next of undirected.get(cur) ?? []) {
+      for (const next of built.graph.undirected.get(cur) ?? []) {
         if (visited.has(next)) continue;
         visited.add(next);
         stack.push(next);
       }
     }
     if (!groupIds.includes(pageId)) continue;
-    const rootId = pickConnectionRootId(groupIds, directedOut, directedIn, idToPage);
-    const root = idToPage.get(rootId);
-    return { rootPageId: rootId, rootPageTitle: root?.title ?? "" };
+    return {
+      groupIds,
+      rootId: pickConnectionRootId(groupIds, built.graph.directedOut, built.graph.directedIn, built.idToPage),
+    };
   }
+  return null;
+}
 
-  const self = idToPage.get(pageId);
-  return { rootPageId: pageId, rootPageTitle: self?.title ?? "" };
+/** Resolve connection-set root page id for a page (falls back to the page itself). */
+export async function getConnectionRootPageIdForPage(
+  supabase: SupabaseClient,
+  hotelId: string,
+  pageId: string,
+): Promise<{ rootPageId: string; rootPageTitle: string }> {
+  const pages = await readHotelPages(supabase, hotelId);
+  if (!pages || pages.length === 0) {
+    return { rootPageId: pageId, rootPageTitle: "" };
+  }
+  const built = buildPageGraph(pages);
+  await connectHotelPages(supabase, built);
+  const group = connectionGroup(built, pageId);
+  if (!group) {
+    const self = built.idToPage.get(pageId);
+    return { rootPageId: pageId, rootPageTitle: self?.title ?? "" };
+  }
+  const root = built.idToPage.get(group.rootId);
+  return { rootPageId: group.rootId, rootPageTitle: root?.title ?? "" };
+}
+
+/**
+ * Parent page a child should return to.
+ * Root / standalone pages return null (no back control).
+ * `preferredSlug` (from `?from=` or Referer) wins when that page actually links here.
+ */
+export async function resolveGuestChildBackTarget(
+  supabase: SupabaseClient,
+  hotelId: string,
+  pageId: string,
+  preferredSlug?: string | null,
+): Promise<{ slug: string; title: string } | null> {
+  const pages = await readHotelPages(supabase, hotelId);
+  if (!pages || pages.length === 0) return null;
+  const built = buildPageGraph(pages);
+  await connectHotelPages(supabase, built);
+  const self = built.idToPage.get(pageId);
+  if (!self) return null;
+  const group = connectionGroup(built, pageId);
+  if (!group || group.rootId === pageId) return null;
+
+  const inbound = built.graph.directedIn.get(pageId) ?? new Set<string>();
+  const preferredId = preferredSlug?.trim() ? built.slugToId.get(preferredSlug.trim()) : undefined;
+  let targetId: string | null = null;
+  if (preferredId && preferredId !== pageId && inbound.has(preferredId)) {
+    targetId = preferredId;
+  } else if (inbound.has(group.rootId)) {
+    targetId = group.rootId;
+  } else if (inbound.size > 0) {
+    targetId = [...inbound].sort((a, b) => comparePageTitle(built.idToPage.get(a), built.idToPage.get(b)))[0] ?? null;
+  } else {
+    targetId = group.rootId;
+  }
+  const target = targetId ? built.idToPage.get(targetId) : undefined;
+  if (!target || target.id === pageId) return null;
+  return { slug: target.slug, title: target.title };
 }
 
 /** Effective guest shell for display (page → root → hotel → default). */
@@ -246,6 +320,15 @@ export function buildPageGuestShellEditorState(input: {
     ? parseGuestShellConfig(input.pageShell)
     : effective;
 
+  let shellOwner: GuestShellOwner = null;
+  if (input.pageShell != null) {
+    shellOwner = { kind: "page", pageId: input.pageId };
+  } else if (!isRootPage && input.rootShell != null) {
+    shellOwner = { kind: "page", pageId: input.rootPageId };
+  } else if (input.hotelShell != null) {
+    shellOwner = { kind: "hotel" };
+  }
+
   return {
     effective,
     editing,
@@ -256,5 +339,6 @@ export function buildPageGuestShellEditorState(input: {
     isRootPage,
     hasPageOverride,
     columnReady: input.columnReady,
+    shellOwner,
   };
 }

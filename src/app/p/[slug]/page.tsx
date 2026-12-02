@@ -6,19 +6,20 @@ import { redirect } from "next/navigation";
 import Image from "next/image";
 import type { InformationBlock, InformationStatus, InformationTheme } from "@/types/information";
 import type { Database } from "@/types/supabase";
-import { PublicFooterBackButton } from "@/components/public-footer-back-button";
 import { PublicPageShell } from "@/components/public-page/PublicPageShell";
 import { PublicPerformanceTracker } from "@/components/public-performance-tracker";
 import { GuestCardPageView } from "@/components/guest/GuestCardPageView";
-import { GuestPageBackButton } from "@/components/guest/GuestPageBackButton";
+import { GuestHeaderBackButton } from "@/components/guest/GuestHeaderBackButton";
 import type { EditorCard } from "@/components/editor/types";
 import { renderInformationIconVisual } from "@/components/information/InformationIconVisual";
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/supabase-config";
 import { getSupabaseAdminServerClient } from "@/lib/server/supabase-server";
 import { resolveGuestNavLinkLimit } from "@/lib/plan-limits";
 import { getVisitorLocaleFromHeader } from "@/lib/localized-content";
-import { parseGuestShellConfig } from "@/lib/guest-shell";
+import { buildGuestPagePath, parseGuestShellConfig } from "@/lib/guest-shell";
+import { resolveGuestChildBackTarget } from "@/lib/page-guest-shell";
 import { fetchResolvedGuestShellForPage } from "@/lib/server/guest-shell-resolve";
+import { healStoredGuestShellLabels } from "@/lib/server/guest-shell-translate";
 import { guestParentSlugFromReferer } from "@/lib/guest-page-link";
 import { rowToCard } from "@/lib/storage";
 import { applyLiveOpsByKeyToCards } from "@/lib/editor/live-ops/status";
@@ -712,17 +713,6 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
   const parentSlug =
     (typeof query.from === "string" && query.from.trim() ? query.from.trim() : null) ||
     guestParentSlugFromReferer(requestHeaders.get("referer"), slug);
-  const isChildPage = Boolean(parentSlug);
-  let parentPageTitle: string | null = null;
-  if (parentSlug) {
-    const { data: parentData } = await supabase
-      .from("informations")
-      .select("title")
-      .eq("slug", parentSlug)
-      .eq("status", "published")
-      .maybeSingle();
-    parentPageTitle = parentData?.title ?? null;
-  }
 
   if (row.hotel_id) {
     const { error: viewError } = await supabase.from("information_views").insert({
@@ -830,6 +820,7 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
   const guestNavMaxVisible = resolveGuestNavLinkLimit(hotelPlan);
   const showLocaleToggle = canShowLocaleToggle || hasMultilingualContent;
   let guestShell = parseGuestShellConfig(null);
+  let parentHref: string | null = null;
   if (hotelIdForLocaleToggle) {
     try {
       const admin = getSupabaseAdminServerClient();
@@ -845,6 +836,20 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
           id: linkedPage.id,
           hotel_id: linkedPage.hotel_id,
         });
+        if (canShowLocaleToggle) {
+          guestShell = await healStoredGuestShellLabels(
+            admin,
+            { id: linkedPage.id, hotel_id: linkedPage.hotel_id },
+            guestShell,
+          );
+        }
+        const parentTarget = await resolveGuestChildBackTarget(
+          admin,
+          hotelIdForLocaleToggle,
+          linkedPage.id,
+          parentSlug,
+        );
+        parentHref = parentTarget ? buildGuestPagePath(parentTarget.slug) : null;
       } else {
         const { data: hotelRow } = await admin
           .from("hotels")
@@ -1397,30 +1402,15 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
           localeToggleHint={null}
           guestShell={guestShell}
           currentSlug={slug}
-          backButton={
-            <GuestPageBackButton
-              currentSlug={slug}
-              serverBack={
-                isChildPage ? (
-                  <PublicFooterBackButton
-                    fallbackHref={parentSlug ? `/v/${encodeURIComponent(parentSlug)}` : "/"}
-                    label={parentPageTitle ? `${parentPageTitle}へ戻る` : "親ページへ戻る"}
-                  />
-                ) : null
-              }
-            />
-          }
+          parentHref={parentHref}
         />
       ) : (
       isEmbed ? (
         <main className="min-h-screen overflow-x-hidden bg-[#f8fafc] p-0 text-slate-900">
           <div className="mx-auto max-w-[420px] px-3 py-6" style={themeStyle}>
-            {isChildPage ? (
+            {parentHref ? (
               <div className="mb-4">
-                <PublicFooterBackButton
-                  fallbackHref={parentSlug ? `/v/${encodeURIComponent(parentSlug)}` : "/"}
-                  label={parentPageTitle ? `${parentPageTitle}へ戻る` : "親ページへ戻る"}
-                />
+                <GuestHeaderBackButton href={parentHref} />
               </div>
             ) : null}
             <h1 className="mb-5 text-xl font-bold text-slate-900">{row.title}</h1>
@@ -1430,14 +1420,7 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
       ) : (
         <PublicPageShell
           title={row.title}
-          backButton={
-            isChildPage ? (
-              <PublicFooterBackButton
-                fallbackHref={parentSlug ? `/v/${encodeURIComponent(parentSlug)}` : "/"}
-                label={parentPageTitle ? `${parentPageTitle}へ戻る` : "親ページへ戻る"}
-              />
-            ) : undefined
-          }
+          backButton={parentHref ? <GuestHeaderBackButton href={parentHref} /> : undefined}
           isEmbed={false}
         >
           {contentArea}

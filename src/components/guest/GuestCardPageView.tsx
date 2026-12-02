@@ -7,6 +7,7 @@ import { CardRenderer } from "@/components/cards/CardRenderer";
 import { LocaleProvider } from "@/components/locale-context";
 import { PublicPageShell } from "@/components/public-page/PublicPageShell";
 import { GuestBottomTabBar } from "@/components/guest/GuestBottomTabBar";
+import { GuestHeaderBackButton } from "@/components/guest/GuestHeaderBackButton";
 import { GuestHamburgerMenu } from "@/components/guest/GuestHamburgerMenu";
 import { GuestLanguageToggle } from "@/components/guest/GuestLanguageToggle";
 import { GuestShareButton } from "@/components/guest/GuestShareButton";
@@ -53,8 +54,10 @@ type GuestCardPageViewProps = {
   businessFeaturesEnabled?: boolean;
   /** Free: fewer links. Omit = no extra cap beyond config. */
   guestNavMaxVisible?: number;
-  /** Optional back button (for child pages). */
+  /** Optional back button (for child pages). Ignored when `parentHref` is set. */
   backButton?: ReactNode;
+  /** Parent guest page. Renders the header-left back control on child pages only. */
+  parentHref?: string | null;
   /** true のときリンク・ボタンなどの操作を無効化（LP埋め込みプレビュー用） */
   disableInteractions?: boolean;
   /** Facility-wide guest nav config */
@@ -87,6 +90,7 @@ export function GuestCardPageView({
   businessFeaturesEnabled = false,
   guestNavMaxVisible,
   backButton,
+  parentHref = null,
   disableInteractions = false,
   guestShell = null,
   currentSlug = "",
@@ -195,7 +199,7 @@ export function GuestCardPageView({
       <PublicPageShell
         title={title}
         brandLogoSrc={brandLogoSrc}
-        backButton={backButton}
+        backButton={parentHref ? <GuestHeaderBackButton href={parentHref} /> : backButton}
         pageBackground={pageBackground}
         headerActions={headerActions}
         bottomChrome={bottomChrome}

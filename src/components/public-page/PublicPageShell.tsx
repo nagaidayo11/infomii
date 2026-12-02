@@ -76,9 +76,9 @@ function PageHeader({
         className="mx-auto flex w-full flex-col gap-2.5"
         style={{ maxWidth: GUEST_PAGE_MAX_CONTENT_WIDTH_PX }}
       >
-        {backButton ? <div className="min-h-[44px] empty:hidden">{backButton}</div> : null}
-        {(title.trim() || headerActions) && (
-          <div className={"flex justify-between gap-2 " + (brandLogoSrc || compactTitle ? "items-center" : "items-start")}>
+        {(backButton || title.trim() || headerActions) && (
+          <div className={"flex justify-between gap-2 " + (brandLogoSrc || compactTitle || backButton ? "items-center" : "items-start")}>
+            {backButton ? <div className="shrink-0 self-center empty:hidden">{backButton}</div> : null}
             {title.trim() ? (
               brandLogoSrc ? (
                 <div className="flex min-w-0 flex-1 items-center gap-2.5">

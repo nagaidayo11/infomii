@@ -21,6 +21,7 @@ import { reorderCardsAtTargetY } from "@/lib/freeform-stack";
 import { cardHeightSignature, contentAwareDefaultHeight } from "@/lib/editor/card-list-height";
 import { GuestBottomTabBar } from "@/components/guest/GuestBottomTabBar";
 import { GuestHamburgerMenu } from "@/components/guest/GuestHamburgerMenu";
+import { GuestHeaderBackButton } from "@/components/guest/GuestHeaderBackButton";
 import { GuestLanguageToggle } from "@/components/guest/GuestLanguageToggle";
 import { LocaleProvider } from "@/components/locale-context";
 import { PhoneDeviceFrame } from "@/components/ui/PhoneDeviceFrame";
@@ -330,6 +331,8 @@ type FreeformCanvasProps = {
     angle: number;
   };
   guestShell?: GuestShellConfig | null;
+  /** Child pages show a back control on the left of the guest header. */
+  showChildBack?: boolean;
   pageSlug?: string;
   /** Shown in phone header when hamburger nav is on (matches guest preview). */
   pageTitle?: string;
@@ -351,6 +354,7 @@ export function FreeformCanvas({
   scrollPriorityMode = false,
   pageBackground,
   guestShell = null,
+  showChildBack = false,
   pageSlug = "",
   pageTitle = "",
   isBusinessPlan = false,
@@ -1174,8 +1178,9 @@ export function FreeformCanvas({
           screenStyle={{ background: pageBackgroundStyle }}
           onScreenWidthChange={setViewportWidth}
           header={
-            <div className="flex items-start justify-between gap-2">
-              <h1 className="min-w-0 flex-1 break-words text-[15px] font-bold leading-tight tracking-tight text-slate-900">
+            <div className="flex items-center justify-between gap-2">
+              {showChildBack ? <GuestHeaderBackButton /> : null}
+              <h1 className="min-w-0 flex-1 truncate text-[15px] font-bold leading-tight tracking-tight text-slate-900">
                 {pageTitle.trim() || "（無題）"}
               </h1>
               <div className="flex shrink-0 items-center gap-1.5">

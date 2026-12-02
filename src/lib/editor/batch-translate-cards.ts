@@ -6,6 +6,12 @@
 import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
 import type { EditorCard } from "@/components/editor/types";
 import { getBrowserSupabaseClient } from "@/lib/supabase-browser";
+import {
+  getGuestShellLabelJa,
+  guestShellLabelNeedsTranslation,
+  withGuestShellLabelTranslation,
+  type GuestShellConfig,
+} from "@/lib/guest-shell";
 
 const NON_TRANSLATABLE_KEYS = new Set([
   "href",
@@ -165,26 +171,58 @@ function applyTranslations(
   return { value, count: 0 };
 }
 
-/** Collect JA strings that still need EN/ZH/KO. */
-export function collectMissingTranslationTargets(cards: EditorCard[]): string[] {
+function collectGuestShellTargets(guestShell: GuestShellConfig | null | undefined, out: Set<string>): void {
+  if (!guestShell) return;
+  for (const tab of guestShell.tabs) {
+    if (!guestShellLabelNeedsTranslation(tab.label, tab.labelTranslatedFrom)) continue;
+    const ja = getGuestShellLabelJa(tab.label).trim();
+    if (!ja || ja.length < 2 || /^https?:\/\//i.test(ja)) continue;
+    out.add(ja);
+  }
+}
+
+function applyGuestShellTranslations(
+  guestShell: GuestShellConfig,
+  cache: Map<string, { en: string; zh: string; ko: string }>,
+): { guestShell: GuestShellConfig; count: number } {
+  let count = 0;
+  const tabs = guestShell.tabs.map((tab) => {
+    if (!guestShellLabelNeedsTranslation(tab.label, tab.labelTranslatedFrom)) return tab;
+    const ja = getGuestShellLabelJa(tab.label).trim();
+    const translated = cache.get(ja);
+    if (!translated) return tab;
+    count += 1;
+    return withGuestShellLabelTranslation(tab, translated);
+  });
+  return { guestShell: { ...guestShell, tabs }, count };
+}
+
+/** Collect JA strings that still need EN/ZH/KO (cards and footer labels). */
+export function collectMissingTranslationTargets(
+  cards: EditorCard[],
+  guestShell?: GuestShellConfig | null,
+): string[] {
   const set = new Set<string>();
   for (const card of cards) {
     collectJaTargets(card.content, undefined, set, true);
   }
+  collectGuestShellTargets(guestShell, set);
   return Array.from(set);
 }
 
 /**
- * Translate missing locales on all cards. Returns updated cards + how many fields were filled.
+ * Translate missing locales on cards and footer labels together.
  * One API round-trip (chunked) for the whole page — not per keystroke.
+ * Footer copy uses the same translations as matching block text.
  */
 export async function batchTranslateEditorCards(
   cards: EditorCard[],
-): Promise<{ cards: EditorCard[]; translatedCount: number }> {
-  if (cards.length === 0) return { cards, translatedCount: 0 };
-
-  const targets = collectMissingTranslationTargets(cards);
-  if (targets.length === 0) return { cards, translatedCount: 0 };
+  guestShell?: GuestShellConfig | null,
+): Promise<{ cards: EditorCard[]; guestShell: GuestShellConfig | null; translatedCount: number }> {
+  const targets = collectMissingTranslationTargets(cards, guestShell);
+  if (targets.length === 0) {
+    return { cards, guestShell: guestShell ?? null, translatedCount: 0 };
+  }
 
   const cache = new Map<string, { en: string; zh: string; ko: string }>();
   await translateBatch(targets, cache);
@@ -196,5 +234,12 @@ export async function batchTranslateEditorCards(
     return { ...card, content: result.value as Record<string, unknown> };
   });
 
-  return { cards: nextCards, translatedCount };
+  let nextShell = guestShell ?? null;
+  if (nextShell) {
+    const applied = applyGuestShellTranslations(nextShell, cache);
+    nextShell = applied.guestShell;
+    translatedCount += applied.count;
+  }
+
+  return { cards: nextCards, guestShell: nextShell, translatedCount };
 }
