@@ -184,6 +184,8 @@ export function EditorTopBar({
   const canTogglePublish = !demoMode && typeof onTogglePublished === "function";
   const showPublishActionButton =
     !demoMode && (!canTogglePublish || publishActionLabel !== "公開");
+  const publishUpToDate =
+    publishActionLabel === "公開更新" && publishNotice !== "unpublished_changes";
   /** デモ時は枠だけ出さない。編集者（トグルなし）はバッジ+CTAで表示 */
   const showPublishCluster = !demoMode && (canTogglePublish || showPublishActionButton);
 
@@ -270,17 +272,21 @@ export function EditorTopBar({
           <button
             type="button"
             onClick={onPublish}
-            disabled={publishing || qrPreparing}
+            disabled={publishing || qrPreparing || publishUpToDate}
             title={
-              publishNotice === "unpublished_changes"
-                ? "未反映の変更を公開ページへ反映します"
-                : "編集を公開ページに反映します（翻訳チェックあり）。未反映がなくても実行できます。"
+              publishUpToDate
+                ? "反映する変更はありません"
+                : publishNotice === "unpublished_changes"
+                  ? "未反映の変更を公開ページへ反映します"
+                  : "編集を公開ページに反映します（翻訳チェックあり）。"
             }
             className={
-              "ui-pop-tap shrink-0 rounded-lg px-3.5 py-2 text-xs font-bold shadow-sm transition disabled:cursor-not-allowed disabled:opacity-50 sm:py-1.5 " +
+              "ui-pop-tap shrink-0 rounded-lg px-3.5 py-2 text-xs font-bold transition disabled:cursor-not-allowed sm:py-1.5 " +
               (publishNotice === "unpublished_changes"
-                ? "bg-emerald-600 text-white shadow-emerald-600/30 ring-2 ring-emerald-300 ring-offset-1 hover:bg-emerald-500"
-                : "ui-dark-label hover:bg-slate-800")
+                ? "bg-emerald-600 text-white shadow-sm shadow-emerald-600/30 ring-2 ring-emerald-300 ring-offset-1 hover:bg-emerald-500 disabled:opacity-50"
+                : publishUpToDate
+                  ? "cursor-not-allowed bg-slate-100 text-slate-400 shadow-none"
+                  : "ui-dark-label shadow-sm hover:bg-slate-800 disabled:opacity-50")
             }
           >
             {publishing
@@ -702,12 +708,15 @@ export function EditorTopBar({
                   <button
                     type="button"
                     role="menuitem"
-                    disabled={publishing || qrPreparing}
+                    disabled={publishing || qrPreparing || publishUpToDate}
+                    title={publishUpToDate ? "反映する変更はありません" : undefined}
                     className={
                       "flex w-full px-4 py-3 text-left text-sm font-bold disabled:opacity-40 " +
                       (publishNotice === "unpublished_changes"
                         ? "bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
-                        : "text-slate-900 hover:bg-slate-50")
+                        : publishUpToDate
+                          ? "cursor-not-allowed text-slate-400"
+                          : "text-slate-900 hover:bg-slate-50")
                     }
                     onClick={() => {
                       setMoreOpen(false);

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   createDefaultGuestShellConfig,
   DEFAULT_GUEST_SHELL_PHONE,
@@ -22,7 +23,7 @@ import {
 import { resolveGuestNavLinkLimit, type PlanLimitTier } from "@/lib/plan-limits";
 import { getLocalizedContent } from "@/lib/localized-content";
 import { PAGE_GUEST_SHELL_MIGRATION_SQL } from "@/lib/page-guest-shell";
-import { listPagesForHotel, type PageRow } from "@/lib/storage";
+import { createBlankPage, listPagesForHotel, type PageRow } from "@/lib/storage";
 import { getBrowserSupabaseClient } from "@/lib/supabase-browser";
 import { GuestShellTabIconGlyph } from "@/components/guest/GuestShellTabIconGlyph";
 
@@ -40,6 +41,34 @@ const NAV_STYLE_OPTIONS: Array<{ value: GuestShellNavStyle; label: string; hint:
   { value: "tabs", label: "下タブ", hint: "画面下に常時表示" },
   { value: "hamburger", label: "ハンバーガー", hint: "右上から必要な分だけ下に開く" },
 ];
+
+function NavStyleSketch({
+  kind,
+  selected,
+}: {
+  kind: GuestShellNavStyle;
+  selected: boolean;
+}) {
+  const ink = selected ? "#ffffff" : "#334155";
+  const paper = selected ? "rgba(255,255,255,0.14)" : "#f8fafc";
+  const line = selected ? "rgba(255,255,255,0.7)" : "#cbd5e1";
+  return (
+    <svg width="34" height="44" viewBox="0 0 34 44" aria-hidden className="shrink-0">
+      <rect x="1" y="1" width="32" height="42" rx="6" fill={paper} stroke={line} />
+      <rect x="8" y="7" width="12" height="2" rx="1" fill={ink} opacity="0.85" />
+      <rect x="8" y="12" width="18" height="1.4" rx="0.7" fill={ink} opacity="0.28" />
+      <rect x="8" y="16" width="14" height="1.4" rx="0.7" fill={ink} opacity="0.28" />
+      {kind === "tabs" ? <rect x="5" y="35" width="24" height="4.5" rx="1.4" fill={ink} /> : null}
+      {kind === "hamburger" ? (
+        <g stroke={ink} strokeWidth="1.3" strokeLinecap="round">
+          <path d="M21 7.2h7" />
+          <path d="M21 10h7" />
+          <path d="M21 12.8h7" />
+        </g>
+      ) : null}
+    </svg>
+  );
+}
 
 function defaultIconForType(type: Exclude<GuestShellTabType, "locale">): GuestShellTabIcon {
   return type;
@@ -104,7 +133,8 @@ export async function ensureGuestShellLabelsTranslated(
 export type GuestShellEditorFormProps = {
   config: GuestShellConfig;
   onChange: (config: GuestShellConfig) => void;
-  onSave: () => void | Promise<void>;
+  /** Pass a config to persist that snapshot (used before leaving for another page). */
+  onSave: (nextConfig?: GuestShellConfig) => void | Promise<void>;
   saving?: boolean;
   columnReady?: boolean;
   saveLabel?: string;
@@ -266,21 +296,16 @@ export function GuestShellEditorForm({
                   value={option.value}
                   checked={selected}
                   onChange={() => onChange(withGuestShellNavStyle(config, option.value))}
-                  className={compact ? "sr-only" : "mt-0.5 accent-emerald-700"}
+                  className={compact ? "sr-only" : "mt-1 accent-emerald-700"}
                 />
+                <NavStyleSketch kind={option.value} selected={compact && selected} />
                 <span className="min-w-0">
                   <span className={"block font-medium " + (compact ? "text-xs" : "text-sm text-slate-900")}>
                     {option.label}
                   </span>
-                  <span
-                    className={
-                      compact
-                        ? "mt-0.5 block text-[10px] leading-tight " + (selected ? "text-white/75" : "text-slate-400")
-                        : "mt-0.5 block text-[11px] leading-snug text-slate-500"
-                    }
-                  >
-                    {option.hint}
-                  </span>
+                  {compact ? null : (
+                    <span className="mt-0.5 block text-[11px] leading-snug text-slate-500">{option.hint}</span>
+                  )}
                 </span>
               </label>
             );
@@ -500,6 +525,18 @@ export function GuestShellEditorForm({
                   </label>
                 ) : null}
 
+                {tab.type === "home" || tab.type === "page" ? (
+                  <DestinationPageSection
+                    tab={tab}
+                    pages={pages}
+                    config={config}
+                    onChange={onChange}
+                    onSave={onSave}
+                    onPagesLoaded={setPages}
+                    disabled={!columnReady || saving}
+                  />
+                ) : null}
+
                 {tab.type === "phone" ? (
                   <label className="app-guest-shell-field block text-xs text-slate-500">
                     フロント電話番号
@@ -536,7 +573,7 @@ export function GuestShellEditorForm({
       <div className="app-guest-shell-actions flex flex-wrap items-center gap-2">
         <button
           type="button"
-          onClick={() => void onSave()}
+          onClick={() => void Promise.resolve(onSave()).catch(() => undefined)}
           disabled={saving || !columnReady}
           className={
             compact
@@ -548,6 +585,123 @@ export function GuestShellEditorForm({
         </button>
         {secondaryActions}
       </div>
+    </div>
+  );
+}
+
+function withTabPatch(
+  config: GuestShellConfig,
+  tabId: string,
+  patch: Partial<GuestShellTab>,
+): GuestShellConfig {
+  return {
+    ...config,
+    tabs: config.tabs.map((tab) => (tab.id === tabId ? { ...tab, ...patch } : tab)),
+  };
+}
+
+function DestinationPageSection({
+  tab,
+  pages,
+  config,
+  onChange,
+  onSave,
+  onPagesLoaded,
+  disabled,
+}: {
+  tab: GuestShellTab;
+  pages: PageRow[];
+  config: GuestShellConfig;
+  onChange: (config: GuestShellConfig) => void;
+  onSave: (nextConfig?: GuestShellConfig) => void | Promise<void>;
+  onPagesLoaded: (pages: PageRow[]) => void;
+  disabled?: boolean;
+}) {
+  const router = useRouter();
+  const label = getGuestShellLabelJa(tab.label);
+  const [draftTitle, setDraftTitle] = useState(label);
+  const [titleTouched, setTitleTouched] = useState(false);
+  const [busy, setBusy] = useState<"edit" | "create" | null>(null);
+  const [error, setError] = useState("");
+  const selected = pages.find((page) => page.slug === tab.pageSlug);
+
+  useEffect(() => {
+    if (!titleTouched) setDraftTitle(label);
+  }, [label, titleTouched]);
+
+  async function openEditor(pageId: string, nextConfig: GuestShellConfig) {
+    onChange(nextConfig);
+    await onSave(nextConfig);
+    router.push(`/editor/${pageId}`);
+  }
+
+  async function editSelected() {
+    if (!selected || disabled || busy) return;
+    setBusy("edit");
+    setError("");
+    try {
+      await openEditor(selected.id, config);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "ページを開けませんでした");
+      setBusy(null);
+    }
+  }
+
+  async function createDestination() {
+    if (disabled || busy) return;
+    const title = draftTitle.trim() || label.trim() || "新しいページ";
+    setBusy("create");
+    setError("");
+    try {
+      const pageId = await createBlankPage(title);
+      const nextPages = await listPagesForHotel();
+      onPagesLoaded(nextPages);
+      const created = nextPages.find((page) => page.id === pageId);
+      if (!created?.slug) throw new Error("作成したページのURLを取得できませんでした");
+      const nextConfig = withTabPatch(config, tab.id, {
+        type: "page",
+        pageSlug: created.slug,
+        phone: null,
+      });
+      await openEditor(pageId, nextConfig);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "ページを作成できませんでした");
+      setBusy(null);
+    }
+  }
+
+  return (
+    <div className="space-y-2 rounded-md bg-slate-50 px-2.5 py-2">
+      <button
+        type="button"
+        onClick={() => void editSelected()}
+        disabled={disabled || !selected || busy !== null}
+        className="inline-flex min-h-[32px] w-full items-center justify-center rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+      >
+        {busy === "edit" ? "保存して開いています…" : "このページを編集"}
+      </button>
+      <label className="block text-xs text-slate-500">
+        新しいページ名
+        <input
+          value={draftTitle}
+          onChange={(e) => {
+            setTitleTouched(true);
+            setDraftTitle(e.target.value);
+          }}
+          placeholder="ページ名"
+          disabled={disabled || busy !== null}
+          className="mt-1 w-full rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-sm text-slate-800"
+        />
+      </label>
+      <button
+        type="button"
+        onClick={() => void createDestination()}
+        disabled={disabled || busy !== null}
+        className="inline-flex min-h-[32px] w-full items-center justify-center rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+      >
+        {busy === "create" ? "作成しています…" : "作って遷移先にする"}
+      </button>
+      {error ? <p className="text-xs text-red-600">{error}</p> : null}
     </div>
   );
 }

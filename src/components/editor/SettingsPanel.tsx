@@ -3,12 +3,13 @@
 import { BRAND_ACCENT } from "@/lib/brand-accent";
 import { useRef, useEffect, useState } from "react";
 import { EDITOR_FONT_OPTIONS } from "@/lib/editor-font-options";
-import { getLocalizedContent } from "@/lib/localized-content";
+import { getLocalizedContent, readStoredColor } from "@/lib/localized-content";
 import { listPagesForHotel, type PageRow } from "@/lib/storage";
 import type { LocalizedString } from "@/lib/localized-content";
 import { PageHelp } from "@/components/help/PageHelp";
 import { FIELD_HELP } from "@/lib/page-help-content";
 import { Input } from "@/components/ui/Input";
+import { ColorField } from "./ColorField";
 import { ImageUpload } from "./ImageUpload";
 import { ImageFramingControl } from "./ImageFramingControl";
 import { VideoUpload } from "./VideoUpload";
@@ -1058,10 +1059,15 @@ function DayTimelineItemsEditor({
           + 追加
         </button>
       </div>
-      {items.map((item, i) => (
+      {items.map((item, i) => {
+        const timeLabel = readJaText(item.time).trim();
+        const titleLabel = readJaText(item.title).trim();
+        const collapsedLabel =
+          timeLabel && titleLabel ? `${timeLabel} ${titleLabel}` : timeLabel || titleLabel || `項目 ${i + 1}`;
+        return (
         <CollapsibleItemSection
             key={i}
-            label={readJaText(item.title) || readJaText(item.time) || `項目 ${i + 1}`}
+            label={collapsedLabel}
             expanded={expandedIndex === i}
             onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
             index={i}
@@ -1087,7 +1093,8 @@ function DayTimelineItemsEditor({
             <p className={hintClass}>空欄にするとページ上では非表示になります</p>
           </div>
           </CollapsibleItemSection>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -3704,6 +3711,20 @@ function normalizeMenuGridRows(rawRows: unknown, columns: number): string[][] {
     });
 }
 
+/** Colors may be stored as { ja, en, zh, ko } after translation. The block resolves that; settings must too. */
+function withPlainColors(content: Record<string, unknown>): Record<string, unknown> {
+  const keys = ["accentColor", "color", "gradientTo"] as const;
+  let next = content;
+  for (const key of keys) {
+    if (!(key in content)) continue;
+    const plain = readStoredColor(content[key], "");
+    if (!plain || content[key] === plain) continue;
+    if (next === content) next = { ...content };
+    next[key] = plain;
+  }
+  return next;
+}
+
 /** CardSettings panel: shows Content, Appearance, and Behavior for the selected card. Updates the canvas in real time. */
 export function CardSettings({
   card,
@@ -3750,12 +3771,12 @@ export function CardSettings({
     );
   }
 
-  const content = card.content as Record<string, unknown>;
+  const content = withPlainColors(card.content as Record<string, unknown>);
   const liveOpsKey = liveOpsKeyForCardType(card.type);
   const style = (card.style ?? {}) as Record<string, unknown>;
   const position = (style._position ?? {}) as Record<string, unknown>;
   const rawSpaceHeight = Number(position.h ?? content.height ?? 48);
-  const spaceHeight = Number.isFinite(rawSpaceHeight) ? Math.max(0, Math.min(480, rawSpaceHeight)) : 48;
+  const spaceHeight = Number.isFinite(rawSpaceHeight) ? Math.max(24, Math.min(480, rawSpaceHeight)) : 48;
   const update = (key: string, value: unknown) => {
     onUpdate(card.id, { content: { ...content, [key]: value } });
   };
@@ -5533,6 +5554,72 @@ export function CardSettings({
                   <option value="dotted">点線</option>
                 </select>
               </div>
+              <div className="w-full">
+                <label className={labelClass}>太さ</label>
+                <div className="grid grid-cols-4 gap-1">
+                  {[
+                    { value: 1, label: "細" },
+                    { value: 2, label: "標準" },
+                    { value: 4, label: "太" },
+                    { value: 6, label: "極太" },
+                  ].map((option) => {
+                    const current = Number(content.thickness ?? 1);
+                    const selected = current === option.value;
+                    return (
+                      <button
+                        key={option.value}
+                        type="button"
+                        onClick={() => update("thickness", option.value)}
+                        className={
+                          "min-h-[36px] rounded-md border text-xs font-medium " +
+                          (selected
+                            ? "border-slate-900 bg-slate-900 text-white"
+                            : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50")
+                        }
+                      >
+                        {option.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+              <ColorField
+                label="線の色"
+                value={(content.color as string) ?? ""}
+                onChange={(next) => update("color", next)}
+                placeholder="#e2e8f0"
+              />
+              {(content.style as string) !== "dotted" ? (
+                <>
+                  <label className={checkboxInlineRowClass + " min-h-0 px-0"}>
+                    <input
+                      type="checkbox"
+                      checked={
+                        typeof content.gradientTo === "string" && content.gradientTo.trim().length > 0
+                      }
+                      onChange={(e) =>
+                        update(
+                          "gradientTo",
+                          e.target.checked
+                            ? (typeof content.gradientTo === "string" && content.gradientTo.trim()) ||
+                              "#94a3b8"
+                            : undefined,
+                        )
+                      }
+                      className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary"
+                    />
+                    <span>グラデーションにする</span>
+                  </label>
+                  {typeof content.gradientTo === "string" && content.gradientTo.trim() ? (
+                    <ColorField
+                      label="終わりの色"
+                      value={content.gradientTo}
+                      onChange={(next) => update("gradientTo", next || "#94a3b8")}
+                      placeholder="#94a3b8"
+                    />
+                  ) : null}
+                </>
+              ) : null}
             </SettingsSection>
           )}
 
@@ -6880,28 +6967,43 @@ export function CardSettings({
                     ))}
                   </select>
                 </div>
-                <div className="w-full">
-                  <label className={labelClass}>フォント色</label>
-                  <div className="flex gap-2">
-                    <input
-                      type="color"
-                      value={(() => {
-                        const v = (style.textColor as string) ?? "#0f172a";
-                        const hex = v.startsWith("#") ? v.slice(1) : v;
-                        return hex.length >= 6 ? `#${hex.slice(0, 6)}` : "#0f172a";
-                      })()}
-                      onChange={(e) => updateStyle("textColor", e.target.value)}
-                      className="h-9 w-12 cursor-pointer rounded border border-slate-200"
-                    />
-                    <input
-                      type="text"
-                      value={(style.textColor as string) ?? ""}
-                      onChange={(e) => updateStyle("textColor", e.target.value || undefined)}
-                      placeholder="#0f172a"
-                      className={inputClass + " flex-1"}
-                    />
-                  </div>
-                </div>
+                <ColorField
+                  label="本文の色"
+                  value={(style.textColor as string) ?? ""}
+                  onChange={(next) => updateStyle("textColor", next)}
+                />
+                <ColorField
+                  label="タイトルの色"
+                  value={(style.titleColor as string) ?? ""}
+                  onChange={(next) => updateStyle("titleColor", next)}
+                />
+                <label className={checkboxInlineRowClass + " min-h-0 px-0"}>
+                  <input
+                    type="checkbox"
+                    checked={
+                      typeof style.titleGradientTo === "string" && style.titleGradientTo.trim().length > 0
+                    }
+                    onChange={(e) =>
+                      updateStyle(
+                        "titleGradientTo",
+                        e.target.checked
+                          ? (typeof style.titleGradientTo === "string" && style.titleGradientTo.trim()) ||
+                            "#059669"
+                          : undefined,
+                      )
+                    }
+                    className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary"
+                  />
+                  <span>グラデーションにする</span>
+                </label>
+                {typeof style.titleGradientTo === "string" && style.titleGradientTo.trim() ? (
+                  <ColorField
+                    label="終わりの色"
+                    value={style.titleGradientTo}
+                    onChange={(next) => updateStyle("titleGradientTo", next || "#059669")}
+                    placeholder="#059669"
+                  />
+                ) : null}
                 {supportsBusinessTonePreset ? (
                   <div className="w-full">
                     <label className={labelClass}>要素カラー（Businessプラン限定）</label>

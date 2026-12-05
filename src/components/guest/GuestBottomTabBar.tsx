@@ -6,6 +6,7 @@ import {
   buildGuestPagePath,
   getGuestShellTabLabel,
   getGuestShellTabLabelForDisplay,
+  isGuestShellTabCurrent,
   resolveGuestShellTabIcon,
   toTelHref,
   type GuestShellTab,
@@ -27,16 +28,6 @@ type GuestBottomTabBarProps = {
 
 function TabIcon({ name }: { name: Parameters<typeof GuestShellTabIconGlyph>[0]["name"] }) {
   return <GuestShellTabIconGlyph name={name} className="h-5 w-5" />;
-}
-
-function isTabActive(tab: GuestShellTab, currentSlug: string): boolean {
-  if (tab.type === "home") {
-    return !tab.pageSlug?.trim() || tab.pageSlug === currentSlug;
-  }
-  if (tab.type === "page") {
-    return Boolean(tab.pageSlug?.trim()) && tab.pageSlug === currentSlug;
-  }
-  return false;
 }
 
 function scrollGuestPageToTop() {
@@ -126,7 +117,7 @@ export function GuestBottomTabBar({
 
   if (tabs.length === 0) return null;
 
-  const activeTabClass = "text-[#2D7078] font-semibold";
+  const activeTabClass = "text-slate-900 font-semibold";
   const inactiveTabClass = "text-slate-500 font-medium active:bg-slate-50";
   const disabledTabClass = "cursor-not-allowed text-slate-300";
   const containOverlays = Boolean(overlayHost);
@@ -188,7 +179,7 @@ export function GuestBottomTabBar({
         <div className="mx-auto flex max-w-[420px] items-stretch justify-around gap-0.5 px-1 pt-1">
           {tabs.map((tab) => {
             if (tab.type === "locale") return null;
-            const active = isTabActive(tab, currentSlug);
+            const active = isGuestShellTabCurrent(tab, currentSlug, tabs);
             const disabled =
               (tab.type === "page" && !tab.pageSlug?.trim()) ||
               (tab.type === "phone" && !tab.phone?.trim());

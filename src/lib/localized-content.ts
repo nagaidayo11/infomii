@@ -96,6 +96,18 @@ export function hasDisplayText(value: unknown): boolean {
   return typeof value === "string" && value.trim() !== "";
 }
 
+/** Hex stored as a plain string or a translated { ja, en, zh, ko } object. */
+export function readStoredColor(value: unknown, fallback = ""): string {
+  const plain = localizedFieldToPlain(value, "ja").trim();
+  const match = plain.match(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/);
+  if (!match) return fallback;
+  const body = match[1];
+  if (body.length === 3) {
+    return `#${body[0]}${body[0]}${body[1]}${body[1]}${body[2]}${body[2]}`.toLowerCase();
+  }
+  return `#${body.slice(0, 6)}`.toLowerCase();
+}
+
 /** 編集・移行用: 文字列 / 多言語オブジェクトからプレーン文字列を取り出す（オブジェクトの String() は使わない） */
 export function localizedFieldToPlain(value: unknown, locale = "ja"): string {
   if (value == null) return "";

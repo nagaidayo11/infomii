@@ -500,6 +500,28 @@ export function parseGuestShellConfig(raw: unknown): GuestShellConfig {
   return { enabled, navStyle, tabs };
 }
 
+/**
+ * The nav item for the page being viewed.
+ * A home link with no destination is the shell home, not every page.
+ */
+export function isGuestShellTabCurrent(
+  tab: GuestShellTab,
+  currentSlug: string,
+  tabs: GuestShellTab[],
+): boolean {
+  if (tab.type === "phone" || tab.type === "locale") return false;
+  const current = currentSlug.trim();
+  const slug = tab.pageSlug?.trim() ?? "";
+  if (slug) return slug === current;
+  if (tab.type !== "home" || !current) return false;
+  const anotherPointsHere = tabs.some((other) => {
+    if (other.id === tab.id) return false;
+    if (other.type !== "home" && other.type !== "page") return false;
+    return (other.pageSlug?.trim() ?? "") === current;
+  });
+  return !anotherPointsHere;
+}
+
 /** Tabs visible on guest UI when nav chrome is on (enabled tabs only). */
 export function resolveVisibleGuestShellTabs(
   config: GuestShellConfig,

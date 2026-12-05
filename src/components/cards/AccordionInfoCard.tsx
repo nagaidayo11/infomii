@@ -6,6 +6,7 @@ import { getTitleFontSizeStyle, getBodyFontSizeStyle } from "@/components/editor
 import { InlineEditable } from "@/components/editor/InlineEditable";
 import { useCardContentEditor } from "./card-content-edit";
 import { PlainInline } from "./card-inline-fields";
+import { SmoothCollapse } from "./SmoothCollapse";
 
 function ChevronDown({ className }: { className?: string }) {
   return (
@@ -67,17 +68,19 @@ export function AccordionInfoCard({ card }: { card: EditorCard; isSelected?: boo
                 </span>
                 <ChevronDown className="pres-accordion__chevron h-4 w-4" />
               </button>
-              {open && (item.body ?? "").trim() ? (
-                <div className="pres-accordion__body" style={getBodyFontSizeStyle()}>
-                  <PlainInline
-                    value={item.body ?? ""}
-                    onSave={(v) => editor.setArrayItemField("items", idx, "body", v, false)}
-                    bind={bind}
-                    multiline
-                    className="block w-full min-h-[1lh]"
-                    placeholder="本文"
-                  />
-                </div>
+              {(bind.editable || (item.body ?? "").trim()) ? (
+                <SmoothCollapse open={open}>
+                  <div className="pres-accordion__body" style={getBodyFontSizeStyle()}>
+                    <PlainInline
+                      value={item.body ?? ""}
+                      onSave={(v) => editor.setArrayItemField("items", idx, "body", v, false)}
+                      bind={bind}
+                      multiline
+                      className="block w-full min-h-[1lh]"
+                      placeholder="本文"
+                    />
+                  </div>
+                </SmoothCollapse>
               ) : null}
             </div>
           );

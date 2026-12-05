@@ -3,6 +3,7 @@
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -22,6 +23,7 @@ import { cardHeightSignature, contentAwareDefaultHeight } from "@/lib/editor/car
 import { GuestBottomTabBar } from "@/components/guest/GuestBottomTabBar";
 import { GuestHamburgerMenu } from "@/components/guest/GuestHamburgerMenu";
 import { GuestHeaderBackButton } from "@/components/guest/GuestHeaderBackButton";
+import { GuestHeaderTitle } from "@/components/guest/GuestHeaderTitle";
 import { GuestLanguageToggle } from "@/components/guest/GuestLanguageToggle";
 import { LocaleProvider } from "@/components/locale-context";
 import { PhoneDeviceFrame } from "@/components/ui/PhoneDeviceFrame";
@@ -37,6 +39,8 @@ const DEFAULT_W = 280;
 const DEFAULT_H = 96;
 const MIN_W = 120;
 const MIN_H = 48;
+/** 余白・区切り線は細いレイアウト用なので、通常ブロックより低くできる。 */
+const MIN_GAP_H = 24;
 const EDITOR_WEB_FRAME_WIDTH = 350;
 const EDITOR_APP_FRAME_WIDTH = 390;
 /** Map blocks need room for 16:11 frame + address + pin list; legacy cap at 320 caused clipping. */
@@ -56,15 +60,15 @@ const APP_REORDER_SCROLL_MAX_STEP = 18;
 function measureCardContentHeightPx(container: HTMLElement): number {
   const first = container.firstElementChild as HTMLElement | null;
   if (first) {
+    // rect/offset only. scrollHeight stays large while an accordion body is clipped,
+    // which used to lock the frame open and leave a gap above the content.
     const rectH = Math.ceil(first.getBoundingClientRect().height);
-    const h = Math.max(first.offsetHeight, first.scrollHeight, rectH);
+    const h = Math.max(first.offsetHeight, rectH);
     if (Number.isFinite(h) && h > 0) {
-      return Math.min(MAX_AUTO_BLOCK_H, Math.ceil(h + 8));
+      return Math.min(MAX_AUTO_BLOCK_H, h);
     }
   }
-  const sh = container.scrollHeight;
-  const capped = Math.min(MAX_AUTO_BLOCK_H - 8, Math.max(MIN_H, sh));
-  return Math.ceil(capped + 8);
+  return Math.min(MAX_AUTO_BLOCK_H, Math.max(MIN_H, Math.ceil(container.offsetHeight)));
 }
 
 function readVerticalPaddingPx(card: EditorCard): number {
@@ -113,7 +117,7 @@ const DEFAULT_H_BY_TYPE: Record<CardType, number> = {
   schedule: 96,
   menu: 96,
   gallery: 110,
-  divider: 52,
+  divider: MIN_GAP_H,
   parking: 78,
   pageLinks: 104,
   iconAccordion: 180,
@@ -540,95 +544,105 @@ export function FreeformCanvas({
     (card: EditorCard, index: number) => {
       const pos = getPosition(card, index, contentWidth, cards);
       const saved = (card.style?.[POSITION_KEY] as Position | undefined) ?? undefined;
+      if (card.type === "divider") {
+        return MIN_GAP_H;
+      }
       if (card.type === "space") {
         const rawContentHeight = Number((card.content as Record<string, unknown>)?.height ?? 48);
         const contentHeight = Number.isFinite(rawContentHeight) ? rawContentHeight : 48;
         if (saved?.manualH) {
-          return pos.h ?? Math.max(MIN_H, contentHeight);
+          return Math.max(MIN_GAP_H, pos.h ?? contentHeight);
         }
         if (typeof pos.h === "number" && Number.isFinite(pos.h)) {
-          return Math.max(MIN_H, pos.h);
+          return Math.max(MIN_GAP_H, pos.h);
         }
-        return Math.max(MIN_H, contentHeight);
+        return Math.max(MIN_GAP_H, contentHeight);
       }
-      const current = pos.h ?? getCardDefaultHeight(card);
       const padY = readVerticalPaddingPx(card);
       const auto = autoHeights[card.id];
-      const innerAvailable = Math.max(0, current - padY);
-      const overflows =
-        typeof auto === "number" && Number.isFinite(auto) && auto > innerAvailable - 4;
+      const fallback = pos.h ?? getCardDefaultHeight(card);
       const needed =
-        typeof auto === "number" && Number.isFinite(auto) ? auto + padY : undefined;
+        typeof auto === "number" && Number.isFinite(auto) ? auto + padY : fallback;
       if (card.type === "map") {
-        const floor = getMapMinHeight(card);
-        if (overflows && typeof needed === "number") {
-          return Math.max(floor, Math.min(MAP_AUTO_MAX_H, needed));
-        }
-        return Math.max(floor, Math.min(MAP_AUTO_MAX_H, current));
+        return Math.max(getMapMinHeight(card), Math.min(MAP_AUTO_MAX_H, needed));
       }
-      if (overflows && typeof needed === "number") {
-        return Math.max(MIN_H, needed);
-      }
-      if (!saved?.manualH && typeof needed === "number" && current > needed + 8) {
-        return Math.max(MIN_H, needed);
-      }
-      return Math.max(MIN_H, current);
+      // Content height wins, including when an accordion closes and the block shrinks.
+      return Math.max(MIN_H, Math.min(MAX_AUTO_BLOCK_H, needed));
     },
     [autoHeights, contentWidth, cards]
   );
 
-  useEffect(() => {
-    if (dragState || cards.length === 0) return;
-
-    let currentY = 24;
-    const updates: Array<{ id: string; style: Record<string, unknown> }> = [];
-
+  const stackLayout = useMemo(() => {
+    let cursorY = 24;
+    const byId = new Map<string, { x: number; y: number; w: number; h: number }>();
     for (let idx = 0; idx < cards.length; idx += 1) {
       const card = cards[idx] as EditorCard;
       const pos = getPosition(card, idx, contentWidth, cards);
-      const saved = (card.style?.[POSITION_KEY] as Position | undefined) ?? undefined;
-      const manualH = saved?.manualH === true;
-      const width =
-        typeof saved?.w === "number" && Number.isFinite(saved.w)
-          ? saved.w
-          : (pos.w ?? contentWidth);
-      const nextX = typeof saved?.x === "number" && Number.isFinite(saved.x) ? saved.x : pos.x;
-      const renderH = getRenderHeight(card, idx);
-      const nextH = renderH;
-      const nextPos: Position = {
-        x: nextX,
-        y: currentY,
-        w: width,
-        h: nextH,
-        manualH,
-      };
+      const h = getRenderHeight(card, idx);
+      const w = pos.w ?? contentWidth;
+      const x = typeof pos.x === "number" ? pos.x : CANVAS_PADDING_X;
+      byId.set(card.id, { x, y: cursorY, w, h });
+      cursorY += h + STACK_GAP_Y;
+    }
+    return byId;
+  }, [cards, contentWidth, getRenderHeight]);
 
-      const changed =
-        !saved ||
-        Math.abs((saved.x ?? 0) - nextPos.x) > 1 ||
-        Math.abs((saved.y ?? 0) - nextPos.y) > 1 ||
-        Math.abs((saved.w ?? 0) - (nextPos.w ?? 0)) > 1 ||
-        Math.abs((saved.h ?? 0) - (nextPos.h ?? 0)) > 1 ||
-        (saved.manualH === true) !== manualH;
+  useEffect(() => {
+    if (dragState || cards.length === 0) return;
 
-      if (changed) {
-        updates.push({
-          id: card.id,
-          style: {
-            ...(card.style ?? {}),
-            [POSITION_KEY]: nextPos,
-          },
-        });
+    const timer = window.setTimeout(() => {
+      let currentY = 24;
+      const updates: Array<{ id: string; style: Record<string, unknown> }> = [];
+
+      for (let idx = 0; idx < cards.length; idx += 1) {
+        const card = cards[idx] as EditorCard;
+        const pos = getPosition(card, idx, contentWidth, cards);
+        const saved = (card.style?.[POSITION_KEY] as Position | undefined) ?? undefined;
+        const manualH = card.type === "space" && saved?.manualH === true;
+        const width =
+          typeof saved?.w === "number" && Number.isFinite(saved.w)
+            ? saved.w
+            : (pos.w ?? contentWidth);
+        const nextX = typeof saved?.x === "number" && Number.isFinite(saved.x) ? saved.x : pos.x;
+        const renderH = getRenderHeight(card, idx);
+        const nextH = renderH;
+        const nextPos: Position = {
+          x: nextX,
+          y: currentY,
+          w: width,
+          h: nextH,
+          ...(manualH ? { manualH: true } : {}),
+        };
+
+        const changed =
+          !saved ||
+          Math.abs((saved.x ?? 0) - nextPos.x) > 1 ||
+          Math.abs((saved.y ?? 0) - nextPos.y) > 1 ||
+          Math.abs((saved.w ?? 0) - (nextPos.w ?? 0)) > 1 ||
+          Math.abs((saved.h ?? 0) - (nextPos.h ?? 0)) > 1 ||
+          (saved.manualH === true) !== manualH;
+
+        if (changed) {
+          updates.push({
+            id: card.id,
+            style: {
+              ...(card.style ?? {}),
+              [POSITION_KEY]: nextPos,
+            },
+          });
+        }
+
+        currentY += nextH + STACK_GAP_Y;
       }
 
-      currentY += nextH + STACK_GAP_Y;
-    }
+      if (updates.length > 0) {
+        updates.forEach((entry) => {
+          onUpdateCard(entry.id, { style: entry.style });
+        });
+      }
+    }, 280);
 
-    if (updates.length > 0) {
-      updates.forEach((entry) => {
-        onUpdateCard(entry.id, { style: entry.style });
-      });
-    }
+    return () => window.clearTimeout(timer);
   }, [cards, contentWidth, dragState, getRenderHeight, onUpdateCard]);
 
   const handleDrag = useCallback(
@@ -1121,12 +1135,13 @@ export function FreeformCanvas({
         : usesHeroColumnWidth(card.type)
           ? CANVAS_PADDING_X
           : Math.round(pos.x / GRID) * GRID;
+      const nextH = Math.max(card.type === "space" || card.type === "divider" ? MIN_GAP_H : MIN_H, h);
       onUpdateCard(id, {
         ...(card.type === "space"
           ? {
               content: {
                 ...(card.content as Record<string, unknown>),
-                height: h,
+                height: nextH,
               },
             }
           : {}),
@@ -1136,8 +1151,8 @@ export function FreeformCanvas({
             x,
             y: Math.round(pos.y / GRID) * GRID,
             w,
-            h,
-            manualH: true,
+            h: nextH,
+            ...(card.type === "space" ? { manualH: true } : {}),
           },
         },
       });
@@ -1151,11 +1166,7 @@ export function FreeformCanvas({
       : pageBackground?.color ?? "#ffffff";
   const canvasH = Math.max(
     800,
-    cards.reduce((max, card, idx) => {
-      const pos = getPosition(card, idx, contentWidth, cards);
-      const h = getRenderHeight(card, idx);
-      return Math.max(max, pos.y + h + 32);
-    }, 0)
+    Array.from(stackLayout.values()).reduce((max, box) => Math.max(max, box.y + box.h + 32), 0),
   );
   const frameWidth = unframed ? EDITOR_APP_FRAME_WIDTH : EDITOR_WEB_FRAME_WIDTH;
 
@@ -1180,9 +1191,10 @@ export function FreeformCanvas({
           header={
             <div className="flex items-center justify-between gap-2">
               {showChildBack ? <GuestHeaderBackButton /> : null}
-              <h1 className="min-w-0 flex-1 truncate text-[15px] font-bold leading-tight tracking-tight text-slate-900">
-                {pageTitle.trim() || "（無題）"}
-              </h1>
+              <GuestHeaderTitle
+                title={pageTitle.trim() || "（無題）"}
+                className="text-[15px] font-bold leading-tight tracking-tight text-slate-900"
+              />
               <div className="flex shrink-0 items-center gap-1.5">
                 {isBusinessPlan ? (
                   <GuestLanguageToggle
@@ -1266,18 +1278,14 @@ export function FreeformCanvas({
           )}
           {cards.map((card, idx) => {
             const pos = getPosition(card, idx, contentWidth, cards);
-            const w = pos.w ?? DEFAULT_W;
-            const h = getRenderHeight(card, idx);
+            const laid = stackLayout.get(card.id);
+            const w = laid?.w ?? pos.w ?? DEFAULT_W;
+            const h = laid?.h ?? getRenderHeight(card, idx);
             const isDragging = dragState?.id === card.id;
             const isSelected = selectedCardId === card.id;
             const isNewlyAdded = card.id === lastAddedCardId;
-            const displayX = isDragging ? dragState.x : pos.x;
-            const displayY = isDragging ? dragState.y : pos.y;
-            const measuredContentHeight = autoHeights[card.id];
-            const isOverflowing =
-              typeof measuredContentHeight === "number" &&
-              Number.isFinite(measuredContentHeight) &&
-              measuredContentHeight > h - readVerticalPaddingPx(card) + 1;
+            const displayX = isDragging ? dragState.x : (laid?.x ?? pos.x);
+            const displayY = isDragging ? dragState.y : (laid?.y ?? pos.y);
             const fullBleed = isCardFullBleed(card);
             const blockStyle = getBlockStyle(card);
             const shellBackgroundColor =
@@ -1318,7 +1326,7 @@ export function FreeformCanvas({
                 size={{ width: w, height: h }}
                 position={{ x: displayX, y: displayY }}
                 minWidth={MIN_W}
-                minHeight={MIN_H}
+                minHeight={card.type === "space" || card.type === "divider" ? MIN_GAP_H : MIN_H}
                 onDrag={(_e, d) => handleDrag(card.id, _e, d)}
                 onDragStop={(_e, d) => handleDragStop(card.id, _e, d)}
                 onResizeStop={(_e, _dir, ref, _delta, position) =>
@@ -1335,19 +1343,17 @@ export function FreeformCanvas({
                 style={{ zIndex: isSelected || isDragging ? 200 : 1 }}
                 disableDragging={scrollPriorityMode || unframed}
                 enableResizing={
-                  isSelected && !scrollPriorityMode
-                    ? usesHeroColumnWidth(card.type)
-                      ? {
-                          top: true,
-                          right: false,
-                          bottom: true,
-                          left: false,
-                          topRight: false,
-                          bottomRight: false,
-                          bottomLeft: false,
-                          topLeft: false,
-                        }
-                      : true
+                  card.type === "space" && isSelected && !scrollPriorityMode
+                    ? {
+                        top: true,
+                        right: false,
+                        bottom: true,
+                        left: false,
+                        topRight: false,
+                        bottomRight: false,
+                        bottomLeft: false,
+                        topLeft: false,
+                      }
                     : false
                 }
                 onClick={(e: MouseEvent) => {
@@ -1449,6 +1455,9 @@ export function FreeformCanvas({
                             : "ring-2 ring-blue-300 ring-offset-2 "
                         : "") +
                       ((card.style as Record<string, unknown> | undefined)?.textColor ? "editor-card-colorized " : "") +
+                      ((card.style as Record<string, unknown> | undefined)?.titleGradientTo
+                        ? "block-title-gradient "
+                        : "") +
                       ((card.style as Record<string, unknown> | undefined)?.innerTonePreset ? "editor-inner-surface-overridden " : "")
                     }
                     style={{ ...shellStyle, ...selectedOutlineStyle }}
@@ -1461,12 +1470,10 @@ export function FreeformCanvas({
                       ref={setContentRef(card.id)}
                       data-card-content-id={card.id}
                       className={
-                        "flex h-full w-full min-h-0 flex-col items-stretch overflow-x-hidden p-0 [&>*]:shrink-0 " +
-                        // Keep content vertically centered in the selection shell when the
-                        // frame is taller than the block; only top-align when overflowing.
-                        (isOverflowing
-                          ? "justify-start overflow-y-visible"
-                          : "justify-center overflow-y-visible")
+                        "flex w-full min-h-0 flex-col items-stretch overflow-x-hidden overflow-y-visible p-0 [&>*]:shrink-0 " +
+                        (card.type === "space" || card.type === "divider"
+                          ? "h-full justify-center"
+                          : "h-auto justify-start")
                       }
                     >
                       {unframed ? (

@@ -9,6 +9,7 @@ import {
 import { GUEST_PAGE_MAX_CONTENT_WIDTH_PX } from "@/lib/guest-page-layout";
 import { interceptGuestAnchorHardNavigation } from "@/lib/guest-hard-navigation";
 import type { PageBackgroundStyle } from "@/lib/storage";
+import { GuestHeaderTitle } from "@/components/guest/GuestHeaderTitle";
 import { PhoneDeviceFrame } from "@/components/ui/PhoneDeviceFrame";
 import { useClientShell } from "@/components/app-shell/useClientShell";
 
@@ -50,7 +51,6 @@ function PageHeader({
   headerActions,
   className = "px-4 py-3",
   isNativeUi = false,
-  compactTitle = false,
 }: {
   title: string;
   brandLogoSrc?: string | null;
@@ -58,8 +58,6 @@ function PageHeader({
   headerActions?: ReactNode;
   className?: string;
   isNativeUi?: boolean;
-  /** LP phone iframe: single-line truncated title below host notch overlay */
-  compactTitle?: boolean;
 }) {
   if (!backButton && !title.trim() && !headerActions) return null;
 
@@ -77,7 +75,7 @@ function PageHeader({
         style={{ maxWidth: GUEST_PAGE_MAX_CONTENT_WIDTH_PX }}
       >
         {(backButton || title.trim() || headerActions) && (
-          <div className={"flex justify-between gap-2 " + (brandLogoSrc || compactTitle || backButton ? "items-center" : "items-start")}>
+          <div className="flex items-center justify-between gap-2">
             {backButton ? <div className="shrink-0 self-center empty:hidden">{backButton}</div> : null}
             {title.trim() ? (
               brandLogoSrc ? (
@@ -88,22 +86,26 @@ function PageHeader({
                     alt=""
                     className="h-8 w-8 shrink-0 rounded-full object-cover ring-1 ring-slate-200/80"
                   />
-                  <h1 className={"min-w-0 flex-1 truncate text-[15px] leading-tight sm:text-base " + (isNativeUi ? "font-extrabold tracking-tight text-[var(--app-text)]" : "font-semibold tracking-tight text-slate-900")}>
-                    {title}
-                  </h1>
+                  <GuestHeaderTitle
+                    title={title}
+                    className={
+                      "text-[15px] leading-tight " +
+                      (isNativeUi
+                        ? "font-extrabold tracking-tight text-[var(--app-text)]"
+                        : "font-bold tracking-tight text-slate-900")
+                    }
+                  />
                 </div>
               ) : (
-                <h1
+                <GuestHeaderTitle
+                  title={title}
                   className={
-                    "min-w-0 flex-1 leading-tight text-slate-900 " +
-                    (compactTitle
-                      ? "truncate text-[13px] font-semibold tracking-tight"
-                      : "break-words text-lg font-bold sm:text-2xl " +
-                        (isNativeUi ? "font-extrabold tracking-tight text-[var(--app-text)]" : "tracking-tight"))
+                    "text-[15px] leading-tight " +
+                    (isNativeUi
+                      ? "font-extrabold tracking-tight text-[var(--app-text)]"
+                      : "font-bold tracking-tight text-slate-900")
                   }
-                >
-                  {title}
-                </h1>
+                />
               )
             ) : (
               <div className="min-w-0 flex-1" />
@@ -129,13 +131,11 @@ function PageContent({
   guestGutter,
   contentInset,
   isNativeUi = false,
-  compactTitle = false,
 }: Omit<PublicPageShellProps, "isEmbed" | "pageBackground" | "hardNavigation"> & {
   headerClassName?: string;
   contentClassName?: string;
   guestGutter?: string;
   isNativeUi?: boolean;
-  compactTitle?: boolean;
 }) {
   return (
     <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
@@ -146,7 +146,6 @@ function PageContent({
         headerActions={headerActions}
         className={headerClassName}
         isNativeUi={isNativeUi}
-        compactTitle={compactTitle}
       />
       <main
         className="guest-page guest-content-gutter guest-page-main template-preview-scroll min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain"
@@ -257,7 +256,6 @@ export function PublicPageShell({
             guestGutter={guestGutter}
             contentInset={contentInset}
             isNativeUi={isNativeUi}
-            compactTitle={deviceEmbed}
           >
             {children}
           </PageContent>
@@ -280,7 +278,6 @@ export function PublicPageShell({
         guestGutter={guestGutter}
         contentInset={contentInset}
         isNativeUi={isNativeUi}
-        compactTitle={false}
       >
         {children}
       </PageContent>

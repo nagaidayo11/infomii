@@ -15,7 +15,7 @@ export function SpaceCard({ card, isSelected = false, showLabel = false }: Space
   const style = (card.style ?? {}) as Record<string, unknown>;
   const position = (style._position ?? {}) as Record<string, unknown>;
   const rawHeight = Number(position.h ?? (card.content as Record<string, unknown>)?.height ?? 48);
-  const height = Number.isFinite(rawHeight) ? Math.max(0, Math.min(480, rawHeight)) : 48;
+  const height = Number.isFinite(rawHeight) ? Math.max(24, Math.min(480, rawHeight)) : 48;
 
   const label =
     locale === "ko" ? "여백" : locale === "zh" ? "间距" : locale === "en" ? "Space" : "スペース";

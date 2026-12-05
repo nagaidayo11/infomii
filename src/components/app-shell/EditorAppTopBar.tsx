@@ -125,6 +125,8 @@ export function EditorAppTopBar({
   const canTogglePublish = !demoMode && typeof onTogglePublished === "function";
   const showPublishActionButton =
     !demoMode && (!canTogglePublish || publishActionLabel !== "公開");
+  const publishUpToDate =
+    publishActionLabel === "公開更新" && publishNotice !== "unpublished_changes";
 
   const hintKey = saveHintKey(saveError, saving, lastSavedAt);
   const saveHint = saveHintText(saveError, saving, lastSavedAt);
@@ -273,12 +275,18 @@ export function EditorAppTopBar({
             <button
               type="button"
               role="menuitem"
-              disabled={publishing || qrPreparing}
+              disabled={publishing || qrPreparing || publishUpToDate}
+              title={publishUpToDate ? "反映する変更はありません" : undefined}
               className={
                 "app-sheet-action app-sheet-action--primary" +
-                (publishNotice === "unpublished_changes" ? " !bg-emerald-600 !text-white" : "")
+                (publishNotice === "unpublished_changes"
+                  ? " !bg-emerald-600 !text-white"
+                  : publishUpToDate
+                    ? " !cursor-not-allowed !bg-slate-100 !text-slate-400"
+                    : "")
               }
               onClick={() => {
+                if (publishUpToDate) return;
                 setMoreOpen(false);
                 onPublish();
               }}

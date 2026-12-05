@@ -6,6 +6,7 @@ import {
   buildGuestPagePath,
   getGuestShellTabLabel,
   getGuestShellTabLabelForDisplay,
+  isGuestShellTabCurrent,
   resolveGuestShellTabIcon,
   toTelHref,
   type GuestShellTab,
@@ -31,16 +32,6 @@ type GuestHamburgerMenuProps = {
 
 function MenuIcon({ name }: { name: Parameters<typeof GuestShellTabIconGlyph>[0]["name"] }) {
   return <GuestShellTabIconGlyph name={name} className="h-5 w-5 shrink-0" />;
-}
-
-function isTabActive(tab: GuestShellTab, currentSlug: string): boolean {
-  if (tab.type === "home") {
-    return !tab.pageSlug?.trim() || tab.pageSlug === currentSlug;
-  }
-  if (tab.type === "page") {
-    return Boolean(tab.pageSlug?.trim()) && tab.pageSlug === currentSlug;
-  }
-  return false;
 }
 
 function scrollGuestPageToTop() {
@@ -320,7 +311,7 @@ export function GuestHamburgerMenu({
                 <nav className="px-2 py-2" aria-label="館内ナビ">
                   <ul className="space-y-0.5">
                     {navTabs.map((tab) => {
-                      const active = isTabActive(tab, currentSlug);
+                      const active = isGuestShellTabCurrent(tab, currentSlug, navTabs);
                       const disabled =
                         (tab.type === "page" && !tab.pageSlug?.trim()) ||
                         (tab.type === "phone" && !tab.phone?.trim());
@@ -334,10 +325,10 @@ export function GuestHamburgerMenu({
                             className={
                               "ui-pop-tap flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition " +
                               (active
-                                ? "bg-emerald-600 !text-white"
+                                ? "bg-slate-900 !text-white"
                                 : softDisabled
                                   ? "cursor-not-allowed text-slate-300"
-                                  : "text-slate-800 hover:bg-emerald-50")
+                                  : "text-slate-800 hover:bg-slate-100")
                             }
                             style={active ? { color: "#ffffff" } : undefined}
                             aria-current={active ? "page" : undefined}

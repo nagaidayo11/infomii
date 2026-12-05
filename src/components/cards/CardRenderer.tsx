@@ -331,6 +331,9 @@ export function CardRenderer(props: CardRendererProps) {
               key={card.id}
               className={
                 (textColor ? "editor-card-colorized " : "") +
+                (typeof card.style?.titleGradientTo === "string" && card.style.titleGradientTo.trim()
+                  ? "block-title-gradient "
+                  : "") +
                 guestCardChromeClass(card) +
                 (appearAnimation ? " ui-pop-appear" : "")
               }

@@ -754,8 +754,28 @@ body.lux-shell:has(.lp-page)::before {
   filter: brightness(0.97);
 }
 
-.editor-card-colorized :is(p, h1, h2, h3, h4, h5, h6, li, dt, dd, small, label, span) {
+.editor-card-colorized :is(p, h1, h2, h3, h4, h5, h6, li, dt, dd, small, label, span):not(
+    .pres-block__title,
+    .pres-section-title__heading,
+    .pres-welcome__title,
+    .pres-hero__title,
+    .pres-story-band__title,
+    .pres-photo-split__title,
+    .guest-card-title
+  ) {
   color: var(--editor-card-text-color) !important;
+}
+
+.editor-card-colorized :is(
+    .pres-block__title,
+    .pres-section-title__heading,
+    .pres-welcome__title,
+    .pres-hero__title,
+    .pres-story-band__title,
+    .pres-photo-split__title,
+    .guest-card-title
+  ) {
+  color: var(--block-title-color, var(--editor-card-text-color)) !important;
 }
 
 /* Editor typography rule: non-canvas uses LP POP font */
@@ -1561,6 +1581,32 @@ body.lux-shell:has(.lp-page)::before {
  * Editor `_style` / block CSS vars (--block-title-font-size etc.) win when set;
  * otherwise fall through to --guest-*-* tokens on .guest-page / .guest-content-gutter.
  */
+@keyframes guest-header-title-marquee {
+  0%,
+  16% {
+    transform: translateX(0);
+  }
+  46%,
+  62% {
+    transform: translateX(var(--guest-title-shift));
+  }
+  100% {
+    transform: translateX(var(--guest-title-loop));
+  }
+}
+
+.guest-header-title-marquee {
+  animation-name: guest-header-title-marquee;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guest-header-title-marquee {
+    animation: none;
+  }
+}
+
 .guest-card-title {
   font-size: var(--block-title-font-size, var(--block-font-size, var(--guest-title-size, 1rem)));
   line-height: var(--block-line-height, var(--guest-title-leading, 1.35));
@@ -1569,7 +1615,25 @@ body.lux-shell:has(.lp-page)::before {
     var(--block-font-weight, var(--guest-title-weight, 700))
   );
   -webkit-text-stroke: var(--block-title-embolden, 0);
-  color: var(--guest-title-color, #1e293b);
+  color: var(--block-title-color, var(--guest-title-color, #1e293b));
+}
+
+.block-title-gradient .guest-card-title,
+.block-title-gradient .pres-block__title,
+.block-title-gradient .pres-section-title__heading,
+.block-title-gradient .pres-welcome__title,
+.block-title-gradient .pres-hero__title,
+.block-title-gradient .pres-story-band__title,
+.block-title-gradient .pres-photo-split__title {
+  background-image: linear-gradient(
+    90deg,
+    var(--block-title-color, currentColor),
+    var(--block-title-gradient-to, currentColor)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 .guest-card-body {

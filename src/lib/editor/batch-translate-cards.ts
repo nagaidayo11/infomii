@@ -27,6 +27,12 @@ const NON_TRANSLATABLE_KEYS = new Set([
   "style",
   "color",
   "accent",
+  "accentColor",
+  "textColor",
+  "titleColor",
+  "titleGradientTo",
+  "gradientTo",
+  "backgroundColor",
   "iconSize",
   "styleVariant",
   "tileShadowStrength",
@@ -59,7 +65,7 @@ function collectJaTargets(
   if (key && NON_TRANSLATABLE_KEYS.has(key)) return;
   if (typeof value === "string") {
     const ja = value.trim();
-    if (!ja || /^https?:\/\//i.test(ja) || ja.length < 2) {
+    if (!ja || /^https?:\/\//i.test(ja) || /^#[0-9a-f]{3,8}$/i.test(ja) || ja.length < 2) {
       return;
     }
     out.add(ja);
@@ -69,7 +75,7 @@ function collectJaTargets(
     const localized = value as Record<string, unknown>;
     if ("ja" in localized || "en" in localized || "zh" in localized || "ko" in localized) {
       const ja = getLocalizedContent(localized as LocalizedString, "ja").trim();
-      if (!ja || ja.length < 2 || /^https?:\/\//i.test(ja)) return;
+      if (!ja || ja.length < 2 || /^https?:\/\//i.test(ja) || /^#[0-9a-f]{3,8}$/i.test(ja)) return;
       if (onlyMissingLocales) {
         const missing = (["en", "zh", "ko"] as const).some((locale) => {
           const val = localized[locale];
@@ -131,7 +137,7 @@ function applyTranslations(
   if (key && NON_TRANSLATABLE_KEYS.has(key)) return { value, count: 0 };
   if (typeof value === "string") {
     const ja = value.trim();
-    if (!ja || /^https?:\/\//i.test(ja) || ja.length < 2) {
+    if (!ja || /^https?:\/\//i.test(ja) || /^#[0-9a-f]{3,8}$/i.test(ja) || ja.length < 2) {
       return { value, count: 0 };
     }
     const translated = cache.get(ja);

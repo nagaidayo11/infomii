@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { BRAND_ACCENT } from "@/lib/brand-accent";
+import { readStoredColor } from "@/lib/localized-content";
 import { readHeroLayout } from "@/lib/editor/hero-layout";
 import { readWelcomeLayout } from "@/lib/editor/welcome-layout";
 import { NativeCollapsibleItemSection } from "@/components/editor/NativeCollapsibleItemSection";
@@ -41,9 +42,7 @@ function NativeField({
 }
 
 function readAccentColor(content?: Record<string, unknown>): string {
-  return typeof content?.accentColor === "string" && content.accentColor.trim()
-    ? content.accentColor.trim()
-    : BRAND_ACCENT;
+  return readStoredColor(content?.accentColor, BRAND_ACCENT);
 }
 
 export function AccentColorNativeField({

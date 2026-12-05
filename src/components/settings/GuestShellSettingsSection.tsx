@@ -53,18 +53,19 @@ export function GuestShellSettingsSection() {
     void load();
   }, [load]);
 
-  async function handleSave() {
+  async function handleSave(override?: GuestShellConfig) {
+    const source = override ?? config;
     setSaving(true);
     setMessage("");
     try {
-      const clamped = clampGuestShellConfigForPlan(config, {
+      const clamped = clampGuestShellConfigForPlan(source, {
         businessFeaturesEnabled: isBusinessPlan,
         maxEnabledTabs: resolveGuestNavLinkLimit(guestNavPlanTier),
       });
       const toSave = isBusinessPlan
         ? await ensureGuestShellLabelsTranslated(clamped)
         : clamped;
-      if (toSave !== config) setConfig(ensureDefaultTabs(toSave));
+      if (toSave !== source) setConfig(ensureDefaultTabs(toSave));
       const next = await updateCurrentHotelGuestShell(toSave);
       setConfig(ensureDefaultTabs(next));
       setMessageTone("success");
@@ -72,6 +73,7 @@ export function GuestShellSettingsSection() {
     } catch (e) {
       setMessageTone("error");
       setMessage(e instanceof Error ? e.message : "保存に失敗しました");
+      throw e;
     } finally {
       setSaving(false);
     }

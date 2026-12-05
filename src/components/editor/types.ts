@@ -322,6 +322,10 @@ export function getBlockStyle(card: { style?: CardStyle; type?: CardType }): imp
   if (bodyWeightKey === "light") {
     (style as Record<string, string>)["--block-body-thin-opacity"] = "0.55";
   }
+  const titleColor = typeof s.titleColor === "string" ? s.titleColor.trim() : "";
+  const titleGradientTo = typeof s.titleGradientTo === "string" ? s.titleGradientTo.trim() : "";
+  if (titleColor) (style as Record<string, string>)["--block-title-color"] = titleColor;
+  if (titleGradientTo) (style as Record<string, string>)["--block-title-gradient-to"] = titleGradientTo;
   if (lineHeight) {
     (style as Record<string, string>)[BLOCK_LINE_HEIGHT_VAR] = lineHeight;
     // Also set inherited line-height for elements without guest-card-* utilities.

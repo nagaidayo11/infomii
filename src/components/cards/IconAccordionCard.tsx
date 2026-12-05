@@ -3,7 +3,6 @@
 import { BRAND_ACCENT } from "@/lib/brand-accent";
 
 import { useState, type ReactNode } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import type {EditorCard} from "@/components/editor/types";
 import { getTitleFontSizeStyle, getBodyFontSizeStyle } from "@/components/editor/types";
 import { InlineEditable } from "@/components/editor/InlineEditable";
@@ -16,6 +15,7 @@ import { AppLinkTileIcon } from "./AppLinkTileIcons";
 import { NativeLinkIcon } from "./native-guest-icons";
 import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
 import { optionalText } from "@/lib/optional-text";
+import { SmoothCollapse } from "./SmoothCollapse";
 import {
   PAGE_LINK_ICON_SIZES,
   pageLinkShadowClass,
@@ -42,21 +42,20 @@ function chunkItems<T>(items: T[], size: number): T[][] {
   return rows;
 }
 
-function AccordionBody({ body }: { body: string }) {
+function AccordionBody({ open, body }: { open: boolean; body: string }) {
+  const [shown, setShown] = useState(body);
+  if (open && body && body !== shown) setShown(body);
+  if (!shown) return null;
   return (
-    <motion.div
-      className="pres-icon-accordion__body"
-      initial={{ height: 0, opacity: 0 }}
-      animate={{ height: "auto", opacity: 1 }}
-      exit={{ height: 0, opacity: 0 }}
-      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-    >
-      <div className="pres-icon-accordion__body-inner">
-        <p className="whitespace-pre-wrap leading-relaxed text-slate-600" style={getBodyFontSizeStyle()}>
-          {body}
-        </p>
+    <SmoothCollapse open={open && Boolean(body)}>
+      <div className="pres-icon-accordion__body">
+        <div className="pres-icon-accordion__body-inner">
+          <p className="whitespace-pre-wrap leading-relaxed text-slate-600" style={getBodyFontSizeStyle()}>
+            {shown}
+          </p>
+        </div>
       </div>
-    </motion.div>
+    </SmoothCollapse>
   );
 }
 
@@ -101,10 +100,7 @@ export function IconAccordionCard({ card, locale = "ja" }: IconAccordionCardProp
   };
 
   const toggle = (index: number) => {
-    if (editable) {
-      onActivate?.();
-      return;
-    }
+    if (editable) onActivate?.();
     setOpenIndex((prev) => (prev === index ? -1 : index));
   };
 
@@ -118,7 +114,7 @@ export function IconAccordionCard({ card, locale = "ja" }: IconAccordionCardProp
     locale === "en" ? "Subtitle" : locale === "zh" ? "说明" : locale === "ko" ? "설명" : "説明";
 
   const openItem =
-    !editable && openIndex >= 0 && openIndex < items.length ? items[openIndex] : null;
+    openIndex >= 0 && openIndex < items.length ? items[openIndex] : null;
   const openBody = openItem
     ? getLocalizedContent(openItem.body as LocalizedString | undefined, locale)
     : "";
@@ -322,7 +318,7 @@ export function IconAccordionCard({ card, locale = "ja" }: IconAccordionCardProp
         <div className="pres-icon-accordion">
           <div className="pres-link-list">
             {items.map((item, i) => {
-              const open = !editable && openIndex === i;
+              const open = openIndex === i;
               const body = getLocalizedContent(item.body as LocalizedString | undefined, locale);
               return (
                 <div key={i} className="pres-icon-accordion__row">
@@ -338,9 +334,7 @@ export function IconAccordionCard({ card, locale = "ja" }: IconAccordionCardProp
                   >
                     {renderTriggerContent(item, i, "list")}
                   </button>
-                  <AnimatePresence initial={false}>
-                    {open && body ? <AccordionBody key={`body-${i}`} body={body} /> : null}
-                  </AnimatePresence>
+                  <AccordionBody open={open && Boolean(body)} body={open && body ? body : ""} />
                 </div>
               );
             })}
@@ -361,7 +355,7 @@ export function IconAccordionCard({ card, locale = "ja" }: IconAccordionCardProp
                     style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
                   >
                     {row.map(({ item, index: i }) => {
-                      const open = !editable && openIndex === i;
+                      const open = openIndex === i;
                       return (
                         <button
                           key={i}
@@ -382,7 +376,7 @@ export function IconAccordionCard({ card, locale = "ja" }: IconAccordionCardProp
                 ) : styleVariant === "poster" ? (
                   <div className="pres-link-poster" data-cols={String(columns)}>
                     {row.map(({ item, index: i }) => {
-                      const open = !editable && openIndex === i;
+                      const open = openIndex === i;
                       return (
                         <button
                           key={i}
@@ -403,7 +397,7 @@ export function IconAccordionCard({ card, locale = "ja" }: IconAccordionCardProp
                 ) : (
                   <div className="pres-card-grid" data-cols={String(columns)}>
                     {row.map(({ item, index: i }) => {
-                      const open = !editable && openIndex === i;
+                      const open = openIndex === i;
                       return (
                         <button
                           key={i}
@@ -423,11 +417,7 @@ export function IconAccordionCard({ card, locale = "ja" }: IconAccordionCardProp
                   </div>
                 )}
 
-                <AnimatePresence initial={false}>
-                  {openInRow && openBody ? (
-                    <AccordionBody key={`body-${openIndex}`} body={openBody} />
-                  ) : null}
-                </AnimatePresence>
+                <AccordionBody open={Boolean(openInRow && openBody)} body={openInRow && openBody ? openBody : ""} />
               </div>
             );
           })}
