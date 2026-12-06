@@ -35,6 +35,28 @@ function cardsSignature(
   ].join("::");
 }
 
+function mergeSavedCards(
+  updatedIds: Awaited<ReturnType<typeof savePageCards>>["updatedIds"],
+  liveOpsContentById: Awaited<ReturnType<typeof savePageCards>>["liveOpsContentById"],
+) {
+  if (Object.keys(updatedIds).length === 0 && Object.keys(liveOpsContentById).length === 0) return;
+
+  useEditor2Store.setState(({ cards, selectedCardId }) => ({
+    cards: cards.map((card) => {
+      const nextId = updatedIds[card.id] ?? card.id;
+      const opsPatch = liveOpsContentById[card.id] ?? liveOpsContentById[nextId];
+      if (!opsPatch && nextId === card.id) return card;
+      return {
+        ...card,
+        id: nextId,
+        content: opsPatch ? { ...card.content, ...opsPatch } : card.content,
+      };
+    }),
+    // Keep the inspector on the same block when saving replaces its temporary ID.
+    selectedCardId: selectedCardId === null ? null : updatedIds[selectedCardId] ?? selectedCardId,
+  }));
+}
+
 async function saveAndMerge(
   pageId: string,
   isMounted: { current: boolean }
@@ -54,20 +76,7 @@ async function saveAndMerge(
   try {
     const { updatedIds, liveOpsContentById } = await savePageCards(pageId, cards, { pageStyle });
     if (!isMounted.current) return;
-    if (Object.keys(updatedIds).length > 0 || Object.keys(liveOpsContentById).length > 0) {
-      const current = useEditor2Store.getState().cards;
-      const merged = current.map((c) => {
-        const nextId = updatedIds[c.id] ?? c.id;
-        const opsPatch = liveOpsContentById[c.id] ?? liveOpsContentById[nextId];
-        if (!opsPatch && nextId === c.id) return c;
-        return {
-          ...c,
-          id: nextId,
-          content: opsPatch ? { ...c.content, ...opsPatch } : c.content,
-        };
-      });
-      useEditor2Store.getState().setCards(merged);
-    }
+    mergeSavedCards(updatedIds, liveOpsContentById);
     if (isMounted.current) {
       useEditor2Store.getState().setAutosaveStatus({ isSaving: false, lastSavedAt: Date.now(), saveError: null });
     }
@@ -94,21 +103,7 @@ async function flushSave(pageId: string) {
   store.setAutosaveStatus({ isSaving: true, saveError: null });
   try {
     const { updatedIds, liveOpsContentById } = await savePageCards(pageId, cards, { pageStyle });
-    const current = useEditor2Store.getState().cards;
-    if (Object.keys(updatedIds).length > 0 || Object.keys(liveOpsContentById).length > 0) {
-      useEditor2Store.getState().setCards(
-        current.map((c) => {
-          const nextId = updatedIds[c.id] ?? c.id;
-          const opsPatch = liveOpsContentById[c.id] ?? liveOpsContentById[nextId];
-          if (!opsPatch && nextId === c.id) return c;
-          return {
-            ...c,
-            id: nextId,
-            content: opsPatch ? { ...c.content, ...opsPatch } : c.content,
-          };
-        }),
-      );
-    }
+    mergeSavedCards(updatedIds, liveOpsContentById);
     useEditor2Store.getState().setAutosaveStatus({ isSaving: false, lastSavedAt: Date.now(), saveError: null });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "保存に失敗しました";

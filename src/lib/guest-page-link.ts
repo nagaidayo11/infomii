@@ -97,7 +97,7 @@ export function resolveGuestPageHref(href: string, ctx: GuestLinkContext = {}): 
   const lang = ctx.searchParams?.get("lang");
   if (lang && !params.has("lang")) params.set("lang", lang);
 
-  if (ctx.searchParams?.get("preview") === "1" && !params.has("preview")) {
+  if (ctx.searchParams?.get("preview") === "1") {
     params.set("preview", "1");
   }
 

@@ -190,7 +190,7 @@ export function GuestCardPageView({
       locale={locale}
       preview={preview}
       clientApp={clientApp}
-      previewMode={isEmbed || disableInteractions || preview}
+      previewMode={isEmbed || disableInteractions}
     />
   ) : null;
 
