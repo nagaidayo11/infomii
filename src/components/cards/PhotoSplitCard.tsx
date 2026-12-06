@@ -8,6 +8,8 @@ import { EditorCoverImage } from "@/components/editor/EditorCoverImage";
 import { InlineEditable } from "@/components/editor/InlineEditable";
 import { useEditor2Store } from "@/components/editor/store";
 import { useCardInlineEdit } from "./card-inline-edit";
+import { useGuestPageHref } from "@/lib/use-guest-page-href";
+import { resolveCardNavigationHref } from "@/lib/editor/card-navigation";
 import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
 import {
   normalizePhotoSplitItems,
@@ -19,8 +21,10 @@ type PhotoSplitCardProps = { card: EditorCard; isSelected?: boolean; locale?: st
 
 export function PhotoSplitCard({ card, locale = "ja" }: PhotoSplitCardProps) {
   const { editable, onActivate } = useCardInlineEdit(card.id);
+  const resolveGuestHref = useGuestPageHref();
   const updateCard = useEditor2Store((s) => s.updateCard);
   const c = card.content as Record<string, unknown> | undefined;
+  const linkHref = resolveCardNavigationHref(c, editable, resolveGuestHref);
   const items = normalizePhotoSplitItems(c?.items);
   const accent =
     typeof c?.accentColor === "string" && c.accentColor.trim() ? c.accentColor.trim() : BRAND_ACCENT;
@@ -39,7 +43,7 @@ export function PhotoSplitCard({ card, locale = "ja" }: PhotoSplitCardProps) {
       ? { title: "Title", body: "Description", photo: "Add a photo", empty: "Add a photo + text row" }
       : { title: "見出し", body: "説明文", photo: "写真を追加", empty: "写真＋テキストの列を追加" };
 
-  return (
+  const photoSplitContent = (
     <section className="pres-block pres-photo-split" style={{ ["--pres-accent" as string]: accent }}>
       {items.length === 0 ? (
         <p className="pres-photo-split__empty-block">{labels.empty}</p>
@@ -131,4 +135,5 @@ export function PhotoSplitCard({ card, locale = "ja" }: PhotoSplitCardProps) {
       )}
     </section>
   );
+  return linkHref ? <a href={linkHref} className="block">{photoSplitContent}</a> : photoSplitContent;
 }

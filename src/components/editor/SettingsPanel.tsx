@@ -474,6 +474,73 @@ function getHeroSlideLinkValidation(item: HeroSliderItem): { level: "error" | "h
   return null;
 }
 
+function PageNavigationSettings({
+  content,
+  update,
+}: {
+  content: Record<string, unknown>;
+  update: (key: string, value: unknown) => void;
+}) {
+  const enabled = content.linkEnabled === true;
+  const destination =
+    typeof content.href === "string"
+      ? content.href
+      : typeof content.linkUrl === "string"
+        ? content.linkUrl
+        : "";
+  const linkType =
+    content.linkType === "external" || (!content.linkType && /^https?:\/\//i.test(destination.trim()))
+      ? "external"
+      : "internal";
+  const invalidDestination =
+    enabled &&
+    (linkType === "external"
+      ? !/^https?:\/\//i.test(destination.trim())
+      : !/^\/(?:p|v)\//.test(destination.trim()));
+
+  return (
+    <div className="w-full rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+      <label className={checkboxRowClass + " px-0"}>
+        <input
+          type="checkbox"
+          checked={enabled}
+          onChange={(e) => update("linkEnabled", e.target.checked)}
+          className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary"
+        />
+        ページ遷移を有効化
+      </label>
+      {enabled ? (
+        <div className="mt-2 space-y-2">
+          <div className="w-full">
+            <label className={labelClass}>リンク種別</label>
+            <select
+              value={linkType}
+              onChange={(e) => update("linkType", e.target.value)}
+              className={inputClass}
+            >
+              <option value="internal">内部ページ</option>
+              <option value="external">外部URL</option>
+            </select>
+          </div>
+          <Input
+            label="遷移先"
+            value={destination}
+            onChange={(e) => update("href", e.target.value)}
+            placeholder={linkType === "external" ? "https://example.com" : "/p/sample または /v/sample"}
+          />
+          {invalidDestination ? (
+            <p className="text-[11px] text-rose-600">
+              {linkType === "external"
+                ? "外部URLは http:// または https:// で始めてください。"
+                : "内部ページは /p/... または /v/... のURLを入力してください。"}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 function InfoRowsEditor({
   content,
   onUpdate,
@@ -886,6 +953,7 @@ type ImageTileItem = {
   src?: string;
   label?: string;
   alt?: string;
+  linkEnabled?: boolean;
   linkType?: "page" | "url";
   pageSlug?: string;
   link?: string;
@@ -908,11 +976,14 @@ function ImageTilesItemsEditor({
   const columns = rawColumns === 2 || rawColumns === 3 ? rawColumns : 2;
   const setItems = (next: ImageTileItem[]) => onUpdate("items", next);
   const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
-  const updateItem = (index: number, field: keyof ImageTileItem, value: string) => {
+  const updateItem = (index: number, field: keyof ImageTileItem, value: string | boolean) => {
     const next = [...items];
     next[index] = {
       ...(next[index] ?? {}),
-      [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value),
+      [field]:
+        typeof value === "string"
+          ? writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value)
+          : value,
     };
     setItems(next);
   };
@@ -920,7 +991,7 @@ function ImageTilesItemsEditor({
   const addItem = () => {
     const next = [
       ...items,
-      { src: "", label: "", linkType: "page" as const, pageSlug: defaultPageSlug, link: "" },
+      { src: "", label: "", linkEnabled: false, linkType: "page" as const, pageSlug: defaultPageSlug, link: "" },
     ];
     setItems(next);
     expandLast(next.length);
@@ -981,8 +1052,18 @@ function ImageTilesItemsEditor({
             placeholder="空欄にすると表示しません"
           />
           <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+          <label className={checkboxRowClass}>
+            <input
+              type="checkbox"
+              checked={item.linkEnabled !== false}
+              onChange={(e) => updateItem(i, "linkEnabled", e.target.checked)}
+              className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary"
+            />
+            ページ遷移を有効化
+          </label>
+          {item.linkEnabled !== false ? <>
           <div className="w-full">
-            <label className={labelClass}>リンク先</label>
+            <label className={labelClass}>リンク種別</label>
             <select
               value={item.linkType ?? "page"}
               onChange={(e) => {
@@ -1029,6 +1110,7 @@ function ImageTilesItemsEditor({
               placeholder="https://..."
             />
           )}
+          </> : null}
           </CollapsibleItemSection>
       ))}
     </div>
@@ -1273,20 +1355,21 @@ function ScrollCardsItemsEditor({
     src?: string;
     label?: string;
     description?: string;
-    linkType?: "page" | "url";
+    linkEnabled?: boolean;
+    linkType?: "internal" | "external" | "page" | "url";
     pageSlug?: string;
     link?: string;
+    href?: string;
   }>;
   const setItems = (next: typeof items) => onUpdate("items", next);
   const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
-  const updateItem = (index: number, field: string, value: string) => {
+  const updateItem = (index: number, field: string, value: string | boolean) => {
     const next = [...items];
     next[index] = {
       ...(next[index] ?? {}),
-      [field]:
-        field === "src" || field === "linkType" || field === "pageSlug" || field === "link"
-          ? value
-          : writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value),
+      [field]: typeof value === "boolean" || field === "src" || field === "linkType" || field === "pageSlug" || field === "link" || field === "href"
+        ? value
+        : writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value),
     };
     setItems(next);
   };
@@ -1299,7 +1382,7 @@ function ScrollCardsItemsEditor({
           onClick={() => {
             const next = [
               ...items,
-              { src: "", label: "新規", description: "", linkType: "url" as const, pageSlug: "", link: "" },
+              { src: "", label: "新規", description: "", linkEnabled: false, linkType: "external" as const, pageSlug: "", link: "", href: "" },
             ];
             setItems(next);
             expandLast(next.length);
@@ -1342,16 +1425,36 @@ function ScrollCardsItemsEditor({
             placeholder="空欄にすると表示しません"
           />
           <p className={hintClass}>空欄にするとページ上では非表示になります</p>
-          <Input
-            label="リンクURL（任意）"
-            value={typeof item.link === "string" ? item.link : ""}
-            onChange={(e) => {
-              const next = [...items];
-              next[i] = { ...(next[i] ?? {}), linkType: "url", link: e.target.value };
-              setItems(next);
-            }}
-            placeholder="https://..."
-          />
+          <label className={checkboxRowClass}>
+            <input
+              type="checkbox"
+              checked={item.linkEnabled !== false}
+              onChange={(e) => updateItem(i, "linkEnabled", e.target.checked)}
+              className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary"
+            />
+            ページ遷移を有効化
+          </label>
+          {item.linkEnabled !== false ? (
+            <>
+              <div className="w-full">
+                <label className={labelClass}>リンク種別</label>
+                <select
+                  value={item.linkType === "external" || item.linkType === "url" ? "external" : "internal"}
+                  onChange={(e) => updateItem(i, "linkType", e.target.value)}
+                  className={inputClass}
+                >
+                  <option value="internal">内部ページ</option>
+                  <option value="external">外部URL</option>
+                </select>
+              </div>
+              <Input
+                label="遷移先"
+                value={item.href ?? (item.linkType === "page" && item.pageSlug ? `/v/${item.pageSlug}` : item.link ?? "")}
+                onChange={(e) => updateItem(i, "href", e.target.value)}
+                placeholder={item.linkType === "external" || item.linkType === "url" ? "https://example.com" : "/p/sample または /v/sample"}
+              />
+            </>
+          ) : null}
           </CollapsibleItemSection>
       ))}
     </div>
@@ -4337,6 +4440,7 @@ export function CardSettings({
                     />
                   </div>
                 ) : null}
+                <PageNavigationSettings content={content} update={update} />
               </HeroNativeSettings>
             ) : (
             <SettingsSection title="コンテンツ">
@@ -4382,6 +4486,7 @@ export function CardSettings({
                   />
                 </div>
               ) : null}
+              <PageNavigationSettings content={content} update={update} />
             </SettingsSection>
             )
           )}
@@ -4682,6 +4787,7 @@ export function CardSettings({
                     />
                   </div>
                 ) : null}
+                <PageNavigationSettings content={content} update={update} />
               </ImageNativeSettings>
             ) : (
             <SettingsSection title="コンテンツ">
@@ -4702,6 +4808,7 @@ export function CardSettings({
                     />
                   </div>
                 ) : null}
+                <PageNavigationSettings content={content} update={update} />
                 <Input
                   label="キャプション（任意）"
                   value={display("alt")}
@@ -5082,6 +5189,7 @@ export function CardSettings({
                 <p className={hintClass}>空欄にするとページ上では非表示になります</p>
               </div>
               <ImageUpload onUploaded={(url) => update("image", url)} className="mt-1.5" />
+              <PageNavigationSettings content={content} update={update} />
               <label className={checkboxInlineRowClass}>
                 <input
                   type="checkbox"
@@ -5131,7 +5239,33 @@ export function CardSettings({
                 <p className={hintClass}>「縦アクセントバー」を選んだ列の線色です。</p>
               </div>
               ) : null}
+              <PageNavigationSettings content={content} update={update} />
               <PhotoSplitItemsEditor content={content} onUpdate={update} />
+            </SettingsSection>
+          )}
+
+          {card.type === "editorialCover" && (
+            <SettingsSection title="コンテンツ">
+              <Input
+                label="短い見出し"
+                value={display("kicker")}
+                onChange={(e) => updateLocalized("kicker", e.target.value)}
+                placeholder="場所やカテゴリ"
+              />
+              <Input
+                label="タイトル"
+                value={display("title")}
+                onChange={(e) => updateLocalized("title", e.target.value)}
+                placeholder="カバーの見出し"
+              />
+              <Input
+                label="補足"
+                value={display("fact")}
+                onChange={(e) => updateLocalized("fact", e.target.value)}
+                placeholder="任意"
+              />
+              <ImageUpload onUploaded={(url) => update("image", url)} className="mt-1.5" />
+              <PageNavigationSettings content={content} update={update} />
             </SettingsSection>
           )}
 
@@ -5259,6 +5393,7 @@ export function CardSettings({
                 />
                 <p className={hintClass}>空欄にするとページ上では非表示になります</p>
               </div>
+              <PageNavigationSettings content={content} update={update} />
             </SettingsSection>
           )}
 
@@ -5552,6 +5687,7 @@ export function CardSettings({
                 placeholder="任意のギャラリー名"
               />
               <GalleryItemsEditor content={content} onUpdate={update} />
+              <PageNavigationSettings content={content} update={update} />
             </SettingsSection>
           )}
 
@@ -5773,12 +5909,15 @@ export function CardSettings({
 
           {card.type === "tabs_info" && (
             isNativeUi ? (
-              <TabsInfoNativeSettings
-                content={content}
-                onUpdate={update}
-                title={display("title")}
-                onTitleChange={(v) => updateLocalized("title", v)}
-              />
+              <>
+                <TabsInfoNativeSettings
+                  content={content}
+                  onUpdate={update}
+                  title={display("title")}
+                  onTitleChange={(v) => updateLocalized("title", v)}
+                />
+                <PageNavigationSettings content={content} update={update} />
+              </>
             ) : (
               <SettingsSection title="コンテンツ">
                 <Input
@@ -5845,6 +5984,7 @@ export function CardSettings({
                   </p>
                 </div>
                 <TabsInfoItemsEditor content={content} onUpdate={update} />
+                <PageNavigationSettings content={content} update={update} />
               </SettingsSection>
             )
           )}

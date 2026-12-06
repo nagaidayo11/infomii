@@ -56,9 +56,10 @@ export function EditorPageClient({ pageId, fromTemplate }: EditorPageClientProps
       void syncLiveOpsIntoEditorStore(pageId);
       return () => window.cancelAnimationFrame(frame);
     }
-    const loadingFrame = window.requestAnimationFrame(() => setLoaded(false));
-    Promise.all([getPage(pageId), getPageCards(pageId)]).then(async ([page, rows]) => {
-      window.cancelAnimationFrame(loadingFrame);
+    let cancelled = false;
+    setLoaded(false);
+    void Promise.all([getPage(pageId), getPageCards(pageId)]).then(async ([page, rows]) => {
+      if (cancelled) return;
       if (page?.kind === "stamp") {
         router.replace(`/editor/stamp/${pageId}`);
         return;
@@ -117,8 +118,11 @@ export function EditorPageClient({ pageId, fromTemplate }: EditorPageClientProps
             if (ops) opsByKey[key] = ops;
           }),
         );
+        if (cancelled) return;
         cards = applyLiveOpsByKeyToCards(cards, opsByKey).cards;
       }
+
+      if (cancelled) return;
 
       if (cards.length > 0) {
         setCards(cards);
@@ -141,7 +145,14 @@ export function EditorPageClient({ pageId, fromTemplate }: EditorPageClientProps
       }
       loadedPageIdRef.current = pageId;
       setLoaded(true);
+    }).catch(() => {
+      if (cancelled) return;
+      loadedPageIdRef.current = pageId;
+      setLoaded(true);
     });
+    return () => {
+      cancelled = true;
+    };
   }, [pageId, fromTemplate, router, setCards, selectCard, setAutosaveStatus, setPageBackground, highlightFromTemplate]);
 
   if (!pageId) {

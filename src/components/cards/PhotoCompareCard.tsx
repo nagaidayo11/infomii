@@ -8,13 +8,17 @@ import { useEditor2Store } from "@/components/editor/store";
 import { useCardInlineEdit } from "./card-inline-edit";
 import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
 import { optionalText } from "@/lib/optional-text";
+import { useGuestPageHref } from "@/lib/use-guest-page-href";
+import { resolveCardNavigationHref } from "@/lib/editor/card-navigation";
 
 type PhotoCompareCardProps = { card: EditorCard; isSelected?: boolean; locale?: string };
 
 export function PhotoCompareCard({ card, locale = "ja" }: PhotoCompareCardProps) {
   const { editable, onActivate } = useCardInlineEdit(card.id);
+  const resolveGuestHref = useGuestPageHref();
   const updateCard = useEditor2Store((s) => s.updateCard);
   const c = card.content as Record<string, unknown> | undefined;
+  const linkHref = resolveCardNavigationHref(c, editable, resolveGuestHref);
   const title = getLocalizedContent(c?.title as LocalizedString | undefined, locale);
   const caption = optionalText(getLocalizedContent(c?.caption as LocalizedString | undefined, locale));
   const leftSrc = typeof c?.leftSrc === "string" ? c.leftSrc : "";
@@ -60,7 +64,7 @@ export function PhotoCompareCard({ card, locale = "ja" }: PhotoCompareCardProps)
     </div>
   );
 
-  return (
+  const comparisonContent = (
     <section className="pres-block">
       {(editable || title) && (
         <h3 className="pres-block__title" style={getTitleFontSizeStyle()}>
@@ -93,4 +97,5 @@ export function PhotoCompareCard({ card, locale = "ja" }: PhotoCompareCardProps)
       ) : null}
     </section>
   );
+  return linkHref ? <a href={linkHref} className="block">{comparisonContent}</a> : comparisonContent;
 }

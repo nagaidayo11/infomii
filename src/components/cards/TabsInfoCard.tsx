@@ -10,6 +10,8 @@ import { InlineEditable } from "@/components/editor/InlineEditable";
 import { readTabsInfoImageWidthMode } from "@/lib/editor/card-width-mode";
 import { useCardContentEditor } from "./card-content-edit";
 import { PlainInline } from "./card-inline-fields";
+import { useGuestPageHref } from "@/lib/use-guest-page-href";
+import { resolveCardNavigationHref } from "@/lib/editor/card-navigation";
 
 type TabsInfoCardProps = {
   card: EditorCard;
@@ -21,7 +23,9 @@ type TabItem = { label?: string; body?: string; imageSrc?: string };
 
 export function TabsInfoCard({ card }: TabsInfoCardProps) {
   const editor = useCardContentEditor(card);
+  const resolveGuestHref = useGuestPageHref();
   const content = editor.content;
+  const linkHref = resolveCardNavigationHref(content, editor.editable, resolveGuestHref);
   const bind = { editable: editor.editable, onActivate: editor.onActivate };
   const title = typeof content.title === "string" ? content.title : "案内";
   const accent =
@@ -116,12 +120,23 @@ export function TabsInfoCard({ card }: TabsInfoCardProps) {
                   "pres-tabs__media" + (imageFullBleed ? " pres-tabs__media--bleed" : "")
                 }
               >
-                <EditorCoverImage
-                  src={active.imageSrc}
-                  alt={active.label}
-                  sizes={imageFullBleed ? "100vw" : "480px"}
-                  className="object-cover object-center"
-                />
+                {linkHref ? (
+                  <a href={linkHref} className="block h-full w-full">
+                    <EditorCoverImage
+                      src={active.imageSrc}
+                      alt={active.label}
+                      sizes={imageFullBleed ? "100vw" : "480px"}
+                      className="object-cover object-center"
+                    />
+                  </a>
+                ) : (
+                  <EditorCoverImage
+                    src={active.imageSrc}
+                    alt={active.label}
+                    sizes={imageFullBleed ? "100vw" : "480px"}
+                    className="object-cover object-center"
+                  />
+                )}
               </div>
             ) : null}
             <p className={"pres-tabs__body " + textInsetClass} style={getBodyFontSizeStyle()}>

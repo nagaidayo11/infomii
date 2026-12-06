@@ -1263,6 +1263,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
           {
             src: PRESET_HERO_SAMPLE_IMAGE,
             label: "レストラン",
+            linkEnabled: false,
             linkType: "page" as const,
             pageSlug: "",
             link: "",
@@ -1270,6 +1271,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
           {
             src: PRESET_HERO_SAMPLE_IMAGE,
             label: "大浴場",
+            linkEnabled: false,
             linkType: "page" as const,
             pageSlug: "",
             link: "",
@@ -1277,6 +1279,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
           {
             src: PRESET_HERO_SAMPLE_IMAGE,
             label: "貸切風呂",
+            linkEnabled: false,
             linkType: "page" as const,
             pageSlug: "",
             link: "",
@@ -1284,6 +1287,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
           {
             src: PRESET_HERO_SAMPLE_IMAGE,
             label: "交通案内",
+            linkEnabled: false,
             linkType: "page" as const,
             pageSlug: "",
             link: "",

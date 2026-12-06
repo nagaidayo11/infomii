@@ -14,6 +14,8 @@ import { useEditor2Store } from "@/components/editor/store";
 import { useClientShell } from "@/components/app-shell/useClientShell";
 import { optionalText } from "@/lib/optional-text";
 import { useCardInlineEdit } from "./card-inline-edit";
+import { useGuestPageHref } from "@/lib/use-guest-page-href";
+import { resolveCardNavigationHref } from "@/lib/editor/card-navigation";
 
 type ImageCardProps = {
   card: EditorCard;
@@ -28,9 +30,11 @@ function isLocalizedObj(v: unknown): v is Record<string, string> {
 export function ImageCard({ card, isSelected, locale = "ja" }: ImageCardProps) {
   const { editable, onActivate } = useCardInlineEdit(card.id);
   const { isNativeUi } = useClientShell();
+  const resolveGuestHref = useGuestPageHref();
   const updateCard = useEditor2Store((s) => s.updateCard);
   const c = card.content as Record<string, unknown> | undefined;
   const src = (c?.src as string | undefined) ?? "";
+  const linkHref = resolveCardNavigationHref(c, editable, resolveGuestHref);
   const alt = optionalText(getLocalizedContent(c?.alt as LocalizedString | undefined, locale));
   const framing = readImageFraming(c);
   const framingStyle = imageFramingStyle(framing);
@@ -52,7 +56,7 @@ export function ImageCard({ card, isSelected, locale = "ja" }: ImageCardProps) {
   const updateSrc = (v: string) => updateCard(card.id, { content: { ...c, src: v } });
 
   if (isNativeUi) {
-    return (
+    const imageContent = (
       <div className="app-native-section app-native-guest-card">
         {src ? (
           <div className="app-native-media relative aspect-video w-full">
@@ -77,9 +81,10 @@ export function ImageCard({ card, isSelected, locale = "ja" }: ImageCardProps) {
         ) : null}
       </div>
     );
+    return linkHref ? <a href={linkHref} className="block">{imageContent}</a> : imageContent;
   }
 
-  return (
+  const imageContent = (
     <Card padding="none" style={{ backgroundColor: "transparent" }} className="overflow-hidden">
       {src ? (
         <div
@@ -110,4 +115,5 @@ export function ImageCard({ card, isSelected, locale = "ja" }: ImageCardProps) {
       ) : null}
     </Card>
   );
+  return linkHref ? <a href={linkHref} className="block">{imageContent}</a> : imageContent;
 }

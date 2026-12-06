@@ -280,8 +280,9 @@ export function Editor2({
       const label = CARD_TYPE_LABELS[type] ?? type;
       showToast(`「${label}」を追加しました`, "success");
       setCloseLibraryNonce((n) => n + 1);
+      setOpenSettingsNonce((n) => n + 1);
     },
-    [useAppEditorChrome, showToast],
+    [useAppEditorChrome, showToast, setCloseLibraryNonce, setOpenSettingsNonce],
   );
 
   const addCard = useCallback(
@@ -1047,6 +1048,8 @@ export function Editor2({
       }
       if (useAppEditorChrome && placed > 0) {
         showToast(`${placed}件のブロックを追加しました`, "success");
+        setCloseLibraryNonce((n) => n + 1);
+        setOpenSettingsNonce((n) => n + 1);
       }
     },
     [
@@ -1058,6 +1061,8 @@ export function Editor2({
       openPlanUpsell,
       useAppEditorChrome,
       showToast,
+      setCloseLibraryNonce,
+      setOpenSettingsNonce,
     ]
   );
 
@@ -1068,9 +1073,11 @@ export function Editor2({
       addCardWithContent("info", content);
       if (useAppEditorChrome) {
         showToast(`「${preset.label}」を追加しました`, "success");
+        setCloseLibraryNonce((n) => n + 1);
+        setOpenSettingsNonce((n) => n + 1);
       }
     },
-    [addCardWithContent, useAppEditorChrome, showToast]
+    [addCardWithContent, useAppEditorChrome, showToast, setCloseLibraryNonce, setOpenSettingsNonce]
   );
 
   const handleClearAll = useCallback(async () => {

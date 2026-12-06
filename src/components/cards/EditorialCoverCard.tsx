@@ -9,6 +9,8 @@ import { useEditor2Store } from "@/components/editor/store";
 import { useCardInlineEdit } from "./card-inline-edit";
 import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
 import { optionalText } from "@/lib/optional-text";
+import { useGuestPageHref } from "@/lib/use-guest-page-href";
+import { resolveCardNavigationHref } from "@/lib/editor/card-navigation";
 
 type EditorialCoverCardProps = {
   card: EditorCard;
@@ -20,8 +22,10 @@ type EditorialCoverCardProps = {
  */
 export function EditorialCoverCard({ card, locale = "ja" }: EditorialCoverCardProps) {
   const { editable, onActivate } = useCardInlineEdit(card.id);
+  const resolveGuestHref = useGuestPageHref();
   const updateCard = useEditor2Store((s) => s.updateCard);
   const c = card.content as Record<string, unknown> | undefined;
+  const linkHref = resolveCardNavigationHref(c, editable, resolveGuestHref);
   const kicker = optionalText(getLocalizedContent(c?.kicker as LocalizedString | undefined, locale));
   const title = getLocalizedContent(c?.title as LocalizedString | undefined, locale);
   const fact = optionalText(getLocalizedContent(c?.fact as LocalizedString | undefined, locale));
@@ -80,7 +84,7 @@ export function EditorialCoverCard({ card, locale = "ja" }: EditorialCoverCardPr
     </div>
   );
 
-  return (
+  const editorialContent = (
     <section className="pres-editorial-cover" data-size={size}>
       <div className="pres-editorial-cover__media">
         {image ? (
@@ -89,7 +93,7 @@ export function EditorialCoverCard({ card, locale = "ja" }: EditorialCoverCardPr
           <div className="pres-editorial-cover__empty">{placeholders.empty}</div>
         )}
         <div className="pres-editorial-cover__shade" aria-hidden />
-        {href && !editable ? (
+        {href && !editable && !linkHref ? (
           <Link href={href} className="pres-editorial-cover__hit guest-page-link">
             {copy}
           </Link>
@@ -99,4 +103,5 @@ export function EditorialCoverCard({ card, locale = "ja" }: EditorialCoverCardPr
       </div>
     </section>
   );
+  return linkHref ? <a href={linkHref} className="block">{editorialContent}</a> : editorialContent;
 }

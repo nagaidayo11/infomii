@@ -24,6 +24,7 @@ type TileItem = {
   src?: string;
   label?: string;
   alt?: string;
+  linkEnabled?: boolean;
   linkType?: "page" | "url";
   pageSlug?: string;
   link?: string;
@@ -75,6 +76,7 @@ export function ImageTilesCard({ card, locale = "ja" }: ImageTilesCardProps) {
   };
 
   const getHref = (item: TileItem): string => {
+    if (item.linkEnabled === false) return "#";
     const linkType = item.linkType ?? "page";
     if (linkType === "url" && item.link) return resolveGuestHref(item.link);
     if (linkType === "page" && item.pageSlug) {

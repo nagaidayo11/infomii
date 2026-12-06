@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { BRAND_ACCENT } from "@/lib/brand-accent";
 import type { EditorCard } from "@/components/editor/types";
 import { EditorCoverImage } from "@/components/editor/EditorCoverImage";
@@ -16,14 +16,18 @@ import { getLocalizedContent, type LocalizedString } from "@/lib/localized-conte
 import { readCardWidthMode, GUEST_HERO_FLUSH_TOP_CLASS } from "@/lib/editor/card-width-mode";
 import { readHeroLayout } from "@/lib/editor/hero-layout";
 import { optionalText } from "@/lib/optional-text";
+import { useGuestPageHref } from "@/lib/use-guest-page-href";
+import { resolveCardNavigationHref } from "@/lib/editor/card-navigation";
 
 type HeroCardProps = { card: EditorCard; isSelected?: boolean; locale?: string };
 
 export function HeroCard({ card, locale = "ja" }: HeroCardProps) {
   const { editable, onActivate } = useCardInlineEdit(card.id);
   const { isNativeUi } = useClientShell();
+  const resolveGuestHref = useGuestPageHref();
   const updateCard = useEditor2Store((s) => s.updateCard);
   const c = card.content as Record<string, unknown> | undefined;
+  const linkHref = resolveCardNavigationHref(c, editable, resolveGuestHref);
   const title = getLocalizedContent(c?.title as LocalizedString | undefined, locale);
   const image = (c?.image as string) ?? "";
   const framing = readImageFraming(c);
@@ -57,6 +61,8 @@ export function HeroCard({ card, locale = "ja" }: HeroCardProps) {
     layout === "overlay" && overlayAlign === "center"
       ? "aspect-[16/10] min-h-[168px]"
       : "aspect-[2/1] min-h-[140px]";
+  const withLink = (content: ReactNode) =>
+    linkHref ? <a href={linkHref} className="block">{content}</a> : content;
 
   const media = (
     <div
@@ -131,19 +137,19 @@ export function HeroCard({ card, locale = "ja" }: HeroCardProps) {
     ) : null;
 
   if (layout === "stack") {
-    return (
+    return withLink(
       <section className={`pres-hero pres-hero--stack overflow-hidden ${radiusClass}`}>
         {media}
         <div className="pres-hero__copy-below">
           {titleField("pres-hero__title", getTitleFontSizeStyle())}
           {subtitleField("pres-hero__subtitle", getBodyFontSizeStyle())}
         </div>
-      </section>
+      </section>,
     );
   }
 
   if (layout === "split") {
-    return (
+    return withLink(
       <section
         className={`pres-hero pres-hero--split overflow-hidden ${radiusClass}`}
         style={{ ["--pres-accent" as string]: accent }}
@@ -153,12 +159,12 @@ export function HeroCard({ card, locale = "ja" }: HeroCardProps) {
           {titleField("pres-hero__band-title", getTitleFontSizeStyle())}
           {subtitleField("pres-hero__band-subtitle", getBodyFontSizeStyle())}
         </div>
-      </section>
+      </section>,
     );
   }
 
   if (isNativeUi) {
-    return (
+    return withLink(
       <div
         className={
           "app-native-hero app-interactive relative w-full overflow-hidden " +
@@ -178,11 +184,11 @@ export function HeroCard({ card, locale = "ja" }: HeroCardProps) {
           {titleField("app-native-hero-title leading-snug break-words [overflow-wrap:anywhere]")}
           {subtitleField("app-native-hero-subtitle mt-1 opacity-95 break-words [overflow-wrap:anywhere]")}
         </div>
-      </div>
+      </div>,
     );
   }
 
-  return (
+  return withLink(
     <div
       data-inner-surface
       className={
@@ -210,6 +216,6 @@ export function HeroCard({ card, locale = "ja" }: HeroCardProps) {
           getBodyFontSizeStyle(),
         )}
       </div>
-    </div>
+    </div>,
   );
 }

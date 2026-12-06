@@ -13,9 +13,11 @@ type ScrollCardItem = {
   src?: string;
   label?: string;
   description?: string;
-  linkType?: "page" | "url";
+  linkEnabled?: boolean;
+  linkType?: "internal" | "external" | "page" | "url";
   pageSlug?: string;
   link?: string;
+  href?: string;
 };
 
 type ScrollCardsCardProps = { card: EditorCard; isSelected?: boolean; locale?: string };
@@ -39,8 +41,16 @@ export function ScrollCardsCard({ card, locale = "ja" }: ScrollCardsCardProps) {
   };
 
   const getHref = (item: ScrollCardItem): string => {
+    if (item.linkEnabled === false) return "#";
     const linkType = item.linkType ?? "page";
-    if (linkType === "url" && item.link) return resolveGuestHref(item.link);
+    if (linkType === "external") {
+      const externalHref = item.href ?? item.link ?? "";
+      return /^https?:\/\//i.test(externalHref) ? externalHref : "#";
+    }
+    if (linkType === "url" && (/^https?:\/\//i.test(item.link ?? "") || /^tel:/i.test(item.link ?? ""))) {
+      return item.link ?? "#";
+    }
+    if (item.href?.startsWith("/") && !item.href.startsWith("//")) return resolveGuestHref(item.href);
     if (linkType === "page" && item.pageSlug) return resolveGuestHref(`/v/${item.pageSlug}`);
     return "#";
   };

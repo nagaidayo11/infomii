@@ -9,6 +9,8 @@ import type { LocalizedString } from "@/lib/localized-content";
 import { useEditor2Store } from "@/components/editor/store";
 import { optionalText } from "@/lib/optional-text";
 import { useCardInlineEdit } from "./card-inline-edit";
+import { useGuestPageHref } from "@/lib/use-guest-page-href";
+import { resolveCardNavigationHref } from "@/lib/editor/card-navigation";
 
 type GalleryItem = { src?: string; alt?: string; caption?: string };
 
@@ -24,8 +26,10 @@ function isLocalizedObj(v: unknown): v is Record<string, string> {
 
 export function GalleryCard({ card, locale = "ja" }: GalleryCardProps) {
   const { editable, onActivate } = useCardInlineEdit(card.id);
+  const resolveGuestHref = useGuestPageHref();
   const updateCard = useEditor2Store((s) => s.updateCard);
   const content = card.content as Record<string, unknown>;
+  const linkHref = resolveCardNavigationHref(content, editable, resolveGuestHref);
   const title = getLocalizedContent(content?.title as LocalizedString | undefined, locale);
   const items = (Array.isArray(content?.items) ? content.items : [{ src: "", alt: "" }]) as GalleryItem[];
   const rawColumns = typeof content?.columns === "number" ? content.columns : Number(content?.columns);
@@ -50,7 +54,7 @@ export function GalleryCard({ card, locale = "ja" }: GalleryCardProps) {
     updateCard(card.id, { content: { ...content, items: next } });
   };
 
-  return (
+  const galleryContent = (
     <section className="pres-block" onClick={editable ? onActivate : undefined}>
       {(editable || title) ? (
         <h3 className="pres-block__title" style={getTitleFontSizeStyle()}>
@@ -103,4 +107,5 @@ export function GalleryCard({ card, locale = "ja" }: GalleryCardProps) {
       </div>
     </section>
   );
+  return linkHref ? <a href={linkHref} className="block">{galleryContent}</a> : galleryContent;
 }
