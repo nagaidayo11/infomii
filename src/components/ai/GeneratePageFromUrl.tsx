@@ -87,7 +87,12 @@ export function GeneratePageFromUrl({ className = "" }: { className?: string }) 
             <button
               key={option.id}
               type="button"
-              onClick={() => { setSource(option.id); setError(null); }}
+              disabled={loading}
+              onClick={() => {
+                if (option.id !== source) setFile(null);
+                setSource(option.id);
+                setError(null);
+              }}
               className={`rounded px-3 py-1.5 text-xs font-medium transition ${source === option.id ? "bg-white text-slate-900 shadow-sm" : "text-slate-500"}`}
             >
               {option.label}
@@ -98,7 +103,7 @@ export function GeneratePageFromUrl({ className = "" }: { className?: string }) 
         {error ? <div className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">{error}</div> : null}
 
         {source === "pdf" ? (
-          <div>
+          <div key="pdf">
             <label htmlFor="ai-pdf" className="mb-1 block text-sm font-medium text-slate-700">案内PDF</label>
             <input
               id="ai-pdf"
@@ -111,7 +116,7 @@ export function GeneratePageFromUrl({ className = "" }: { className?: string }) 
             <p className="mt-2 text-xs text-slate-500">15MBまで。原本はInfomiiに保存せず、生成処理後に破棄します。</p>
           </div>
         ) : (
-          <div>
+          <div key="website">
             <label htmlFor="ai-url" className="mb-1 block text-sm font-medium text-slate-700">ホテル公式サイトURL</label>
             <input
               id="ai-url"

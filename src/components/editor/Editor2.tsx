@@ -1984,25 +1984,33 @@ export function Editor2({
             style={{ top: bulkFontAnchor.top, left: bulkFontAnchor.left }}
           >
             <h3 className="text-lg font-semibold text-slate-900">フォント一括変更</h3>
-            <p className="mt-1 text-sm text-slate-500">候補を選ぶと即時プレビューされます。確定は「一括適用」です。</p>
-            <div className="mt-4 max-h-[min(40vh,280px)] space-y-1 overflow-y-auto overscroll-contain rounded-xl border border-slate-200 bg-white p-2 [-webkit-overflow-scrolling:touch]">
+            <p className="mt-1 text-sm text-slate-500">選ぶとプレビューに反映されます。</p>
+            <div className="mt-3 max-h-[min(45vh,320px)] space-y-1 overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch]">
               {EDITOR_FONT_OPTIONS.map((opt) => (
                 <button
                   key={opt.label + opt.value}
                   type="button"
+                  aria-pressed={bulkFontFamily === opt.value}
                   onClick={() => {
                     setBulkFontFamily(opt.value);
                     previewBulkFontFamily(opt.value);
                   }}
                   className={
-                    "w-full rounded-lg px-2.5 py-2 text-left text-sm transition " +
+                    "flex w-full flex-wrap items-baseline justify-between gap-x-3 gap-y-1 rounded-lg px-3 py-2.5 text-left transition " +
                     (bulkFontFamily === opt.value
-                      ? "bg-slate-900 text-white"
+                      ? "bg-slate-100 text-slate-900"
                       : "text-slate-700 hover:bg-slate-100")
                   }
-                  style={opt.value ? { fontFamily: opt.value } : undefined}
                 >
-                  {opt.label}
+                  <span className="text-xs font-medium">
+                    {opt.label.replace("（読みやすい標準）", "").replace("（Shippori Mincho）", "")}
+                    {bulkFontFamily === opt.value && (
+                      <span className="ml-1.5 text-emerald-700" aria-hidden="true">✓</span>
+                    )}
+                  </span>
+                  <span className="text-base" style={opt.value ? { fontFamily: opt.value } : undefined}>
+                    館内のご案内 Aa
+                  </span>
                 </button>
               ))}
             </div>

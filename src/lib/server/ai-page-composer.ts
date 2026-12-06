@@ -259,7 +259,6 @@ function isBookingLinkItem(item: Record<string, unknown>): boolean {
 
 function applyCompositionVariants(
   card: AiGeneratedCard,
-  raw: RawCompositionCard,
   composition: RawComposition,
   seed: number,
   index: number,
@@ -282,11 +281,11 @@ function applyCompositionVariants(
     content.iconSize = composition.density === "compact" ? "sm" : "md";
     if (card.type === "pageLinks" && Array.isArray(content.items)) {
       content.items = rows(content.items)
-        .filter((item) => !isBookingLinkItem(item))
+        .filter((item) => normalizeText(item.link) && !isBookingLinkItem(item))
         .map((item) => ({
           ...item,
           description: normalizeText(item.description, 48),
-          linkType: normalizeText(item.link) ? "external" : "page",
+          linkType: "external",
           pageSlug: "",
         }));
     }
@@ -296,11 +295,11 @@ function applyCompositionVariants(
     content.showLine = composition.rhythm !== "compact";
   }
   const isMediaHero = card.type === "hero" || card.type === "hero_slider";
+  const isPageHeading = isMediaHero || card.type === "sectionTitle" || card.type === "welcome";
   content._style = {
-    innerBorderRadius: isMediaHero ? 0 : 12,
-    padding: isMediaHero ? 0 : 12,
-    titleFontSize: raw.emphasis === "strong" ? "lg" : "base",
-    titleFontWeight: raw.emphasis === "strong" ? "bold" : "semibold",
+    innerBorderRadius: isMediaHero ? 0 : 8,
+    ...(isMediaHero ? { padding: 0 } : {}),
+    ...(!isPageHeading ? { titleFontSize: "base", titleFontWeight: "semibold" } : {}),
   };
   return { ...card, content };
 }
@@ -385,7 +384,10 @@ ${sourceText.slice(0, 24000)}
 - 同じ情報を複数ブロックに書かない。Wi-FiのSSID・パスワードは wifi ブロックだけ。kpi（要点）にはチェックイン・チェックアウト・食事時間など短い時刻だけを入れ、SSIDや長文を入れない。
 - 内容の目的、情報量、緊急度、反復閲覧の頻度からカードタイプと順番を選ぶ。
 - 毎回同じ定番カード一式を並べない。情報がないカード、空のカード、重複カードは作らない。
-- 冒頭、要点、詳細、行動導線のリズムを作る。必要なら sectionTitle や divider を使う。
+- 冒頭には滞在中に何が分かるページかを短く示す。次に確認できた重要な時刻や場所を提示し、その後に詳細と連絡先を置く。
+- 見出しは「朝食の時間・会場」「駐車場の利用方法」のように、開く前に何が分かるか具体的に書く。時刻・場所・条件は1項目ずつ短くまとめる。
+- 「記載なし」「不明」「要確認」だけの行やFAQは作らない。連絡先にサンプルの電話番号・メール・URLは入れず、確認できる項目のみ出力する。
+- 同じ施設名の異なる支店が出典に含まれる場合は、対象施設と確認できる情報だけ使う。
 - 3〜14ブロック。短い情報は3〜5、通常は6〜9、情報が多い時だけ10以上。
 - navigationStyle は有効な電話導線がある運用ページなら tabs、情報量が多く複数ページ化に向くなら hamburger、短い単一ページなら off。
 - contentJson は選んだカード型のJSONオブジェクトを文字列化したもの。記載のない値は空文字または省略し、既定値を発明しない。
@@ -455,35 +457,27 @@ export async function composeInfomiiPage(options: {
   const seed = hashText(options.sourceText);
   const rawCards = result.value.cards
     .filter((card) => AI_COMPOSER_CARD_TYPES.includes(card.type))
-    .map((card, index) => ({
-      raw: card,
-      card: {
-        type: card.type,
-        content: normalizeCardContent(card.type, objectContent(card.contentJson)),
-        order: index,
-      } satisfies AiGeneratedCard,
+    .map((card, index): AiGeneratedCard => ({
+      type: card.type,
+      content: normalizeCardContent(card.type, objectContent(card.contentJson)),
+      order: index,
     }))
-    .filter(({ card }) => Object.keys(card.content).length > 0)
-    .filter(({ card }) => !isBookingNoiseCard(card));
+    .filter((card) => Object.keys(card.content).length > 0 && !isBookingNoiseCard(card));
   if (rawCards.length === 0) throw new Error("AI did not produce usable cards");
 
-  const enriched = finalizeAiPageCards(rawCards.map(({ card }) => card), options.sourceText, {
+  const enriched = finalizeAiPageCards(rawCards, options.sourceText, {
     ensureHero: false,
     ensurePersonalSlider: false,
   });
-  const rawByType = new Map<string, RawCompositionCard[]>();
-  for (const { raw } of rawCards) rawByType.set(raw.type, [...(rawByType.get(raw.type) ?? []), raw]);
-  const composed = enriched.map((card, index) => {
-    const matching = rawByType.get(card.type)?.shift() ?? {
-      type: card.type as ComposerCardType,
-      purpose: "page structure",
-      contentJson: "{}",
-      emphasis: index === 0 ? "strong" : "normal",
-      spacing: "normal",
-    };
-    return applyCompositionVariants(card, matching, result.value, seed, index);
-  });
-  const cards = stripWifiDuplicates(composed).filter((card) => {
+  const composed = enriched.map((card, index) =>
+    applyCompositionVariants(card, result.value, seed, index),
+  );
+  const cards = stripWifiDuplicates(composed).map((card) => {
+    if (card.type !== "contact_hub") return card;
+    const email = normalizeText(card.content.email, 254);
+    const isExampleEmail = /@(?:[^@.]+\.)*example\.(?:com|net|org)$/i.test(email);
+    return { ...card, content: { ...card.content, email: isExampleEmail ? "" : email } };
+  }).filter((card) => {
     if (card.type !== "pageLinks") return true;
     return rows(card.content.items).length > 0;
   });

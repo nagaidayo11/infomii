@@ -319,7 +319,7 @@ export function EditorTopBar({
       {/* Back to dashboard */}
       <Link
         href={backHref}
-        className="flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800"
+        className="flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800"
         aria-label="ダッシュボードに戻る"
       >
         <svg
@@ -336,7 +336,7 @@ export function EditorTopBar({
             d="M15 19l-7-7 7-7"
           />
         </svg>
-        <span className="hidden sm:inline">{backHref === "/dashboard" ? "ダッシュボード" : "戻る"}</span>
+        <span className="hidden xl:inline">{backHref === "/dashboard" ? "ダッシュボード" : "戻る"}</span>
       </Link>
 
       <div className="h-4 w-px shrink-0 bg-slate-200/80" aria-hidden />
@@ -377,7 +377,7 @@ export function EditorTopBar({
                 setTitleValue(pageTitle ?? "");
                 setEditingTitle(true);
               }}
-              className="hidden rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600 hover:bg-slate-50 lg:inline-flex"
+              className="hidden shrink-0 rounded-md px-2 py-1 text-xs text-slate-500 hover:bg-slate-100 lg:inline-flex"
             >
               名前変更
             </button>
@@ -403,30 +403,32 @@ export function EditorTopBar({
       </div>
 
       {/* Page controls + プレビュー / QR — lg; モバイルは「その他」 */}
-      <div className="hidden shrink-0 flex-wrap items-center gap-1.5 lg:flex">
+      <div className="hidden shrink-0 items-center gap-1 lg:flex">
         <button
           type="button"
           onClick={onUndo}
           disabled={!canUndo || !onUndo}
-          className="ui-pop-tap rounded-md px-2.5 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-50"
-          title="ひとつ前に戻す"
+          className="ui-pop-tap grid size-8 place-items-center rounded-md text-lg leading-none text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-50"
+          title="戻る"
+          aria-label="戻る"
         >
-          戻る
+          <span aria-hidden="true">↶</span>
         </button>
         <button
           type="button"
           onClick={onRedo}
           disabled={!canRedo || !onRedo}
-          className="ui-pop-tap rounded-md px-2.5 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-50"
-          title="ひとつ先に進む"
+          className="ui-pop-tap grid size-8 place-items-center rounded-md text-lg leading-none text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-50"
+          title="進む"
+          aria-label="進む"
         >
-          進む
+          <span aria-hidden="true">↷</span>
         </button>
         <button
           type="button"
           onClick={onClearAll}
           disabled={!canClearAll || !onClearAll}
-          className="ui-pop-tap rounded-md border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-sm font-medium text-rose-600 transition-colors hover:bg-rose-100 hover:text-rose-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="ui-pop-tap rounded-md px-2 py-1.5 text-xs font-medium text-rose-700 transition-colors hover:bg-rose-100 hover:text-rose-700 disabled:cursor-not-allowed disabled:opacity-50"
           title="ページ内ブロックを全削除"
         >
           全削除
@@ -436,10 +438,10 @@ export function EditorTopBar({
             type="button"
             onClick={(e) => onBulkFont(e.currentTarget)}
             data-bulk-font-anchor="true"
-            className="ui-pop-tap rounded-md bg-slate-100 px-2.5 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-200"
+            className="ui-pop-tap rounded-md px-2 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100"
             title="ページ内ブロックのフォントを一括変更"
           >
-            一括フォント切替
+            フォント
           </button>
         ) : null}
         {liveOpsQuickLinks && liveOpsQuickLinks.length > 0
@@ -454,12 +456,13 @@ export function EditorTopBar({
               </Link>
             ))
           : null}
+        <div className="mx-1 h-5 w-px shrink-0 bg-slate-200" aria-hidden />
         <button
           type="button"
           onClick={onPreview}
           disabled={!publicUrl || previewPreparing}
           title="未反映があれば公開に反映し、ゲスト表示を別タブで開きます"
-          className={previewQrBtnClass}
+          className={previewQrBtnClass + " bg-slate-100"}
         >
           {previewPreparing ? (
             <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-slate-300 border-t-slate-600" />
@@ -468,7 +471,6 @@ export function EditorTopBar({
           )}
           <span>{previewPreparing ? "準備中…" : "プレビュー"}</span>
         </button>
-        <div className="h-5 w-px shrink-0 bg-slate-200/90" aria-hidden />
         <button
           type="button"
           onClick={onQr}

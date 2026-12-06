@@ -29,7 +29,6 @@ import { useRouteProgressLoading } from "@/components/app/RouteProgressContext";
 import { useClientShell } from "@/components/app-shell/useClientShell";
 import { AppDashboardView } from "@/components/app-shell/views/AppDashboardView";
 import { PageCard } from "./PageCard";
-import { AnalyticsSummaryCard } from "./AnalyticsSummaryCard";
 import {
   buildPageUpdateActivity,
   RecentFacilityActivity,
@@ -42,7 +41,6 @@ import { LiveOpsDashboardHelp } from "@/components/ops/LiveOpsDashboardHelp";
 import { usePendingPublishApprovalCount } from "@/components/app/usePendingPublishApprovalCount";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { dispatchHotelNameUpdated } from "@/lib/use-hotel-name";
-import { DashboardSetupChecklist } from "@/components/dashboard/DashboardSetupChecklist";
 import { DashboardContinueCard } from "@/components/dashboard/DashboardContinueCard";
 import { PlanUsageStrip } from "@/components/dashboard/PlanUsageStrip";
 import { DashboardHomeStarters } from "@/components/dashboard/DashboardHomeStarters";
@@ -57,6 +55,7 @@ function DashboardViewWeb() {
   const { displayName, loaded: profileLoaded } = useProfileDisplayName();
   const greetingName = displayName ? formatDisplayNameWithSan(displayName) : null;
   const [bootstrap, setBootstrap] = useState<DashboardBootstrapData | null>(null);
+  const [chartDays, setChartDays] = useState<7 | 30>(7);
   const [viewMetrics, setViewMetrics] = useState<HotelViewMetrics | null>(null);
   const [pageViewAnalytics, setPageViewAnalytics] = useState<PageViewAnalytics | null>(null);
   const [loading, setLoading] = useState(true);
@@ -239,10 +238,18 @@ function DashboardViewWeb() {
   const continuePage = sortedByRecent[0] ?? null;
   const recent = sortedByRecent.slice(continuePage ? 1 : 0, continuePage ? 6 : 5);
   const published = items.filter((i) => infoBySlug.get(i.slug)?.status === "published");
-  const totalViews = viewMetrics?.totalViews7d ?? pageViewAnalytics?.totalViews ?? 0;
-  const todayViews = viewMetrics?.totalViewsToday ?? 0;
-  const qrViews7d = viewMetrics?.qrViews7d ?? 0;
-  const topPages = viewMetrics?.pageStats?.slice(0, 5) ?? [];
+  const countsByDate = new Map(pageViewAnalytics?.byDay.map(({ date, count }) => [date, count]));
+  const chartData = Array.from({ length: chartDays }, (_, index) => {
+    const day = new Date();
+    day.setUTCDate(day.getUTCDate() - (chartDays - index - 1));
+    const date = day.toISOString().slice(0, 10);
+    return { date, label: `${day.getUTCMonth() + 1}/${day.getUTCDate()}`, count: countsByDate.get(date) ?? 0 };
+  });
+  const chartTotal = chartData.reduce((sum, day) => sum + day.count, 0);
+  const chartMax = Math.max(1, ...chartData.map((day) => day.count));
+  const sevenDayViews = viewMetrics?.totalViews7d ?? chartData.slice(-7).reduce((sum, day) => sum + day.count, 0);
+  const topPages = viewMetrics?.pageStats?.filter((page) => page.views > 0).slice(0, 5) ?? [];
+  const topPageMax = Math.max(1, ...topPages.map((page) => page.views));
 
   return (
     <div className="app-main-container space-y-6">
@@ -280,11 +287,6 @@ function DashboardViewWeb() {
             </h1>
             <LiveOpsDashboardHelp className="mt-1 shrink-0" />
           </div>
-          <p className="app-page-subtitle">
-            {greetingName && bootstrap?.hotelName
-              ? `${greetingName} — 案内ページの作成・公開・QR運用をここから進めます`
-              : "案内ページの作成・公開・QR運用をここから進めます"}
-          </p>
         </div>
         {!loading && canEdit ? (
           <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
@@ -328,23 +330,93 @@ function DashboardViewWeb() {
         </div>
       )}
 
-      {!loading && bootstrap?.subscription ? (
-        <PlanUsageStrip
-          plan={bootstrap.subscription.plan}
-          publishedCount={published.length}
-          maxPublishedPages={bootstrap.subscription.maxPublishedPages}
-        />
-      ) : null}
-
-      {!loading && bootstrap ? (
-        <DashboardSetupChecklist
-          hotelName={bootstrap.hotelName}
-          pageCount={items.length}
-          publishedCount={published.length}
-          qrViews7d={qrViews7d}
-          canEdit={canEdit}
-        />
-      ) : null}
+      {loading ? (
+        <div className="h-80 animate-pulse rounded-2xl bg-slate-100" aria-label="利用状況を読み込み中" />
+      ) : (
+        <section aria-label="案内ページの利用状況" className="space-y-4">
+          <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+            {[
+              { label: "閲覧数 · 7日間", value: viewMetrics || pageViewAnalytics ? sevenDayViews : null, href: "/dashboard/analytics", primary: true },
+              { label: "QR経由 · 7日間", value: viewMetrics?.qrViews7d, href: "/dashboard/qr" },
+              { label: "公開中のページ", value: published.length, href: "/dashboard/pages" },
+              { label: "下書き", value: items.length - published.length, href: "/dashboard/pages" },
+            ].map(({ label, value, href, primary }) => (
+              <Link key={label} href={href} className="rounded-2xl border border-slate-200 bg-white p-4 text-slate-900 transition hover:border-slate-400 sm:p-5">
+                <span className="flex justify-between gap-1 text-xs font-medium">
+                  {label}<span aria-hidden="true" className={primary ? "text-emerald-700" : undefined}>↗</span>
+                </span>
+                <span className="mt-3 block text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">{value?.toLocaleString("ja-JP") ?? "—"}</span>
+              </Link>
+            ))}
+          </div>
+          <div className="grid gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+            <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h2 className="text-sm font-semibold text-slate-700">閲覧の推移</h2>
+                  <p className="mt-1 text-3xl font-semibold tabular-nums text-slate-950">
+                    {pageViewAnalytics ? chartTotal.toLocaleString("ja-JP") : "—"}
+                    <span className="ml-2 text-xs font-medium text-slate-500">閲覧</span>
+                  </p>
+                </div>
+                <div className="flex gap-0.5 rounded-lg bg-slate-100 p-1" aria-label="集計期間">
+                  {([7, 30] as const).map((days) => (
+                    <button key={days} type="button" aria-pressed={chartDays === days} onClick={() => setChartDays(days)} className={`rounded-md px-3 py-1 text-xs font-medium ${chartDays === days ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>
+                      {days}日
+                    </button>
+                  ))}
+                </div>
+              </div>
+              {pageViewAnalytics ? (
+                <div className="relative mt-5">
+                  {chartTotal === 0 && (
+                    <p className="pointer-events-none absolute inset-x-0 top-1/3 text-center text-xs text-slate-500">この期間の閲覧はまだありません</p>
+                  )}
+                  <ol className="flex h-36 items-end gap-1 border-b border-slate-200 bg-[linear-gradient(to_bottom,#f1f5f9_1px,transparent_1px)] bg-[length:100%_25%] px-1 sm:gap-2" aria-label="日別の閲覧数（UTC）">
+                    {chartData.map((day) => (
+                      <li key={day.date} className="flex h-full min-w-0 flex-1 items-end" title={`${day.label} · ${day.count}閲覧`}>
+                        <span className="sr-only">{day.label}、{day.count}閲覧</span>
+                        <span aria-hidden="true" className={`w-full rounded-t ${day.count ? "bg-emerald-600 hover:bg-emerald-700" : "bg-slate-200"}`} style={{ height: day.count ? `${day.count / chartMax * 100}%` : 1 }} />
+                      </li>
+                    ))}
+                  </ol>
+                  <div className="mt-2 flex justify-between text-xs tabular-nums text-slate-500" aria-hidden="true">
+                    <span>{chartData[0]?.label}</span>
+                    <span>{chartData.at(-1)?.label}</span>
+                  </div>
+                </div>
+              ) : (
+                <p className="grid h-40 place-items-center text-sm text-slate-500">閲覧データを取得できませんでした</p>
+              )}
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-sm font-semibold text-slate-900">人気ページ · 7日間</h2>
+                <Link href="/dashboard/analytics" className="shrink-0 text-xs font-medium text-emerald-700 hover:underline">分析へ ↗</Link>
+              </div>
+              {topPages.length > 0 ? (
+                <ol className="mt-5 space-y-4">
+                  {topPages.map((page) => (
+                    <li key={page.informationId}>
+                      <div className="flex justify-between gap-3 text-sm">
+                        <span className="truncate text-slate-700" title={page.title}>{page.title}</span>
+                        <span className="shrink-0 font-semibold tabular-nums text-slate-900">{page.views.toLocaleString("ja-JP")}</span>
+                      </div>
+                      <div className="mt-1.5 h-1.5 rounded-full bg-slate-100" aria-hidden="true">
+                        <div className="h-full rounded-full bg-emerald-500" style={{ width: `${page.views / topPageMax * 100}%` }} />
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p className="mt-5 text-sm text-slate-500">
+                  {viewMetrics ? "閲覧されたページがここに表示されます。" : "ページ別の閲覧数を取得できませんでした。"}
+                </p>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       {!loading && canEdit && items.length === 0 ? <DashboardHomeStarters /> : null}
 
@@ -358,6 +430,14 @@ function DashboardViewWeb() {
       ) : null}
 
       {!loading && bootstrap?.subscription ? (
+        <PlanUsageStrip
+          plan={bootstrap.subscription.plan}
+          publishedCount={published.length}
+          maxPublishedPages={bootstrap.subscription.maxPublishedPages}
+        />
+      ) : null}
+
+      {!loading && bootstrap?.subscription ? (
         <UpgradeCtaBanner
           currentPlan={bootstrap.subscription.plan as "free" | "pro" | "business"}
           publishedCount={published.length}
@@ -365,70 +445,18 @@ function DashboardViewWeb() {
         />
       ) : null}
 
-      <section>
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <h2 className="app-section-title">概要</h2>
-          <Link href="/dashboard/analytics" className="text-xs font-medium text-slate-500 hover:text-slate-800">
-            分析へ
-          </Link>
+      <details className="rounded-xl border border-slate-200 bg-white">
+        <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-slate-700">最近の活動</summary>
+        <div className="px-4 pb-4">
+          <RecentFacilityActivity
+            items={activityItems}
+            loading={loading}
+            moreHref={bootstrap?.subscription?.plan === "business" ? "/dashboard/team" : "/settings"}
+            moreLabel={bootstrap?.subscription?.plan === "business" ? "チーム・履歴へ" : "設定へ"}
+            emptyHint="ページを編集すると、ここに最近の活動が表示されます"
+          />
         </div>
-        {loading ? (
-          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-[76px] animate-pulse rounded-lg bg-slate-100" />
-            ))}
-          </div>
-        ) : (
-          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <AnalyticsSummaryCard
-              label="閲覧（7日）"
-              value={totalViews}
-              href="/dashboard/analytics"
-            />
-            <AnalyticsSummaryCard label="本日" value={todayViews} href="/dashboard/analytics" />
-            <AnalyticsSummaryCard
-              label="公開中"
-              value={published.length}
-              sub={bootstrap?.subscription ? `上限 ${bootstrap.subscription.maxPublishedPages}` : undefined}
-              href="/dashboard/pages"
-            />
-            <AnalyticsSummaryCard
-              label="下書き"
-              value={items.length - published.length}
-              href="/dashboard/pages"
-            />
-          </div>
-        )}
-        {!loading && topPages.length > 0 ? (
-          <div className="app-panel mt-3">
-            <div className="flex items-center justify-between border-b border-[#e6e8eb] px-4 py-2.5">
-              <h3 className="text-xs font-medium text-slate-500">人気ページ（7日）</h3>
-              <Link href="/dashboard/analytics" className="text-xs font-medium text-slate-500 hover:text-slate-800">
-                詳細
-              </Link>
-            </div>
-            <ul className="divide-y divide-[#e6e8eb]">
-              {topPages.map((p) => (
-                <li key={p.informationId} className="flex items-center justify-between px-4 py-2.5 text-sm">
-                  <span className="truncate text-slate-700">{p.title}</span>
-                  <span className="ml-3 shrink-0 tabular-nums text-slate-500">
-                    {p.views}
-                    <span className="ml-1 text-xs font-normal">閲覧</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
-      </section>
-
-      <RecentFacilityActivity
-        items={activityItems}
-        loading={loading}
-        moreHref={bootstrap?.subscription?.plan === "business" ? "/dashboard/team" : "/settings"}
-        moreLabel={bootstrap?.subscription?.plan === "business" ? "チーム・履歴へ" : "設定へ"}
-        emptyHint="ページを編集すると、ここに最近の活動が表示されます"
-      />
+      </details>
 
       {(loading || items.length === 0 || recent.length > 0) ? (
       <section>

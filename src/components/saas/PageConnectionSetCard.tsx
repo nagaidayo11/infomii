@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { PublishModal } from "@/components/editor/PublishModal";
 import {
   buildPagePublicUrl,
   flattenPageConnectionTree,
@@ -91,6 +92,7 @@ export function PageConnectionSetCard({
   onTogglePublish,
 }: PageConnectionSetCardProps) {
   const [showTree, setShowTree] = useState(false);
+  const [sharePage, setSharePage] = useState<PageRow | null>(null);
   const flatRows = useMemo(() => flattenPageConnectionTree(set), [set]);
   const publishedInSet = set.pages.filter((p) => p.publishStatus === "published").length;
   const treeLayout = useMemo(() => (showTree ? layoutTreeNodes(set) : null), [set, showTree]);
@@ -124,7 +126,7 @@ export function PageConnectionSetCard({
   }, [idToNode, set.tree, treeLayout]);
 
   return (
-    <article className="overflow-hidden rounded-lg border border-[#e6e8eb] bg-white">
+    <article className="rounded-lg border border-[#e6e8eb] bg-white">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-3">
         <div className="min-w-0">
           <h2 className="truncate text-sm font-semibold text-slate-900">{set.name}</h2>
@@ -225,76 +227,105 @@ export function PageConnectionSetCard({
                   ) : null}
                 </div>
               </div>
-              <div className="flex flex-wrap items-center gap-1.5">
-                {onTogglePublish ? (
-                  <button
-                    type="button"
-                    disabled={togglingPageId != null}
-                    aria-pressed={row.page.publishStatus === "published"}
-                    onClick={() =>
-                      onTogglePublish(
-                        row.page,
-                        row.page.publishStatus === "published" ? "draft" : "published",
-                      )
-                    }
-                    className={
-                      "rounded-md border px-2.5 py-1 text-xs font-medium disabled:opacity-50 " +
-                      (row.page.publishStatus === "published"
-                        ? "border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
-                        : "border-[#e6e8eb] bg-white text-slate-700 hover:bg-slate-50")
-                    }
+              <div className="ml-auto flex shrink-0 items-center gap-2">
+                {row.page.publishStatus === "published" && (
+                  <a
+                    href={buildPagePublicUrl(row.page.slug, row.page.kind)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-md px-2 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100"
                   >
-                    {togglingPageId === row.page.id
-                      ? "切替中…"
-                      : row.page.publishStatus === "published"
-                        ? "非公開にする"
-                        : "公開する"}
-                  </button>
-                ) : null}
+                    公開ページ <span aria-hidden="true">↗</span>
+                  </a>
+                )}
                 <button
                   type="button"
                   onClick={() => onEdit(row.page)}
-                  className="rounded-md border border-[#e6e8eb] bg-white px-2.5 py-1 text-xs font-medium text-slate-800 hover:bg-slate-50"
+                  className="rounded-md bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-900 hover:bg-slate-200"
                 >
                   編集
                 </button>
-                <button
-                  type="button"
-                  onClick={() => onRename(row.page)}
-                  className="rounded-md border border-[#e6e8eb] bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
-                >
-                  名前変更
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (row.page.publishStatus !== "published") {
-                      window.alert("非公開ページのため、公開ページを開けません。先に公開してください。");
-                      return;
-                    }
-                    window.open(
-                      buildPagePublicUrl(row.page.slug, row.page.kind),
-                      "_blank",
-                      "noopener,noreferrer",
-                    );
+                {row.page.publishStatus === "published" && (
+                  <button
+                    type="button"
+                    onClick={() => setSharePage(row.page)}
+                    className="rounded-md px-2 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100"
+                    aria-label={`${row.page.title || "無題のページ"}のQRコードと公開URLを表示`}
+                  >
+                    QR / URL
+                  </button>
+                )}
+                <details
+                  className="relative"
+                  onBlur={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
                   }}
-                  className="rounded-md border border-[#e6e8eb] bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  onKeyDown={(event) => {
+                    if (event.key !== "Escape" || !event.currentTarget.open) return;
+                    event.currentTarget.open = false;
+                    event.currentTarget.querySelector("summary")?.focus();
+                  }}
                 >
-                  公開ページ
-                </button>
-                <button
-                  type="button"
-                  disabled={deletingPageId === row.page.id}
-                  onClick={() => onDelete(row.page)}
-                  className="rounded-md border border-red-200 bg-white px-2.5 py-1 text-xs font-medium text-red-700 hover:bg-red-50 disabled:opacity-50"
-                >
-                  {deletingPageId === row.page.id ? "削除中…" : "削除"}
-                </button>
+                  <summary
+                    className="flex size-8 cursor-pointer list-none items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 [&::-webkit-details-marker]:hidden"
+                    aria-label={`${row.page.title || "無題のページ"}のその他の操作`}
+                    title="その他の操作"
+                  >
+                    <span aria-hidden="true">•••</span>
+                  </summary>
+                  <div
+                    className="absolute right-0 top-full z-20 mt-1 w-36 rounded-lg border border-slate-200 bg-white p-1 shadow-lg"
+                    onClick={(event) => {
+                      const details = event.currentTarget.closest("details");
+                      if (details) details.open = false;
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => onRename(row.page)}
+                      className="block w-full rounded-md px-3 py-2 text-left text-xs text-slate-700 hover:bg-slate-100"
+                    >
+                      名前変更
+                    </button>
+                    {onTogglePublish && (
+                      <button
+                        type="button"
+                        disabled={togglingPageId != null}
+                        onClick={() =>
+                          onTogglePublish(row.page, row.page.publishStatus === "published" ? "draft" : "published")
+                        }
+                        className="block w-full rounded-md px-3 py-2 text-left text-xs text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+                      >
+                        {togglingPageId === row.page.id
+                          ? "切替中…"
+                          : row.page.publishStatus === "published" ? "非公開にする" : "公開する"}
+                      </button>
+                    )}
+                    <div className="my-1 border-t border-slate-100" />
+                    <button
+                      type="button"
+                      disabled={deletingPageId === row.page.id}
+                      onClick={() => onDelete(row.page)}
+                      className="block w-full rounded-md px-3 py-2 text-left text-xs text-red-700 hover:bg-red-50 disabled:opacity-50"
+                    >
+                      {deletingPageId === row.page.id ? "削除中…" : "削除"}
+                    </button>
+                  </div>
+                </details>
               </div>
             </div>
           </li>
         ))}
       </ul>
+      {sharePage && (
+        <PublishModal
+          publicUrl={buildPagePublicUrl(sharePage.slug, sharePage.kind)}
+          pageTitle={sharePage.title || "無題のページ"}
+          slug={sharePage.slug}
+          variant="share"
+          onClose={() => setSharePage(null)}
+        />
+      )}
     </article>
   );
 }

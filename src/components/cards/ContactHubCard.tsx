@@ -24,19 +24,21 @@ export function ContactHubCard({ card }: { card: EditorCard; isSelected?: boolea
 
   const rowClass = `${editorInnerRadiusClassName} block border border-slate-200 bg-slate-50 px-3 py-2 text-slate-700`;
 
+  const rows: { key: string; label: string; value: string; field: "phone" | "email" | "lineUrl" | "mapUrl" }[] = [
+    { key: "phone", label: "電話", value: phone, field: "phone" },
+    { key: "email", label: "メール", value: email, field: "email" },
+    { key: "line", label: "LINE", value: lineUrl, field: "lineUrl" },
+    { key: "map", label: "地図", value: mapUrl, field: "mapUrl" },
+  ];
+  const visibleRows = rows.filter((row) => row.value.trim() && !/^https?:\/\/$/i.test(row.value.trim()));
+
   if (isNativeUi) {
-    const rows: { key: string; label: string; value: string; field: "phone" | "email" | "lineUrl" | "mapUrl" }[] = [
-      { key: "phone", label: "電話", value: phone, field: "phone" },
-      { key: "email", label: "メール", value: email, field: "email" },
-      { key: "line", label: "LINE", value: lineUrl, field: "lineUrl" },
-      { key: "map", label: "地図", value: mapUrl, field: "mapUrl" },
-    ];
 
     return (
       <div className="app-native-section app-native-guest-card">
         <AppSectionHeader title={title || "お問い合わせ"} icon={<NativePhoneIcon />} />
         <div className="space-y-2" style={getBodyFontSizeStyle()}>
-          {rows.map((row) => (
+          {visibleRows.map((row) => (
             <div key={row.key} className="app-native-contact-row">
               <span className="shrink-0 text-xs font-bold opacity-70">{row.label}</span>
               <span className="min-w-0 flex-1 truncate">
@@ -71,22 +73,16 @@ export function ContactHubCard({ card }: { card: EditorCard; isSelected?: boolea
     <Card padding="md">
       <CardTitleInline title={title} onSave={(v) => editor.setPlainField("title", v)} placeholder="お問い合わせ" bind={bind} />
       <div className="mt-3 space-y-2 text-sm" style={getBodyFontSizeStyle()}>
-        <div data-inner-surface className={rowClass}>
-          電話:{" "}
-          <PlainInline value={phone} onSave={(v) => editor.setPlainField("phone", v)} bind={bind} placeholder="03-0000-0000" />
-        </div>
-        <div data-inner-surface className={rowClass}>
-          メール:{" "}
-          <PlainInline value={email} onSave={(v) => editor.setPlainField("email", v)} bind={bind} placeholder="info@example.com" />
-        </div>
-        <div data-inner-surface className={rowClass}>
-          LINE:{" "}
-          <PlainInline value={lineUrl} onSave={(v) => editor.setPlainField("lineUrl", v)} bind={bind} placeholder="https://" />
-        </div>
-        <div data-inner-surface className={rowClass}>
-          地図:{" "}
-          <PlainInline value={mapUrl} onSave={(v) => editor.setPlainField("mapUrl", v)} bind={bind} placeholder="https://" />
-        </div>
+        {visibleRows.map((row) => (
+          <div key={row.key} data-inner-surface className={rowClass}>
+            {row.label}:{" "}
+            <PlainInline
+              value={row.value}
+              onSave={(value) => editor.setPlainField(row.field, value)}
+              bind={bind}
+            />
+          </div>
+        ))}
       </div>
       <p className="mt-2 text-xs text-slate-500" style={getBodyFontSizeStyle()}>
         <PlainInline
