@@ -34,11 +34,14 @@ export function ColorField({
   value,
   onChange,
   placeholder = "#0f172a",
+  emptyLabel = "なし",
 }: {
   label: string;
   value: string;
   onChange: (next: string | undefined) => void;
   placeholder?: string;
+  /** Text shown in the hex field when no custom color is set. */
+  emptyLabel?: string;
   hint?: string;
 }) {
   const cards = useEditor2Store((s) => s.cards);
@@ -94,7 +97,7 @@ export function ColorField({
             if (normalizeHexColor(next)) rememberColor(next);
             setOpen(false);
           }}
-          placeholder="なし"
+          placeholder={emptyLabel}
           className="w-[5.5rem] rounded-md border border-slate-200 px-2 py-1 text-xs text-slate-700"
         />
         {value ? (

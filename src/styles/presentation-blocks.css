@@ -891,6 +891,11 @@
   border-color: color-mix(in srgb, #fb7185 28%, transparent);
 }
 
+.pres-info-table[data-tone="clear"] {
+  background: transparent;
+  border-color: transparent;
+}
+
 .pres-info-table__row {
   display: grid;
   grid-template-columns: minmax(5.5rem, 34%) 1fr;

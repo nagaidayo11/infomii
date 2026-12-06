@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { CardRenderer } from "@/components/cards/CardRenderer";
 import { LineIcon } from "@/components/cards/LineIcon";
@@ -1524,14 +1524,12 @@ function QuickPresetRow({
   preset,
   locked,
   planGate,
-  tabIndex,
   libraryAudience,
   onAdd,
 }: {
   preset: QuickPreset;
   locked: boolean;
   planGate: EditorPlanTier;
-  tabIndex?: number;
   libraryAudience: LibraryAudience;
   onAdd: () => void;
 }) {
@@ -1556,15 +1554,6 @@ function QuickPresetRow({
       return createEmptyCard(type, `preset-${preset.id}-${type}-${index}`, index, libraryAudience);
     });
   }, [preset, libraryAudience]);
-
-  const typeChips = useMemo(
-    () =>
-      preset.types.map((type, index) => ({
-        key: `${preset.id}-${type}-${index}`,
-        label: CARD_TYPE_LABELS[type] ?? type,
-      })),
-    [preset.id, preset.types],
-  );
 
   const clearTimers = () => {
     if (openTimerRef.current) {
@@ -1596,7 +1585,6 @@ function QuickPresetRow({
       <button
         ref={rowRef}
         type="button"
-        tabIndex={tabIndex}
         onClick={onAdd}
         onPointerEnter={handlePointerEnter}
         onPointerLeave={handlePointerLeave}
@@ -1605,9 +1593,9 @@ function QuickPresetRow({
         }}
         onBlur={() => setHoverOpen(false)}
         className={
-          "ui-pop-tap ui-pop-card group/preset flex w-full items-start gap-2.5 rounded-xl border bg-white px-2.5 py-2 text-left transition-all " +
+          "ui-pop-tap flex h-full flex-col items-start gap-1 rounded-lg border px-2 py-2 text-left transition " +
           (!locked
-            ? "border-slate-200 lg:hover:border-slate-300 lg:hover:bg-slate-50 lg:hover:shadow-[0_1px_2px_rgba(15,23,42,0.06)] active:bg-slate-50"
+            ? "border-slate-200 bg-white hover:border-slate-300"
             : planGate === "business"
               ? "border-violet-300 bg-violet-50/70"
               : "border-sky-300 bg-sky-50/70")
@@ -1617,36 +1605,24 @@ function QuickPresetRow({
           locked ? `${planGate === "business" ? "Business" : "Pro"}プランで利用できます` : undefined
         }
       >
-        <span
-          className={
-            "mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg " +
-            (locked
-              ? planGate === "business"
-                ? "bg-violet-100 text-violet-700"
-                : "bg-sky-100 text-sky-700"
-              : "bg-slate-100 text-slate-700")
-          }
-          aria-hidden
-        >
-          <LineIcon name={preset.icon} className="h-4 w-4" />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="flex items-center gap-1.5 text-[13px] font-semibold text-slate-800">
-            <span className="truncate">{preset.label}</span>
-            {planGate !== "free" ? <PlanGateBadge plan={planGate === "business" ? "business" : "pro"} /> : null}
+        <span className="flex w-full min-w-0 items-center gap-1.5">
+          <span
+            className={
+              "flex h-6 w-6 shrink-0 items-center justify-center rounded-md " +
+              (locked
+                ? planGate === "business"
+                  ? "bg-violet-100 text-violet-700"
+                  : "bg-sky-100 text-sky-700"
+                : "bg-slate-100 text-slate-700")
+            }
+            aria-hidden
+          >
+            <LineIcon name={preset.icon} className="h-3.5 w-3.5" />
           </span>
-          <span className="mt-0.5 block text-[11px] leading-snug text-slate-500">{preset.purpose}</span>
-          <span className="mt-1.5 flex flex-wrap gap-1">
-            {typeChips.map((chip) => (
-              <span
-                key={chip.key}
-                className="rounded-md bg-slate-50 px-1.5 py-0.5 text-[10px] font-medium text-slate-500 ring-1 ring-slate-200/80"
-              >
-                {chip.label}
-              </span>
-            ))}
-          </span>
+          <span className="min-w-0 flex-1 truncate text-[12px] font-semibold text-slate-800">{preset.label}</span>
+          {planGate !== "free" ? <PlanGateBadge plan={planGate === "business" ? "business" : "pro"} /> : null}
         </span>
+        <span className="line-clamp-2 text-[10px] leading-snug text-slate-500">{preset.purpose}</span>
       </button>
       <QuickPresetPreviewPortal
         open={hoverPreviewEnabled && hoverOpen && !locked}
@@ -1803,6 +1779,164 @@ function QuickPresetPreviewPortal({
   );
 }
 
+function LibraryCategorySketch({
+  sectionId,
+  selected,
+}: {
+  sectionId: string;
+  selected: boolean;
+}) {
+  const ink = selected ? "#ffffff" : "#334155";
+  const paper = selected ? "rgba(255,255,255,0.14)" : "#f8fafc";
+  const line = selected ? "rgba(255,255,255,0.72)" : "#cbd5e1";
+  const faint = selected ? "rgba(255,255,255,0.42)" : "#94a3b8";
+  const hole = selected ? "#0f172a" : "#ffffff";
+  let glyph: ReactNode;
+  switch (sectionId) {
+    case "main":
+    case "start":
+      glyph = (
+        <>
+          <rect x="6" y="6" width="22" height="14" rx="1.6" fill={ink} opacity="0.9" />
+          <rect x="6" y="23" width="14" height="2" rx="1" fill={ink} />
+          <rect x="6" y="27.5" width="18" height="1.3" rx="0.6" fill={faint} />
+        </>
+      );
+      break;
+    case "layouts":
+      glyph = (
+        <>
+          <rect x="6" y="7" width="22" height="8" rx="1.6" fill={ink} opacity="0.9" />
+          <rect x="8" y="9.4" width="12" height="1.4" rx="0.7" fill={hole} />
+          <rect x="6" y="18.5" width="20" height="1.3" rx="0.6" fill={faint} />
+          <rect x="6" y="22" width="16" height="1.3" rx="0.6" fill={faint} />
+          <rect x="6" y="25.5" width="18" height="1.3" rx="0.6" fill={faint} />
+        </>
+      );
+      break;
+    case "guide":
+      glyph = (
+        <>
+          <path
+            d="M17 7.2c-3.1 0-5.4 2.3-5.4 5.2 0 3.8 5.4 8.8 5.4 8.8s5.4-5 5.4-8.8c0-2.9-2.3-5.2-5.4-5.2z"
+            fill={ink}
+          />
+          <circle cx="17" cy="12.2" r="1.6" fill={hole} />
+          <rect x="7" y="25" width="20" height="1.3" rx="0.6" fill={faint} />
+          <rect x="7" y="28.5" width="14" height="1.3" rx="0.6" fill={faint} />
+        </>
+      );
+      break;
+    case "live":
+      glyph = (
+        <>
+          <rect x="7" y="24" width="5.5" height="10" rx="1" fill={ink} opacity="0.35" />
+          <rect x="14.2" y="16" width="5.5" height="18" rx="1" fill={ink} opacity="0.65" />
+          <rect x="21.4" y="9" width="5.5" height="25" rx="1" fill={ink} />
+        </>
+      );
+      break;
+    case "menu":
+      glyph = (
+        <>
+          {[8, 17, 26].map((y) => (
+            <g key={y}>
+              <rect x="6.5" y={y} width="6" height="6" rx="1" fill={ink} opacity={y === 8 ? 0.95 : 0.45} />
+              <rect x="14.5" y={y + 1.2} width="12" height="1.4" rx="0.7" fill={ink} />
+              <rect x="14.5" y={y + 3.6} width="8" height="1.1" rx="0.5" fill={faint} />
+            </g>
+          ))}
+        </>
+      );
+      break;
+    case "operation":
+    case "links":
+      glyph = (
+        <>
+          <rect x="6" y="8" width="22" height="6.5" rx="3.2" fill={ink} />
+          <rect x="6" y="17.5" width="22" height="6.5" rx="3.2" fill={ink} opacity="0.4" />
+          <rect x="6" y="27" width="22" height="6.5" rx="3.2" fill={ink} opacity="0.22" />
+        </>
+      );
+      break;
+    case "comparison":
+      glyph = (
+        <>
+          <rect x="6" y="7" width="10" height="26" rx="1.5" fill={ink} opacity="0.18" />
+          <rect x="18" y="7" width="10" height="26" rx="1.5" fill={ink} opacity="0.85" />
+          <rect x="7.5" y="11" width="7" height="1.3" rx="0.6" fill={ink} />
+          <rect x="7.5" y="15" width="6" height="1.2" rx="0.6" fill={faint} />
+          <rect x="19.5" y="11" width="7" height="1.3" rx="0.6" fill={hole} />
+          <rect x="19.5" y="15" width="6" height="1.2" rx="0.6" fill={hole} opacity="0.7" />
+        </>
+      );
+      break;
+    case "media":
+    case "photo":
+      glyph = (
+        <>
+          <rect x="6" y="6" width="10" height="13" rx="1.3" fill={ink} opacity="0.88" />
+          <rect x="18" y="6" width="10" height="13" rx="1.3" fill={ink} opacity="0.4" />
+          <rect x="6" y="21" width="10" height="13" rx="1.3" fill={ink} opacity="0.4" />
+          <rect x="18" y="21" width="10" height="13" rx="1.3" fill={ink} opacity="0.18" />
+          <path d="M21.5 25.5l4.2 2.4-4.2 2.4z" fill={ink} />
+        </>
+      );
+      break;
+    case "plan":
+      glyph = (
+        <>
+          <path d="M10 11.5v6.5M10 21.5v6.5" stroke={ink} strokeWidth="1.2" />
+          {[10, 20, 30].map((y, index) => (
+            <g key={y}>
+              <circle cx="10" cy={y} r="1.7" fill={ink} />
+              <rect
+                x="15"
+                y={y - 1}
+                width={13 - index * 2}
+                height="1.6"
+                rx="0.8"
+                fill={ink}
+                opacity={index === 0 ? 1 : 0.55}
+              />
+            </g>
+          ))}
+        </>
+      );
+      break;
+    case "notice":
+      glyph = (
+        <>
+          <rect x="6" y="7" width="22" height="10" rx="2" fill={ink} />
+          <circle cx="10.5" cy="12" r="1.3" fill={hole} />
+          <rect x="13.5" y="11.2" width="11" height="1.5" rx="0.7" fill={hole} />
+          <rect x="6" y="21" width="20" height="1.3" rx="0.6" fill={faint} />
+          <rect x="6" y="24.5" width="16" height="1.3" rx="0.6" fill={faint} />
+          <rect x="6" y="28" width="18" height="1.3" rx="0.6" fill={faint} />
+        </>
+      );
+      break;
+    default:
+      glyph = (
+        <>
+          <rect x="6" y="8" width="14" height="2" rx="1" fill={ink} />
+          <rect x="6" y="13" width="22" height="1.3" rx="0.6" fill={faint} />
+          <rect x="6" y="16.5" width="19" height="1.3" rx="0.6" fill={faint} />
+          <rect x="6" y="20" width="21" height="1.3" rx="0.6" fill={faint} />
+          <rect x="6" y="26" width="22" height="1.3" rx="0.6" fill={faint} />
+          <rect x="6" y="29.5" width="15" height="1.3" rx="0.6" fill={faint} />
+        </>
+      );
+      break;
+  }
+  return (
+    <svg width="32" height="40" viewBox="0 0 34 44" aria-hidden className="shrink-0">
+      <rect x="1" y="1" width="32" height="42" rx="6" fill={paper} stroke={line} />
+      {glyph}
+    </svg>
+  );
+}
+
 /**
  * Left panel: Card Library — layouts and sections.
  * Hotel label-row presets open in a right-side popover from 「項目リスト」.
@@ -1823,6 +1957,10 @@ export function CardLibrary({
   const librarySections = getLibrarySections(libraryAudience);
   const quickPresets = getQuickPresets(libraryAudience);
   const [presetsOpen, setPresetsOpen] = useState(false);
+  const [sectionId, setSectionId] = useState<string | null>(null);
+  const libraryScrollRef = useRef<HTMLDivElement>(null);
+  const sectionBlockRef = useRef<HTMLElement | null>(null);
+  const scrollSectionOnSelectRef = useRef(false);
   const [labelRowAnchor, setLabelRowAnchor] = useState<HTMLElement | null>(null);
   const labelRowPickerOpen = Boolean(labelRowAnchor);
   const labelRowCloseTimerRef = useRef<number | null>(null);
@@ -1945,6 +2083,42 @@ export function CardLibrary({
     [clearLabelRowCloseTimer],
   );
 
+  const activeSectionId = librarySections.some((section) => section.id === sectionId)
+    ? sectionId
+    : (librarySections[0]?.id ?? "");
+  const visibleSections = useMemo(() => {
+    const section = librarySections.find((item) => item.id === activeSectionId) ?? librarySections[0];
+    return section ? [section] : [];
+  }, [activeSectionId, librarySections]);
+
+  useEffect(() => {
+    libraryScrollRef.current?.scrollTo({ top: 0 });
+  }, [libraryAudience]);
+
+  useLayoutEffect(() => {
+    if (!scrollSectionOnSelectRef.current) return;
+    scrollSectionOnSelectRef.current = false;
+    const scroller = libraryScrollRef.current;
+    const sectionEl = sectionBlockRef.current;
+    if (!scroller || !sectionEl) return;
+    const padding = 8;
+    const sectionTop =
+      sectionEl.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+    const sectionHeight = sectionEl.offsetHeight;
+    const viewHeight = scroller.clientHeight;
+    const viewTop = scroller.scrollTop;
+    const viewBottom = viewTop + viewHeight;
+    const sectionBottom = sectionTop + sectionHeight;
+    let nextTop: number | null = null;
+    if (sectionHeight + padding * 2 <= viewHeight) {
+      if (sectionTop < viewTop + padding) nextTop = Math.max(0, sectionTop - padding);
+      else if (sectionBottom > viewBottom - padding) nextTop = Math.max(0, sectionBottom - viewHeight + padding);
+    } else {
+      nextTop = Math.max(0, sectionTop - padding);
+    }
+    if (nextTop != null) scroller.scrollTo({ top: nextTop, behavior: "smooth" });
+  }, [activeSectionId]);
+
   return (
     <div className={"flex h-full flex-col overflow-visible " + (appVariant ? "app-card-library" : "")}>
       <div className={"shrink-0 border-b border-slate-200/80 px-3 py-3 " + (appVariant ? "app-card-library-header" : "")}>
@@ -2005,100 +2179,107 @@ export function CardLibrary({
           )
         ) : null}
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
+      <div ref={libraryScrollRef} className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
         <div className="space-y-3">
-          {onAddPreset && (
-            <section aria-label="おすすめセット" className="space-y-2">
-              <div className="flex items-center justify-between gap-2 px-0.5">
-                <h3 className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500">
-                  {appVariant ? "よく使うセット" : "おすすめセット"}
-                </h3>
-                {quickPresets.length > 2 ? (
-                  <button
-                    type="button"
-                    onClick={() => setPresetsOpen((open) => !open)}
-                    aria-expanded={presetsOpen}
-                    className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium text-slate-500 transition-colors hover:bg-slate-50 hover:text-slate-700"
+          {onAddPreset ? (
+            <section aria-label="おすすめセット">
+              <button
+                type="button"
+                onClick={() => setPresetsOpen((open) => !open)}
+                aria-expanded={presetsOpen}
+                className="flex w-full items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-left transition hover:border-slate-300"
+              >
+                <span className="min-w-0">
+                  <span className={"block font-semibold text-slate-800 " + (appVariant ? "text-[10px]" : "text-xs")}>
+                    {appVariant ? "よく使うセット" : "おすすめセット"}
+                  </span>
+                  <span className="mt-0.5 block text-[10px] leading-snug text-slate-500">用途からまとめて追加</span>
+                </span>
+                <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium text-slate-500">
+                  {presetsOpen ? "閉じる" : `${quickPresets.length}件`}
+                  <svg
+                    className={
+                      "h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] " +
+                      (presetsOpen ? "rotate-180" : "")
+                    }
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden
                   >
-                    {presetsOpen ? "閉じる" : `ほか ${quickPresets.length - 2} 件`}
-                    <svg
-                      className={
-                        "h-3.5 w-3.5 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] " +
-                        (presetsOpen ? "rotate-180" : "")
-                      }
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                      aria-hidden
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                  </button>
-                ) : null}
-              </div>
-              <div className="space-y-1.5">
-                {quickPresets.slice(0, 2).map((preset) => {
-                  const presetPlan = getPresetMinimumPlan(preset.types);
-                  const presetLocked = !canAddPreset(preset.types);
-                  return (
-                    <QuickPresetRow
-                      key={preset.id}
-                      preset={preset}
-                      locked={presetLocked}
-                      planGate={presetPlan}
-                      libraryAudience={libraryAudience}
-                      onAdd={() => handleAddPreset(preset)}
+                    <path
+                      fillRule="evenodd"
+                      d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                      clipRule="evenodd"
                     />
-                  );
-                })}
-              </div>
-              {quickPresets.length > 2 ? (
-                <div
-                  className={
-                    "grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none " +
-                    (presetsOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")
-                  }
-                >
-                  <div className="min-h-0 overflow-hidden">
-                    <div
-                      className={
-                        "space-y-1.5 pt-1.5 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none " +
-                        (presetsOpen
-                          ? "translate-y-0 opacity-100"
-                          : "-translate-y-1 opacity-0")
-                      }
-                    >
-                      {quickPresets.slice(2).map((preset) => {
-                        const presetPlan = getPresetMinimumPlan(preset.types);
-                        const presetLocked = !canAddPreset(preset.types);
-                        return (
-                          <QuickPresetRow
-                            key={preset.id}
-                            preset={preset}
-                            locked={presetLocked}
-                            planGate={presetPlan}
-                            tabIndex={presetsOpen ? 0 : -1}
-                            libraryAudience={libraryAudience}
-                            onAdd={() => handleAddPreset(preset)}
-                          />
-                        );
-                      })}
-                    </div>
+                  </svg>
+                </span>
+              </button>
+              <div
+                className={
+                  "grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none " +
+                  (presetsOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")
+                }
+              >
+                <div className="min-h-0 overflow-hidden" inert={presetsOpen ? undefined : true}>
+                  <div className="grid grid-cols-2 gap-1.5 pt-1.5">
+                    {quickPresets.map((preset) => {
+                      const presetPlan = getPresetMinimumPlan(preset.types);
+                      const presetLocked = !canAddPreset(preset.types);
+                      return (
+                        <QuickPresetRow
+                          key={preset.id}
+                          preset={preset}
+                          locked={presetLocked}
+                          planGate={presetPlan}
+                          libraryAudience={libraryAudience}
+                          onAdd={() => handleAddPreset(preset)}
+                        />
+                      );
+                    })}
                   </div>
                 </div>
-              ) : null}
+              </div>
             </section>
-          )}
-          {librarySections.map((section) => (
+          ) : null}
+          <div className="space-y-1.5">
+            <h3 className={"px-0.5 font-semibold text-slate-800 " + (appVariant ? "text-[10px]" : "text-xs")}>
+              分類から追加
+            </h3>
+            <div className="grid grid-cols-2 gap-1.5" role="tablist" aria-label="ブロックの分類">
+              {librarySections.map((section) => {
+                const selected = section.id === activeSectionId;
+                return (
+                  <button
+                    key={section.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => {
+                      scrollSectionOnSelectRef.current = true;
+                      setSectionId(section.id);
+                    }}
+                    className={
+                      "ui-pop-tap flex h-full flex-col items-center gap-1 rounded-lg border px-1.5 py-2 text-center transition " +
+                      (selected
+                        ? "border-slate-900 bg-slate-900 text-white"
+                        : "border-slate-200 bg-white text-slate-700 hover:border-slate-300")
+                    }
+                  >
+                    <LibraryCategorySketch sectionId={section.id} selected={selected} />
+                    <span className="text-[11px] font-medium leading-tight">{section.title}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          {visibleSections.map((section) => (
             <section
               key={section.id}
+              ref={sectionBlockRef}
               aria-label={section.title}
-              className="relative isolate space-y-1 pt-3 first:pt-0"
+              className="relative isolate space-y-1"
             >
-              <h3 className={"mb-1.5 font-semibold uppercase tracking-[0.06em] text-slate-500 " + (appVariant ? "text-[10px]" : "text-xs")}>
+              <h3 className={"mb-1.5 font-semibold text-slate-800 " + (appVariant ? "text-[10px]" : "text-xs")}>
                 {section.title}
               </h3>
               <div className="relative space-y-1">

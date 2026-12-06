@@ -10,6 +10,7 @@ import { PageHelp } from "@/components/help/PageHelp";
 import { FIELD_HELP } from "@/lib/page-help-content";
 import { Input } from "@/components/ui/Input";
 import { ColorField } from "./ColorField";
+import { INFO_TONE_FIELD } from "@/components/cards/desk-tone";
 import { ImageUpload } from "./ImageUpload";
 import { ImageFramingControl } from "./ImageFramingControl";
 import { VideoUpload } from "./VideoUpload";
@@ -499,17 +500,30 @@ function InfoRowsEditor({
       <div className="w-full">
         <label className={labelClass}>色味</label>
         <select
-          value={String(content.tone ?? "slate")}
+          value={
+            ["slate", "clear", "amber", "sky", "emerald", "rose"].includes(String(content.tone))
+              ? String(content.tone)
+              : "slate"
+          }
           onChange={(e) => onUpdate("tone", e.target.value)}
           className={inputClass}
         >
-          <option value="slate">標準（透明）</option>
+          <option value="slate">標準（グレー）</option>
+          <option value="clear">透明</option>
           <option value="amber">アンバー（朝食など）</option>
           <option value="sky">スカイ（スパなど）</option>
           <option value="emerald">エメラルド</option>
           <option value="rose">ローズ</option>
         </select>
       </div>
+      <ColorField
+        label="色"
+        value={typeof content.color === "string" ? content.color : ""}
+        onChange={(next) => onUpdate("color", next)}
+        placeholder={(INFO_TONE_FIELD[String(content.tone)] ?? INFO_TONE_FIELD.slate).hex}
+        emptyLabel={(INFO_TONE_FIELD[String(content.tone)] ?? INFO_TONE_FIELD.slate).emptyLabel}
+      />
+      <p className={hintMutedClass}>色を入れると、上の色味よりこちらが使われます。空にすると色味に戻ります。</p>
       <div className="flex items-center justify-between gap-2">
         <span className={labelClass}>行（ラベル・値）</span>
         <button

@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { EditorCard } from "@/components/editor/types";
 import {
   CARD_BLOCK_CAPTION_CLASS,
@@ -8,8 +8,7 @@ import {
   getTitleFontSizeStyle,
   getBodyFontSizeStyle,
 } from "@/components/editor/types";
-import { getLocalizedContent } from "@/lib/localized-content";
-import type { LocalizedString } from "@/lib/localized-content";
+import { getLocalizedContent, readStoredColor, type LocalizedString } from "@/lib/localized-content";
 import { InlineEditable } from "@/components/editor/InlineEditable";
 import { Card } from "@/components/ui/Card";
 import { useEditor2Store } from "@/components/editor/store";
@@ -42,10 +41,24 @@ function toTelHref(value: string): string | null {
 }
 
 function coerceTone(value: unknown): DeskTone {
-  if (value === "amber" || value === "sky" || value === "emerald" || value === "rose" || value === "slate") {
+  if (
+    value === "amber" ||
+    value === "sky" ||
+    value === "emerald" ||
+    value === "rose" ||
+    value === "slate" ||
+    value === "clear" ||
+    value === "custom"
+  ) {
     return value;
   }
   return "slate";
+}
+
+function infoSolidSurface(color: unknown): CSSProperties | undefined {
+  const fill = readStoredColor(color, "");
+  if (!fill) return undefined;
+  return { background: fill, ["--info-surface" as string]: fill };
 }
 
 type LocaleLabels = {
@@ -140,7 +153,9 @@ export function InfoCard({ card, locale = "ja" }: InfoCardProps) {
   const updateCard = useEditor2Store((s) => s.updateCard);
   const c = card.content as Record<string, unknown> | undefined;
   const toneKey = coerceTone(c?.tone);
-  const tone = DESK_TONE[toneKey];
+  const tone = DESK_TONE[toneKey === "custom" ? "slate" : toneKey];
+  const customSurface = infoSolidSurface(c?.color);
+  const paintTone = customSurface ? "custom" : toneKey === "custom" ? "slate" : toneKey;
   const layout = readInfoLayout(c?.layout);
   const localeLabels: LocaleLabels =
     locale === "ko"
@@ -220,7 +235,7 @@ export function InfoCard({ card, locale = "ja" }: InfoCardProps) {
 
     if (mode === "table") {
       return (
-        <div className="pres-info-table" data-tone={toneKey}>
+        <div className="pres-info-table" data-tone={paintTone} data-info-tone={paintTone} style={customSurface}>
           {visibleRows.map(({ row, index }) => {
             const value = row.value ?? "";
             const telHref = !editable && row.tel ? toTelHref(value) : null;
@@ -298,7 +313,7 @@ export function InfoCard({ card, locale = "ja" }: InfoCardProps) {
             const value = row.value ?? "";
             const telHref = !editable && row.tel ? toTelHref(value) : null;
             return (
-              <LabelItemSurface key={row.key ?? index} tone={toneKey}>
+              <LabelItemSurface key={row.key ?? index} tone={paintTone} surfaceStyle={customSurface}>
                 <p className={`leading-snug ${tone.title}`} style={getBodyFontSizeStyle()}>
                   <LabelNode
                     value={row.label ?? ""}
@@ -333,7 +348,7 @@ export function InfoCard({ card, locale = "ja" }: InfoCardProps) {
           const value = row.value ?? "";
           const telHref = !editable && row.tel ? toTelHref(value) : null;
           return (
-            <LabelItemSurface key={row.key ?? index} tone={toneKey}>
+            <LabelItemSurface key={row.key ?? index} tone={paintTone} surfaceStyle={customSurface}>
               <p className={`leading-snug ${tone.title}`} style={getBodyFontSizeStyle()}>
                 <LabelNode
                   value={row.label ?? ""}

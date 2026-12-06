@@ -1555,6 +1555,36 @@ body.lux-shell:has(.lp-page)::before {
   background: transparent !important;
 }
 
+/* Info rows opt back in: standard is gray, presets keep their wash, custom uses --info-surface. */
+.guest-page .guest-card-surface [data-info-tone="slate"],
+[data-guest-page-shell] .guest-card-surface [data-info-tone="slate"] {
+  background: rgb(248 250 252 / 0.7) !important;
+}
+.guest-page .guest-card-surface [data-info-tone="amber"],
+[data-guest-page-shell] .guest-card-surface [data-info-tone="amber"] {
+  background: rgb(255 251 235 / 0.55) !important;
+}
+.guest-page .guest-card-surface [data-info-tone="sky"],
+[data-guest-page-shell] .guest-card-surface [data-info-tone="sky"] {
+  background: rgb(240 249 255 / 0.55) !important;
+}
+.guest-page .guest-card-surface [data-info-tone="emerald"],
+[data-guest-page-shell] .guest-card-surface [data-info-tone="emerald"] {
+  background: rgb(236 253 245 / 0.5) !important;
+}
+.guest-page .guest-card-surface [data-info-tone="rose"],
+[data-guest-page-shell] .guest-card-surface [data-info-tone="rose"] {
+  background: rgb(255 241 242 / 0.5) !important;
+}
+.guest-page .guest-card-surface [data-info-tone="custom"],
+[data-guest-page-shell] .guest-card-surface [data-info-tone="custom"] {
+  background: var(--info-surface, transparent) !important;
+}
+.guest-page .guest-card-surface [data-info-tone="clear"],
+[data-guest-page-shell] .guest-card-surface [data-info-tone="clear"] {
+  background: transparent !important;
+}
+
 /* Media / status-band cards — match outer radius only (keep their own fill/border) */
 .guest-card-surface-media {
   border-radius: var(--guest-card-radius, 0.75rem);

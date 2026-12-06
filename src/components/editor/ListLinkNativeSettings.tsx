@@ -10,6 +10,8 @@ import {
   AppSectionHeader,
 } from "@/components/app-shell/primitives";
 import { NativeCollapsibleItemSection } from "@/components/editor/NativeCollapsibleItemSection";
+import { ColorField } from "@/components/editor/ColorField";
+import { INFO_TONE_FIELD } from "@/components/cards/desk-tone";
 import {
   SOCIAL_PLATFORM_OPTIONS,
   defaultLabelForPlatform,
@@ -294,7 +296,8 @@ export function SocialLinksNativeSettings({
 type InfoRowItem = { label?: string; value?: string; show?: boolean; tel?: boolean; key?: string };
 
 const INFO_TONES = [
-  { value: "slate", label: "標準" },
+  { value: "slate", label: "標準（グレー）" },
+  { value: "clear", label: "透明" },
   { value: "amber", label: "アンバー" },
   { value: "sky", label: "スカイ" },
   { value: "emerald", label: "エメラルド" },
@@ -352,6 +355,16 @@ export function InfoNativeSettings({
             />
           ))}
         </AppOptionCardRow>
+        <div className="mt-3 space-y-2">
+          <ColorField
+            label="色"
+            value={typeof content.color === "string" ? content.color : ""}
+            onChange={(next) => onUpdate("color", next)}
+            placeholder={(INFO_TONE_FIELD[tone] ?? INFO_TONE_FIELD.slate).hex}
+            emptyLabel={(INFO_TONE_FIELD[tone] ?? INFO_TONE_FIELD.slate).emptyLabel}
+          />
+          <p className="text-xs text-[var(--app-text-muted)]">色を入れると、上の色味よりこちらが使われます。</p>
+        </div>
       </div>
       <div>
         <AppSectionHeader

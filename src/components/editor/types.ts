@@ -19,7 +19,9 @@ export type CardType =
   | "highlight"
   | "action"
   | "welcome"
+  /** @deprecated Abolished — use info. Existing pages only. Not in library. */
   | "wifi"
+  /** @deprecated Abolished — use info. Existing pages only. Not in library. */
   | "breakfast"
   | "breakfast_crowd"
   | "dinner_crowd"
@@ -28,10 +30,14 @@ export type CardType =
   | "nearby"
   | "notice"
   | "map"
+  /** @deprecated Abolished — use info. Existing pages only. Not in library. */
   | "restaurant"
+  /** @deprecated Abolished — use info. Existing pages only. Not in library. */
   | "taxi"
   | "emergency"
+  /** @deprecated Abolished — use info. Existing pages only. Not in library. */
   | "laundry"
+  /** @deprecated Abolished — use info. Existing pages only. Not in library. */
   | "spa"
   | "text"
   | "icon"
@@ -44,12 +50,14 @@ export type CardType =
   /** @deprecated Prefer image_tiles. Existing pages only — hidden from library. */
   | "gallery"
   | "divider"
+  /** @deprecated Abolished — use info. Existing pages only. Not in library. */
   | "parking"
   | "pageLinks"
   /** @deprecated Prefer pageLinks. Existing pages only — hidden from library. */
   | "icon_shortcuts"
   | "iconAccordion"
   | "image_tiles"
+  /** @deprecated Abolished — existing pages only. Not in library; do not insert new. */
   | "editorialCover"
   | "storyBand"
   | "photoSplit"
@@ -492,7 +500,6 @@ export const EDITOR_LIBRARY_CARD_TYPES: CardType[] = [
   "coupon",
   "accordion_info",
   "iconAccordion",
-  "editorialCover",
   "storyBand",
   "photoSplit",
   "dayTimeline",
@@ -539,7 +546,6 @@ export const CARD_LIBRARY_ITEMS: Array<{ type: CardType; label: string; descript
   { type: "coupon", label: "クーポン", description: "特典コード・期限・注意事項（Pro）" },
   { type: "accordion_info", label: "折りたたみ案内", description: "タップで開くQ&A・説明" },
   { type: "iconAccordion", label: "アイコンで開く案内", description: "アイコンを押すとその場で説明が開く" },
-  { type: "editorialCover", label: "表紙カバー", description: "画面いっぱいに写真と大きな見出しを置く" },
   { type: "storyBand", label: "写真ストーリー帯", description: "大きな写真と短いコピーで雰囲気を伝える" },
   { type: "photoSplit", label: "写真＋テキスト", description: "左に写真・右に説明。列の追加と左右入替ができる" },
   { type: "dayTimeline", label: "一日のタイムライン", description: "時刻つきで一日の流れを縦に見せる" },

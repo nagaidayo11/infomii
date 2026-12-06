@@ -82,7 +82,33 @@ const PERSONAL_LABEL_OVERRIDES: Partial<Record<CardType, { label: string; descri
   scheduled_banner: { label: "期間限定のお知らせ", description: "イベント期間だけ表示する告知（Business）" },
   quote: { label: "ひとこと引用", description: "印象に残った言葉や口コミ" },
   open_status: { label: "開店・開催中か", description: "いま利用できるかを表示" },
+  info: { label: "項目リスト", description: "項目名と内容を並べる" },
+  icon: { label: "アイコン付きメモ", description: "アイコンと短い説明" },
+  emergency: { label: "緊急連絡先", description: "いざというときの電話番号" },
 };
+
+/**
+ * Renderable blocks kept out of the library on purpose.
+ * `action` is the older twin of `button`. The rest are abolished types for existing pages.
+ */
+const LIBRARY_EXCLUDED_TYPES = new Set<CardType>([
+  "action",
+  "gallery",
+  "icon_shortcuts",
+  "scrollCards",
+  "photoCompare",
+  "faq_search",
+  "salon_service_menu",
+  "menu_sheet_sync",
+  "editorialCover",
+  "wifi",
+  "breakfast",
+  "restaurant",
+  "spa",
+  "laundry",
+  "parking",
+  "taxi",
+]);
 
 const MAIN_ITEMS: LibraryItem[] = [
   { type: "hero", label: "トップ写真＋タイトル", description: "ページ冒頭の大きな写真と見出し" },
@@ -90,29 +116,30 @@ const MAIN_ITEMS: LibraryItem[] = [
   { type: "welcome", label: "あいさつ文", description: "歓迎のメッセージや導入説明" },
 ];
 
-/** Layout primitives — structure that changes how content is presented. */
+/** Writing and announcements. Facility guides and live status live in their own sections. */
 const LAYOUT_ITEMS: LibraryItem[] = [
-  { type: "tabs_info", label: "タブで切替", description: "写真と本文をタブで切り替える" },
-  { type: "info", label: "項目リスト", description: "項目名と内容を行で並べる（Wi-Fiなど）" },
   { type: "heading_body", label: "見出し＋本文", description: "タイトルと本文を書く" },
-  { type: "notice", label: "お知らせ枠", description: "連絡事項を枠で目立たせる" },
-  { type: "highlight", label: "注意・重要枠", description: "注意や告知を強く目立たせる" },
   { type: "text", label: "自由テキスト", description: "好きな文章を自由に書く" },
   { type: "sectionTitle", label: "区切り見出し", description: "セクションを区切る大きな見出し" },
-  { type: "checkout", label: "チェックアウト案内", description: "退室時刻・補足・詳細リンク" },
-];
-
-const GUIDE_ITEMS: LibraryItem[] = [
-  { type: "map", label: "地図", description: "地図と周辺スポットを表示" },
-  { type: "nearby", label: "周辺のおすすめ", description: "観光スポットや周辺施設のリスト" },
-  { type: "schedule", label: "営業時間一覧", description: "施設ごとの時間を一覧表示" },
-  { type: "faq", label: "よくある質問", description: "問い合わせを先回りで解消" },
-  { type: "accordion_info", label: "折りたたみ案内", description: "タップで開くQ&A・説明" },
-  { type: "open_status", label: "営業中かどうか", description: "いま営業中か時間外かを表示" },
-  { type: "emergency", label: "緊急連絡先", description: "火災・警察・病院など" },
+  { type: "info", label: "項目リスト", description: "項目名と内容を行で並べる" },
+  { type: "icon", label: "アイコン付きメモ", description: "アイコンと短い説明" },
+  { type: "notice", label: "お知らせ枠", description: "連絡事項を枠で目立たせる" },
+  { type: "highlight", label: "注意・重要枠", description: "注意や告知を強く目立たせる" },
   { type: "notice_ticker", label: "流れるお知らせ", description: "横に流れる重要案内（Pro）" },
   { type: "emergency_banner", label: "緊急のお知らせ", description: "最優先の注意を大きく表示" },
   { type: "scheduled_banner", label: "期間限定のお知らせ", description: "決めた期間だけ表示する告知（Business）" },
+];
+
+const GUIDE_ITEMS: LibraryItem[] = [
+  { type: "checkout", label: "チェックアウト案内", description: "退室時刻・補足・詳細リンク" },
+  { type: "map", label: "地図", description: "地図と周辺スポットを表示" },
+  { type: "nearby", label: "周辺のおすすめ", description: "観光スポットや周辺施設のリスト" },
+  { type: "schedule", label: "営業時間一覧", description: "施設ごとの時間を一覧表示" },
+  { type: "dayTimeline", label: "一日のタイムライン", description: "時刻つきで一日の流れを縦に見せる" },
+  { type: "open_status", label: "営業中かどうか", description: "いま営業中か時間外かを表示" },
+  { type: "faq", label: "よくある質問", description: "問い合わせを先回りで解消" },
+  { type: "accordion_info", label: "折りたたみ案内", description: "タップで開くQ&A・説明" },
+  { type: "emergency", label: "緊急連絡先", description: "火災・警察・病院など" },
 ];
 
 /** Live / now status — hotel ops. */
@@ -148,7 +175,6 @@ const COMPARISON_ITEMS: LibraryItem[] = [
   { type: "quote", label: "お客様の声", description: "レビュー・口コミを掲載" },
   { type: "checklist", label: "チェックリスト", description: "持ち物や確認項目を並べる" },
   { type: "steps", label: "手順ガイド", description: "手順を順番に表示" },
-  { type: "dayTimeline", label: "一日のタイムライン", description: "時刻つきで一日の流れを縦に見せる" },
   { type: "progress_steps", label: "進捗の見える化", description: "いまどこまで進んだかを表示" },
 ];
 
@@ -158,6 +184,7 @@ const MEDIA_ITEMS: LibraryItem[] = [
   { type: "image_tiles", label: "写真ギャラリー", description: "写真グリッド。ラベル表示切替・タップでリンク可" },
   { type: "image", label: "写真1枚", description: "写真を1枚表示" },
   { type: "video", label: "動画", description: "YouTube・Vimeo・直リンクを埋め込み" },
+  { type: "tabs_info", label: "タブで切替", description: "写真と本文をタブで切り替える" },
   { type: "divider", label: "区切り線", description: "セクションの視覚的な区切り" },
   { type: "space", label: "余白", description: "上下のすき間を調整" },
 ];
@@ -218,6 +245,7 @@ const PERSONAL_LIBRARY_SECTIONS: LibrarySection[] = [
     items: [
       { type: "pageLinks", label: "リンクまとめ", description: "予約・地図・SNSなどへの入口" },
       { type: "button", label: "リンクボタン", description: "見てほしいURLへ誘導" },
+      { type: "iconAccordion", label: "アイコン案内", description: "押すと説明が開くアイコン一覧" },
       { type: "social_links", label: "SNSリンク", description: "Instagram・Xなどをまとめる" },
       { type: "contact_hub", label: "連絡先", description: "電話・メール・地図をまとめる" },
       { type: "map", label: "地図・集合場所", description: "待ち合わせや会場の住所" },
@@ -232,7 +260,10 @@ const PERSONAL_LIBRARY_SECTIONS: LibrarySection[] = [
       { type: "nearby", label: "行きたい場所", description: "スポットやおすすめをリスト化" },
       { type: "faq", label: "よくある質問", description: "迷いそうなことを先回りで共有" },
       { type: "accordion_info", label: "折りたたみ案内", description: "詳しい説明をタップで開く" },
+      { type: "emergency", label: "緊急連絡先", description: "いざというときの電話番号" },
       { type: "emergency_banner", label: "緊急の連絡", description: "集合変更など最優先の連絡" },
+      { type: "notice_ticker", label: "流れるお知らせ", description: "当日の連絡を横に流して表示（Pro）" },
+      { type: "scheduled_banner", label: "期間限定のお知らせ", description: "イベント期間だけ表示する告知（Business）" },
     ],
   },
   {
@@ -241,6 +272,8 @@ const PERSONAL_LIBRARY_SECTIONS: LibrarySection[] = [
     items: [
       { type: "heading_body", label: "見出し＋本文", description: "タイトルと本文を書く" },
       { type: "text", label: "自由テキスト", description: "好きな文章を自由に書く" },
+      { type: "info", label: "項目リスト", description: "項目名と内容を並べる" },
+      { type: "icon", label: "アイコン付きメモ", description: "アイコンと短い説明" },
       { type: "quote", label: "ひとこと引用", description: "印象に残したい言葉を見せる" },
       { type: "compare", label: "比較表", description: "候補や料金を比較する" },
       { type: "kpi", label: "数字の強調", description: "時間や数値を大きく見せる" },
@@ -372,14 +405,19 @@ export function getLibrarySections(audience: LibraryAudience): LibrarySection[] 
     return PERSONAL_LIBRARY_SECTIONS.map((section) => ({
       ...section,
       items: section.items
-        .filter((item) => !PERSONAL_HIDDEN_BLOCK_TYPES.includes(item.type))
+        .filter(
+          (item) =>
+            !LIBRARY_EXCLUDED_TYPES.has(item.type) && !PERSONAL_HIDDEN_BLOCK_TYPES.includes(item.type),
+        )
         .map(applyPersonalLabels),
     })).filter((section) => section.items.length > 0);
   }
   return BASE_LIBRARY_SECTIONS.map((section) => ({
     ...section,
     items: section.items.filter(
-      (item) => audience === "hotel" || !HOTEL_ONLY_BLOCK_TYPES.includes(item.type),
+      (item) =>
+        !LIBRARY_EXCLUDED_TYPES.has(item.type) &&
+        (audience === "hotel" || !HOTEL_ONLY_BLOCK_TYPES.includes(item.type)),
     ),
   })).filter((section) => section.items.length > 0);
 }
