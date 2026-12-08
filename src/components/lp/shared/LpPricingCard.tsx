@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { Button } from "@/components/ui";
 import { CheckoutButton } from "@/components/lp/CheckoutButton";
 import { PLAN_PRICE_DISPLAY } from "@/lib/plan-pricing";
@@ -118,12 +117,12 @@ export function LpPricingCard({ plan, freeSignupHref, hasProAnnual, hasBusinessA
 export function LpPricingCompareLink({ hint = "迷ったらまず無料登録から" }: { hint?: string }) {
   return (
     <p className="mt-6 text-center text-sm text-slate-600">
-      <Link
+      <a
         href="#pricing-details"
         className="font-medium text-emerald-700 underline decoration-emerald-300 underline-offset-4 hover:text-emerald-800"
       >
         機能の詳細比較を見る
-      </Link>
+      </a>
       <span className="mx-2 text-slate-300" aria-hidden>
         ·
       </span>

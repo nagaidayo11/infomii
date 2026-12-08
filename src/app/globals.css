@@ -1998,3 +1998,25 @@ body.lux-shell:has(.lp-page)::before {
 .publish-share-fallback-btn:active {
   background: rgb(248 250 252);
 }
+
+
+/* Animate native disclosures while retaining their keyboard and focus behavior. */
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.app-team-details, .app-smooth-details)::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition:
+        block-size 240ms var(--ui-ease-out),
+        opacity 180ms ease-out,
+        content-visibility 240ms allow-discrete;
+    }
+
+    :is(.app-team-details, .app-smooth-details)[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}

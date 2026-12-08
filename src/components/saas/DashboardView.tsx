@@ -445,7 +445,7 @@ function DashboardViewWeb() {
         />
       ) : null}
 
-      <details className="rounded-xl border border-slate-200 bg-white">
+      <details className="app-smooth-details rounded-xl border border-slate-200 bg-white">
         <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-slate-700">最近の活動</summary>
         <div className="px-4 pb-4">
           <RecentFacilityActivity

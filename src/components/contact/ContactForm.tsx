@@ -64,21 +64,6 @@ export function ContactForm() {
   );
   const mailtoHref = parsed.ok ? buildContactMailto(parsed.value) : buildBlankContactMailto();
 
-  const chipClass = (active: boolean) =>
-    isAppShell
-      ? [
-          "app-pressable min-h-[40px] rounded-full border px-3 py-1.5 text-sm",
-          active
-            ? "border-[var(--app-accent)] bg-[var(--app-accent)]/10 font-semibold text-[var(--app-accent)]"
-            : "border-[var(--app-border)] bg-[var(--app-card)] text-[var(--app-text)]",
-        ].join(" ")
-      : [
-          "min-h-[40px] rounded-full border px-3 py-1.5 text-sm transition",
-          active
-            ? "border-emerald-600 bg-emerald-50 font-semibold text-emerald-800"
-            : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50",
-        ].join(" ");
-
   const textareaClass = isAppShell
     ? "w-full min-h-[160px] rounded-xl border border-[var(--app-border)] bg-[var(--app-card)] px-3 py-2.5 text-sm text-[var(--app-text)] outline-none placeholder:text-[var(--app-text-muted)] focus:border-[var(--app-accent)]"
     : "w-full min-h-[160px] rounded-ds border border-ds-border bg-ds-card px-3 py-2.5 text-sm text-ds-foreground outline-none placeholder:text-ds-placeholder focus:border-ds-primary focus:ring-2 focus:ring-ds-ring-primary";
@@ -110,17 +95,19 @@ export function ContactForm() {
         <legend className={isAppShell ? "mb-2 text-sm font-medium text-[var(--app-text)]" : "mb-2 text-sm font-medium text-slate-800"}>
           内容の種類
         </legend>
-        <div className="flex flex-wrap gap-2">
+        <div className="grid gap-x-4 sm:grid-cols-2">
           {CONTACT_TOPICS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={chipClass(topic === item.id)}
-              aria-pressed={topic === item.id}
-              onClick={() => setTopic(item.id)}
-            >
+            <label key={item.id} className="flex min-h-10 cursor-pointer items-center gap-3 border-b border-slate-200 px-1 py-2 text-sm hover:bg-slate-50 has-checked:font-semibold">
+              <input
+                type="radio"
+                name="contact-topic"
+                value={item.id}
+                checked={topic === item.id}
+                onChange={() => setTopic(item.id)}
+                className="size-4 shrink-0 accent-emerald-700"
+              />
               {item.label}
-            </button>
+            </label>
           ))}
         </div>
       </fieldset>

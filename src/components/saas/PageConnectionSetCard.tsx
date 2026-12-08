@@ -126,7 +126,7 @@ export function PageConnectionSetCard({
   }, [idToNode, set.tree, treeLayout]);
 
   return (
-    <article className="rounded-lg border border-[#e6e8eb] bg-white">
+    <article className="relative rounded-lg border border-[#e6e8eb] bg-white has-[details[open]]:z-30">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-3">
         <div className="min-w-0">
           <h2 className="truncate text-sm font-semibold text-slate-900">{set.name}</h2>

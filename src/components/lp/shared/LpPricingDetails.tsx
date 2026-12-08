@@ -14,16 +14,12 @@ export function LpPricingDetails({ freeSignupHref, hasProAnnual }: LpPricingDeta
   const yesBadge = <span className="font-medium text-white">✓</span>;
 
   return (
-    <details
+    <section
       id="pricing-details"
-      className="mt-10 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm ring-1 ring-slate-100 open:shadow-md"
+      aria-labelledby="pricing-details-heading"
+      className="mt-10 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm ring-1 ring-slate-100"
     >
-      <summary className="cursor-pointer list-none text-sm font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">
-        <span className="inline-flex w-full items-center justify-between gap-3">
-          プラン別の詳細比較
-          <span className="text-xs font-medium text-emerald-700">開く</span>
-        </span>
-      </summary>
+      <h3 id="pricing-details-heading" className="text-sm font-semibold text-slate-900">プラン別の詳細比較</h3>
 
       <div className="mt-4">
         <p className="mb-3 text-xs text-slate-500 sm:hidden">横にスクロールして比較できます</p>
@@ -115,6 +111,6 @@ export function LpPricingDetails({ freeSignupHref, hasProAnnual }: LpPricingDeta
           </CheckoutButton>
         </div>
       </div>
-    </details>
+    </section>
   );
 }

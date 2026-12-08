@@ -85,13 +85,13 @@ function roleLabelJa(role: "owner" | "admin" | "editor" | "viewer"): string {
 function roleBadgeClass(role: "owner" | "admin" | "editor" | "viewer"): string {
   switch (role) {
     case "owner":
-      return "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200";
+      return "text-emerald-800 before:bg-emerald-600";
     case "admin":
-      return "bg-blue-50 text-blue-800 ring-1 ring-blue-200";
+      return "text-blue-800 before:bg-blue-600";
     case "viewer":
-      return "bg-slate-100 text-slate-600 ring-1 ring-slate-200";
+      return "text-slate-600 before:bg-slate-400";
     default:
-      return "bg-violet-50 text-violet-800 ring-1 ring-violet-200";
+      return "text-slate-700 before:bg-slate-600";
   }
 }
 
@@ -816,7 +816,7 @@ export default function TeamPage() {
                                   })}
                                 </p>
                                 {m.userId === currentUserId ? (
-                                  <span className="app-settings-status-pill app-settings-status-pill--off">あなた</span>
+                                  <span className="text-xs text-[var(--app-text-muted)]">（自分）</span>
                                 ) : null}
                               </div>
                               {m.displayName?.trim() && m.email ? (
@@ -824,7 +824,7 @@ export default function TeamPage() {
                               ) : null}
                               <span
                                 className={
-                                  "mt-1 inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium " +
+                                  "mt-1 inline-flex w-fit items-center gap-1.5 text-xs font-medium before:size-1.5 before:shrink-0 before:rounded-[1px] before:content-[''] " +
                                   roleBadgeClass(m.role)
                                 }
                               >
@@ -846,27 +846,6 @@ export default function TeamPage() {
                       ))}
                     </div>
                   )}
-                  {!loading && members.length === 1 && canManageMembers ? (
-                    <div className="app-team-tip">
-                      <p className="font-semibold text-[var(--app-text)]">次の一歩：編集担当を招待</p>
-                      <p className="mt-1 text-xs leading-relaxed text-[var(--app-text-muted)]">
-                        フロントやマネージャーを編集担当にすると、ページ更新は申請、公開はオーナー／管理者が承認する運用ができます。
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setInviteRole("editor");
-                          document.getElementById("team-invite-issue")?.scrollIntoView({
-                            behavior: "smooth",
-                            block: "start",
-                          });
-                        }}
-                        className="app-pressable mt-2.5 text-xs font-semibold text-[var(--app-accent)]"
-                      >
-                        招待コードの発行へ
-                      </button>
-                    </div>
-                  ) : null}
                 </AppScreenSection>
               ) : (
               <section id="team-members" className="app-panel app-panel-pad">
@@ -904,8 +883,8 @@ export default function TeamPage() {
                                 })}
                               </p>
                               {m.userId === currentUserId ? (
-                                <span className="rounded-full bg-slate-200/80 px-2 py-0.5 text-[10px] font-medium text-slate-600">
-                                  あなた
+                                <span className="text-xs text-slate-500">
+                                  （自分）
                                 </span>
                               ) : null}
                             </div>
@@ -914,7 +893,7 @@ export default function TeamPage() {
                             ) : null}
                             <span
                               className={
-                                "mt-1 inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium " +
+                                "mt-1 inline-flex w-fit items-center gap-1.5 text-xs font-medium before:size-1.5 before:shrink-0 before:rounded-[1px] before:content-[''] " +
                                 roleBadgeClass(m.role)
                               }
                             >
@@ -936,27 +915,6 @@ export default function TeamPage() {
                     ))}
                   </ul>
                 )}
-                {!loading && members.length === 1 && canManageMembers ? (
-                  <div className="mt-4 rounded-lg border border-emerald-100 bg-emerald-50/70 px-3.5 py-3 text-sm text-emerald-950">
-                    <p className="font-semibold">次の一歩：編集担当を招待</p>
-                    <p className="mt-1 text-xs leading-relaxed text-emerald-900/80">
-                      フロントやマネージャーを編集担当にすると、ページ更新は申請、公開はオーナー／管理者が承認する運用ができます。
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setInviteRole("editor");
-                        document.getElementById("team-invite-issue")?.scrollIntoView({
-                          behavior: "smooth",
-                          block: "start",
-                        });
-                      }}
-                      className="mt-2.5 text-xs font-semibold text-emerald-800 underline underline-offset-2 hover:text-emerald-950"
-                    >
-                      招待コードの発行へ
-                    </button>
-                  </div>
-                ) : null}
               </section>
               )}
             </FadeIn>
@@ -1020,7 +978,7 @@ export default function TeamPage() {
                                 <code className="app-team-invite-code">{inv.code}</code>
                                 <span
                                   className={
-                                    "inline-flex w-fit rounded-full px-2 py-0.5 text-[11px] font-medium " +
+                                    "inline-flex w-fit items-center gap-1.5 text-xs font-medium before:size-1.5 before:shrink-0 before:rounded-[1px] before:content-[''] " +
                                     roleBadgeClass(
                                       inv.role === "admin" ? "admin" : inv.role === "viewer" ? "viewer" : "editor",
                                     )
@@ -1113,7 +1071,7 @@ export default function TeamPage() {
                             </code>
                             <span
                               className={
-                                "inline-flex w-fit rounded-full px-2 py-0.5 text-[11px] font-medium " +
+                                "inline-flex w-fit items-center gap-1.5 text-xs font-medium before:size-1.5 before:shrink-0 before:rounded-[1px] before:content-[''] " +
                                 roleBadgeClass(
                                   inv.role === "admin" ? "admin" : inv.role === "viewer" ? "viewer" : "editor",
                                 )
@@ -1212,7 +1170,7 @@ export default function TeamPage() {
                         subtitle="日別一覧 · 直近3日が展開された状態で始まります"
                         badge={
                           auditLogs.length > 0 ? (
-                            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+                            <span className="border-l border-slate-200 pl-2 text-xs tabular-nums text-slate-500">
                               {auditLogs.length}件
                             </span>
                           ) : null
@@ -1224,7 +1182,7 @@ export default function TeamPage() {
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="text-base font-semibold text-slate-900">操作履歴</span>
                           {auditLogs.length > 0 ? (
-                            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+                            <span className="border-l border-slate-200 pl-2 text-xs tabular-nums text-slate-500">
                               {auditLogs.length}件
                             </span>
                           ) : null}
