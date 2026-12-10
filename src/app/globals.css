@@ -2020,3 +2020,91 @@ body.lux-shell:has(.lp-page)::before {
     }
   }
 }
+
+
+/* Small, consistent feedback for product controls and the editor canvas. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(.editor-interactions) :is(button, a[href], summary):not(.ui-pop-tap, .app-button-native),
+  :where(.app-panel, .app-smooth-details, .app-team-details) > summary {
+    transition:
+      background-color 160ms ease-out,
+      border-color 160ms ease-out,
+      color 160ms ease-out,
+      box-shadow 180ms var(--ui-ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .app-button-native:not(:disabled, [aria-disabled="true"], .ui-pop-tap):hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgb(15 23 42 / 10%);
+    }
+
+    .editor-interactions [data-card-id] > div:first-child {
+      transition: outline-color 160ms ease-out;
+      outline: 1px solid transparent;
+      outline-offset: 2px;
+      border-radius: 8px;
+    }
+
+    .editor-interactions [data-card-id]:hover > div:first-child {
+      outline-color: rgb(59 130 246 / 28%);
+    }
+  }
+
+  .app-button-native:not(:disabled, [aria-disabled="true"], .ui-pop-tap):active {
+    transform: scale(0.99);
+    box-shadow: none;
+  }
+}
+
+
+/* Landing page actions share the same hover and press feedback. */
+@media (prefers-reduced-motion: no-preference) {
+  .lp-page .ds-button {
+    transition:
+      translate 220ms var(--ui-ease-out),
+      scale 220ms var(--ui-ease-out),
+      background-color 180ms ease-out,
+      color 180ms ease-out,
+      border-color 180ms ease-out,
+      box-shadow 220ms var(--ui-ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .lp-page .ds-button:not(:disabled, [aria-disabled="true"]):hover {
+      translate: 0 -2px;
+      scale: 1.025;
+    }
+  }
+
+  .lp-page .ds-button:not(:disabled, [aria-disabled="true"]):active {
+    translate: 0;
+    scale: 0.98;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-page .ds-button:active {
+    scale: none;
+  }
+}
+
+
+.editor-item-disclosure {
+  display: grid;
+  grid-template-rows: minmax(0, 0fr);
+  opacity: 0;
+}
+
+.editor-item-disclosure[data-expanded="true"] {
+  grid-template-rows: minmax(0, 1fr);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .editor-item-disclosure {
+    transition:
+      grid-template-rows 240ms var(--ui-ease-out),
+      opacity 180ms ease-out;
+  }
+}

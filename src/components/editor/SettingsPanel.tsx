@@ -206,7 +206,7 @@ function StyleGroup({
     return (
       <details
         open={defaultOpen}
-        className="group rounded-xl border border-slate-200/90 bg-white [&_summary::-webkit-details-marker]:hidden"
+        className="group app-smooth-details rounded-xl border border-slate-200/90 bg-white [&_summary::-webkit-details-marker]:hidden"
       >
         <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2.5 text-left text-xs font-semibold text-slate-800 outline-none ring-offset-2 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-ds-primary/30 ">
           <span>{summary}</span>
@@ -221,7 +221,7 @@ function StyleGroup({
   return (
     <details
       open={defaultOpen}
-      className="group [&_summary::-webkit-details-marker]:hidden"
+      className="group app-smooth-details [&_summary::-webkit-details-marker]:hidden"
     >
       <summary className="flex cursor-pointer list-none items-center justify-between gap-2 py-1.5 text-left text-[11px] font-medium text-slate-500 outline-none hover:text-slate-800 focus-visible:ring-2 focus-visible:ring-ds-primary/30">
         <span>{summary}</span>

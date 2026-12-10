@@ -29,28 +29,47 @@ const CURATED_MIN_CARD_COUNT = 6;
 
 const THEME_IMAGE_SETS: Record<string, { hero: string; details: string[] }> = {
   business: {
-    hero: "/template-business-hero-01.jpg",
-    details: ["/template-business-detail-01.jpg", "/template-business-detail-02.jpg", "/template-business-detail-03.jpg"],
+    hero: "/templates/previews/business/case-business-hotel.jpg",
+    details: [
+      "/templates/previews/business/hotel-guest-guide.jpg",
+      "/templates/previews/business/hotel-stay-flow.jpg",
+      "/templates/previews/business/hotel-long-stay.jpg",
+    ],
   },
   resort: {
-    hero: "/template-resort-hero-01.jpg",
-    details: ["/template-resort-detail-01.jpg", "/template-resort-detail-02.jpg", "/template-resort-detail-03.jpg"],
+    hero: "/templates/previews/resort/case-resort-stay.jpg",
+    details: [
+      "/templates/previews/resort/hotel-resort-gallery.jpg",
+      "/templates/previews/resort/hotel-restaurant-menu.jpg",
+      "/templates/previews/resort/hotel-spa-wellness.jpg",
+    ],
   },
   ryokan: {
-    hero: "/template-ryokan-hero-01.jpg",
-    details: ["/template-ryokan-detail-01.jpg", "/template-ryokan-detail-02.jpg", "/template-ryokan-detail-03.jpg"],
+    hero: "/templates/previews/ryokan/hotel-ryokan-omotenashi.jpg",
+    details: [
+      "/templates/previews/ryokan/case-onsen-ryokan.jpg",
+      "/templates/previews/ryokan/hotel-ryokan-onsen-etiquette.jpg",
+    ],
   },
   airbnb: {
-    hero: "/template-airbnb-hero-01.jpg",
-    details: ["/template-airbnb-detail-01.jpg", "/template-airbnb-detail-02.jpg", "/template-airbnb-detail-03.jpg"],
+    hero: "/templates/previews/airbnb/hotel-airbnb-self-checkin.jpg",
+    details: [
+      "/templates/previews/airbnb/hotel-airbnb-house-guide.jpg",
+    ],
   },
   guide: {
-    hero: "/template-guide-hero-01.jpg",
-    details: ["/template-guide-detail-01.jpg", "/template-guide-detail-02.jpg", "/template-guide-detail-03.jpg"],
+    hero: "/templates/previews/guide/hotel-core-hub.jpg",
+    details: [
+      "/templates/previews/guide/hotel-area-sightseeing.jpg",
+      "/templates/previews/resort/hotel-restaurant-menu.jpg",
+    ],
   },
   inbound: {
-    hero: "/template-inbound-hero-01.jpg",
-    details: ["/template-inbound-detail-01.jpg", "/template-inbound-detail-02.jpg", "/template-inbound-detail-03.jpg"],
+    hero: "/templates/previews/inbound/hotel-inbound-multilingual.jpg",
+    details: [
+      "/templates/previews/inbound/hotel-inbound-arrival-support.jpg",
+      "/templates/previews/business/hotel-guest-guide.jpg",
+    ],
   },
   default: {
     hero: DEFAULT_HERO_IMAGE,

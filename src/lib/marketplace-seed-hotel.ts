@@ -329,39 +329,24 @@ export const HOTEL_MARKETPLACE_SEED_TEMPLATES: MarketplaceSeedTemplate[] = [
   hotelTemplate(
     "case-onsen-ryokan",
     "【事例】温泉旅館・温浴案内",
-    "スプリットヒーローと丸アイコン導線で、入浴ルール・食事時間を1ページにまとめた導入例です。",
+    "温泉の利用時間、入浴時のお願い、食事の案内をまとめた旅館向けページです。",
     "ryokan",
     ordered([
-      block("hero", hero("温泉・ご滞在のご案内", "入浴前に一度ご確認ください", { layout: "split" })),
-      block(
-        "welcome",
-        welcome("ようこそお越しくださいました", "湯浴みの前に、時間とお願いだけご確認ください。", {
-          layout: "quote",
-          accentColor: "#9a3412",
-        }),
-      ),
-      block(
-        "spa",
-        spa("温泉・大浴場", "15:00-24:00 / 6:00-9:00", "本館1F", "源泉かけ流し。タオルは客室からお持ちください。"),
-      ),
-      block(
-        "pageLinks",
-        circlePageLinks([
-          { label: "入浴注意", icon: "spa" },
-          { label: "食事時間", icon: "restaurant" },
-          { label: "Wi-Fi", icon: "wifi" },
-          { label: "FAQ", icon: "info" },
-        ]),
-      ),
-      block("restaurant", restaurant("お食事", "18:00スタート", "会席料理", "アレルギーは前日までにご連絡ください。")),
-      block("notice", notice("入浴のお願い", "刺青・タトゥーのある方のご入浴はお断りしております。")),
+      block("hero", hero("温泉・ご滞在のご案内", "大浴場とお食事について", { layout: "overlay" })),
+      block("spa", spa("温泉・大浴場", "15:00〜24:00 ／ 6:00〜9:00", "本館1階", "タオルは客室からお持ちください。")),
+      block("iconAccordion", iconAccordion("入浴前にご確認ください", [
+        { label: "脱衣所", icon: "info", body: "浴衣と履物は脱衣所でお預けください。貴重品はロッカーをご利用ください。" },
+        { label: "浴場でのお願い", icon: "spa", body: "湯船に入る前に体を洗い、タオルは湯船に入れないでください。" },
+      ], { styleVariant: "list", accentColor: "#9a3412" })),
+      block("restaurant", restaurant("夕食", "18:00から", "会席料理", "アレルギーは前日までにご連絡ください。")),
       block(
         "faq",
         faq("よくある質問", [
-          { q: "浴衣の着方は？", a: "左前に重ねてお召しください。" },
+          { q: "浴衣の着方は？", a: "着る方から見て、右側を内側に、左側を外側に重ねてください。" },
           { q: "サウナの利用時間は？", a: "大浴場と同じ営業時間です。" },
         ]),
       ),
+      block("checkout", checkout("10:00", "鍵は本館1階のフロントへお返しください。", "")),
     ]),
   ),
   hotelTemplate(
@@ -498,10 +483,10 @@ export const HOTEL_MARKETPLACE_SEED_TEMPLATES: MarketplaceSeedTemplate[] = [
   hotelTemplate(
     "case-resort-stay",
     "【事例】リゾート滞在案内",
-    "スライドとポスター型導線で、送迎・体験・食事を最上段に置く導入例です。",
+    "屋外プールの写真を表紙に、施設の使い方と当日の予定を案内します。",
     "resort",
     ordered([
-      block("hero_slider", heroSlider("リゾートステイ")),
+      block("hero", hero("リゾートステイ", "プール・朝食・館内ツアーのご案内", { layout: "overlay" })),
       block("notice", notice("本日のお知らせ", "14:00よりプールメンテナンスのため一時利用停止となります。")),
       block(
         "schedule",
@@ -511,21 +496,13 @@ export const HOTEL_MARKETPLACE_SEED_TEMPLATES: MarketplaceSeedTemplate[] = [
           { day: "体験", time: "15:00", label: "マリンアクティビティ（要予約）" },
         ]),
       ),
-      block(
-        "pageLinks",
-        pageLinks(
-          "体験メニュー",
-          [
-            { label: "送迎", icon: "taxi", description: "ロビー集合" },
-            { label: "アクティビティ", icon: "map", description: "要予約" },
-            { label: "レストラン", icon: "restaurant", description: "予約制" },
-            { label: "FAQ", icon: "info", description: "よくある質問" },
-          ],
-          { columns: 2, styleVariant: "poster", accentColor: "#0369a1" },
-        ),
-      ),
-      block("map", map("アクセス・集合場所", "ホテル正面ロータリー")),
-      block("social_links", socialLinks("公式SNS", "@infomii_resort")),
+      block("iconAccordion", iconAccordion("施設のご利用案内", [
+        { label: "屋外プール", icon: "spa", description: "7:00〜21:00", body: "タオルはプールサイドでお渡しします。館内にお戻りの際は、プール更衣室をご利用ください。" },
+        { label: "館内ツアー", icon: "map", description: "10:30 ロビー集合", body: "出発の5分前までに1階ロビーへお越しください。" },
+        { label: "マリン体験", icon: "info", description: "15:00・要予約", body: "参加希望の方はフロントで空き状況をご確認ください。" },
+      ], { styleVariant: "list", accentColor: "#0369a1" })),
+      block("wifi", wifi("Resort-Guest", "stay2026", "客室とロビーでご利用いただけます。")),
+      block("checkout", checkout("11:00", "鍵は1階フロントへお返しください。お荷物もお預かりします。", "")),
     ]),
   ),
   hotelTemplate(
@@ -608,7 +585,7 @@ export const HOTEL_MARKETPLACE_SEED_TEMPLATES: MarketplaceSeedTemplate[] = [
     ordered([
       block(
         "storyBand",
-        storyBand("海と空に囲まれて", "プール・ラウンジ・夕景。今日の気分で選んでください。", {
+        storyBand("海と空に囲まれて", "屋外プール、テラス、サウナ、レストランをご紹介します。", {
           eyebrow: "Resort Stay",
           accentColor: "#0369a1",
         }),
@@ -616,7 +593,12 @@ export const HOTEL_MARKETPLACE_SEED_TEMPLATES: MarketplaceSeedTemplate[] = [
       block(
         "image_tiles",
         imageTiles(
-          [{ label: "プール" }, { label: "ラウンジ" }, { label: "夕景" }, { label: "スパ" }],
+          [
+            { label: "屋外プール", src: "/templates/previews/resort/case-resort-stay.jpg" },
+            { label: "海辺のテラス", src: "/templates/previews/resort/hotel-resort-gallery.jpg" },
+            { label: "サウナ", src: "/templates/previews/resort/hotel-spa-wellness.jpg" },
+            { label: "レストラン", src: "/templates/previews/resort/hotel-restaurant-menu.jpg" },
+          ],
           { columns: 2, showLabels: true },
         ),
       ),
@@ -751,7 +733,12 @@ export const HOTEL_MARKETPLACE_SEED_TEMPLATES: MarketplaceSeedTemplate[] = [
       block(
         "image_tiles",
         imageTiles(
-          [{ label: "レストラン" }, { label: "朝食" }, { label: "周辺案内" }, { label: "アクセス" }],
+          [
+            { label: "レストラン", src: "/templates/previews/resort/hotel-restaurant-menu.jpg" },
+            { label: "朝食ビュッフェ", src: "/templates/previews/resort/hotel-live-crowd.jpg" },
+            { label: "周辺案内", src: "/templates/previews/guide/hotel-area-sightseeing.jpg" },
+            { label: "ホテル入口", src: "/templates/previews/business/hotel-plan-pricing.jpg" },
+          ],
           { columns: 2, showLabels: true },
         ),
       ),

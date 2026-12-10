@@ -15,7 +15,6 @@ import {
   breakfast,
   checkout,
   hero,
-  highlight,
   wifi,
 } from "@/lib/marketplace-seed-blocks";
 import Link from "next/link";
@@ -179,7 +178,7 @@ function variantCardsAndBg(variant: TemplateVariant, page?: string | null): Vari
           createCard(
             "hero",
             0,
-            hero("おかえりなさい", "つながる、食べる、休む。", {
+            hero("ようこそ、ホテル青葉へ", "朝食・Wi-Fi・お帰りのご案内", {
               layout: "overlay",
               image: lpHotelHero,
             }),
@@ -191,7 +190,7 @@ function variantCardsAndBg(variant: TemplateVariant, page?: string | null): Vari
             items: [
               {
                 src: lpHotelBreakfast,
-                label: "朝食 6:30–",
+                label: "朝食｜2階・6:30〜9:30",
                 alt: "朝食ビュッフェ",
                 linkType: "page",
                 pageSlug: "",
@@ -199,7 +198,7 @@ function variantCardsAndBg(variant: TemplateVariant, page?: string | null): Vari
               },
               {
                 src: lpHotelFront,
-                label: "フロント 24h",
+                label: "フロント｜1階・24時間",
                 alt: "フロント",
                 linkType: "page",
                 pageSlug: "",
@@ -207,14 +206,18 @@ function variantCardsAndBg(variant: TemplateVariant, page?: string | null): Vari
               },
             ],
           }),
-          createCard("wifi", 2, wifi("Aoba-Guest", "welcome2026", "客室・ロビーですぐつながります。")),
-          createCard(
-            "highlight",
-            3,
-            highlight("本日の朝食", "和食コーナーを増量しています。最終入場は 9:15 です。", "amber"),
-          ),
-          createCard("breakfast", 4, breakfast("朝食", "6:30–9:30", "2F レストラン", "和洋ビュッフェ")),
-          createCard("checkout", 5, checkout("11:00", "カードキーはフロントへお返しください。", "精算・領収書")),
+          createCard("wifi", 2, wifi("Aoba-Guest", "welcome2026", "客室とロビーでご利用いただけます。")),
+          createCard("breakfast", 3, breakfast(
+            "朝食ビュッフェ",
+            "6:30〜9:30（最終入場 9:15）",
+            "2階 レストラン",
+            "和洋ビュッフェ。お部屋のカードキーをお持ちください。",
+          )),
+          createCard("checkout", 4, checkout(
+            "11:00",
+            "1階フロントへカードキーをお返しください。チェックアウト後のお荷物もお預かりします。",
+            "",
+          )),
         ],
       };
     }

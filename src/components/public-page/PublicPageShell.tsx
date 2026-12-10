@@ -50,6 +50,7 @@ function PageHeader({
   backButton,
   headerActions,
   className = "px-4 py-3",
+  style,
   isNativeUi = false,
 }: {
   title: string;
@@ -57,6 +58,7 @@ function PageHeader({
   backButton?: ReactNode;
   headerActions?: ReactNode;
   className?: string;
+  style?: CSSProperties;
   isNativeUi?: boolean;
 }) {
   if (!backButton && !title.trim() && !headerActions) return null;
@@ -68,6 +70,7 @@ function PageHeader({
   return (
     <header
       className={`app-page-enter relative z-[90] shrink-0 overflow-visible safe-area-inset-top ${headerChromeClass} ${className}`}
+      style={style}
       data-guest-header
     >
       <div
@@ -127,12 +130,14 @@ function PageContent({
   bottomChrome,
   headerActions,
   headerClassName,
+  headerStyle,
   contentClassName,
   guestGutter,
   contentInset,
   isNativeUi = false,
 }: Omit<PublicPageShellProps, "isEmbed" | "pageBackground" | "hardNavigation"> & {
   headerClassName?: string;
+  headerStyle?: CSSProperties;
   contentClassName?: string;
   guestGutter?: string;
   isNativeUi?: boolean;
@@ -145,6 +150,7 @@ function PageContent({
         backButton={backButton}
         headerActions={headerActions}
         className={headerClassName}
+        style={headerStyle}
         isNativeUi={isNativeUi}
       />
       <main
@@ -226,7 +232,7 @@ export function PublicPageShell({
   const guestGutter = flush ? "0" : deviceEmbed ? "0.75" : isEmbed ? "0.875" : undefined;
   const contentClassName = flush ? GUEST_CARD_STACK_FLUSH_CLASS : GUEST_CARD_STACK_CLASS;
   const headerClassName = deviceEmbed
-    ? "px-3 pb-2 pt-11"
+    ? "px-3 pb-2"
     : isEmbed
       ? "px-3.5 pb-2.5 pt-3"
       : "px-4 py-3";
@@ -252,6 +258,7 @@ export function PublicPageShell({
             bottomChrome={bottomChrome}
             headerActions={headerActions}
             headerClassName={headerClassName}
+            headerStyle={deviceEmbed ? { paddingTop: "2.75rem" } : undefined}
             contentClassName={contentClassName}
             guestGutter={guestGutter}
             contentInset={contentInset}

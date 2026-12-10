@@ -1024,7 +1024,7 @@
 
 [data-client-shell="app"][data-app-ui="native"] .app-native-tile-label {
   margin-top: 0.5rem;
-  padding: 0 0.125rem;
+  padding: 0;
 }
 
 [data-client-shell="app"][data-app-ui="native"] .app-native-kv-list {

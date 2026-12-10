@@ -28,7 +28,7 @@ const VARIANT_GUIDES = [
   "Asymmetrical composition with clear subject in one third.",
   "Layer foreground, midground, destination anchor for depth.",
   "Golden hour or soft lantern light for warmth.",
-  "Include steam, wood texture, or garden path for ryokan/spa themes.",
+  "Maintain physically plausible architecture, with aligned furniture and a clear walkway.",
 ];
 
 const CATEGORY_JUDGE_HINTS = {
@@ -210,6 +210,8 @@ async function scoreCandidateWithVision({ apiKey, judgeModel, entry, imageBytes 
             text: [
               "Score hotel template thumbnail candidate.",
               categoryHint,
+              entry.hint ? `Required scene: ${entry.hint}` : "",
+              "Set theme_score and category_fit to 0 for broken geometry, misaligned beds/desks relative to walls, impossible circulation, mixed wet/dry rooms, or a collage.",
               onsenExtra,
               `Template: ${entry.name} (${entry.slug})`,
               "JSON: theme_score 0-10, salon_penalty 0-10, text_penalty 0-10, category_fit 0-10, notes.",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { OverflowMarquee } from "@/components/guest/OverflowMarquee";
 
 type InlineEditableProps = {
   value: string;
@@ -15,6 +16,8 @@ type InlineEditableProps = {
   onActivate?: () => void;
   /** Empty value shows a red required hint instead of falling back to placeholder copy. */
   required?: boolean;
+  /** Keep a single line and scroll when the text is wider than the field. */
+  scrollOverflow?: boolean;
 };
 
 /**
@@ -30,6 +33,7 @@ export function InlineEditable({
   editable = true,
   onActivate,
   required = false,
+  scrollOverflow = false,
 }: InlineEditableProps) {
   const [editing, setEditing] = useState(false);
   const [local, setLocal] = useState(value);
@@ -95,6 +99,7 @@ export function InlineEditable({
   /** Guest / preview: plain text only — no focus ring, no keyboard focus, no click-to-edit affordance. */
   if (!canInlineEdit) {
     if (isEmpty) return null;
+    if (scrollOverflow) return <OverflowMarquee text={value} className={className} />;
     return (
       <span
         className={
@@ -168,9 +173,20 @@ export function InlineEditable({
       : "px-0.5 py-px ") +
     className;
 
-  const display = (
+  const displayText = value.trim() ? value : required ? "\u00a0" : placeholder || "\u00a0";
+  const display = scrollOverflow ? (
+    <span
+      role="button"
+      tabIndex={0}
+      className={"block w-full min-w-0 overflow-hidden " + displayClass}
+      onClick={startEditing}
+      onFocus={handleFocus}
+    >
+      <OverflowMarquee text={displayText} />
+    </span>
+  ) : (
     <span role="button" tabIndex={0} className={displayClass} onClick={startEditing} onFocus={handleFocus}>
-      {value.trim() ? value : required ? "\u00a0" : placeholder || "\u00a0"}
+      {displayText}
     </span>
   );
   if (!required) return display;

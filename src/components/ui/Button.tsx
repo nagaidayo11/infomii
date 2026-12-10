@@ -30,7 +30,7 @@ type ButtonAsLink = SharedButtonProps &
 export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const baseClass =
-  "inline-flex items-center justify-center rounded-ds font-semibold " +
+  "ds-button inline-flex items-center justify-center rounded-ds font-semibold " +
   "transition-[transform,background-color,color,box-shadow,border-color] duration-200 ease-out " +
   "shadow-ds-sm " +
   "active:scale-[0.98] " +

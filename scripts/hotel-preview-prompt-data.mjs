@@ -6,7 +6,8 @@
 const BASE = [
   "Hotel guest-guide template listing card hero image.",
   "Photorealistic commercial quality, 5:3 horizontal composition (~1920×1152).",
-  "Experience-forward scene — not a flat centered facade-only shot.",
+  "One real location in one photograph, with practical architecture and believable circulation. Do not combine features, locations, or moments into one image.",
+  "Keep walls, door frames, beds and built-in furniture on consistent room axes. Leave clear walking paths. Keep wet and dry areas physically separate.",
   "No readable text, logos, watermarks, QR codes, or UI overlays.",
 ].join(" ");
 
@@ -32,45 +33,45 @@ const CATEGORY_CORE = {
 /** @type {Record<string, string>} */
 const SLUG_SCENE = {
   "case-business-hotel":
-    "Business hotel front desk area glimpse through lobby glass, compact urban hotel entrance at night with warm lobby light. Wi-Fi and checkout workflow vibe for business travelers.",
+    "One compact Japanese business hotel lobby in bright morning daylight. A simple window-side waiting area, a traveler with a carry-on, and a compact reception counter in the distance. Leave a clear walkway. No night exterior, check-in interaction, readable signs, or collage.",
   "case-onsen-ryokan":
-    "Ryokan with visible onsen bathing culture: wooden bathhouse entrance, steam, stone rotenburo edge, yukata on hanger nearby. Traditional hot spring inn — absolutely NOT a hair salon or beauty parlor.",
+    "One empty outdoor stone-lined onsen bath in a Japanese ryokan garden, viewed from the bathing area toward a privacy fence. No clothing, yukata, towels, slippers, or adjoining interiors in the wet area.",
   "case-resort-stay":
-    "Resort stay operations: pool deck or marina shuttle pickup point, activity schedule board area without readable text, families heading to experiences. Same-day updates mood.",
+    "One outdoor coastal resort pool terrace, seen entirely from the outdoor deck with the sea beyond. No indoor lobby or other facilities visible.",
   "hotel-guest-guide":
-    "Single-page guest guide mood: business hotel room corridor to lobby, practical stay information atmosphere.",
+    "A compact Japanese hotel guest room at dusk. Show a single bed and a wall-mounted writing desk on opposite parallel walls, the desk's long edge exactly parallel to the bed's long edge. Both follow the same room axes and have a clear central walkway, desk chair tucked in. View from entry, corrected straight verticals.",
   "hotel-core-hub":
-    "Hotel interior hub navigation: bright atrium or lobby junction with multiple circulation paths, circle-icon wayfinding mood without readable signs.",
+    "One compact Japanese hotel lobby, genuine arrival circulation, a reception counter to one side and a visible central walkway toward the elevators. No street, river or pool.",
   "hotel-live-crowd":
-    "Hotel restaurant or bathhouse busy-but-manageable atmosphere — live crowd status board area, breakfast buffet zone edge, operational realtime mood.",
+    "One quiet hotel breakfast buffet room, a single straight counter with covered dishes, a few guests spaced naturally, separate dining tables and generous walking aisle. No pools or other facilities.",
   "hotel-restaurant-menu":
-    "Hotel restaurant dining room atmosphere — table settings, open kitchen glimpse, menu presentation mood without readable menus.",
+    "One hotel restaurant dining room in morning light, linen-free oak tables laid with simple Japanese breakfast setting, aligned chairs and clear aisle. No lobby sofas or view of a pool.",
   "hotel-stay-flow":
-    "Check-in to check-out journey: hotel reception counter, key card handoff moment, step-by-step stay flow.",
+    "One modest Japanese city hotel reception, understated straight front desk at an angle and one guest with a suitcase checking in, believable interaction, space in front of desk. No conference facilities.",
   "hotel-resort-gallery":
-    "Resort photo gallery mood: infinity pool overlook, lounge sunset, spa terrace — experiential collage feeling in one frame.",
+    "One quiet outdoor ocean-view resort terrace with a simple timber railing, small table and chairs naturally positioned on level stone paving. No swimming pool or lobby.",
   "hotel-ryokan-omotenashi":
-    "Ryokan omotenashi: tatami corridor, kaiseki dining room exterior, lantern-lit entrance, gracious Japanese hospitality.",
+    "One quiet traditional ryokan tatami guest room, with rectangular mats and a low tea table aligned to the walls, two floor cushions, and shoji admitting garden daylight. Keep the walkway clear. No reception, dining room, bath, or collage.",
   "hotel-airbnb-self-checkin":
-    "Vacation rental self check-in: key lockbox on residential door, smartphone in hand silhouette, tidy entryway.",
+    "One small Japanese vacation rental entrance with a recognizable physical combination lockbox mounted on the wall beside a closed timber front door, sensible step and porch. No hotel reception or signage.",
   "hotel-area-sightseeing":
-    "Hotel neighborhood exploration: charming local street leading toward hotel, map kiosk area, sightseeing walk mood.",
+    "One walkable street in a Japanese town at early evening, realistic sidewalk width and buildings along the same street axes, understated street furniture. No readable text or train crossing into buildings.",
   "hotel-inbound-multilingual":
-    "International hotel welcome desk, diverse travelers with luggage, bright multilingual-friendly lobby — no readable language signs.",
+    "One contemporary Japanese hotel reception desk with one arriving international traveler and their suitcase, simple warm lighting and unobstructed circulation. No airport, aircraft, or signage.",
   "hotel-plan-pricing":
-    "Business hotel comparison mood: clean room types visible through corridor, value-focused urban stay — not luxury resort.",
+    "One compact Japanese city hotel exterior in cool morning daylight, seen from the pedestrian street. Show a believable entrance canopy, a clear approach and orderly windows. No guest room, cars, readable signs, or collage.",
   "hotel-long-stay":
-    "Extended stay hotel: coin laundry corner, kitchenette area, residential-style hotel room wing — long-term living convenience.",
+    "One hotel laundry room, with two stacked commercial washer-dryer units along a wall and a wood folding counter. Leave the aisle unobstructed. No beds, kitchenette, signs, or collage.",
   "hotel-spa-wellness":
-    "Hotel spa and wellness: onsen-style bath, sauna door, treatment room corridor — relaxation and bathing, NOT hair salon.",
+    "One unoccupied dry hotel sauna, timber bench with sensible step height, guarded electric heater in corner on other side of the aisle. No bath, drinks, clothing or towels.",
   "hotel-family-stay":
-    "Family-friendly resort or hotel: kids pool shallow end, stroller near lobby, family wing corridor — safe and welcoming.",
+    "One realistic Japanese family hotel guest room, two parallel twin beds aligned against one straight headboard wall and a modest sofa by the window, clear paths, no pool or adjoining lobby.",
   "hotel-ryokan-onsen-etiquette":
-    "CRITICAL: Japanese ryokan public hot spring bathhouse (onsen) etiquette scene. Wooden changing area transition, steam rising from hinoki bath, stone tiles, bamboo ladle, slippers — traditional bathing culture. MUST NOT show hair salon, beauty parlor, styling chairs, salon mirrors, or hairdresser.",
+    "One unoccupied indoor hinoki communal bath at a historic Japanese ryokan, one soaking pool, wet stone perimeter and daylight through screened windows. No clothing, slippers, towels or exterior architecture.",
   "hotel-airbnb-house-guide":
-    "Whole-house rental guide: living room with house manual on table, Wi-Fi router shelf, residential comfort.",
+    "One small vacation-rental living room from a single fixed interior viewpoint, modest sofa, low coffee table with a closed blank booklet, subtle wood and soft daylight. No outdoor facade, superimposed layout or collage.",
   "hotel-inbound-arrival-support":
-    "Airport-hotel arrival support: limousine bus stop at hotel, front desk with luggage carts, first-time visitor welcome.",
+    "One curbside airport shuttle boarding bay outside a Japanese hotel, bus stopped parallel to curb, a single traveler with luggage on the pedestrian pavement, sense of safe separation. No lobby furniture on pavement and no visible text.",
 };
 
 /** @type {Array<{slug: string, name: string, category: string}>} */
@@ -103,7 +104,6 @@ function buildPrompt(template) {
   return [
     BASE,
     `Category: ${template.category}.`,
-    categoryCore,
     `Template focus (${template.name}): ${slugScene}`,
     NEGATIVE,
   ].join(" ");

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { moveListItem } from "@/lib/editor/move-list-item";
 
 const reorderButtonClass =
@@ -69,6 +69,7 @@ export function CollapsibleItemSection({
   removeLabel = "削除",
   children,
 }: CollapsibleItemSectionProps) {
+  const panelId = useId();
   return (
     <div className="rounded-xl border border-slate-200 bg-slate-50/50">
       <div className="flex items-center gap-1.5 px-3 py-2">
@@ -97,6 +98,7 @@ export function CollapsibleItemSection({
           type="button"
           onClick={onToggle}
           aria-expanded={expanded}
+          aria-controls={panelId}
           className="flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-left transition hover:bg-white/80"
         >
           <span className="min-w-0 flex-1 truncate text-sm font-medium text-slate-800">
@@ -104,7 +106,7 @@ export function CollapsibleItemSection({
           </span>
           <svg
             className={
-              "h-4 w-4 shrink-0 text-slate-400 transition-transform " + (expanded ? "rotate-90" : "")
+              "h-4 w-4 shrink-0 text-slate-400 motion-safe:transition-transform " + (expanded ? "rotate-90" : "")
             }
             fill="none"
             stroke="currentColor"
@@ -116,9 +118,16 @@ export function CollapsibleItemSection({
           </svg>
         </button>
       </div>
-      {expanded ? (
-        <div className="space-y-2 border-t border-slate-200 px-4 py-3">{children}</div>
-      ) : null}
+      <div
+        id={panelId}
+        className="editor-item-disclosure"
+        data-expanded={expanded}
+        inert={!expanded}
+      >
+        <div className="min-h-0 overflow-clip">
+          <div className="space-y-2 border-t border-slate-200 px-4 py-3">{children}</div>
+        </div>
+      </div>
     </div>
   );
 }

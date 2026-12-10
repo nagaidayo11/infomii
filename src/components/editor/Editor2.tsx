@@ -1634,7 +1634,7 @@ export function Editor2({
 
   return (
     <LocaleProvider value={editorLocale}>
-      <div ref={rootRef} className="h-[100dvh] w-full overflow-hidden">
+      <div ref={rootRef} className="editor-interactions h-[100dvh] w-full overflow-hidden">
         <EditorLayout
           topBar={topBar}
           footerVariant={useAppEditorChrome ? "app" : "default"}

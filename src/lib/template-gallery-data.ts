@@ -29,7 +29,7 @@ export const GALLERY_TEMPLATES: GalleryTemplate[] = [
     name: "ホテル基本",
     description: "シティホテル向けの標準テンプレートです。各セクションの文言を編集してご利用ください。",
     previewImage:
-      "/template-business-hero-01.jpg",
+      "/templates/previews/business/case-business-hotel.jpg",
     pages: ["館内案内", "WiFi", "朝食", "チェックアウト", "周辺観光"],
     accent: "from-slate-600 to-slate-800",
     industry: "ホテル",
@@ -45,7 +45,7 @@ export const GALLERY_TEMPLATES: GalleryTemplate[] = [
     name: "旅館",
     description: "旅館・和宿向け。おもてなしと館内の流れが伝わる構成です。",
     previewImage:
-      "/template-ryokan-hero-01.jpg",
+      "/templates/previews/ryokan/hotel-ryokan-omotenashi.jpg",
     pages: ["館内案内", "WiFi", "朝食", "チェックアウト", "周辺観光"],
     accent: "from-amber-700 to-stone-800",
     industry: "旅館",
@@ -61,7 +61,7 @@ export const GALLERY_TEMPLATES: GalleryTemplate[] = [
     name: "リゾートホテル",
     description: "リゾート施設向け。アクティビティや周辺情報を足しやすい構成です。",
     previewImage:
-      "/template-resort-hero-01.jpg",
+      "/templates/previews/resort/case-resort-stay.jpg",
     pages: ["館内案内", "WiFi", "朝食", "チェックアウト", "周辺観光"],
     accent: "from-cyan-600 to-teal-700",
     industry: "リゾートホテル",
@@ -77,7 +77,7 @@ export const GALLERY_TEMPLATES: GalleryTemplate[] = [
     name: "民泊",
     description: "民泊・一棟貸し向け。ハウスルールと周辺をまとめやすい構成です。",
     previewImage:
-      "/template-airbnb-hero-01.jpg",
+      "/templates/previews/airbnb/hotel-airbnb-house-guide.jpg",
     pages: ["館内案内", "WiFi", "朝食", "チェックアウト", "周辺観光"],
     accent: "from-violet-600 to-indigo-800",
     industry: "民泊",

@@ -18,6 +18,7 @@ import { AppSectionHeader } from "@/components/app-shell/primitives";
 import { useClientShell } from "@/components/app-shell/useClientShell";
 import { useCardInlineEdit } from "./card-inline-edit";
 import { optionalText } from "@/lib/optional-text";
+import { OverflowMarquee } from "@/components/guest/OverflowMarquee";
 import { NativeTilesIcon } from "./native-guest-icons";
 
 type TileItem = {
@@ -120,7 +121,11 @@ export function ImageTilesCard({ card, locale = "ja" }: ImageTilesCardProps) {
                 {labels.emptyImage}
               </div>
             )}
-            {showLabelRow ? <span className="pres-photo-poster__label">{label}</span> : null}
+            {showLabelRow ? (
+              <span className="pres-photo-poster__label">
+                <OverflowMarquee text={label} />
+              </span>
+            ) : null}
           </div>
         </div>
       );
@@ -158,7 +163,10 @@ export function ImageTilesCard({ card, locale = "ja" }: ImageTilesCardProps) {
           )}
         </div>
         {showLabelRow ? (
-          <div className={isNativeUi ? "app-native-tile-label" : "mt-1.5 px-0.5"}>
+          <div
+            className={(isNativeUi ? "app-native-tile-label" : "mt-1.5") + " min-w-0 overflow-hidden"}
+            style={getBodyFontSizeStyle()}
+          >
             {editable ? (
               <InlineEditable
                 value={label}
@@ -169,6 +177,7 @@ export function ImageTilesCard({ card, locale = "ja" }: ImageTilesCardProps) {
                 }}
                 editable={editable}
                 onActivate={onActivate}
+                scrollOverflow
                 className={
                   isNativeUi
                     ? "text-sm font-semibold text-[var(--app-text)]"
@@ -177,16 +186,14 @@ export function ImageTilesCard({ card, locale = "ja" }: ImageTilesCardProps) {
                 placeholder={labels.labelPlaceholder}
               />
             ) : (
-              <p
+              <OverflowMarquee
+                text={label}
                 className={
                   isNativeUi
-                    ? "truncate text-sm font-semibold text-[var(--app-text)]"
-                    : "truncate text-sm font-medium text-slate-800"
+                    ? "text-sm font-semibold text-[var(--app-text)]"
+                    : "text-sm font-medium text-slate-800"
                 }
-                style={getBodyFontSizeStyle()}
-              >
-                {label}
-              </p>
+              />
             )}
           </div>
         ) : null}

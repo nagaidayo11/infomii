@@ -140,17 +140,23 @@ export const TEMPLATE_MARKETPLACE_CATEGORY_FALLBACKS: Record<string, string> = {
   personal: "/templates/previews/personal/personal-date-plan.jpg",
   food: "/preset-menu-hero-dining.jpg",
   lightbiz: "/preset-menu-hero-salon.jpg",
-  business: "/template-business-hero-01.jpg",
-  resort: "/template-resort-hero-01.jpg",
+  business: "/templates/previews/business/case-business-hotel.jpg",
+  resort: "/templates/previews/resort/case-resort-stay.jpg",
   ryokan: "/templates/previews/ryokan/hotel-ryokan-omotenashi.jpg",
-  airbnb: "/template-airbnb-hero-01.jpg",
-  guide: "/template-guide-hero-01.jpg",
-  inbound: "/template-inbound-hero-01.jpg",
+  airbnb: "/templates/previews/airbnb/hotel-airbnb-house-guide.jpg",
+  guide: "/templates/previews/guide/hotel-core-hub.jpg",
+  inbound: "/templates/previews/inbound/hotel-inbound-multilingual.jpg",
 };
 
 const LEGACY_SEED_PREVIEW_PATHS = new Set<string>([
   "/preset-hero-sample.png",
   ...Object.values(TEMPLATE_MARKETPLACE_CATEGORY_FALLBACKS),
+  "/template-business-hero-01.jpg",
+  "/template-resort-hero-01.jpg",
+  "/template-ryokan-hero-01.jpg",
+  "/template-airbnb-hero-01.jpg",
+  "/template-guide-hero-01.jpg",
+  "/template-inbound-hero-01.jpg",
 ]);
 
 /** Old seed wrote the same category hero (or preset) for every row; treat as non-authoritative for listing. */

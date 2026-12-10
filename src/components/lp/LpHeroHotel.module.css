@@ -1,0 +1,177 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+  border-bottom: 1px solid rgb(15 23 42 / 20%);
+}
+
+.photo, .shade {
+  position: absolute;
+  inset: 0;
+}
+
+.photo {
+  z-index: -20;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+}
+
+.shade {
+  z-index: -10;
+  background: linear-gradient(to right, rgb(2 6 23 / 93%), rgb(2 6 23 / 60%), rgb(2 6 23 / 20%));
+}
+
+.bottomShade {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -10;
+  height: 11rem;
+  background: linear-gradient(to top, rgb(2 6 23 / 55%), transparent);
+}
+
+.container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 80rem;
+  min-height: calc(100svh - 3.5rem);
+  margin-inline: auto;
+  padding: 2.5rem 1rem;
+}
+
+.grid {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+}
+
+.wordmark {
+  font-size: 3rem;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.headline {
+  margin-top: 1.25rem;
+  font-size: 1.65rem;
+  line-height: 1.375;
+}
+
+.subline {
+  color: rgb(255 255 255 / 80%);
+  font-size: 0.875rem;
+  line-height: 1.375;
+}
+
+.ctaNote {
+  margin-top: 0.75rem;
+  color: rgb(255 255 255 / 60%);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.mock, .phone {
+  width: 100%;
+  margin-inline: auto;
+}
+
+.mock { max-width: 380px; }
+
+.phone {
+  position: relative;
+  width: min(100%, 300px);
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 19.2;
+  max-height: min(50svh, 420px);
+  overflow: hidden;
+  border: 10px solid #0b0f14;
+  border-radius: 2.4rem;
+  background: #0b0f14;
+}
+
+.notch {
+  position: absolute;
+  top: 0.625rem;
+  left: 50%;
+  z-index: 30;
+  width: 108px;
+  height: 1.75rem;
+  translate: -50%;
+  border-radius: 999px;
+  background: black;
+  pointer-events: none;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: white;
+}
+
+.preview {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: white;
+}
+
+@media (width >= 40rem) {
+  .shade { background: linear-gradient(to right, rgb(2 6 23 / 93%), rgb(2 6 23 / 54%), transparent); }
+  .container { padding: 3rem 1.5rem; }
+  .wordmark { font-size: 3.75rem; }
+  .headline { font-size: 1.875rem; }
+  .subline { font-size: 15px; }
+  .phone { width: min(100%, 320px); }
+  .frame { max-height: min(62svh, 560px); }
+}
+
+@media (width >= 64rem) {
+  .hero { height: calc(100svh - 3.5rem); overflow: hidden; }
+  .container { height: 100%; min-height: 0; padding-inline: 2rem; }
+  .grid { grid-template-columns: minmax(0, 1.05fr) minmax(260px, 380px); gap: 2.5rem; }
+  .wordmark { font-size: 4.35rem; }
+  .headline { font-size: 2.2rem; }
+  .subline { font-size: 1rem; }
+  .mock { margin-inline: 0; justify-self: end; }
+  .phone { width: min(100%, 352px); }
+  .frame { max-height: min(80svh, 720px); }
+}
+
+@media (width >= 80rem) {
+  .grid { gap: 3.5rem; }
+}
+
+.leftGlow, .rightGlow {
+  position: absolute;
+  z-index: -10;
+  border-radius: 50%;
+  filter: blur(64px);
+  pointer-events: none;
+}
+
+.leftGlow {
+  top: 25%;
+  left: -6rem;
+  width: 18rem;
+  height: 18rem;
+  background: rgb(5 150 105 / 20%);
+}
+
+.rightGlow {
+  right: -4rem;
+  bottom: 2rem;
+  width: 20rem;
+  height: 20rem;
+  background: rgb(5 150 105 / 14%);
+}
