@@ -70,13 +70,15 @@ export function IconAccordionCard({ card, locale = "ja" }: IconAccordionCardProp
   const columns =
     styleVariant === "list"
       ? 1
-      : styleVariant === "poster"
-        ? rawColumns === 3
-          ? 3
-          : 2
-        : rawColumns === 3 || rawColumns === 4
-          ? rawColumns
-          : 2;
+      : styleVariant === "circle"
+        ? 2
+        : styleVariant === "poster"
+          ? rawColumns === 3
+            ? 3
+            : 2
+          : rawColumns === 3 || rawColumns === 4
+            ? rawColumns
+            : 2;
   const iconSize = readPageLinkIconSize(c?.iconSize);
   const circleShadowStrength = readPageLinkShadowStrength(c?.circleIconShadowStrength, "md");
   const tileShadowStrength = readPageLinkShadowStrength(c?.tileShadowStrength, "md");

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -337,12 +336,12 @@ export function LiveOpsQuickOps({ opsKey }: { opsKey: LiveOpsKey }) {
 
               {pageIdParam ? (
                 <p className="text-center text-xs text-slate-500">
-                  <Link
+                  <a
                     href={`/editor/${pageIdParam}`}
                     className="font-medium text-slate-600 underline-offset-2 hover:underline"
                   >
                     編集画面を開く
-                  </Link>
+                  </a>
                 </p>
               ) : null}
             </>
@@ -368,12 +367,12 @@ function EmptyBlock({
     <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-5 py-8 text-center">
       <h2 className="text-base font-semibold text-slate-900">{title}</h2>
       <p className="mt-2 text-sm leading-relaxed text-slate-600">{body}</p>
-      <Link
+      <a
         href={actionHref}
         className="app-button-native mt-5 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-slate-900 px-4 text-sm font-medium !text-white hover:bg-slate-800"
       >
         {actionLabel}
-      </Link>
+      </a>
     </div>
   );
 }

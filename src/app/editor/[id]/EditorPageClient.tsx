@@ -44,17 +44,18 @@ export function EditorPageClient({ pageId, fromTemplate }: EditorPageClientProps
   useEffect(() => {
     if (!pageId) return;
     if (loadedPageIdRef.current === pageId && !fromTemplate) {
+      // A cancelled resume used to leave this set while the screen stayed blank.
+      setPageFound(true);
+      setLoaded(true);
       return;
     }
     if (canResumeEditorPage(pageId)) {
       loadedPageIdRef.current = pageId;
-      const frame = window.requestAnimationFrame(() => {
-        setPageFound(true);
-        setLoaded(true);
-      });
+      setPageFound(true);
+      setLoaded(true);
       // SPA return from Quick Ops (or any other route): store is warm but may be stale.
       void syncLiveOpsIntoEditorStore(pageId);
-      return () => window.cancelAnimationFrame(frame);
+      return;
     }
     let cancelled = false;
     setLoaded(false);
@@ -154,6 +155,22 @@ export function EditorPageClient({ pageId, fromTemplate }: EditorPageClientProps
       cancelled = true;
     };
   }, [pageId, fromTemplate, router, setCards, selectCard, setAutosaveStatus, setPageBackground, highlightFromTemplate]);
+
+  useEffect(() => {
+    if (!pageId || loaded) return;
+    const timer = window.setTimeout(() => {
+      try {
+        const key = `infomii-editor-blank-reload:${pageId}`;
+        const last = Number(window.sessionStorage.getItem(key) ?? "0");
+        if (Number.isFinite(last) && Date.now() - last < 60_000) return;
+        window.sessionStorage.setItem(key, String(Date.now()));
+      } catch {
+        return;
+      }
+      window.location.reload();
+    }, 2500);
+    return () => window.clearTimeout(timer);
+  }, [pageId, loaded]);
 
   if (!pageId) {
     return (

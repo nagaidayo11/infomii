@@ -876,53 +876,66 @@ export function Editor2({
 
       setLocaleTranslating(true);
       try {
-        const { cards: nextCards, guestShell: nextShell, translatedCount } = await batchTranslateEditorCards(
-          latestCards,
-          shellForTranslation,
-        );
-        if (translatedCount > 0) {
-          setCards(nextCards);
-          if (nextShell) {
-            setPreviewGuestShell(nextShell);
-            const owner = shellOwnerRef.current;
-            if (owner?.kind === "page") {
-              await updatePageGuestShell(owner.pageId, nextShell).catch(() => undefined);
-            } else if (owner?.kind === "hotel") {
-              await updateCurrentHotelGuestShell(nextShell).catch(() => undefined);
+        let shell = shellForTranslation;
+        let cardsForPass = latestCards;
+        let lastFailure: string | null = null;
+        for (let attempt = 0; attempt < 2; attempt += 1) {
+          const pending = collectMissingTranslationTargets(cardsForPass, shell);
+          if (pending.length === 0) return null;
+          try {
+            const { cards: nextCards, guestShell: nextShell, translatedCount } = await batchTranslateEditorCards(
+              cardsForPass,
+              shell,
+            );
+            cardsForPass = nextCards;
+            if (nextShell) shell = nextShell;
+            if (translatedCount > 0) {
+              setCards(nextCards);
+              if (nextShell) {
+                setPreviewGuestShell(nextShell);
+                const owner = shellOwnerRef.current;
+                if (owner?.kind === "page") {
+                  await updatePageGuestShell(owner.pageId, nextShell).catch(() => undefined);
+                } else if (owner?.kind === "hotel") {
+                  await updateCurrentHotelGuestShell(nextShell).catch(() => undefined);
+                }
+              }
+              await trackCurrentHotelTranslationRun({
+                translatedItems: translatedCount,
+                source: flow === "preview" ? "preview" : "pre_publish",
+              });
+              if (pageId) {
+                const state = useEditor2Store.getState();
+                await savePageCards(pageId, state.cards, {
+                  pageStyle: {
+                    background: {
+                      mode: state.pageBackgroundMode,
+                      color: state.pageBackgroundColor,
+                      from: state.pageGradientFrom,
+                      to: state.pageGradientTo,
+                      angle: state.pageGradientAngle,
+                    },
+                  },
+                });
+              }
             }
-          }
-          await trackCurrentHotelTranslationRun({
-            translatedItems: translatedCount,
-            source: flow === "preview" ? "preview" : "pre_publish",
-          });
-          if (pageId) {
-            const state = useEditor2Store.getState();
-            await savePageCards(pageId, state.cards, {
-              pageStyle: {
-                background: {
-                  mode: state.pageBackgroundMode,
-                  color: state.pageBackgroundColor,
-                  from: state.pageGradientFrom,
-                  to: state.pageGradientTo,
-                  angle: state.pageGradientAngle,
-                },
-              },
-            }).catch(() => undefined);
+            const remaining = collectMissingTranslationTargets(
+              useEditor2Store.getState().cards,
+              shell,
+            );
+            if (remaining.length === 0) return null;
+            lastFailure =
+              flow === "preview"
+                ? "一部の文章を翻訳できませんでした。プレビューは訳が揃ってから開きます。"
+                : "一部の文章を翻訳できませんでした。時間をおいて再試行してください。";
+          } catch {
+            lastFailure =
+              flow === "preview"
+                ? "自動翻訳に失敗しました。時間をおいて再試行するか、そのままプレビューを続けられます。"
+                : "自動翻訳に失敗しました。時間をおいて再試行してください。";
           }
         }
-        const remaining = collectMissingTranslationTargets(
-          useEditor2Store.getState().cards,
-          nextShell ?? shellForTranslation,
-        );
-        if (remaining.length > 0) {
-          // Soft continue: warn but don't hard-block so UX stays natural if API partially fails.
-          console.warn("[translate] remaining targets", remaining.length);
-        }
-        return null;
-      } catch {
-        return flow === "preview"
-          ? "自動翻訳に失敗しました。時間をおいて再試行するか、そのままプレビューを続けられます。"
-          : "自動翻訳に失敗しました。時間をおいて再試行してください。";
+        return lastFailure;
       } finally {
         setLocaleTranslating(false);
       }
@@ -1246,15 +1259,15 @@ export function Editor2({
 
     // Always use /v/ for preview so drafts load with ?preview=1 ( /qr rewrite can mask issues ).
     const previewBasePath = `/v/${encodeURIComponent(pageMeta.slug)}`;
-    const previewUrl = `${window.location.origin}${previewBasePath}?preview=1`;
+    const previewRev = Date.now();
+    const previewUrl = `${window.location.origin}${previewBasePath}?preview=1&rev=${previewRev}`;
 
     const useSameTabPreview = useAppEditorChrome;
     let previewWindow: Window | null = null;
-    /** True once the new-tab preview is already on the guest URL (do not close on soft errors). */
-    let previewNavigatedEarly = false;
 
     if (!useSameTabPreview) {
       // Must open the tab synchronously on tap — await before window.open breaks mobile Safari.
+      // Keep the placeholder until translation is saved, so the guest page is not the untranslated draft.
       previewWindow = openGuestPreviewPlaceholderTab();
       if (!previewWindow) {
         notifyUser(
@@ -1263,8 +1276,6 @@ export function Editor2({
         );
         return;
       }
-      // Navigate ASAP so the tab leaves about:blank before long save/translate awaits.
-      previewNavigatedEarly = navigatePreviewWindow(previewWindow, previewUrl);
     }
 
     setPreviewBusy(true);
@@ -1272,9 +1283,7 @@ export function Editor2({
       await flushAutosaveNow();
       const saveErr = useEditor2Store.getState().saveError;
       if (saveErr) {
-        if (!previewNavigatedEarly) {
-          closeGuestPreviewTab(previewWindow);
-        }
+        closeGuestPreviewTab(previewWindow);
         notifyUser(
           `最新の編集がサーバーに保存できていません。\n${saveErr}\n\nツールバーの「再試行」で保存してから、もう一度プレビューを押してください。`,
           "error",
@@ -1284,12 +1293,9 @@ export function Editor2({
 
       const translationError = await ensureTranslationsBeforeGuestAction({ translationSource: "preview" });
       if (translationError) {
-        // Soft: warn but still allow preview so editing flow isn't blocked.
         const continuePreview = await confirmUser(`${translationError}\n\nこのままプレビューを開きますか？`);
         if (!continuePreview) {
-          if (!previewNavigatedEarly) {
-            closeGuestPreviewTab(previewWindow);
-          }
+          closeGuestPreviewTab(previewWindow);
           return;
         }
       }
@@ -1330,11 +1336,10 @@ export function Editor2({
       }
 
       if (useSameTabPreview) {
-        navigateGuestPageUrl(previewBasePath, { preview: true, returnEditorPageId: pageId });
+        navigateGuestPageUrl(`${previewBasePath}?rev=${previewRev}`, { preview: true, returnEditorPageId: pageId });
       } else if (previewWindow) {
-        // Early nav: replace again to pick up freshly saved content. Else: first navigation off placeholder.
         if (!navigatePreviewWindow(previewWindow, previewUrl)) {
-          openGuestPageInNewTab(previewBasePath, { preview: true, appClient: false });
+          openGuestPageInNewTab(`${previewBasePath}?rev=${previewRev}`, { preview: true, appClient: false });
         }
       }
     } finally {

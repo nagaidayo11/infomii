@@ -751,10 +751,11 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
     );
   }
 
-  /* circle — keep compact icon-grid look */
+  /* circle — icon above the label. 3–4 columns crush Japanese labels on a phone. */
   const iconSizes = PAGE_LINK_ICON_SIZES.circle[iconSize];
   const iconWrapClass = iconSizes.wrap;
   const iconClass = iconSizes.icon;
+  const circleColumns = columns > 2 ? 2 : columns;
 
   return (
     <Card padding="md">
@@ -771,8 +772,8 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
         </h3>
       ) : null}
       <div
-        className="grid auto-rows-min gap-2 p-2"
-        style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
+        className="page-link-circles"
+        style={{ gridTemplateColumns: `repeat(${circleColumns}, minmax(0, 1fr))` }}
       >
         {items.length === 0 ? (
           <p className={`col-span-full ${CARD_BLOCK_CAPTION_CLASS}`} style={getBodyFontSizeStyle()}>
@@ -786,7 +787,7 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
             const content = (
               <div
                 data-inner-surface
-                className={`flex min-h-[90px] flex-col items-center justify-center gap-2 px-1.5 py-1.5 ${editorInnerRadiusClassName}`}
+                className={`flex min-h-[90px] flex-col items-center justify-center gap-2 px-1 py-1.5 ${editorInnerRadiusClassName}`}
               >
                 <span
                   data-inner-surface
@@ -795,10 +796,7 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
                   <LineIcon name={iconDisplay} className={iconClass} />
                 </span>
                 {label ? (
-                  <span
-                    className={`w-full text-center ${CARD_BLOCK_CAPTION_CLASS} text-slate-700 break-words [word-break:keep-all]`}
-                    style={getBodyFontSizeStyle()}
-                  >
+                  <span className="page-link-circle-label">
                     <InlineEditable
                       value={label}
                       onSave={(v) => saveLabel(i, v)}

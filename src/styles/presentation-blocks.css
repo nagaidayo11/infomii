@@ -251,13 +251,33 @@
 
 .pres-icon-accordion__circle-label {
   width: 100%;
-  font-size: var(--block-title-font-size, var(--block-font-size, 0.8125rem));
-  font-weight: var(--block-title-font-weight, var(--block-font-weight, 700));
+  font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1.3;
   color: #334155;
   text-align: center;
   word-break: keep-all;
-  overflow-wrap: break-word;
+  overflow-wrap: normal;
+  line-break: strict;
+}
+
+.page-link-circles {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.5rem;
+}
+
+.page-link-circle-label {
+  display: block;
+  width: 100%;
+  color: #334155;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  line-break: strict;
 }
 
 .pres-icon-accordion .pres-link-list__item {
