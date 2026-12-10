@@ -33,6 +33,8 @@ export {
 
 export {
   coerceLiveOpsLevel,
+  readLiveOpsLevelLabels,
+  readLiveOpsCustomLabel,
   nowLiveOpsUpdatedAt,
   liveOpsUpdatedAtMs,
   formatLiveOpsUpdatedAt,

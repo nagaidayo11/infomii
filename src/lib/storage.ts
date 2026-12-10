@@ -13,6 +13,7 @@ import { getMultiPageTemplate } from "@/lib/multi-page-templates/data";
 import { templatePageToInformationBlocks } from "@/lib/multi-page-templates/convert";
 import { canUseDevBusinessOverride } from "@/lib/dev-business-override";
 import { AccessRevokedError } from "@/lib/access-revoked";
+import { applyMarketplaceTemplateMenuImages } from "@/lib/template-preview";
 import { PRESET_HERO_SAMPLE_IMAGE } from "@/components/editor/types";
 import { normalizeCardWidthModeContent } from "@/lib/editor/card-width-mode";
 import {
@@ -4834,7 +4835,7 @@ export async function createPageFromTemplate(templateId: string): Promise<{ page
       type: string,
       content: Record<string, unknown> | undefined,
     ): Record<string, unknown> => {
-      const base = { ...(content ?? {}) };
+      const base = applyMarketplaceTemplateMenuImages(templateSlug, type, { ...(content ?? {}) });
       if (type === "hero" && (typeof base.image !== "string" || !base.image.trim())) {
         base.image = PRESET_HERO_SAMPLE_IMAGE;
       }

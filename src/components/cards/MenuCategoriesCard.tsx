@@ -74,13 +74,7 @@ export function MenuCategoriesCard({ card, locale = "ja" }: { card: EditorCard; 
                     placeholder="カテゴリ名"
                   />
                 </p>
-                {catImg.trim() ? (
-                  <div className="app-native-media mb-2 mt-2 overflow-hidden">
-                    <MenuCategoryBannerImage src={catImg} alt={cat.imageAlt} locale={locale} />
-                  </div>
-                ) : (
-                  <MenuCategoryBannerImage src={catImg} alt={cat.imageAlt} locale={locale} />
-                )}
+                <MenuCategoryBannerImage src={catImg} alt={cat.imageAlt} locale={locale} />
                 <div className="mt-2 space-y-2">
                   {items.map((item, ii) => (
                     <MenuItemInlineRow
@@ -128,7 +122,9 @@ export function MenuCategoriesCard({ card, locale = "ja" }: { card: EditorCard; 
                   placeholder="カテゴリ名"
                 />
               </p>
-              <MenuCategoryBannerImage src={catImg} alt={cat.imageAlt} locale={locale} />
+              <div className="-mx-[var(--guest-card-pad-x,0.75rem)]">
+                <MenuCategoryBannerImage src={catImg} alt={cat.imageAlt} locale={locale} />
+              </div>
               <div className="mt-2 space-y-2">
                 {items.map((item, ii) => (
                   <MenuItemInlineRow
@@ -160,7 +156,7 @@ export function MenuCategoriesCard({ card, locale = "ja" }: { card: EditorCard; 
     return (
       <Card padding="none" className="overflow-hidden">
         <MenuCardHeroImage heroSrc={heroSrc} heroAlt={heroAlt} locale={locale} />
-        <div className="px-3 py-3">{body}</div>
+        <div className="guest-card-pad">{body}</div>
       </Card>
     );
   }

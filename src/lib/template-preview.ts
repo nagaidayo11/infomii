@@ -68,13 +68,71 @@ export function resolveTemplatePreviewImagePath(
   );
 }
 
+const RESTAURANT_MENU_ITEM_IMAGES: Readonly<Record<string, readonly [string, string]>> = {
+  季節の定食: ["lunch", "焼き魚と季節の副菜を添えた定食"],
+  パスタランチ: ["restaurant-pasta-set", "パスタとサラダ、ドリンクのランチセット"],
+  シェフおまかせ: ["course", "シェフおまかせコースの前菜とメイン"],
+  地ビール: ["restaurant-beer", "グラスに注いだ地ビール"],
+  ハウスワイン: ["restaurant-wine", "グラスに注いだ赤ワインと白ワイン"],
+};
+
+function withRestaurantMenuItemImages(items: unknown): unknown {
+  if (!Array.isArray(items)) return items;
+  return items.map((item) => {
+    if (!item || typeof item.name !== "string") return item;
+    if (!Object.hasOwn(RESTAURANT_MENU_ITEM_IMAGES, item.name)) return item;
+    if (!isSeedPlaceholderImagePath(typeof item.imageSrc === "string" ? item.imageSrc : undefined)) return item;
+    const [asset, alt] = RESTAURANT_MENU_ITEM_IMAGES[item.name];
+    return { ...item, imageSrc: `/block-defaults/${asset}.webp`, imageAlt: alt };
+  });
+}
+
+/** Refresh the built-in restaurant menu imagery for both stored and new template rows. */
+export function applyMarketplaceTemplateMenuImages(
+  slug: string | null | undefined,
+  type: string,
+  content: Record<string, unknown>,
+): Record<string, unknown> {
+  if (slug !== "hotel-restaurant-menu" || (type !== "menu_categories" && type !== "drink_menu")) {
+    return content;
+  }
+  const base = { ...content };
+  if (isSeedPlaceholderImagePath(typeof base.heroSrc === "string" ? base.heroSrc : undefined)) {
+    base.heroSrc = type === "menu_categories" ? "/block-defaults/restaurant.webp" : "/block-defaults/restaurant-beer.webp";
+    base.heroAlt = type === "menu_categories" ? "ホテルのレストラン" : "グラスに注いだ地ビール";
+  }
+  if (type === "drink_menu") {
+    base.items = withRestaurantMenuItemImages(base.items);
+  }
+  if (type === "menu_categories" && Array.isArray(base.categories)) {
+    base.categories = base.categories.map((category) => {
+      if (!category || typeof category !== "object") return category;
+      const next = { ...category, items: withRestaurantMenuItemImages(category.items) };
+      if (isSeedPlaceholderImagePath(typeof category.imageSrc === "string" ? category.imageSrc : undefined)) {
+        if (category.title === "ランチ") {
+          next.imageSrc = "/block-defaults/lunch-plate.webp";
+          next.imageAlt = "チキンと野菜を盛り付けたランチプレート";
+        } else if (category.title === "ディナー") {
+          next.imageSrc = "/block-defaults/pair-course.webp";
+          next.imageAlt = "レストランのディナーコース";
+        }
+      }
+      return next;
+    });
+  }
+  return base;
+}
+
 export function normalizeMarketplaceTemplateCardContent(
   type: string,
   content: Record<string, unknown> | undefined,
   ctx: TemplateMediaContext,
   categoryFallback: string,
 ): Record<string, unknown> {
-  const base = normalizeMarketplaceSeedCardContent(type, content ?? {});
+  const base = normalizeMarketplaceSeedCardContent(
+    type,
+    applyMarketplaceTemplateMenuImages(ctx.slug, type, content ?? {}),
+  );
   const resolve = (src?: string) =>
     resolveTemplateMediaSrc(
       src,

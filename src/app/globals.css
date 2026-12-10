@@ -1477,6 +1477,7 @@ body.lux-shell:has(.lp-page)::before {
   --guest-card-shadow: 0 1px 3px rgb(0 0 0 / 0.06);
   --guest-card-pad-x: 0.75rem; /* 12px — matches px-3 */
   --guest-card-pad-y: 0.75rem;
+  --guest-photo-column-gap: 0.7rem;
   --guest-card-pad-y-sm: 0.625rem; /* 10px — matches py-2.5 */
   --guest-main-pad-y-top: 1rem;
   --guest-main-pad-y-bottom: 1.5rem;

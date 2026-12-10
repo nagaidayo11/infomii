@@ -2,6 +2,7 @@
  * Live ops status parse / overlay / apply helpers (card-agnostic).
  */
 
+import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
 import { LIVE_OPS_KEYS, liveOpsKeyForCardType } from "./registry";
 import type { LiveOpsKey, LiveOpsLevel, LiveOpsStatus, PageOpsDocument } from "./types";
 import { LIVE_OPS_LEVELS } from "./types";
@@ -19,6 +20,16 @@ export function coerceLiveOpsLevel(value: unknown): LiveOpsLevel {
     }
   }
   return "open";
+}
+
+export function readLiveOpsLevelLabels(value: unknown): Partial<Record<LiveOpsLevel, LocalizedString>> {
+  return value && typeof value === "object" && !Array.isArray(value)
+    ? (value as Partial<Record<LiveOpsLevel, LocalizedString>>)
+    : {};
+}
+
+export function readLiveOpsCustomLabel(value: unknown, level: LiveOpsLevel, locale: string): string {
+  return getLocalizedContent(readLiveOpsLevelLabels(value)[level], locale);
 }
 
 export function nowLiveOpsUpdatedAt(): string {

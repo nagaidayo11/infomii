@@ -49,6 +49,8 @@ import {
   formatLiveOpsUpdatedAt,
   liveOpsKeyForCardType,
   nowLiveOpsUpdatedAt,
+  readLiveOpsLevelLabels,
+  readLiveOpsCustomLabel,
   saveLiveOpsStatus,
   writeLiveOpsNoteJa,
   type LiveOpsKey,
@@ -300,10 +302,12 @@ function LiveOpsCrowdOpsLink({ opsKey }: { opsKey: LiveOpsKey }) {
 
 /** Level / note / updatedAt — writes page.ops (source of truth) and mirrors into card content. */
 function LiveOpsCrowdOpsFields({
+  cardId,
   opsKey,
   content,
   onUpdate,
 }: {
+  cardId: string;
   opsKey: LiveOpsKey;
   content: Record<string, unknown>;
   onUpdate: (next: Record<string, unknown>) => void;
@@ -323,10 +327,12 @@ function LiveOpsCrowdOpsFields({
     if (!pageId) return;
     try {
       const status = await saveLiveOpsStatus(pageId, opsKey, { level, note }, { mirrorToCards: false });
+      const latest = useEditor2Store.getState().cards.find((card) => card.id === cardId)?.content;
+      if (!latest || latest.updatedAt !== optimisticAt) return;
       onUpdate({
-        ...content,
+        ...latest,
         level: status.level,
-        note: writeLiveOpsNoteJa(content.note, status.note),
+        note: writeLiveOpsNoteJa(latest.note, status.note),
         updatedAt: status.updatedAt,
       });
     } catch {
@@ -346,20 +352,40 @@ function LiveOpsCrowdOpsFields({
               <button
                 key={level}
                 type="button"
+                aria-pressed={selected}
                 onClick={() => {
                   void persistOps(level, noteJa);
                 }}
                 className={
-                  "min-h-[44px] rounded-xl border px-2.5 py-2 text-sm font-medium transition-colors " +
+                  "min-h-[44px] break-words rounded-xl border px-2.5 py-2 text-sm font-medium transition-colors " +
                   (selected ? tone.opsSelected : tone.opsIdle)
                 }
               >
-                {def.editorLabels[level]}
+                {readLiveOpsCustomLabel(content.levelLabels, level, "ja").trim() || def.editorLabels[level]}
               </button>
             );
           })}
         </div>
       </div>
+      <fieldset className="space-y-2">
+        <legend className={labelClass}>レベルごとの表示文言（任意）</legend>
+        {LIVE_OPS_LEVELS.map((level) => (
+          <Input
+            key={level}
+            id={`live-ops-label-${cardId}-${level}`}
+            label={def.editorLabels[level]}
+            value={readLiveOpsCustomLabel(content.levelLabels, level, "ja")}
+            placeholder={def.statusLabels[level].ja}
+            onChange={(event) => {
+              const levelLabels = { ...readLiveOpsLevelLabels(content.levelLabels) };
+              const text = event.target.value;
+              if (text) levelLabels[level] = text;
+              else delete levelLabels[level];
+              onUpdate({ ...content, levelLabels });
+            }}
+          />
+        ))}
+      </fieldset>
       <div className="w-full">
         <label className={labelClass}>メモ（任意）</label>
         <textarea
@@ -6268,6 +6294,7 @@ export function CardSettings({
                 placeholder={LIVE_OPS_DEFINITIONS[liveOpsKey].defaultTitle}
               />
               <LiveOpsCrowdOpsFields
+                cardId={card.id}
                 opsKey={liveOpsKey}
                 content={content}
                 onUpdate={(next) => onUpdate(card.id, { content: next })}

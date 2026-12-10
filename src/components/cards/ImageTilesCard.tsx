@@ -43,7 +43,7 @@ function isLocalizedObj(v: unknown): v is Record<string, string> {
 
 /**
  * 2-column image tiles with labels (facility showcase grid).
- * Inset matches text blocks (`px-3`); hero stays full-bleed separately.
+ * The photo grid follows the same horizontal edges as PhotoSplitCard.
  */
 export function ImageTilesCard({ card, locale = "ja" }: ImageTilesCardProps) {
   const { editable, onActivate } = useCardInlineEdit(card.id);
@@ -274,7 +274,10 @@ export function ImageTilesCard({ card, locale = "ja" }: ImageTilesCardProps) {
   }
 
   return (
-    <Card padding={isPoster || !title ? "none" : "md"} className={isPoster ? "bg-transparent shadow-none ring-0" : undefined}>
+    <Card
+      padding="none"
+      className={isPoster ? "bg-transparent shadow-none ring-0" : title ? "py-[var(--guest-card-pad-y,0.75rem)]" : undefined}
+    >
       {(editable || title) ? (
         <p className={`mb-3 ${CARD_BLOCK_TITLE_CLASS}`} style={getTitleFontSizeStyle()}>
           <InlineEditable
@@ -289,7 +292,7 @@ export function ImageTilesCard({ card, locale = "ja" }: ImageTilesCardProps) {
       ) : null}
 
       <div
-        className={isPoster ? "grid gap-[5px] px-[5px]" : "grid gap-3"}
+        className={isPoster ? "grid gap-[5px] px-[5px]" : "grid gap-y-3 gap-x-[var(--guest-photo-column-gap,0.7rem)]"}
         style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
       >
         {items.slice(0, 12).map((item, i) => {

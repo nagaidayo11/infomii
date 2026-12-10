@@ -16,6 +16,7 @@ import {
   LIVE_OPS_DEFINITIONS,
   coerceLiveOpsLevel,
   formatLiveOpsUpdatedAt,
+  readLiveOpsCustomLabel,
   saveLiveOpsStatus,
   writeLiveOpsNoteJa,
   type LiveOpsKey,
@@ -73,7 +74,8 @@ export function LiveOpsCrowdCard({
     getLocalizedContent(c.title as LocalizedString | undefined, locale).trim() || def.defaultTitle;
   const note = getLocalizedContent(c.note as LocalizedString | undefined, locale);
   const level = coerceLiveOpsLevel(c.level);
-  const statusText = statusLabelForLocale(opsKey, level, locale);
+  const statusText =
+    readLiveOpsCustomLabel(c.levelLabels, level, locale).trim() || statusLabelForLocale(opsKey, level, locale);
   const updatedLabel = formatLiveOpsUpdatedAt(c.updatedAt, locale);
   const pillClass = STATUS_PILL[level] ?? STATUS_PILL.open;
   const tone = DESK_TONE[LEVEL_TONE[level] ?? "emerald"];
@@ -94,11 +96,13 @@ export function LiveOpsCrowdCard({
         { level, note: nextNote },
         { mirrorToCards: false },
       );
+      const latest = useEditor2Store.getState().cards.find((item) => item.id === card.id)?.content;
+      if (!latest || latest.updatedAt !== c.updatedAt || latest.note !== nextContent.note) return;
       updateCard(card.id, {
         content: {
-          ...nextContent,
+          ...latest,
           level: status.level,
-          note: writeLiveOpsNoteJa(nextContent.note, status.note),
+          note: writeLiveOpsNoteJa(latest.note, status.note),
           updatedAt: status.updatedAt,
         },
       });

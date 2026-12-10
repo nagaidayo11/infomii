@@ -709,6 +709,15 @@ const BLOCK_PHOTOS = {
   cafe: "/block-defaults/cafe.webp",
   coffee: "/block-defaults/coffee.webp",
   haircut: "/block-defaults/haircut.webp",
+  roomService: "/block-defaults/room-service.webp",
+  tomatoPasta: "/block-defaults/tomato-pasta.webp",
+  seasonalSalad: "/block-defaults/seasonal-salad.webp",
+  icedCoffee: "/block-defaults/iced-coffee.webp",
+  chefSoup: "/block-defaults/chef-soup.webp",
+  orangeJuice: "/block-defaults/orange-juice.webp",
+  hairColor: "/block-defaults/hair-color.webp",
+  pairCourse: "/block-defaults/pair-course.webp",
+  lunchPlate: "/block-defaults/lunch-plate.webp",
 } as const;
 
 export const HERO_SLIDER_MAX_ITEMS = 5;
@@ -925,9 +934,15 @@ function defaultContent(type: CardType): Record<string, unknown> {
             price: "1,800円",
             description: "和洋30種以上",
             imageSrc: BLOCK_PHOTOS.breakfast,
-            imageAlt: "料理イメージ",
+            imageAlt: "ホテルの朝食ビュッフェ",
           },
-          { name: "ルームサービス", price: "900円〜", description: "22:00まで注文可能" },
+          {
+            name: "ルームサービス",
+            price: "900円〜",
+            description: "22:00まで注文可能",
+            imageSrc: BLOCK_PHOTOS.roomService,
+            imageAlt: "客室に用意されたルームサービスのトレー",
+          },
         ],
       };
     case "gallery":
@@ -1375,16 +1390,37 @@ function defaultContent(type: CardType): Record<string, unknown> {
             imageSrc: PRESET_MENU_BANNER_CATEGORY,
             imageAlt: "フードカテゴリのイメージ",
             items: [
-              { name: "本日のパスタ", price: "980円", description: "トマトソース", tag: "人気" },
-              { name: "季節のサラダ", price: "450円", description: "", tag: "" },
+              {
+                name: "本日のパスタ",
+                price: "980円",
+                description: "トマトソース",
+                tag: "人気",
+                imageSrc: BLOCK_PHOTOS.tomatoPasta,
+                imageAlt: "トマトソースのスパゲティ",
+              },
+              {
+                name: "季節のサラダ",
+                price: "450円",
+                description: "",
+                tag: "",
+                imageSrc: BLOCK_PHOTOS.seasonalSalad,
+                imageAlt: "季節の野菜を盛り付けたサラダ",
+              },
             ],
           },
           {
             title: "ドリンク",
-            imageSrc: BLOCK_PHOTOS.cafe,
-            imageAlt: "ドリンクカテゴリのイメージ",
+            imageSrc: PRESET_MENU_THUMB_BEVERAGE,
+            imageAlt: "アイスコーヒーとカフェラテ",
             items: [
-              { name: "アイスコーヒー", price: "350円", description: "", tag: "" },
+              {
+                name: "アイスコーヒー",
+                price: "350円",
+                description: "",
+                tag: "",
+                imageSrc: BLOCK_PHOTOS.icedCoffee,
+                imageAlt: "アイスコーヒー",
+              },
             ],
           },
         ],
@@ -1401,9 +1437,15 @@ function defaultContent(type: CardType): Record<string, unknown> {
             price: "1,480円",
             description: "数量限定",
             imageSrc: BLOCK_PHOTOS.sashimi,
-            imageAlt: "おすすめ料理のイメージ",
+            imageAlt: "マグロやサーモンなどの刺身盛り",
           },
-          { name: "シェフ特製スープ", price: "380円", description: "" },
+          {
+            name: "シェフ特製スープ",
+            price: "380円",
+            description: "",
+            imageSrc: BLOCK_PHOTOS.chefSoup,
+            imageAlt: "器に盛り付けた特製スープ",
+          },
         ],
       };
     case "drink_menu":
@@ -1417,9 +1459,15 @@ function defaultContent(type: CardType): Record<string, unknown> {
             sizes: "S 350円 / L 450円",
             note: "ICE / HOT",
             imageSrc: BLOCK_PHOTOS.coffee,
-            imageAlt: "ドリンクのイメージ",
+            imageAlt: "カップに入ったホットのブレンドコーヒー",
           },
-          { name: "オレンジジュース", sizes: "M 400円", note: "" },
+          {
+            name: "オレンジジュース",
+            sizes: "M 400円",
+            note: "",
+            imageSrc: BLOCK_PHOTOS.orangeJuice,
+            imageAlt: "オレンジジュース",
+          },
         ],
       };
     case "salon_service_menu":
@@ -1434,9 +1482,16 @@ function defaultContent(type: CardType): Record<string, unknown> {
             price: "4,400円",
             description: "シャンプー込み",
             imageSrc: BLOCK_PHOTOS.haircut,
-            imageAlt: "施術のイメージ",
+            imageAlt: "美容師がハサミで毛先をカットする様子",
           },
-          { name: "カラー", duration: "90分", price: "8,800円〜", description: "" },
+          {
+            name: "カラー",
+            duration: "90分",
+            price: "8,800円〜",
+            description: "",
+            imageSrc: BLOCK_PHOTOS.hairColor,
+            imageAlt: "ブラシで髪にカラー剤を塗る様子",
+          },
         ],
       };
     case "combo_set_menu":
@@ -1450,9 +1505,15 @@ function defaultContent(type: CardType): Record<string, unknown> {
             includes: "メイン＋ドリンク＋サラダ",
             price: "1,200円",
             imageSrc: BLOCK_PHOTOS.lunch,
-            imageAlt: "セットのイメージ",
+            imageAlt: "焼き魚にサラダとお茶を添えたランチセット",
           },
-          { name: "お得なペアコース", includes: "Wメイン＋デザート", price: "3,800円" },
+          {
+            name: "お得なペアコース",
+            includes: "Wメイン＋デザート",
+            price: "3,800円",
+            imageSrc: BLOCK_PHOTOS.pairCourse,
+            imageAlt: "二人分のメイン料理とデザート",
+          },
         ],
       };
     case "menu_grid":
@@ -1500,8 +1561,8 @@ function defaultContent(type: CardType): Record<string, unknown> {
                 price: "980円",
                 description: "11:00〜14:00",
                 tag: "",
-                imageSrc: BLOCK_PHOTOS.lunch,
-                imageAlt: "ランチ料理のイメージ",
+                imageSrc: BLOCK_PHOTOS.lunchPlate,
+                imageAlt: "チキン、ご飯、野菜を盛り付けたランチプレート",
               },
             ],
           },
@@ -1510,7 +1571,14 @@ function defaultContent(type: CardType): Record<string, unknown> {
             start: "17:00",
             end: "21:00",
             items: [
-              { name: "シェフおまかせコース", price: "4,800円", description: "要予約", tag: "" },
+              {
+                name: "シェフおまかせコース",
+                price: "4,800円",
+                description: "要予約",
+                tag: "",
+                imageSrc: BLOCK_PHOTOS.course,
+                imageAlt: "シェフおまかせコースの前菜とメイン",
+              },
             ],
           },
         ],

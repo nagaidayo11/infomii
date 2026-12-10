@@ -1659,7 +1659,7 @@
   --text-fr: 1fr;
   display: grid;
   grid-template-columns: minmax(0, var(--photo-fr)) minmax(0, var(--text-fr));
-  gap: 0.7rem;
+  gap: var(--guest-photo-column-gap, 0.7rem);
   min-height: 6.25rem;
   align-items: stretch;
 }

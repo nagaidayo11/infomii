@@ -36,7 +36,7 @@ export function NativeMenuShell({
   return (
     <div className="app-native-section app-native-guest-card" onClick={onActivate}>
       {hasHero ? (
-        <div className="app-native-media mb-3 overflow-hidden">
+        <div className="mb-3 w-full">
           <MenuCardHeroImage heroSrc={heroSrc} heroAlt={heroAlt} locale={locale ?? "ja"} />
         </div>
       ) : null}
