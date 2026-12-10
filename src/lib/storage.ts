@@ -5521,7 +5521,7 @@ export async function savePageCards(
     if (isSupabaseId(card.id)) {
       const { error } = await supabase
         .from("cards")
-        .update({ content: contentToSave, order: card.order })
+        .update({ type: card.type, content: contentToSave, order: card.order })
         .eq("id", card.id);
       if (error) throw toError(error, "カードの更新に失敗しました");
     } else {

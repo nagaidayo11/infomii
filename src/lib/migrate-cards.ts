@@ -1,4 +1,5 @@
 import type { EditorCard, CardType } from "@/components/editor/types";
+import { facilityCardToInfoContent } from "@/lib/editor/facility-info-presets";
 import {
   isObjectJoinGarbageText,
   localizedFieldToPlain,
@@ -44,7 +45,7 @@ function normalizeLegacyIcon(raw: unknown, fallback = "info"): string {
 
 /**
  * Migrate legacy card content (icon tokens, corrupted highlight body, pageLinks icons).
- * breakfast/spa は type を変えず、time/location/menu などの多言語フィールドを保持する。
+ * Laundry guides become 項目リスト rows. Other facility types stay as stored.
  * Call this when loading cards from DB before setCards().
  */
 export function migrateCardsForEditor(cards: Array<{ id: string; type: string; content: Record<string, unknown>; style?: Record<string, unknown>; order: number }>): EditorCard[] {
@@ -53,8 +54,18 @@ export function migrateCardsForEditor(cards: Array<{ id: string; type: string; c
     let type = card.type as CardType;
     let content = { ...card.content };
 
-    /* breakfast/spa は type のまま（施設案内フィールドを保持）。表示は CardRenderer が担当 */
-    if (type === "faq_search") {
+    if (type === "laundry") {
+      // A previous save may have stored item-list rows before the type column updated.
+      if (Array.isArray(content.rows)) {
+        type = "info";
+      } else {
+        const asInfo = facilityCardToInfoContent("laundry", content);
+        if (asInfo) {
+          type = "info";
+          content = asInfo;
+        }
+      }
+    } else if (type === "faq_search") {
       type = "faq";
     } else if (type === "highlight" && isObjectJoinGarbageText(content.body)) {
       const repaired = joinFacilityDetailFields(content, " · ");

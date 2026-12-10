@@ -45,6 +45,7 @@ import {
   isFacilityInfoType,
   type LabelRowLibraryPreset,
 } from "@/lib/editor/facility-info-presets";
+import { migrateCardsForEditor } from "@/lib/migrate-cards";
 import {
   getInformationBySlug,
   getPage,
@@ -313,6 +314,12 @@ export function Editor2({
   const setPageBackground = useEditor2Store((s) => s.setPageBackground);
   const setAutosaveStatus = useEditor2Store((s) => s.setAutosaveStatus);
   const setCards = useEditor2Store((s) => s.setCards);
+
+  // Laundry is not its own block. Open pages convert it to an 項目リスト.
+  useEffect(() => {
+    if (!cards.some((card) => card.type === "laundry")) return;
+    setCards(migrateCardsForEditor(cards));
+  }, [cards, setCards]);
 
   const cloneCardsSnapshot = useCallback(
     (source: EditorCard[]) =>

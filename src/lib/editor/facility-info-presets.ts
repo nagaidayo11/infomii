@@ -350,25 +350,39 @@ export function emptyFacilityContent(type: CardType): Record<string, unknown> | 
   return defaultFacilityContent(type);
 }
 
-/** Build unified `info` card content from a facility preset (for library presets). */
-export function infoContentFromFacilityPreset(type: CardType): Record<string, unknown> | null {
+/**
+ * Turn a saved facility card into an 項目リスト.
+ * Keeps the title, icon, and each visible field as a label/value row.
+ */
+export function facilityCardToInfoContent(
+  type: CardType,
+  content: Record<string, unknown>,
+): Record<string, unknown> | null {
   const preset = getFacilityInfoPreset(type);
-  const defaults = defaultFacilityContent(type);
-  if (!preset || !defaults) return null;
+  if (!preset) return null;
   const rows = preset.fields.map((field) => ({
     key: field.key,
     label: field.label.ja,
-    value: readFacilityFieldValue(defaults, field.key, "ja"),
-    show: isFacilityFieldVisible(defaults, field, "ja"),
+    value: readFacilityFieldValue(content, field.key, "ja"),
+    show: isFacilityFieldVisible(content, field, "ja"),
     tel: Boolean(field.tel),
   }));
+  const storedTitle = readFacilityFieldValue(content, "title", "ja");
   return {
-    title: typeof defaults.title === "string" ? defaults.title : "",
+    title: storedTitle || (typeof content.title === "string" ? content.title : ""),
     tone: preset.tone,
     icon: facilityDefaultIcon(type),
     sourcePreset: type,
+    layout: "cards",
     rows,
   };
+}
+
+/** Build unified `info` card content from a facility preset (for library presets). */
+export function infoContentFromFacilityPreset(type: CardType): Record<string, unknown> | null {
+  const defaults = defaultFacilityContent(type);
+  if (!defaults) return null;
+  return facilityCardToInfoContent(type, defaults);
 }
 
 export type LabelRowLibraryPreset = {

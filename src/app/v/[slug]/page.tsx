@@ -15,6 +15,7 @@ import { healStoredGuestShellLabels } from "@/lib/server/guest-shell-translate";
 import { resolveGuestNavLinkLimit } from "@/lib/plan-limits";
 import { getSupabaseAdminServerClient } from "@/lib/server/supabase-server";
 import { normalizeCardWidthModeContent } from "@/lib/editor/card-width-mode";
+import { migrateCardsForEditor } from "@/lib/migrate-cards";
 import { applyLiveOpsByKeyToCards } from "@/lib/editor/live-ops/status";
 import { resolveAllPageLiveOpsWithClient } from "@/lib/editor/live-ops/page-store";
 import type { PageBackgroundStyle } from "@/lib/storage";
@@ -183,7 +184,7 @@ export default async function PublicCardPageBySlug({ params, searchParams }: Pag
   if (cardsError) notFound();
   const pageBackground = readPageBackground((rows ?? []) as Array<{ content: Record<string, unknown> }>);
 
-  const cards: EditorCard[] = (rows ?? []).map((r) => ({
+  const cards: EditorCard[] = migrateCardsForEditor((rows ?? []).map((r) => ({
     // Keep public rendering in sync with editor persistence:
     // style is stored in content._style when saved from editor.
     ...(typeof r.content === "object" &&
@@ -208,7 +209,7 @@ export default async function PublicCardPageBySlug({ params, searchParams }: Pag
           )
         : {},
     order: r.order ?? 0,
-  }));
+  })));
 
   const liveOps = await resolveAllPageLiveOpsWithClient(
     supabase,

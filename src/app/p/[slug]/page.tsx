@@ -22,6 +22,7 @@ import { fetchResolvedGuestShellForPage } from "@/lib/server/guest-shell-resolve
 import { healStoredGuestShellLabels } from "@/lib/server/guest-shell-translate";
 import { guestParentSlugFromReferer } from "@/lib/guest-page-link";
 import { rowToCard } from "@/lib/storage";
+import { migrateCardsForEditor } from "@/lib/migrate-cards";
 import { applyLiveOpsByKeyToCards } from "@/lib/editor/live-ops/status";
 import { isLiveOpsCardType } from "@/lib/editor/live-ops/registry";
 import { resolveAllPageLiveOpsWithClient } from "@/lib/editor/live-ops/page-store";
@@ -766,7 +767,7 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
     cardRows = [];
   }
   const cardBasedView = cardRows.length > 0;
-  let cardViewData: EditorCard[] = cardRows.map((c, idx) => {
+  let cardViewData: EditorCard[] = migrateCardsForEditor(cardRows.map((c, idx) => {
     const mapped = rowToCard({
       id: c.id,
       type: (c.type as string) ?? "text",
@@ -783,7 +784,7 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
       order: mapped.order,
       ...(mapped.style ? { style: mapped.style as EditorCard["style"] } : {}),
     };
-  });
+  }));
   if (cardPageId && cardViewData.some((c) => isLiveOpsCardType(c.type))) {
     try {
       const admin = getSupabaseAdminServerClient();
