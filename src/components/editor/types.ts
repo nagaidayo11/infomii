@@ -686,15 +686,40 @@ export const PRESET_HERO_SLIDER_SECOND_SAMPLE_IMAGE = "/templates/previews/busin
 export const PRESET_HERO_SLIDER_THIRD_SAMPLE_IMAGE = "/templates/previews/business/4bfe5cc6.jpg";
 export const PRESET_HERO_SLIDER_FOURTH_SAMPLE_IMAGE = "/templates/previews/guide/b325ae5a.jpg";
 export const PRESET_HERO_SLIDER_FIFTH_SAMPLE_IMAGE = "/templates/previews/business/fd57e76a.jpg";
+const BLOCK_PHOTOS = {
+  single: "/block-defaults/single.webp",
+  twin: "/block-defaults/twin.webp",
+  guestRoom: "/block-defaults/guest-room.webp",
+  breakfast: "/block-defaults/breakfast.webp",
+  restaurant: "/block-defaults/restaurant.webp",
+  publicBath: "/block-defaults/public-bath.webp",
+  privateBath: "/block-defaults/private-bath.webp",
+  lobby: "/block-defaults/lobby.webp",
+  checkIn: "/block-defaults/check-in.webp",
+  facilities: "/block-defaults/facilities.webp",
+  sightseeing: "/block-defaults/sightseeing.webp",
+  support: "/block-defaults/support.webp",
+  station: "/block-defaults/station.webp",
+  lounge: "/block-defaults/lounge.webp",
+  inn: "/block-defaults/inn.webp",
+  garden: "/block-defaults/garden.webp",
+  sashimi: "/block-defaults/sashimi.webp",
+  lunch: "/block-defaults/lunch.webp",
+  course: "/block-defaults/course.webp",
+  cafe: "/block-defaults/cafe.webp",
+  coffee: "/block-defaults/coffee.webp",
+  haircut: "/block-defaults/haircut.webp",
+} as const;
+
 export const HERO_SLIDER_MAX_ITEMS = 5;
 
 export function createDefaultHeroSliderSlide(index: number): Record<string, unknown> {
   const presets = [
-    { src: PRESET_HERO_SAMPLE_IMAGE, alt: "メインイメージ", caption: "チェックインのご案内" },
-    { src: PRESET_HERO_SLIDER_SECOND_SAMPLE_IMAGE, alt: "朝食イメージ", caption: "朝食ビュッフェのご案内" },
-    { src: PRESET_HERO_SLIDER_THIRD_SAMPLE_IMAGE, alt: "館内施設イメージ", caption: "館内施設のご案内" },
-    { src: PRESET_HERO_SLIDER_FOURTH_SAMPLE_IMAGE, alt: "周辺観光イメージ", caption: "周辺観光のご案内" },
-    { src: PRESET_HERO_SLIDER_FIFTH_SAMPLE_IMAGE, alt: "ご滞在サポートイメージ", caption: "ご滞在サポートのご案内" },
+    { src: BLOCK_PHOTOS.checkIn, alt: "フロントでのチェックイン", caption: "チェックインのご案内" },
+    { src: BLOCK_PHOTOS.breakfast, alt: "ホテルの朝食会場", caption: "朝食ビュッフェのご案内" },
+    { src: BLOCK_PHOTOS.facilities, alt: "館内のコインランドリー", caption: "館内施設のご案内" },
+    { src: BLOCK_PHOTOS.sightseeing, alt: "川沿いの温泉街", caption: "周辺観光のご案内" },
+    { src: BLOCK_PHOTOS.support, alt: "スタッフがゲストを案内するフロント", caption: "ご滞在サポートのご案内" },
   ] as const;
   const picked = presets[Math.max(0, Math.min(index, presets.length - 1))];
   return {
@@ -730,7 +755,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
     case "hero":
       return {
         title: "Infomii Hotel",
-        image: PRESET_HERO_SAMPLE_IMAGE,
+        image: BLOCK_PHOTOS.guestRoom,
         subtitle: "館内案内をスマートにまとめました",
         widthMode: "full",
         layout: "overlay",
@@ -865,7 +890,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
     case "icon":
       return { icon: "info", label: "ご案内", description: "詳細はフロントまで" };
     case "image":
-      return { src: PRESET_HERO_SAMPLE_IMAGE, alt: "施設イメージ" };
+      return { src: BLOCK_PHOTOS.garden, alt: "施設イメージ" };
     case "video":
       return { title: "館内のご紹介", videoUrl: "", caption: "" };
     case "button":
@@ -892,14 +917,14 @@ function defaultContent(type: CardType): Record<string, unknown> {
     case "menu":
       return {
         title: "メニュー",
-        heroSrc: PRESET_MENU_HERO_DINING,
+        heroSrc: BLOCK_PHOTOS.restaurant,
         heroAlt: "メニューのイメージ",
         items: [
           {
             name: "朝食ビュッフェ",
             price: "1,800円",
             description: "和洋30種以上",
-            imageSrc: PRESET_MENU_THUMB_FOOD,
+            imageSrc: BLOCK_PHOTOS.breakfast,
             imageAlt: "料理イメージ",
           },
           { name: "ルームサービス", price: "900円〜", description: "22:00まで注文可能" },
@@ -910,10 +935,10 @@ function defaultContent(type: CardType): Record<string, unknown> {
         title: "フォトギャラリー",
         columns: 2,
         items: [
-          { src: PRESET_HERO_SAMPLE_IMAGE, alt: "客室", caption: "スタンダードツイン" },
-          { src: PRESET_HERO_SAMPLE_IMAGE, alt: "レストラン", caption: "朝食会場" },
-          { src: PRESET_HERO_SAMPLE_IMAGE, alt: "大浴場", caption: "大浴場" },
-          { src: PRESET_HERO_SAMPLE_IMAGE, alt: "ロビー", caption: "ロビー" },
+          { src: BLOCK_PHOTOS.twin, alt: "客室", caption: "スタンダードツイン" },
+          { src: BLOCK_PHOTOS.breakfast, alt: "ホテルの朝食会場", caption: "朝食会場" },
+          { src: BLOCK_PHOTOS.publicBath, alt: "大浴場", caption: "大浴場" },
+          { src: BLOCK_PHOTOS.lobby, alt: "ロビー", caption: "ロビー" },
         ],
       };
     case "divider":
@@ -942,12 +967,12 @@ function defaultContent(type: CardType): Record<string, unknown> {
           {
             label: "朝食",
             body: "ご朝食は 7:00–9:30、1F ダイニングにてご用意しています。",
-            imageSrc: PRESET_HERO_SAMPLE_IMAGE,
+            imageSrc: BLOCK_PHOTOS.breakfast,
           },
           {
             label: "大浴場",
             body: "15:00–24:00 / 6:00–10:00。タオルは客室にございます。",
-            imageSrc: PRESET_HERO_SAMPLE_IMAGE,
+            imageSrc: BLOCK_PHOTOS.publicBath,
           },
           {
             label: "アクセス",
@@ -1136,8 +1161,8 @@ function defaultContent(type: CardType): Record<string, unknown> {
         eyebrow: "館内の雰囲気",
         title: "静かな時間をお過ごしください",
         caption: "客室・ラウンジ・大浴場。滞在のひとコマをご紹介します。",
-        image: PRESET_HERO_SAMPLE_IMAGE,
-        imageAlt: "館内イメージ",
+        image: BLOCK_PHOTOS.lounge,
+        imageAlt: "窓辺にソファが並ぶラウンジ",
         overlay: true,
         size: "default",
         accentColor: BRAND_ACCENT,
@@ -1147,7 +1172,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
         accentColor: BRAND_ACCENT,
         items: [
           {
-            image: PRESET_HERO_SAMPLE_IMAGE,
+            image: BLOCK_PHOTOS.guestRoom,
             imageAlt: "客室",
             title: "客室",
             body: "ゆったりとした空間でおくつろぎください。",
@@ -1158,7 +1183,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
             mark: "bar",
           },
           {
-            image: PRESET_HERO_SAMPLE_IMAGE,
+            image: BLOCK_PHOTOS.publicBath,
             imageAlt: "大浴場",
             title: "大浴場",
             body: "15:00〜23:00\n朝は6:00からご利用いただけます",
@@ -1175,8 +1200,8 @@ function defaultContent(type: CardType): Record<string, unknown> {
         kicker: "Stay",
         title: "今夜は、灯のそばで",
         fact: "大浴場 〜23:00 · 内線 9",
-        image: PRESET_HERO_SAMPLE_IMAGE,
-        imageAlt: "カバー",
+        image: BLOCK_PHOTOS.inn,
+        imageAlt: "夕暮れの旅館の入口",
         size: "cover",
         href: "",
         widthMode: "full",
@@ -1197,7 +1222,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
         title: "おすすめのご案内",
         items: [
           {
-            src: PRESET_HERO_SAMPLE_IMAGE,
+            src: BLOCK_PHOTOS.breakfast,
             label: "朝食ビュッフェ",
             description: "6:30–10:00 / 1F",
             linkType: "page",
@@ -1205,7 +1230,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
             link: "",
           },
           {
-            src: PRESET_HERO_SAMPLE_IMAGE,
+            src: BLOCK_PHOTOS.publicBath,
             label: "大浴場",
             description: "15:00–24:00",
             linkType: "page",
@@ -1213,7 +1238,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
             link: "",
           },
           {
-            src: PRESET_HERO_SAMPLE_IMAGE,
+            src: BLOCK_PHOTOS.sightseeing,
             label: "周辺スポット",
             description: "徒歩圏内のおすすめ",
             linkType: "page",
@@ -1233,9 +1258,9 @@ function defaultContent(type: CardType): Record<string, unknown> {
     case "photoCompare":
       return {
         title: "客室タイプ",
-        leftSrc: PRESET_HERO_SAMPLE_IMAGE,
+        leftSrc: BLOCK_PHOTOS.single,
         leftLabel: "シングル",
-        rightSrc: PRESET_HERO_SAMPLE_IMAGE,
+        rightSrc: BLOCK_PHOTOS.twin,
         rightLabel: "ツイン",
         caption: "ご人数や滞在スタイルに合わせてお選びください。",
       };
@@ -1261,7 +1286,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
         layout: "caption",
         items: [
           {
-            src: PRESET_HERO_SAMPLE_IMAGE,
+            src: BLOCK_PHOTOS.restaurant,
             label: "レストラン",
             linkEnabled: false,
             linkType: "page" as const,
@@ -1269,7 +1294,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
             link: "",
           },
           {
-            src: PRESET_HERO_SAMPLE_IMAGE,
+            src: BLOCK_PHOTOS.publicBath,
             label: "大浴場",
             linkEnabled: false,
             linkType: "page" as const,
@@ -1277,7 +1302,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
             link: "",
           },
           {
-            src: PRESET_HERO_SAMPLE_IMAGE,
+            src: BLOCK_PHOTOS.privateBath,
             label: "貸切風呂",
             linkEnabled: false,
             linkType: "page" as const,
@@ -1285,7 +1310,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
             link: "",
           },
           {
-            src: PRESET_HERO_SAMPLE_IMAGE,
+            src: BLOCK_PHOTOS.station,
             label: "交通案内",
             linkEnabled: false,
             linkType: "page" as const,
@@ -1342,7 +1367,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
     case "menu_categories":
       return {
         title: "メニュー",
-        heroSrc: PRESET_MENU_HERO_DINING,
+        heroSrc: BLOCK_PHOTOS.restaurant,
         heroAlt: "メニューのイメージ",
         categories: [
           {
@@ -1356,7 +1381,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
           },
           {
             title: "ドリンク",
-            imageSrc: PRESET_MENU_BANNER_BEVERAGE,
+            imageSrc: BLOCK_PHOTOS.cafe,
             imageAlt: "ドリンクカテゴリのイメージ",
             items: [
               { name: "アイスコーヒー", price: "350円", description: "", tag: "" },
@@ -1367,7 +1392,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
     case "daily_special":
       return {
         title: "本日のおすすめ",
-        heroSrc: PRESET_MENU_HERO_DINING,
+        heroSrc: BLOCK_PHOTOS.restaurant,
         heroAlt: "本日のおすすめのイメージ",
         showDate: true,
         items: [
@@ -1375,7 +1400,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
             name: "漁港直送の刺身盛り",
             price: "1,480円",
             description: "数量限定",
-            imageSrc: PRESET_MENU_THUMB_FOOD,
+            imageSrc: BLOCK_PHOTOS.sashimi,
             imageAlt: "おすすめ料理のイメージ",
           },
           { name: "シェフ特製スープ", price: "380円", description: "" },
@@ -1384,14 +1409,14 @@ function defaultContent(type: CardType): Record<string, unknown> {
     case "drink_menu":
       return {
         title: "ドリンク",
-        heroSrc: PRESET_MENU_HERO_BEVERAGE,
+        heroSrc: BLOCK_PHOTOS.cafe,
         heroAlt: "ドリンクメニューのイメージ",
         items: [
           {
             name: "ブレンドコーヒー",
             sizes: "S 350円 / L 450円",
             note: "ICE / HOT",
-            imageSrc: PRESET_MENU_THUMB_BEVERAGE,
+            imageSrc: BLOCK_PHOTOS.coffee,
             imageAlt: "ドリンクのイメージ",
           },
           { name: "オレンジジュース", sizes: "M 400円", note: "" },
@@ -1408,7 +1433,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
             duration: "60分",
             price: "4,400円",
             description: "シャンプー込み",
-            imageSrc: PRESET_MENU_THUMB_SALON,
+            imageSrc: BLOCK_PHOTOS.haircut,
             imageAlt: "施術のイメージ",
           },
           { name: "カラー", duration: "90分", price: "8,800円〜", description: "" },
@@ -1417,14 +1442,14 @@ function defaultContent(type: CardType): Record<string, unknown> {
     case "combo_set_menu":
       return {
         title: "セット・コース",
-        heroSrc: PRESET_MENU_HERO_COURSE,
+        heroSrc: BLOCK_PHOTOS.course,
         heroAlt: "セットメニューのイメージ",
         items: [
           {
             name: "ランチセット",
             includes: "メイン＋ドリンク＋サラダ",
             price: "1,200円",
-            imageSrc: PRESET_MENU_THUMB_FOOD,
+            imageSrc: BLOCK_PHOTOS.lunch,
             imageAlt: "セットのイメージ",
           },
           { name: "お得なペアコース", includes: "Wメイン＋デザート", price: "3,800円" },
@@ -1459,7 +1484,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
     case "menu_time_band":
       return {
         title: "時間帯別メニュー",
-        heroSrc: PRESET_MENU_HERO_DINING,
+        heroSrc: BLOCK_PHOTOS.restaurant,
         heroAlt: "時間帯メニューのイメージ",
         timezone: "Asia/Tokyo",
         currentBandLabel: "ただいまのメニュー",
@@ -1475,7 +1500,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
                 price: "980円",
                 description: "11:00〜14:00",
                 tag: "",
-                imageSrc: PRESET_MENU_THUMB_FOOD,
+                imageSrc: BLOCK_PHOTOS.lunch,
                 imageAlt: "ランチ料理のイメージ",
               },
             ],

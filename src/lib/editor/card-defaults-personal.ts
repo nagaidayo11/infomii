@@ -2,13 +2,17 @@ import type { CardType } from "@/components/editor/types";
 import { HERO_SLIDER_MAX_ITEMS } from "@/components/editor/types";
 
 const PERSONAL_HERO_IMAGE = "/lp/demo/travel-hero.jpg";
+const MEETING_POINT_IMAGE = "/block-defaults/station.webp";
+const EVENT_ENTRANCE_IMAGE = "/lp/use-cases/live-trip.jpg";
+const CAFE_IMAGE = "/lp/demo/cafe-hero.jpg";
+const WALK_IMAGE = "/block-defaults/garden.webp";
 
 const PERSONAL_HERO_SLIDER_IMAGES = [
-  { src: "/lp/demo/travel-hero.jpg", alt: "旅行のメイン", caption: "旅のしおり・集合はここから" },
+  { src: MEETING_POINT_IMAGE, alt: "駅の入口", caption: "旅のしおり・集合はここから" },
   { src: "/lp/demo/oshi-hero.jpg", alt: "ライブ会場", caption: "当日の集合・開演時間を確認" },
-  { src: "/lp/use-cases/live-trip.jpg", alt: "おでかけ", caption: "移動と休憩ポイント" },
+  { src: WALK_IMAGE, alt: "街を見渡せる遊歩道", caption: "移動と休憩ポイント" },
   { src: "/lp/demo/event-hero.jpg", alt: "イベント", caption: "受付・タイムテーブルは下を見てね" },
-  { src: "/lp/demo/cafe-hero.jpg", alt: "カフェ", caption: "途中の待ち合わせ・おやつタイム" },
+  { src: CAFE_IMAGE, alt: "カフェ", caption: "途中の待ち合わせ・おやつタイム" },
 ] as const;
 
 export function createPersonalHeroSliderSlide(index: number): Record<string, unknown> {
@@ -234,14 +238,14 @@ export function personalDefaultContent(type: CardType): Record<string, unknown> 
     case "text":
       return { title: "メモ", content: "自由に書ける欄。割り勘メモや連絡先など。" };
     case "image":
-      return { src: PERSONAL_HERO_IMAGE, alt: "思い出の写真" };
+      return { src: WALK_IMAGE, alt: "街を見渡せる遊歩道" };
     case "photoSplit":
       return {
         accentColor: "#059669",
         items: [
           {
-            image: PERSONAL_HERO_IMAGE,
-            imageAlt: "集合場所",
+            image: MEETING_POINT_IMAGE,
+            imageAlt: "待ち合わせ先の駅の入口",
             title: "集合",
             body: "改札前で待ち合わせ。遅れるときはチャットで一声。",
             reverse: false,
@@ -251,8 +255,8 @@ export function personalDefaultContent(type: CardType): Record<string, unknown> 
             mark: "bar",
           },
           {
-            image: PERSONAL_HERO_IMAGE,
-            imageAlt: "当日の流れ",
+            image: EVENT_ENTRANCE_IMAGE,
+            imageAlt: "開場を待つ人が集まるイベント会場",
             title: "当日メモ",
             body: "開場 12:00\n集合 11:40\n解散は改札前",
             reverse: true,
@@ -270,8 +274,8 @@ export function personalDefaultContent(type: CardType): Record<string, unknown> 
         title: "",
         columns: 2,
         items: [
-          { src: PERSONAL_HERO_IMAGE, alt: "写真1" },
-          { src: PERSONAL_HERO_IMAGE, alt: "写真2" },
+          { src: WALK_IMAGE, alt: "散策した遊歩道" },
+          { src: CAFE_IMAGE, alt: "休憩で立ち寄ったカフェ" },
         ],
       };
     case "divider":
