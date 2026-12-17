@@ -329,6 +329,7 @@ export function CardRenderer(props: CardRendererProps) {
           return (
             <div
               key={card.id}
+              data-guest-card-id={card.id}
               className={
                 (textColor ? "editor-card-colorized " : "") +
                 (typeof card.style?.titleGradientTo === "string" && card.style.titleGradientTo.trim()

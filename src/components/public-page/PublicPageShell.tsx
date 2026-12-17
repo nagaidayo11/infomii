@@ -44,7 +44,7 @@ type PublicPageShellProps = {
   contentInset?: "default" | "flush";
 };
 
-function PageHeader({
+export function PageHeader({
   title,
   brandLogoSrc,
   backButton,

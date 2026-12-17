@@ -1,12 +1,11 @@
 "use client";
 
+import { useReducedMotion } from "@/components/motion/useReducedMotion";
 import { Children, isValidElement, type ReactNode, useRef } from "react";
 import {
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
-  useTransform,
   type Variants,
 } from "framer-motion";
 

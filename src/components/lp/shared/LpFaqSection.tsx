@@ -4,13 +4,14 @@ import { ScrollReveal } from "@/components/motion";
 type FaqRow = { q: string; a: string };
 
 type LpFaqSectionProps = {
+  title?: React.ReactNode;
   items: readonly FaqRow[];
   variant?: "white" | "muted";
 };
 
-export function LpFaqSection({ items, variant = "white" }: LpFaqSectionProps) {
+export function LpFaqSection({ items, title = "よくある質問", variant = "white" }: LpFaqSectionProps) {
   return (
-    <Section id="faq" kicker="FAQ" title="よくある質問" variant={variant} popTitle>
+    <Section id="faq" kicker="FAQ" title={title} variant={variant} popTitle>
       <ScrollReveal>
         <div className="mx-auto max-w-3xl space-y-3">
           {items.map((row) => (

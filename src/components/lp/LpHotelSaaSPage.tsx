@@ -1,3 +1,6 @@
+import { SectionTyping } from "./SectionTyping";
+import { HotelStory } from "./HotelStory";
+import { HotelIntro } from "./HotelTour";
 import Link from "next/link";
 import { InfomiiWordmark } from "@/components/brand/InfomiiWordmark";
 import { Container } from "@/components/ui";
@@ -30,6 +33,7 @@ export default function LpHotelSaaSPage({ content = BUSINESS_LP_CONTENT }: LpHot
   const hasBusinessAnnual = !!process.env.STRIPE_BUSINESS_ANNUAL_PRICE_ID;
   const samplePageFullHref = content.hero.previewSrc.replace("embed=1&fit=device&", "");
 
+  const heading = (text: string) => content === BUSINESS_LP_CONTENT ? <SectionTyping text={text} /> : text;
   return (
     <main
       className={
@@ -38,9 +42,11 @@ export default function LpHotelSaaSPage({ content = BUSINESS_LP_CONTENT }: LpHot
         LP_PAGE_TYPOGRAPHY_CLASS
       }
     >
+      {content === BUSINESS_LP_CONTENT && <HotelIntro />}
       <LpSaasHeader loginHref={loginHref} ctaHref={ctaHref} />
 
       <LpHeroHotel
+        tour={content === BUSINESS_LP_CONTENT}
         ctaHref={ctaHref}
         demoEditorHref={DEMO_EDITOR_HREF}
         eyebrow={content.hero.eyebrow}
@@ -53,25 +59,31 @@ export default function LpHotelSaaSPage({ content = BUSINESS_LP_CONTENT }: LpHot
 
       <LpHotelTrustMarquee points={content.trustPoints} />
 
-      <LpHotelValueMotion
-        items={content.valuePoints}
-        kicker={content.sections.value.kicker}
-        title={content.sections.value.title}
-        description={content.sections.value.description}
-      />
+      {content === BUSINESS_LP_CONTENT ? (
+        <HotelStory items={content.valuePoints} steps={content.workflowSteps} />
+      ) : (
+        <>
+          <LpHotelValueMotion
+            items={content.valuePoints}
+            kicker={content.sections.value.kicker}
+            title={heading(content.sections.value.title)}
+            description={content.sections.value.description}
+          />
 
-      <LpHotelWorkflowMotion
-        steps={content.workflowSteps}
-        kicker={content.sections.workflow.kicker}
-        title={content.sections.workflow.title}
-        description={content.sections.workflow.description}
-      />
+          <LpHotelWorkflowMotion
+            steps={content.workflowSteps}
+            kicker={content.sections.workflow.kicker}
+            title={heading(content.sections.workflow.title)}
+            description={content.sections.workflow.description}
+          />
+        </>
+      )}
 
       <LpDemoSection
         ctaHref={ctaHref}
         demoEditorHref={DEMO_EDITOR_HREF}
         samplePageHref={samplePageFullHref}
-        title={content.sections.demo.title}
+        title={heading(content.sections.demo.title)}
         description={content.sections.demo.description}
       />
 
@@ -79,14 +91,14 @@ export default function LpHotelSaaSPage({ content = BUSINESS_LP_CONTENT }: LpHot
         scenes={content.propertyTypes}
         bullets={content.sceneBullets}
         kicker={content.sections.scenes.kicker}
-        title={content.sections.scenes.title}
+        title={heading(content.sections.scenes.title)}
         description={content.sections.scenes.description}
       />
 
       <LpHotelBeforeAfterMotion
         rows={content.beforeAfter}
         kicker={content.sections.beforeAfter.kicker}
-        title={content.sections.beforeAfter.title}
+        title={heading(content.sections.beforeAfter.title)}
         description={content.sections.beforeAfter.description}
       />
 
@@ -104,19 +116,20 @@ export default function LpHotelSaaSPage({ content = BUSINESS_LP_CONTENT }: LpHot
       </div>
 
       <LpPricing
+        title={heading("安心して、無料から始められます")}
         plans={content.plans}
         freeSignupHref={ctaHref}
         hasProAnnual={hasProAnnual}
         hasBusinessAnnual={hasBusinessAnnual}
       />
 
-      <LpFaqSection items={content.faq} variant="white" />
+      <LpFaqSection title={heading("よくある質問")} items={content.faq} variant="white" />
 
       <LpFinalCtaSection
         ctaHref={ctaHref}
         loginHref={loginHref}
         demoEditorHref={DEMO_EDITOR_HREF}
-        title={content.sections.finalCta.title}
+        title={heading(content.sections.finalCta.title)}
         description={
           <>
             {content.sections.finalCta.description}

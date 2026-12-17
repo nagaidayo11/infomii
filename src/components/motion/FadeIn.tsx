@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "@/components/motion/useReducedMotion";
+import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 
 type FadeInProps = {

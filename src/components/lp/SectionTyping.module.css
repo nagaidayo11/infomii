@@ -1,0 +1,30 @@
+.key { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .title[data-state] .unit { position: relative; }
+  .title[data-state="waiting"] .result { visibility: hidden; }
+  .title[data-state="playing"] .result { animation: show 1ms steps(1) var(--at) backwards; }
+  .title[data-state="playing"] .key {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    line-height: 1;
+    white-space: nowrap;
+    transform-origin: left;
+    border-bottom: .04em solid;
+    border-right: .05em solid;
+    animation: input 56ms steps(1) both;
+    pointer-events: none;
+  }
+  .title[data-state="playing"] .result::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 8%;
+    height: 84%;
+    border-right: .05em solid;
+    animation: input var(--hold) steps(1) var(--at) both;
+  }
+}
+@keyframes show { from { opacity: 0; } to { opacity: 1; } }
+@keyframes input { 0%, 100% { opacity: 0; } 1% { opacity: 1; } }

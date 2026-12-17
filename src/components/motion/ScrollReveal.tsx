@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { useReducedMotion } from "@/components/motion/useReducedMotion";
+import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 
 type ScrollRevealProps = {

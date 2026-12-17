@@ -11,7 +11,7 @@ type SectionProps = {
   /** Small label above title (e.g. 機能, 料金) */
   kicker?: string;
   /** Section heading */
-  title: string;
+  title: React.ReactNode;
   /** Optional description below title */
   description?: string;
   /** Background: card or shell (muted) */

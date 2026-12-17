@@ -24,6 +24,7 @@ type GuestBottomTabBarProps = {
   clientApp?: boolean;
   /** Editor preview: tabs look active but do not navigate */
   previewMode?: boolean;
+  onPreviewTab?: (tab: GuestShellTab) => void;
 };
 
 function TabIcon({ name }: { name: Parameters<typeof GuestShellTabIconGlyph>[0]["name"] }) {
@@ -90,6 +91,7 @@ export function GuestBottomTabBar({
   preview = false,
   clientApp = false,
   previewMode = false,
+  onPreviewTab,
 }: GuestBottomTabBarProps) {
   const [phoneOpen, setPhoneOpen] = useState(false);
   const [phoneValue, setPhoneValue] = useState<string | null>(null);
@@ -97,14 +99,6 @@ export function GuestBottomTabBar({
   const [overlayHost, setOverlayHost] = useState<HTMLElement | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const titleId = useId();
-
-  useEffect(() => {
-    const host =
-      navRef.current?.closest<HTMLElement>("[data-phone-screen]") ??
-      navRef.current?.closest<HTMLElement>("[data-guest-page-shell]") ??
-      null;
-    setOverlayHost(host);
-  }, []);
 
   useEffect(() => {
     if (!phoneOpen) return;
@@ -128,7 +122,7 @@ export function GuestBottomTabBar({
       navRef.current?.closest<HTMLElement>("[data-phone-screen]") ??
       navRef.current?.closest<HTMLElement>("[data-guest-page-shell]") ??
       null;
-    if (host) setOverlayHost(host);
+    setOverlayHost(host);
     setPhoneTitle(getGuestShellTabLabel(tab, locale) || "電話");
     setPhoneValue(tab.phone?.trim() || null);
     setPhoneOpen(true);
@@ -137,6 +131,7 @@ export function GuestBottomTabBar({
   function handleTab(tab: GuestShellTab) {
     if (tab.type === "locale") return;
     if (previewMode) {
+      if (onPreviewTab) return onPreviewTab(tab);
       if (tab.type === "phone") openPhoneSheet(tab);
       return;
     }

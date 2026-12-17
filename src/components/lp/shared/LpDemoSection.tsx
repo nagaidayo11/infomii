@@ -7,7 +7,7 @@ type LpDemoSectionProps = {
   ctaHref: string;
   demoEditorHref: string;
   samplePageHref: string;
-  title?: string;
+  title?: React.ReactNode;
   description?: string;
 };
 

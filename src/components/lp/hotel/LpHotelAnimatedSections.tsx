@@ -41,7 +41,7 @@ export function LpHotelValueMotion({
 }: {
   items: readonly Item[];
   kicker?: string;
-  title?: string;
+  title?: React.ReactNode;
   description?: string;
 }) {
   return (
@@ -80,7 +80,7 @@ export function LpHotelWorkflowMotion({
 }: {
   steps: readonly Step[];
   kicker?: string;
-  title?: string;
+  title?: React.ReactNode;
   description?: string;
 }) {
   return (
@@ -123,7 +123,7 @@ export function LpHotelBeforeAfterMotion({
 }: {
   rows: readonly Row[];
   kicker?: string;
-  title?: string;
+  title?: React.ReactNode;
   description?: string;
 }) {
   return (
@@ -150,7 +150,7 @@ export function LpHotelScenesMarquee({
   scenes: readonly string[];
   bullets: readonly string[];
   kicker?: string;
-  title?: string;
+  title?: React.ReactNode;
   description?: string;
 }) {
   return (

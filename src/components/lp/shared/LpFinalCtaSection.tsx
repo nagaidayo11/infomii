@@ -10,7 +10,7 @@ type LpFinalCtaSectionProps = {
   ctaHref: string;
   loginHref: string;
   demoEditorHref: string;
-  title: string;
+  title: React.ReactNode;
   description: ReactNode;
   trustPoints: readonly string[];
   revealIntensity?: "subtle" | "default" | "strong";
@@ -46,7 +46,7 @@ export function LpFinalCtaSection({
       <ScrollReveal intensity={revealIntensity}>
         <Container size="sm" className="relative text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-200/90">はじめ方</p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">{title}</h2>
+          <h2 className="mt-3 text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.5rem]">{title}</h2>
           <p className="mt-4 text-lg leading-relaxed text-emerald-50/85">{description}</p>
           <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm font-medium">
             {trustPoints.map((point) => (

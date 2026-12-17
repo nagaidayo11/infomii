@@ -1,26 +1,18 @@
 "use client";
 
+import { useReducedMotion } from "@/components/motion/useReducedMotion";
+import { HotelTour } from "./HotelTour";
 import Link from "next/link";
-import styles from "./LpHeroHotel.module.css";
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui";
-import { ClipReveal, WordReveal } from "@/components/lp/hotel/LpHotelMotion";
-import { InfomiiWordmark } from "@/components/brand/InfomiiWordmark";
-import {
-  LP_HOTEL_CTA_LG_CLASS,
-  LP_HOTEL_GRADIENT_TEXT_CLASS,
-  LP_HOTEL_GLOW_RGBA,
-  LP_HOTEL_RING_RGBA,
-} from "@/lib/lp/hotel-accent";
+import { LP_HOTEL_CTA_LG_CLASS } from "@/lib/lp/hotel-accent";
 import { LP_ASSET_VERSION } from "@/lib/lp/data";
-import { LP_POP_HEADING_CLASS } from "@/lib/lp/typography";
+import styles from "./LpHeroHotel.module.css";
 
 const GUEST_PREVIEW_SRC = `/demo/guest-live?embed=1&fit=device&variant=infomii-hotel&lpv=${LP_ASSET_VERSION}&mock=2`;
-const HERO_IMAGE_SRC = "/lp/hero/hotel-desk-qr.png";
-const HERO_IMAGE_ALT =
-  "ホテルフロントのQR案内。紙の館内案内に代わるスマホ向けインフォメーションの現場イメージ";
 
 type LpHeroHotelProps = {
+  tour?: boolean;
   ctaHref: string;
   samplePageHref?: string;
   demoEditorHref?: string;
@@ -32,49 +24,244 @@ type LpHeroHotelProps = {
   previewSrc?: string;
 };
 
-function GuestPhoneMock({ src }: { src: string }) {
-  const screenRadius = "1.55rem";
+type TapPoint = { x: number; y: number; key: number };
+
+function wait(ms: number, isCancelled: () => boolean) {
+  return new Promise<void>((resolve) => {
+    window.setTimeout(() => resolve(), ms);
+    if (isCancelled()) resolve();
+  });
+}
+
+function animateScroll(el: HTMLElement, top: number, isCancelled: () => boolean) {
+  const start = el.scrollTop;
+  const change = top - start;
+  const duration = 1200;
+  const t0 = performance.now();
+  return new Promise<void>((resolve) => {
+    const tick = (now: number) => {
+      if (isCancelled()) {
+        resolve();
+        return;
+      }
+      const progress = Math.min(1, (now - t0) / duration);
+      const eased = 1 - (1 - progress) ** 3;
+      el.scrollTop = start + change * eased;
+      if (progress < 1) requestAnimationFrame(tick);
+      else resolve();
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
+function GuestPhoneMock({ src, reduceMotion }: { src: string; reduceMotion: boolean }) {
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const [caption, setCaption] = useState("ゲストが案内を開く");
+  const [tap, setTap] = useState<TapPoint | null>(null);
+
+  useEffect(() => {
+    if (reduceMotion) return;
+    const iframe = iframeRef.current;
+    if (!iframe) return;
+    let cancelled = false;
+    let started = false;
+    const isCancelled = () => cancelled;
+
+    const scrollerOf = () => {
+      const doc = iframe.contentDocument;
+      if (!doc) return null;
+      return (
+        doc.querySelector<HTMLElement>(".guest-page-main") ??
+        (doc.scrollingElement as HTMLElement | null)
+      );
+    };
+
+    const showTap = (needle: string) => {
+      const root = scrollerOf();
+      if (!root) return;
+      const walker = iframe.contentDocument?.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      if (!walker) return;
+      let node = walker.nextNode();
+      while (node) {
+        if (node.textContent?.includes(needle) && node.parentElement) {
+          const rect = node.parentElement.getBoundingClientRect();
+          if (rect.width > 8 && rect.top > 0 && rect.bottom < root.clientHeight) {
+            setTap({
+              x: rect.left + rect.width / 2,
+              y: rect.top + rect.height / 2,
+              key: Date.now(),
+            });
+            return;
+          }
+        }
+        node = walker.nextNode();
+      }
+    };
+
+    const run = async () => {
+      if (started) return;
+      started = true;
+      await wait(600, isCancelled);
+      while (!isCancelled()) {
+        const el = scrollerOf();
+        if (!el) {
+          await wait(400, isCancelled);
+          continue;
+        }
+        const max = Math.max(0, el.scrollHeight - el.clientHeight);
+        setCaption("ゲストが案内を開く");
+        setTap(null);
+        await animateScroll(el, 0, isCancelled);
+        await wait(1500, isCancelled);
+        if (isCancelled()) break;
+
+        setCaption("朝食の案内を確認する");
+        await animateScroll(el, max * 0.32, isCancelled);
+        showTap("朝食");
+        await wait(1600, isCancelled);
+        setTap(null);
+        if (isCancelled()) break;
+
+        setCaption("Wi-Fiとチェックアウトへ進む");
+        await animateScroll(el, max * 0.82, isCancelled);
+        await wait(1700, isCancelled);
+        if (isCancelled()) break;
+
+        setCaption("先頭の案内に戻る");
+        await animateScroll(el, 0, isCancelled);
+        await wait(1400, isCancelled);
+      }
+    };
+
+    const onLoad = () => {
+      void run();
+    };
+    iframe.addEventListener("load", onLoad);
+    if (iframe.contentDocument?.readyState === "complete") onLoad();
+    return () => {
+      cancelled = true;
+      iframe.removeEventListener("load", onLoad);
+    };
+  }, [reduceMotion, src]);
 
   return (
-    <div className={styles.phone}>
-      <div
-        className="pointer-events-none absolute -inset-8 -z-10 rounded-[3rem] blur-2xl"
-        style={{
-          background: `radial-gradient(circle at 50% 40%, ${LP_HOTEL_GLOW_RGBA}, transparent 62%)`,
-        }}
-        aria-hidden
-      />
-      <div
-        className={styles.frame}
-        style={{ boxShadow: `0 28px 64px rgba(15, 23, 42, 0.5), 0 0 0 1px ${LP_HOTEL_RING_RGBA}, inset 0 0 0 1px rgba(255, 255, 255, 0.06)` }}
-      >
-        <div
-          className={styles.notch}
-          aria-hidden
-        />
-        <div
-          className={styles.screen}
-          style={{
-            borderRadius: screenRadius,
-            clipPath: `inset(0 round ${screenRadius})`,
-          }}
-        >
-          <iframe
-            src={src}
-            title="Infomii ゲスト画面プレビュー"
-            className={styles.preview}
-            loading="eager"
-          />
+    <div className={styles.mock}>
+      <div className={styles.phone}>
+        <div className={styles.reflection} aria-hidden />
+        <div className={styles.frame}>
+          <div className={styles.notch} aria-hidden />
+          <div className={styles.screen}>
+            <iframe
+              ref={iframeRef}
+              src={src}
+              title="Infomii ゲスト画面プレビュー"
+              className={styles.preview}
+              loading="eager"
+            />
+            {tap ? (
+              <span
+                key={tap.key}
+                className={styles.tap}
+                style={{ left: tap.x, top: tap.y }}
+                aria-hidden
+              />
+            ) : null}
+          </div>
         </div>
       </div>
+      <p className={styles.caption}>{reduceMotion ? "ゲスト向けの案内画面" : caption}</p>
     </div>
   );
 }
 
+// Each sequence shows the pending consonant, kana, then the selected IME candidate.
+const phrases = [
+  ["h ほ ほt ほて ほてr ほてる", "ホテル"],
+  ["あ あn あん あんな あんない", "案内"],
+  ["w を", "を、"],
+  ["g げ げn げん げんb げんば", "現場"],
+  ["g が", "が"],
+  ["j じ じb じぶ じぶn じぶん", "自分"],
+  ["d で", "で"],
+  ["m ま まw まわ まわs まわす", "回す"],
+  ["。", "。"],
+] as const;
+
+function buildTypingFrames() {
+  const frames: { at: number; line: number; fixed: string; input: string; selected: boolean }[] = [];
+  let at = 3430;
+  let fixed = "";
+  let line = 0;
+  for (const [keys, result] of phrases) {
+    for (const input of keys.split(" ")) {
+      frames.push({ at, line, fixed, input, selected: false });
+      at += /[a-z]$/.test(input) ? 64 : 48;
+    }
+    if (result !== keys.split(" ").at(-1)) {
+      at += 85;
+      frames.push({ at, line, fixed, input: result, selected: true });
+      at += 125;
+    }
+    fixed += result;
+    if (result.endsWith("、")) {
+      at += 160;
+      line++;
+      fixed = "";
+    }
+  }
+  return frames;
+}
+const typingFrames = buildTypingFrames();
+
+function TypingHeadline({ onFinish }: { onFinish: (result: "typed" | "skipped") => void }) {
+  const root = useRef<HTMLSpanElement>(null);
+  const [step, setStep] = useState(-1);
+  useEffect(() => {
+    const node = root.current;
+    if (!node) return;
+    const animation = node.getAnimations()[0];
+    if (!animation) return onFinish("skipped");
+    let timer: number;
+    function advance() {
+      if (animation.playState === "idle") return onFinish("skipped");
+      const elapsed = Number(animation.currentTime ?? 0);
+      const next = typingFrames.findIndex(frame => frame.at > elapsed);
+      if (next === -1) {
+        setStep(typingFrames.length);
+        onFinish("typed");
+        return;
+      }
+      setStep(next - 1);
+      timer = window.setTimeout(advance, Math.max(10, typingFrames[next].at - elapsed));
+    }
+    advance();
+    return () => clearTimeout(timer);
+  }, [onFinish]);
+  const frame = typingFrames[step];
+  return (
+    <span ref={root} className={styles.typing} data-done={step === typingFrames.length}>
+      {["ホテル案内を、", "現場が自分で回す。"].map((text, line) => (
+        <span key={text} className={line ? styles.headlineAccent : undefined}>
+          <span className={styles.lineBox}>
+            <span className={styles.finished}>{text}</span>
+            <span className={styles.draft}>
+              {frame && frame.line > line && text}
+              {frame?.line === line && <>
+                {frame.fixed}<span className={styles.composing} data-selected={frame.selected}>{frame.input}</span>
+              </>}
+            </span>
+          </span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
 /**
- * Hotel LP hero: photo + copy + phone. Text entrance only — no parallax / float / draw frame.
+ * Hotel LP hero: white field, mint type, and a phone whose guest page plays itself.
  */
 export function LpHeroHotel({
+  tour = false,
   ctaHref,
   demoEditorHref = "/demo/editor",
   eyebrow = "ホテル向け 案内運用OS",
@@ -84,102 +271,47 @@ export function LpHeroHotel({
   subline = "テンプレで数分公開。QR・多言語・チーム更新まで。",
   previewSrc = GUEST_PREVIEW_SRC,
 }: LpHeroHotelProps) {
-  const popHeadingClass = LP_POP_HEADING_CLASS;
   const reduceMotion = useReducedMotion();
 
+  const [typingResult, setTypingResult] = useState<"typed" | "skipped" | null>(null);
+  const ime = tour && headlineLine1 === "ホテル案内を、" && headlineLine2 === "現場が自分で回す。";
+
   return (
-    <section className={styles.hero}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- static LP hero art */}
-      <img
-        src={HERO_IMAGE_SRC}
-        alt={HERO_IMAGE_ALT}
-        width={1536}
-        height={1024}
-        className={styles.photo}
-        draggable={false}
-      />
-
-      <div
-        className={styles.shade}
-        aria-hidden
-      />
-      <div
-        className={styles.bottomShade}
-        aria-hidden
-      />
-
-      <div
-        className={styles.leftGlow}
-        aria-hidden
-      />
-      <div
-        className={styles.rightGlow}
-        aria-hidden
-      />
-
+    <section className={styles.hero} data-tour={tour}>
+      <div className={styles.glow} aria-hidden />
       <div className={styles.container}>
         <div className={styles.grid}>
-          <div className="max-w-2xl text-white">
-            <ClipReveal delay={0.05} duration={0.7}>
-              <p className="text-sm font-medium tracking-[0.14em] text-white/75 sm:tracking-[0.18em]">
-                {eyebrow}
-              </p>
-            </ClipReveal>
-
-            <ClipReveal delay={0.12} duration={0.85} className="mt-4">
-              <p className={styles.wordmark}>
-                <InfomiiWordmark tone="onDark" />
-              </p>
-            </ClipReveal>
-
-            <div className={styles.headline}>
-              <ClipReveal delay={0.22}>
-                <span className={`block text-white ${popHeadingClass}`}>{headlineLine1}</span>
-              </ClipReveal>
-              <ClipReveal delay={0.32}>
-                <span className={`block ${LP_HOTEL_GRADIENT_TEXT_CLASS} lg:whitespace-nowrap`}>
-                  {headlineLine2}
-                </span>
-              </ClipReveal>
+          <div className={styles.copy}>
+            <p className={styles.eyebrow}>{eyebrow}</p>
+            <div className={styles.headline} aria-hidden={tour}>
+              {ime && !reduceMotion ? <TypingHeadline onFinish={setTypingResult} /> : (
+                <>
+                  <span className="block">{headlineLine1}</span>
+                  <span className={`block ${styles.headlineAccent}`}>{headlineLine2}</span>
+                </>
+              )}
             </div>
             <h1 className="sr-only">{h1}</h1>
-
-            <ClipReveal delay={0.42} className="mt-4">
-              <p className={styles.subline}>
-                <WordReveal text={subline} delay={0.44} />
-              </p>
-            </ClipReveal>
-
-            <ClipReveal delay={0.52} className="mt-8">
-              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                <Button
-                  href={ctaHref}
-                  size="lg"
-                  className={`${LP_HOTEL_CTA_LG_CLASS} w-full sm:w-auto shadow-[0_0_28px_rgba(5,150,105,0.22)] hover:!shadow-[0_12px_36px_rgba(5,150,105,0.35)]`}
-                >
-                  無料で公開する
-                </Button>
-                <Link
-                  href={demoEditorHref}
-                  className="inline-flex min-h-[44px] items-center justify-center px-2 text-sm font-semibold text-emerald-100/90 underline-offset-4 transition hover:text-white hover:underline"
-                >
-                  30秒デモを見る
-                </Link>
-              </div>
-              <p className={styles.ctaNote}>
-                クレジットカード不要 · 登録だけで2ページまで公開
-              </p>
-            </ClipReveal>
+            <p className={styles.subline}>{subline}</p>
+            <div className={styles.actions}>
+              <Button href={ctaHref} size="lg" className={`${LP_HOTEL_CTA_LG_CLASS} w-full sm:w-auto`}>
+                無料で公開する
+              </Button>
+              <Link
+                href={demoEditorHref}
+                className="inline-flex min-h-[44px] items-center justify-center px-2 text-sm font-semibold text-emerald-800 underline-offset-4 hover:underline"
+              >
+                30秒デモを見る
+              </Link>
+            </div>
+            <p className={styles.ctaNote}>クレジットカード不要 · 登録だけで2ページまで公開</p>
           </div>
 
-          <motion.div
-            className={styles.mock}
-            initial={reduceMotion ? false : { opacity: 0, y: 28 }}
-            animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <GuestPhoneMock src={previewSrc} />
-          </motion.div>
+          {tour ? (
+            <HotelTour reduced={reduceMotion} typingResult={ime ? typingResult : "skipped"} />
+          ) : (
+            <GuestPhoneMock src={previewSrc} reduceMotion={reduceMotion} />
+          )}
         </div>
       </div>
     </section>

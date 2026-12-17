@@ -1,0 +1,41 @@
+.story {
+  width: min(100% - 40px, 1104px);
+  margin: auto;
+  padding-block: clamp(60px, 8vw, 118px);
+  scroll-margin-top: 56px;
+}
+.label, .story small { color: #047857; font-size: 13px; font-weight: 700; letter-spacing: .12em; }
+.story h2 { font-size: clamp(24px, 4vw, 46px); font-weight: 700; line-height: 1.35; margin: 14px 0 40px; letter-spacing: -.03em; }
+.split, .steps { display: grid; gap: clamp(24px, 5vw, 72px); }
+.stage { position: relative; overflow: hidden; border-radius: 28px; min-height: 230px; background: #103831; }
+.stage img { object-fit: cover; }
+.stage span { position: absolute; bottom: 20px; left: 20px; border-radius: 30px; padding: 9px 18px; background: #0d2136cc; color: white; font-size: 14px; }
+.list { align-self: center; }
+.item { border-bottom: 1px solid #cddfdb; }
+.item button { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; font-size: clamp(15px, 1.4vw, 18px); font-weight: 700; padding-block: 19px; cursor: pointer; }
+.item button span { margin-left: auto; color: #047857; }
+.item button:is(:hover,[aria-expanded=true]) { color: #047857; }
+.item button[aria-expanded=true] span { transform: rotate(45deg); }
+.item div { display: grid; grid-template-rows: 0fr; visibility: hidden; }
+.item div[aria-hidden=false] { grid-template-rows: 1fr; visibility: visible; }
+.item p { overflow: hidden; min-height: 0; color: #445869; font-size: 15px; line-height: 1.85; margin-left: 34px; }
+.item p::after { content: ""; display: block; height: 24px; }
+.night { background: radial-gradient(ellipse at top right, #075d54, transparent 65%), #091d2b; color: white; scroll-margin-top: 56px; }
+.night :is(.label,small,svg) { color: #78e9c1; }
+.steps { margin-top: 56px; }
+.steps > * { border-top: 1px solid #97f4d680; padding-top: 25px; }
+.steps svg { width: 42px; margin-bottom: 24px; }
+.steps h3 { margin: 10px 0; font-size: 20px; font-weight: 700; }
+.steps p { line-height: 1.9; color: #c8deda; font-size: 15px; }
+@media (min-width: 880px) {
+  .split { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage img { animation: develop .75s cubic-bezier(.22,1,.36,1); }
+  .item div { transition: grid-template-rows .38s, visibility .38s; }
+  .item span { transition: transform .38s; }
+  .steps svg { transition: transform .45s; }
+  .steps > *:hover svg { transform: translateY(-6px) rotate(-6deg); }
+}
+@keyframes develop { from { opacity: .4; transform: scale(1.08); } }

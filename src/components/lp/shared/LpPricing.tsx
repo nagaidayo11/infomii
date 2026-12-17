@@ -8,7 +8,7 @@ type LpPricingProps = {
   freeSignupHref: string;
   hasProAnnual?: boolean;
   hasBusinessAnnual?: boolean;
-  title?: string;
+  title?: React.ReactNode;
   description?: string;
   compareHint?: string;
 };
