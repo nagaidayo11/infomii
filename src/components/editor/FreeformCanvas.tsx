@@ -33,7 +33,6 @@ import {
   type GuestShellConfig,
 } from "@/lib/guest-shell";
 import { resolveGuestNavLinkLimit } from "@/lib/plan-limits";
-import type { SupportedLocale } from "@/lib/localized-content";
 import { getBlockStyle, isMediaCardType, usesHeroColumnWidth, type CardType, type EditorCard } from "./types";
 const DEFAULT_W = 280;
 const DEFAULT_H = 96;
@@ -420,7 +419,7 @@ export function FreeformCanvas({
   const [absorbingCardId, setAbsorbingCardId] = useState<string | null>(null);
   const [appLongPressPendingId, setAppLongPressPendingId] = useState<string | null>(null);
   const [autoHeights, setAutoHeights] = useState<Record<string, number>>({});
-  const [previewLocale, setPreviewLocale] = useState<SupportedLocale>("ja");
+  const previewLocale = "ja";
   const navStyle = guestShell ? getGuestShellNavStyle(guestShell) : "off";
   const shellTabs = guestShell
     ? resolveVisibleGuestShellTabs(guestShell, {
@@ -1197,11 +1196,7 @@ export function FreeformCanvas({
               />
               <div className="flex shrink-0 items-center gap-1.5">
                 {isBusinessPlan ? (
-                  <GuestLanguageToggle
-                    locale={previewLocale}
-                    onLocaleChange={setPreviewLocale}
-                    contained
-                  />
+                  <GuestLanguageToggle locale="ja" editorHint />
                 ) : null}
                 {navStyle === "hamburger" && shellTabs.length > 0 ? (
                   <GuestHamburgerMenu

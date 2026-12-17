@@ -41,6 +41,8 @@ const NON_TRANSLATABLE_KEYS = new Set([
   "linkType",
   // Layout / media enums — must stay plain strings (e.g. widthMode: "full").
   "widthMode",
+  "imageWidthMode",
+  "imageSrc",
   "height",
   "cornerStyle",
   "overlayAlign",

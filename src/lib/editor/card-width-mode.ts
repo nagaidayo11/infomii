@@ -32,6 +32,12 @@ export function normalizeCardWidthModeContent(
   type: string,
   content: Record<string, unknown>,
 ): Record<string, unknown> {
+  if (type === "tabs_info") {
+    const mode = readTabsInfoImageWidthMode(content);
+    return content.imageWidthMode == null || content.imageWidthMode === mode
+      ? content
+      : { ...content, imageWidthMode: mode };
+  }
   if (type !== "hero" && type !== "hero_slider") return content;
   const mode = readCardWidthMode(content, "full");
   if (content.widthMode === mode) return content;

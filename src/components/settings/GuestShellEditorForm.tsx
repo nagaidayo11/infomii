@@ -7,11 +7,9 @@ import {
   DEFAULT_GUEST_SHELL_PHONE,
   getGuestShellLabelJa,
   getGuestShellNavStyle,
-  guestShellLabelNeedsTranslation,
   GUEST_SHELL_MIGRATION_SQL,
   GUEST_SHELL_TAB_ICON_CHOICES,
   resolveGuestShellTabIcon,
-  withGuestShellLabelTranslation,
   withGuestShellNavStyle,
   writeGuestShellLabelJa,
   type GuestShellConfig,
@@ -21,10 +19,8 @@ import {
   type GuestShellTabType,
 } from "@/lib/guest-shell";
 import { resolveGuestNavLinkLimit, type PlanLimitTier } from "@/lib/plan-limits";
-import { getLocalizedContent } from "@/lib/localized-content";
 import { PAGE_GUEST_SHELL_MIGRATION_SQL } from "@/lib/page-guest-shell";
 import { createBlankPage, listPagesForHotel, type PageRow } from "@/lib/storage";
-import { getBrowserSupabaseClient } from "@/lib/supabase-browser";
 import { GuestShellTabIconGlyph } from "@/components/guest/GuestShellTabIconGlyph";
 
 const TYPE_LABEL: Record<Exclude<GuestShellTabType, "locale">, string> = {
@@ -92,44 +88,6 @@ function ensureDefaultTabs(config: GuestShellConfig): GuestShellConfig {
   return createDefaultGuestShellConfig();
 }
 
-async function translateJaToEnZhKo(
-  text: string,
-): Promise<{ en: string; zh: string; ko: string } | null> {
-  const supabase = getBrowserSupabaseClient();
-  const token = (await supabase?.auth.getSession())?.data.session?.access_token;
-  const res = await fetch("/api/ai/translate-content", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
-    body: JSON.stringify({ text }),
-  });
-  if (!res.ok) return null;
-  const data = (await res.json()) as { en?: string; zh?: string; ko?: string };
-  if (typeof data.en !== "string" || typeof data.zh !== "string" || typeof data.ko !== "string") {
-    return null;
-  }
-  return { en: data.en, zh: data.zh, ko: data.ko };
-}
-
-/** Fill missing en/zh/ko for Business before persist (one pass on save). */
-export async function ensureGuestShellLabelsTranslated(
-  config: GuestShellConfig,
-): Promise<GuestShellConfig> {
-  const tabs = await Promise.all(
-    config.tabs.map(async (tab) => {
-      if (!guestShellLabelNeedsTranslation(tab.label, tab.labelTranslatedFrom)) return tab;
-      const ja = getGuestShellLabelJa(tab.label).trim();
-      if (!ja) return tab;
-      const result = await translateJaToEnZhKo(ja);
-      if (!result) return tab;
-      return withGuestShellLabelTranslation(tab, result);
-    }),
-  );
-  return { ...config, tabs };
-}
-
 export type GuestShellEditorFormProps = {
   config: GuestShellConfig;
   onChange: (config: GuestShellConfig) => void;
@@ -143,7 +101,6 @@ export type GuestShellEditorFormProps = {
   /** Optional inheritance banner above the form */
   inheritBanner?: React.ReactNode;
   secondaryActions?: React.ReactNode;
-  /** Business: translate labels on save (not while typing) */
   isBusinessPlan?: boolean;
   /** Current plan for Free guest-nav link caps (defaults from isBusinessPlan). */
   planTier?: PlanLimitTier;
@@ -316,7 +273,7 @@ export function GuestShellEditorForm({
       {compact ? (
         isBusinessPlan && showTranslationHint ? (
           <p className="text-[11px] leading-snug text-slate-400">
-            保存時にラベルを自動翻訳します。言語切替はゲストページ右上の Language です。
+            ナビのラベルはプレビュー・公開・公開更新時に自動翻訳されます。
           </p>
         ) : planHint ? (
           <p className="text-[11px] leading-snug text-slate-400">{planHint}</p>
@@ -325,7 +282,7 @@ export function GuestShellEditorForm({
         <>
           {isBusinessPlan && showTranslationHint ? (
             <p className="text-xs text-slate-500">
-              Businessプランでは、保存時にラベルを EN / 中文 / 한국어 へまとめて翻訳します（入力中は翻訳しません）。
+              ラベルはページのプレビュー・公開・公開更新時に英語・中国語・韓国語へ自動翻訳されます。
             </p>
           ) : null}
 
@@ -481,15 +438,6 @@ export function GuestShellEditorForm({
                         placeholder="例: アクセス・地図"
                       />
                     </label>
-                    {isBusinessPlan && typeof tab.label === "object" && tab.label ? (
-                      <p className="mt-1 truncate text-[10px] text-slate-400">
-                        EN {getLocalizedContent(tab.label, "en") || "—"}
-                        {" · "}
-                        中文 {getLocalizedContent(tab.label, "zh") || "—"}
-                        {" · "}
-                        KO {getLocalizedContent(tab.label, "ko") || "—"}
-                      </p>
-                    ) : null}
                   </div>
                   <label className="app-guest-shell-display-toggle inline-flex items-center gap-2 text-xs font-medium text-slate-600">
                     <input

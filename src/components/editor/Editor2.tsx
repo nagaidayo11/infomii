@@ -1,5 +1,6 @@
 "use client";
 
+import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { EDITOR_FONT_OPTIONS } from "@/lib/editor-font-options";
 import { resolveGuestNavLinkLimit } from "@/lib/plan-limits";
@@ -887,19 +888,19 @@ export function Editor2({
               cardsForPass,
               shell,
             );
-            cardsForPass = nextCards;
-            if (nextShell) shell = nextShell;
             if (translatedCount > 0) {
-              setCards(nextCards);
-              if (nextShell) {
-                setPreviewGuestShell(nextShell);
+              if (nextShell && nextShell.tabs.some((tab, i) => tab !== shell.tabs[i])) {
                 const owner = shellOwnerRef.current;
                 if (owner?.kind === "page") {
-                  await updatePageGuestShell(owner.pageId, nextShell).catch(() => undefined);
+                  await updatePageGuestShell(owner.pageId, nextShell);
                 } else if (owner?.kind === "hotel") {
-                  await updateCurrentHotelGuestShell(nextShell).catch(() => undefined);
+                  await updateCurrentHotelGuestShell(nextShell);
                 }
+                shell = nextShell;
+                setPreviewGuestShell(nextShell);
               }
+              cardsForPass = nextCards;
+              setCards(nextCards);
               await trackCurrentHotelTranslationRun({
                 translatedItems: translatedCount,
                 source: flow === "preview" ? "preview" : "pre_publish",
@@ -1714,9 +1715,7 @@ export function Editor2({
               </div>
               {!isDemoMode && shouldShowInitialLoadingOverlay && (
                 <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-white/35 backdrop-blur-sm">
-                  <div className="rounded-xl border border-slate-200 bg-white/90 px-4 py-3 text-sm font-medium text-slate-700 shadow-sm">
-                    読み込み中…
-                  </div>
+                  <InfomiiLoader />
                 </div>
               )}
             </div>

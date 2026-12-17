@@ -6,7 +6,7 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
-const ROUTE_PATH = path.join(ROOT, "src/app/api/seed-templates/route.ts");
+const ROUTE_PATH = path.join(ROOT, "src/app/api/seed-templates/handler.ts");
 const JSON_OUT = path.join(ROOT, "docs/template-quality-report.json");
 const MD_OUT = path.join(ROOT, "docs/template-quality-report.md");
 
@@ -339,7 +339,7 @@ function main() {
 
   const result = {
     generatedAt: new Date().toISOString(),
-    source: "src/app/api/seed-templates/route.ts#SEED_TEMPLATES",
+    source: "src/app/api/seed-templates/handler.ts#SEED_TEMPLATES",
     summary: {
       totalTemplates: evaluated.length,
       byGrade,

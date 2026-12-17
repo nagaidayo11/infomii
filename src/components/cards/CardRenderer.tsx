@@ -66,7 +66,7 @@ import { ComboSetMenuCard } from "./ComboSetMenuCard";
 import { MenuGridCard } from "./MenuGridCard";
 import { MenuSheetSyncCard } from "./MenuSheetSyncCard";
 import { MenuTimeBandCard } from "./MenuTimeBandCard";
-import { guestCardChromeClass } from "@/lib/editor/card-width-mode";
+import { guestCardChromeClass, normalizeCardWidthModeContent } from "@/lib/editor/card-width-mode";
 
 type SingleCardRendererProps = {
   card: EditorCard;
@@ -112,7 +112,7 @@ function resolveContentByLocale(value: unknown, locale: string): unknown {
   if (value && typeof value === "object") {
     const next: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
-      next[k] = resolveContentByLocale(v, locale);
+      next[k] = resolveContentByLocale(v, k === "imageSrc" ? "ja" : locale);
     }
     return next;
   }
@@ -131,7 +131,7 @@ function SingleCardRenderer({
   const locale = useLocale();
   const resolvedCard: EditorCard = {
     ...card,
-    content: resolveContentByLocale(card.content, locale) as Record<string, unknown>,
+    content: resolveContentByLocale(normalizeCardWidthModeContent(card.type, card.content), locale) as Record<string, unknown>,
   };
 
   if (shouldHideEmptyCard(resolvedCard)) return null;

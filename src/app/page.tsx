@@ -1,5 +1,6 @@
 "use client";
 
+import { OpeningBackdrop } from "@/components/lp/OpeningBackdrop";
 import { useEffect } from "react";
 import { useAuth } from "@/components/auth-provider";
 
@@ -19,9 +20,5 @@ export default function RootPage() {
     window.location.replace("/dashboard");
   }, [enabled, loading, user]);
 
-  return (
-    <main className="flex min-h-[100dvh] items-center justify-center bg-slate-50">
-      <p className="text-sm text-slate-500">読み込み中...</p>
-    </main>
-  );
+  return <OpeningBackdrop />;
 }

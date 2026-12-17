@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   clampGuestShellConfigForPlan,
   createDefaultGuestShellConfig,
-  guestShellLabelNeedsTranslation,
   type GuestShellConfig,
 } from "@/lib/guest-shell";
 import { resolveGuestNavLinkLimit, type PlanLimitTier } from "@/lib/plan-limits";
@@ -12,12 +11,10 @@ import type { GuestShellOwner, PageGuestShellEditorState } from "@/lib/page-gues
 import {
   clearPageGuestShellOverride,
   getPageGuestShellEditorState,
-  updateCurrentHotelGuestShell,
   updatePageGuestShell,
 } from "@/lib/storage";
 import {
   ensureDefaultTabs,
-  ensureGuestShellLabelsTranslated,
   GuestShellEditorForm,
 } from "./GuestShellEditorForm";
 
@@ -107,15 +104,6 @@ type GuestShellPagePanelProps = {
   onShellMeta?: (meta: { isChildPage: boolean; shellOwner: GuestShellOwner }) => void;
 };
 
-async function persistTranslatedShell(owner: GuestShellOwner, config: GuestShellConfig): Promise<void> {
-  if (!owner) return;
-  if (owner.kind === "page") {
-    await updatePageGuestShell(owner.pageId, config);
-    return;
-  }
-  await updateCurrentHotelGuestShell(config);
-}
-
 export function GuestShellPagePanel({
   pageId,
   isBusinessPlan = false,
@@ -157,18 +145,7 @@ export function GuestShellPagePanel({
         shellOwner: next.shellOwner,
       });
       const maxEnabledTabs = resolveGuestNavLinkLimit(resolvedPlan);
-      let stored = ensureDefaultTabs(next.editing);
-      const needsFooterTranslation = stored.tabs.some((tab) =>
-        guestShellLabelNeedsTranslation(tab.label, tab.labelTranslatedFrom),
-      );
-      if (isBusinessPlan && needsFooterTranslation) {
-        try {
-          stored = ensureDefaultTabs(await ensureGuestShellLabelsTranslated(stored));
-          await persistTranslatedShell(next.shellOwner, stored).catch(() => undefined);
-        } catch {
-          /* Keep the Japanese labels visible until the next preview translation. */
-        }
-      }
+      const stored = ensureDefaultTabs(next.editing);
       const editing = ensureDefaultTabs(
         clampGuestShellConfigForPlan(stored, {
           businessFeaturesEnabled: isBusinessPlan,
@@ -202,11 +179,7 @@ export function GuestShellPagePanel({
         businessFeaturesEnabled: isBusinessPlan,
         maxEnabledTabs: resolveGuestNavLinkLimit(resolvedPlan),
       });
-      const toSave = isBusinessPlan
-        ? await ensureGuestShellLabelsTranslated(clamped)
-        : clamped;
-      if (toSave !== source) setConfig(ensureDefaultTabs(toSave));
-      const next = await updatePageGuestShell(pageId, toSave);
+      const next = await updatePageGuestShell(pageId, clamped);
       setConfig(ensureDefaultTabs(next));
       await load();
       setMessageTone("success");

@@ -1,5 +1,6 @@
 "use client";
 
+import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { StampGuestScreen } from "@/components/stamp/StampGuestScreen";
@@ -260,7 +261,7 @@ export function StampCardClient() {
   if (!view) {
     return (
       <main className="stamp-surface mx-auto flex min-h-[100dvh] max-w-md items-center justify-center bg-[#f6f8fa] px-6">
-        <p className="text-sm text-slate-600">{error ?? "読み込み中…"}</p>
+        {error ? <p className="text-sm text-slate-600">{error}</p> : <InfomiiLoader />}
       </main>
     );
   }

@@ -1,3 +1,4 @@
+import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/contact/ContactForm";
@@ -27,7 +28,7 @@ export default function ContactPage() {
         宛の下書きができます。
       </p>
       <div className="mt-8">
-        <Suspense fallback={<p className="text-sm text-slate-500">読み込み中...</p>}>
+        <Suspense fallback={<InfomiiLoader />}>
           <ContactForm />
         </Suspense>
       </div>

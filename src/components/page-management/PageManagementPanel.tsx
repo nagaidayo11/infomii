@@ -1,5 +1,6 @@
 "use client";
 
+import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
@@ -180,7 +181,7 @@ export function PageManagementPanel() {
 
             {loading ? (
               <div className="px-5 py-12 text-center text-sm text-slate-500">
-                読み込み中…
+                <InfomiiLoader />
               </div>
             ) : cardPages.length === 0 ? (
               <div className="px-5 py-14 text-center">

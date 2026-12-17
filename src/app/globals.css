@@ -1612,32 +1612,6 @@ body.lux-shell:has(.lp-page)::before {
  * Editor `_style` / block CSS vars (--block-title-font-size etc.) win when set;
  * otherwise fall through to --guest-*-* tokens on .guest-page / .guest-content-gutter.
  */
-@keyframes guest-header-title-marquee {
-  0%,
-  16% {
-    transform: translateX(0);
-  }
-  46%,
-  62% {
-    transform: translateX(var(--guest-title-shift));
-  }
-  100% {
-    transform: translateX(var(--guest-title-loop));
-  }
-}
-
-.guest-header-title-marquee {
-  animation-name: guest-header-title-marquee;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .guest-header-title-marquee {
-    animation: none;
-  }
-}
-
 .guest-card-title {
   font-size: var(--block-title-font-size, var(--block-font-size, var(--guest-title-size, 1rem)));
   line-height: var(--block-line-height, var(--guest-title-leading, 1.35));

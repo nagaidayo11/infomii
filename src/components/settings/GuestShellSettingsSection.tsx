@@ -17,7 +17,6 @@ import {
 } from "@/lib/storage";
 import {
   ensureDefaultTabs,
-  ensureGuestShellLabelsTranslated,
   GuestShellEditorForm,
 } from "./GuestShellEditorForm";
 
@@ -62,11 +61,7 @@ export function GuestShellSettingsSection() {
         businessFeaturesEnabled: isBusinessPlan,
         maxEnabledTabs: resolveGuestNavLinkLimit(guestNavPlanTier),
       });
-      const toSave = isBusinessPlan
-        ? await ensureGuestShellLabelsTranslated(clamped)
-        : clamped;
-      if (toSave !== source) setConfig(ensureDefaultTabs(toSave));
-      const next = await updateCurrentHotelGuestShell(toSave);
+      const next = await updateCurrentHotelGuestShell(clamped);
       setConfig(ensureDefaultTabs(next));
       setMessageTone("success");
       setMessage("施設共通のゲストナビを保存しました。");
@@ -111,6 +106,7 @@ export function GuestShellSettingsSection() {
               saving={saving}
               columnReady={columnReady}
               migrationScope="hotel"
+              showTranslationHint
               isBusinessPlan={isBusinessPlan}
               planTier={guestNavPlanTier}
               secondaryActions={

@@ -252,9 +252,13 @@
 @media (prefers-reduced-motion: no-preference) {
   .hero[data-tour=true] .copy > * { animation-delay: 3.13s; }
   .hero[data-tour=true] .copy .headline { animation: none; }
-  .hero[data-tour=true] .copy .subline { animation-delay: 6.88s; }
-  .hero[data-tour=true] .copy .actions { animation-delay: 7s; }
-  .hero[data-tour=true] .copy .ctaNote { animation-delay: 7.12s; }
+  .hero[data-tour=true] .copy :is(.subline, .actions, .ctaNote) {
+    animation-duration: 1.4s;
+    animation-timing-function: ease-in-out;
+  }
+  .hero[data-tour=true] .copy .subline { animation-delay: 7.15s; }
+  .hero[data-tour=true] .copy .actions { animation-delay: 7.4s; }
+  .hero[data-tour=true] .copy .ctaNote { animation-delay: 7.65s; }
   .typing[data-done=false] {
     display: block;
     animation: inputClock 7.5s steps(1) forwards;

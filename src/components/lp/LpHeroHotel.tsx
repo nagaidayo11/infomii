@@ -1,6 +1,7 @@
 "use client";
 
 import { useReducedMotion } from "@/components/motion/useReducedMotion";
+import { typing } from "./typing";
 import { HotelTour } from "./HotelTour";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -195,16 +196,16 @@ function buildTypingFrames() {
   for (const [keys, result] of phrases) {
     for (const input of keys.split(" ")) {
       frames.push({ at, line, fixed, input, selected: false });
-      at += /[a-z]$/.test(input) ? 64 : 48;
+      at += typing.key(input);
     }
     if (result !== keys.split(" ").at(-1)) {
-      at += 85;
+      at += typing.conversion;
       frames.push({ at, line, fixed, input: result, selected: true });
-      at += 125;
+      at += typing.selection;
     }
     fixed += result;
     if (result.endsWith("、")) {
-      at += 160;
+      at += typing.pause;
       line++;
       fixed = "";
     }

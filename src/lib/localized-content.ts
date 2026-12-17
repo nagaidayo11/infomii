@@ -21,6 +21,13 @@ export type LocalizedContent = {
 
 export type LocalizedString = string | LocalizedContent;
 
+/** Changed source text must be picked up by the next preview/publish translation pass. */
+export function writeEditorJapanese(previous: unknown, ja: string): LocalizedString {
+  if (!previous || typeof previous !== "object" || Array.isArray(previous)) return ja;
+  if (!SUPPORTED_LOCALES.some(locale => locale in previous)) return ja;
+  return (previous as LocalizedContent).ja === ja ? previous as LocalizedContent : { ja };
+}
+
 /** Fallback order when a value is missing: always prefer English, then ja, zh, ko. */
 const FALLBACK_ORDER: SupportedLocale[] = ["en", "ja", "zh", "ko"];
 

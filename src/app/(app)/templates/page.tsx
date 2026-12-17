@@ -269,10 +269,10 @@ const PREVIEW_IMAGE_WAIT_MS = 2000;
  */
 function usePreviewPaintReady(enabled: boolean, nonce: string) {
   const hostRef = useRef<HTMLDivElement>(null);
-  const [ready, setReady] = useState(false);
+  const [painted, setPainted] = useState<string | null>(null);
+  if (painted !== null && (!enabled || painted !== nonce)) setPainted(null);
 
   useEffect(() => {
-    setReady(false);
     if (!enabled) return;
 
     let cancelled = false;
@@ -289,7 +289,7 @@ function usePreviewPaintReady(enabled: boolean, nonce: string) {
       settled = true;
       settleRaf1 = window.requestAnimationFrame(() => {
         settleRaf2 = window.requestAnimationFrame(() => {
-          if (!cancelled) setReady(true);
+          if (!cancelled) setPainted(nonce);
         });
       });
     };
@@ -341,7 +341,7 @@ function usePreviewPaintReady(enabled: boolean, nonce: string) {
     };
   }, [enabled, nonce]);
 
-  return { hostRef, ready };
+  return { hostRef, ready: enabled && painted === nonce };
 }
 
 /**
@@ -629,7 +629,6 @@ export default function TemplatesPage() {
   /** ~iPhone aspect for the chassis width used in PhoneDeviceFrame. */
   const phoneFrameH = Math.round(phoneFrameOuterW * (852 / 393));
 
-  const previewOpen = previewLoading || previewTemplate !== null;
   const previewRevealed = !!previewTemplate && previewPaintReady;
 
   const previewGuestView = previewTemplate ? (
@@ -644,32 +643,21 @@ export default function TemplatesPage() {
   ) : null;
 
   const previewDialog =
-    mounted && previewOpen
+    mounted && previewTemplate
       ? createPortal(
           <div
             className={
-              "ui-overlay-fade fixed inset-0 z-[100] flex bg-slate-900/55 " +
+              (previewRevealed ? "ui-overlay-fade " : "invisible pointer-events-none ") +
+              "fixed inset-0 z-[100] flex bg-slate-900/55 " +
               (isAppShell
                 ? "items-stretch justify-center px-2 py-[max(8px,env(safe-area-inset-top))] pb-[max(8px,env(safe-area-inset-bottom))]"
                 : "items-center justify-center px-2 py-2 sm:px-4 sm:py-3")
             }
             role="dialog"
             aria-modal="true"
-            aria-busy={!previewRevealed}
-            aria-label={
-              previewTemplate
-                ? `${previewTemplate.name} テンプレートプレビュー`
-                : "テンプレートプレビューを読み込み中"
-            }
+            aria-label={`${previewTemplate.name} テンプレートプレビュー`}
             onClick={closePreview}
           >
-            {!previewRevealed ? (
-              <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
-                <p className="rounded-full bg-slate-900/70 px-4 py-2 text-sm text-white">
-                  プレビューを読み込み中…
-                </p>
-              </div>
-            ) : null}
             {previewTemplate ? (
               <div
                 ref={previewHostRef}

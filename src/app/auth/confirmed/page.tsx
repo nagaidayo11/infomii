@@ -1,5 +1,6 @@
 "use client";
 
+import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect } from "react";
@@ -70,7 +71,7 @@ export default function AuthConfirmedPage() {
     <Suspense
       fallback={
         <main className="mx-auto flex min-h-[100dvh] max-w-md items-center justify-center px-4">
-          <p className="text-sm text-slate-600">読み込み中…</p>
+          <InfomiiLoader />
         </main>
       }
     >

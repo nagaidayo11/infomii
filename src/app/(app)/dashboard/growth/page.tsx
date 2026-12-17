@@ -1,5 +1,6 @@
 "use client";
 
+import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/components/auth-provider";
 import { isOpsAdminUser } from "@/lib/ops-auth";
@@ -80,7 +81,7 @@ export default function DashboardGrowthPage() {
   if (authLoading || loading) {
     return (
       <main className="app-main-container py-8">
-        <p className="text-sm text-slate-600">読み込み中…</p>
+        <InfomiiLoader />
       </main>
     );
   }

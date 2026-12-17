@@ -1,5 +1,6 @@
 "use client";
 
+import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/components/auth-provider";
@@ -178,8 +179,8 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
       );
     }
     return (
-      <main className="mx-auto min-h-screen w-full max-w-xl px-4 py-10 sm:px-6">
-        <p className="text-sm text-slate-600">認証状態を確認しています...</p>
+      <main className="flex min-h-[100dvh] flex-col items-center justify-center px-4">
+        <InfomiiLoader label="認証状態を確認しています" />
         {showRecovery ? (
           <button
             type="button"

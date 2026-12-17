@@ -87,7 +87,7 @@ function parseSeedTemplates(routePath) {
 }
 
 function main() {
-  const routePath = path.join(ROOT, "src/app/api/seed-templates/route.ts");
+  const routePath = path.join(ROOT, "src/app/api/seed-templates/handler.ts");
   const entries = parseSeedTemplates(routePath);
   const categoryIndexMap = new Map();
   const manifest = {

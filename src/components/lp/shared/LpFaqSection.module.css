@@ -1,0 +1,15 @@
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
+    .item::details-content {
+      interpolate-size: allow-keywords;
+      height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: height .36s cubic-bezier(.22,.75,.25,1), opacity .24s ease, content-visibility .36s allow-discrete;
+    }
+    .item[open]::details-content {
+      height: auto;
+      opacity: 1;
+    }
+  }
+}

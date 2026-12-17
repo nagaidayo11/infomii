@@ -1,5 +1,6 @@
 "use client";
 
+import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
 import Link from "next/link";
 import { buildPublicQrUrl } from "@/lib/storage";
 import { DashboardCard, DashboardCardHeader } from "./dashboard-card";
@@ -46,7 +47,7 @@ export function DashboardPageList({ rows, loading }: DashboardPageListProps) {
             {loading && (
               <tr>
                 <td colSpan={4} className="px-5 py-8 text-center text-slate-500">
-                  読み込み中…
+                  <InfomiiLoader />
                 </td>
               </tr>
             )}

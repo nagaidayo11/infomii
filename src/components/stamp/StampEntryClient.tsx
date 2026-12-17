@@ -1,5 +1,6 @@
 "use client";
 
+import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { buildAuthCallbackUrl } from "@/lib/auth-redirect";
@@ -312,7 +313,7 @@ export function StampEntryPage() {
   if (state.loading) {
     return (
       <div className="flex min-h-[100dvh] items-center justify-center bg-[#f6f8fa] text-sm text-slate-600">
-        読み込み中…
+        <InfomiiLoader />
       </div>
     );
   }

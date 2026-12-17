@@ -1,3 +1,4 @@
+import s from "./LpFaqSection.module.css";
 import { Section } from "@/components/ui";
 import { ScrollReveal } from "@/components/motion";
 
@@ -17,14 +18,14 @@ export function LpFaqSection({ items, title = "よくある質問", variant = "w
           {items.map((row) => (
             <details
               key={row.q}
-              className="group rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm ring-1 ring-slate-100 transition duration-200 motion-safe:hover:border-emerald-200/60 motion-safe:hover:shadow-md open:border-emerald-200/50"
+              className={s.item + " group rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm ring-1 ring-slate-100 transition duration-200 motion-safe:hover:border-emerald-200/60 motion-safe:hover:shadow-md open:border-emerald-200/50"}
             >
               <summary className="cursor-pointer list-none text-sm font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">
                 <span className="inline-flex w-full items-center justify-between gap-4">
                   {row.q}
                   <svg
                     viewBox="0 0 24 24"
-                    className="h-5 w-5 shrink-0 text-slate-400 transition-transform group-open:rotate-180"
+                    className="h-5 w-5 shrink-0 text-slate-400 motion-safe:transition-transform motion-safe:duration-300 group-open:rotate-180"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"
@@ -34,7 +35,7 @@ export function LpFaqSection({ items, title = "よくある質問", variant = "w
                   </svg>
                 </span>
               </summary>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">{row.a}</p>
+              <p className="pt-3 text-sm leading-relaxed text-slate-600">{row.a}</p>
             </details>
           ))}
         </div>

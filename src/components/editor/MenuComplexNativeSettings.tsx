@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
+import { getLocalizedContent, writeEditorJapanese, type LocalizedString } from "@/lib/localized-content";
 import {
   AppFieldInput,
   AppFieldLabel,
@@ -18,12 +18,6 @@ function readJaText(value: unknown): string {
   return getLocalizedContent(value as LocalizedString | undefined, "ja");
 }
 
-function writeJaTextPreserving(prev: unknown, value: string): string | LocalizedString {
-  if (typeof prev === "object" && prev !== null && !Array.isArray(prev) && ("ja" in prev || "en" in prev)) {
-    return { ...(prev as Record<string, string>), ja: value };
-  }
-  return value;
-}
 
 type MenuTagItem = {
   name?: string;
@@ -114,7 +108,7 @@ export function MenuCategoriesNativeSettings({
                       const next = [...categories];
                       next[ci] = {
                         ...cat,
-                        title: writeJaTextPreserving(cat.title, e.target.value),
+                        title: writeEditorJapanese(cat.title, e.target.value),
                       };
                       setCategories(next);
                     }}
@@ -140,7 +134,7 @@ export function MenuCategoriesNativeSettings({
                       const next = [...categories];
                       next[ci] = {
                         ...cat,
-                        imageAlt: writeJaTextPreserving(cat.imageAlt, e.target.value),
+                        imageAlt: writeEditorJapanese(cat.imageAlt, e.target.value),
                       };
                       setCategories(next);
                     }}

@@ -341,7 +341,7 @@ where i.hotel_id = 'HOTEL_ID'
 テンプレート内容（カード構成・必須情報）を機械監査するスクリプトを追加しています。
 
 - 実行: `npm run templates:quality:audit`
-- 入力元: `src/app/api/seed-templates/route.ts` の `SEED_TEMPLATES`
+- 入力元: `src/app/api/seed-templates/handler.ts` の `SEED_TEMPLATES`
 - 出力:
   - `docs/template-quality-report.json`
   - `docs/template-quality-report.md`

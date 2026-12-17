@@ -5,7 +5,6 @@ import type { SupportedLocale } from "@/lib/localized-content";
 
 type GuestLanguageToggleProps = {
   locale: SupportedLocale;
-  onLocaleChange: (locale: SupportedLocale) => void;
   /** Optional toast when the menu opens or a language is chosen */
   onHint?: () => void;
   /**
@@ -15,7 +14,10 @@ type GuestLanguageToggleProps = {
    */
   contained?: boolean;
   className?: string;
-};
+} & (
+  | { editorHint: true; onLocaleChange?: never }
+  | { editorHint?: false; onLocaleChange: (locale: SupportedLocale) => void }
+);
 
 const LOCALES: Array<{ code: SupportedLocale; label: string }> = [
   { code: "ja", label: "日本語" },
@@ -51,6 +53,7 @@ function menuCopy(locale: SupportedLocale) {
 export function GuestLanguageToggle({
   locale,
   onLocaleChange,
+  editorHint,
   onHint,
   contained: _contained = false,
   className = "",
@@ -117,7 +120,7 @@ export function GuestLanguageToggle({
         className="ui-pop-tap inline-flex items-center gap-1.5 rounded-md px-1 py-1 text-[12px] font-medium text-slate-600 transition hover:text-slate-900"
         aria-label="Language"
         aria-expanded={entered}
-        aria-haspopup="listbox"
+        aria-haspopup={editorHint ? undefined : "listbox"}
         aria-controls={mounted ? listId : undefined}
       >
         <GlobeIcon className="h-4 w-4" />
@@ -127,15 +130,19 @@ export function GuestLanguageToggle({
       {mounted ? (
         <div
           id={listId}
-          role="listbox"
-          aria-label={copy.list}
+          role={editorHint ? "status" : "listbox"}
+          aria-label={editorHint ? undefined : copy.list}
           className={
             "absolute right-0 top-[calc(100%+4px)] z-[100] min-w-[8.5rem] overflow-hidden rounded-lg border border-slate-200 bg-white py-1 shadow-[0_8px_24px_rgba(15,23,42,0.14)] " +
             "origin-top transition-[opacity,transform] duration-150 ease-out will-change-transform " +
             (entered ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0")
           }
         >
-          {LOCALES.map((item) => {
+          {editorHint ? (
+            <p className="w-56 whitespace-normal px-3 py-2 text-left text-xs font-medium leading-relaxed text-slate-700">
+              編集中は日本語で表示します。プレビュー・公開・公開更新時に自動翻訳されます。翻訳結果はプレビューまたは公開ページの「Language」で確認できます。
+            </p>
+          ) : LOCALES.map((item) => {
             const active = locale === item.code;
             return (
               <button

@@ -1,5 +1,6 @@
 "use client";
 
+import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -256,7 +257,7 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
   if (loading) {
     return (
       <div className="stamp-editor-studio flex min-h-screen items-center justify-center text-sm text-slate-600">
-        読み込み中…
+        <InfomiiLoader />
       </div>
     );
   }

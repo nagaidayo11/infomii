@@ -4,13 +4,11 @@ import { useEffect, useRef } from "react";
 
 /** One pixel keeps the last glyph from being shaved, without a visible gap. */
 const END_PADDING_PX = 1;
-const HOLD_START_MS = 2000;
-const HOLD_END_MS = 4500;
+const HOLD_MS = 2000;
+const SPEED_PX_PER_SECOND = 28;
+const FADE_MS = 700;
 
-/**
- * One line of text. If it overflows, wait, scroll until the end is fully visible,
- * wait there, then return. It does not stream continuously.
- */
+/** Shared by the guest header and photo captions. Reset only while invisible. */
 export function OverflowMarquee({
   text,
   className = "",
@@ -34,36 +32,25 @@ export function OverflowMarquee({
     const play = () => {
       animation?.cancel();
       animation = null;
-      track.style.transform = "";
       if (view.clientWidth <= 0 || reduced.matches) return;
-      const range = document.createRange();
-      range.selectNodeContents(textNode);
-      const clip = range.getBoundingClientRect().right - view.getBoundingClientRect().right;
-      range.detach();
-      // A pixel or two is antialiasing, not a line that cannot fit. Only scroll
-      // when a visible part of the text is actually cut off.
-      if (clip < 4) return;
+      const clip = textNode.offsetWidth - view.clientWidth;
+      if (clip <= 0) return;
 
-      const shift = clip + END_PADDING_PX;
-      // Half the earlier pace: short labels still take a few seconds to travel.
-      const travel = Math.max(3200, (shift / 14) * 1000);
-      const duration = HOLD_START_MS + travel + HOLD_END_MS + travel;
-      const at = (ms: number) => ms / duration;
+      const end = `translateX(-${clip + END_PADDING_PX}px)`;
+      const start = "translateX(0)";
+      const travel = ((clip + END_PADDING_PX) / SPEED_PX_PER_SECOND) * 1000;
+      const fadeAt = HOLD_MS * 2 + travel;
+      const duration = fadeAt + FADE_MS;
+      const reset = (fadeAt + FADE_MS / 2) / duration;
       animation = track.animate(
         [
-          { transform: "translateX(0)", easing: "linear" },
-          { transform: "translateX(0)", offset: at(HOLD_START_MS), easing: "ease-in-out" },
-          {
-            transform: `translateX(-${shift}px)`,
-            offset: at(HOLD_START_MS + travel),
-            easing: "linear",
-          },
-          {
-            transform: `translateX(-${shift}px)`,
-            offset: at(HOLD_START_MS + travel + HOLD_END_MS),
-            easing: "ease-in-out",
-          },
-          { transform: "translateX(0)", offset: 1 },
+          { transform: start, opacity: 1, offset: 0 },
+          { transform: start, opacity: 1, offset: HOLD_MS / duration },
+          { transform: end, opacity: 1, offset: (HOLD_MS + travel) / duration },
+          { transform: end, opacity: 1, offset: fadeAt / duration, easing: "ease-in-out" },
+          { transform: end, opacity: 0, offset: reset },
+          { transform: start, opacity: 0, offset: reset, easing: "ease-in-out" },
+          { transform: start, opacity: 1, offset: 1 },
         ],
         { duration, iterations: Infinity },
       );
@@ -82,10 +69,10 @@ export function OverflowMarquee({
   }, [text]);
 
   return (
-    <span ref={viewRef} className={"block min-w-0 max-w-full overflow-hidden " + className}>
+    <span ref={viewRef} className={"block min-w-0 max-w-full overflow-hidden text-left " + className}>
       <span
         ref={trackRef}
-        className="inline-flex max-w-none whitespace-nowrap [overflow-wrap:normal] [word-break:keep-all]"
+        className="inline-flex w-max max-w-none whitespace-nowrap [overflow-wrap:normal] [word-break:keep-all]"
       >
         <span ref={textRef}>{text}</span>
       </span>

@@ -1,0 +1,19 @@
+.loader { display: grid; place-items: center; padding: 1rem; }
+.loader svg { width: min(45vw, 180px); max-width: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .loader svg { animation: fade 3s infinite; }
+  .loader path { stroke-dasharray: 1; animation: stroke 3s ease-in-out infinite both; }
+  .loader circle { transform-box: fill-box; transform-origin: center; animation: dot 3s -0.16s infinite both; }
+  .loader circle:last-child { animation-delay: -0.05s; }
+}
+@keyframes stroke {
+  0%, 40% { stroke-dashoffset: 1; opacity: 0; }
+  42% { opacity: 1; }
+  54%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes dot {
+  0%, 40% { transform: translateY(-10px) scale(0); }
+  48% { transform: scale(1.25); }
+  52%, 100% { transform: none; }
+}
+@keyframes fade { 0%, 60%, 100% { opacity: 0; } 8%, 50% { opacity: 1; } }

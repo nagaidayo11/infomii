@@ -1,5 +1,6 @@
 "use client";
 
+import { writeEditorJapanese } from "@/lib/localized-content";
 import { BRAND_ACCENT } from "@/lib/brand-accent";
 import { useRef, useEffect, useState } from "react";
 import { EDITOR_FONT_OPTIONS } from "@/lib/editor-font-options";
@@ -277,15 +278,6 @@ export type CardSettingsProps = {
   canUseProBlocks?: boolean;
   libraryAudience?: LibraryAudience;
 };
-
-function isLocalizedObject(v: unknown): v is Record<string, string> {
-  return (
-    typeof v === "object" &&
-    v !== null &&
-    !Array.isArray(v) &&
-    ("ja" in v || "en" in v || "zh" in v || "ko" in v)
-  );
-}
 
 function LiveOpsCrowdOpsLink({ opsKey }: { opsKey: LiveOpsKey }) {
   const pageId = useEditor2Store((s) => s.pageMeta.pageId);
@@ -2692,7 +2684,7 @@ function StepsItemsEditor({
     const next = [...items];
     const current = (next[index] ?? {}) as Record<string, unknown>;
     const prevField = current[field];
-    const localizedValue = isLocalizedObject(prevField) ? { ...prevField, ja: value } : value;
+    const localizedValue = writeEditorJapanese(prevField, value);
     next[index] = { ...(next[index] ?? {}), [field]: localizedValue };
     setItems(next);
   };
@@ -4035,10 +4027,10 @@ export function CardSettings({
     updateStyle("deleteProtected", !isDeleteProtected);
   };
 
-  /** 多言語フィールドの更新（既存の他言語を保持し ja を更新）。翻訳は公開・プレビュー時に一括実行。 */
+  /** 多言語フィールドの更新（変更した日本語だけを再翻訳の対象にする）。翻訳は公開・プレビュー時に一括実行。 */
   const updateLocalized = (key: string, value: string) => {
     const cur = content[key];
-    const next = isLocalizedObject(cur) ? { ...cur, ja: value } : value;
+    const next = writeEditorJapanese(cur, value);
     update(key, next);
   };
 
@@ -4237,7 +4229,7 @@ export function CardSettings({
           </div>
           {isBusinessPlan ? (
             <p className="app-native-settings-chrome__hint text-[var(--app-text-muted)]">
-              多言語は公開・プレビュー時に自動翻訳されます
+              プレビュー・公開・公開更新時に自動翻訳されます
             </p>
           ) : null}
           <AppSegmentedControl
@@ -4334,7 +4326,7 @@ export function CardSettings({
           </div>
           {isBusinessPlan ? (
             <p className="mt-1 text-[11px] leading-snug text-slate-400">
-              多言語は公開・プレビュー時に自動翻訳されます
+              プレビュー・公開・公開更新時に自動翻訳されます
             </p>
           ) : null}
           <div className="mt-2 flex gap-4">

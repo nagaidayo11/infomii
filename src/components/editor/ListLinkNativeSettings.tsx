@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
+import { getLocalizedContent, writeEditorJapanese, type LocalizedString } from "@/lib/localized-content";
 import {
   AppFieldInput,
   AppFieldLabel,
@@ -24,12 +24,6 @@ function readJaText(value: unknown): string {
   return getLocalizedContent(value as LocalizedString | undefined, "ja");
 }
 
-function writeJaTextPreserving(prev: unknown, value: string): string | LocalizedString {
-  if (typeof prev === "object" && prev !== null && !Array.isArray(prev) && ("ja" in prev || "en" in prev)) {
-    return { ...(prev as Record<string, string>), ja: value };
-  }
-  return value;
-}
 
 type NearbyItem = { name?: string; description?: string; link?: string };
 
@@ -51,7 +45,7 @@ export function NearbyNativeSettings({
     const next = [...items];
     next[index] = {
       ...(next[index] ?? {}),
-      [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value),
+      [field]: writeEditorJapanese((next[index] as Record<string, unknown> | undefined)?.[field], value),
     };
     setItems(next);
   };
@@ -168,7 +162,7 @@ export function SocialLinksNativeSettings({
         prev.label = platformLabel;
       }
     } else {
-      prev[field] = writeJaTextPreserving((prev as Record<string, unknown>)[field], value) as string;
+      prev[field] = writeEditorJapanese((prev as Record<string, unknown>)[field], value) as string;
     }
     next[index] = prev;
     setItems(next);
@@ -327,7 +321,7 @@ export function InfoNativeSettings({
     if (field === "show" || field === "tel") {
       (prev as Record<string, unknown>)[field] = value;
     } else {
-      (prev as Record<string, unknown>)[field] = writeJaTextPreserving(
+      (prev as Record<string, unknown>)[field] = writeEditorJapanese(
         (prev as Record<string, unknown>)[field],
         String(value)
       );
