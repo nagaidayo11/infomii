@@ -1,9 +1,21 @@
+import s from "../journal.module.css";
+import { Articles, Cover, Example } from "../Journal";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getAllPosts, getPostBySlug, getPostCategories, getRelatedPosts } from "@/lib/blog";
+import {
+  getAllPosts,
+  getPostBySlug,
+  getPostCategories,
+  getRelatedPosts,
+} from "@/lib/blog";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, organizationJsonLd } from "@/lib/seo/structured-data";
+import {
+  articleJsonLd,
+  breadcrumbJsonLd,
+  faqJsonLd,
+  organizationJsonLd,
+} from "@/lib/seo/structured-data";
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://infomii.com";
 
@@ -15,11 +27,16 @@ export async function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
 }
 
-export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) {
-    return { title: "記事が見つかりません", robots: { index: false, follow: false } };
+    return {
+      title: "記事が見つかりません",
+      robots: { index: false, follow: false },
+    };
   }
   return {
     title: post.title,
@@ -32,7 +49,9 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       type: "article",
       url: `${appUrl}/blog/${post.slug}`,
       publishedTime: `${post.date}T00:00:00.000Z`,
-      ...(post.updated ? { modifiedTime: `${post.updated}T00:00:00.000Z` } : {}),
+      ...(post.updated
+        ? { modifiedTime: `${post.updated}T00:00:00.000Z` }
+        : {}),
     },
     twitter: {
       card: "summary_large_image",
@@ -58,117 +77,105 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       description: post.description,
       slug: post.slug,
       datePublished: `${post.date}T00:00:00.000Z`,
-      ...(post.updated ? { dateModified: `${post.updated}T00:00:00.000Z` } : {}),
+      ...(post.updated
+        ? { dateModified: `${post.updated}T00:00:00.000Z` }
+        : {}),
     }),
     breadcrumbJsonLd([
       { name: "ホーム", path: "/lp/business" },
       { name: "ブログ", path: "/blog" },
       ...(primaryCategory
-        ? [{ name: primaryCategory.label, path: `/blog/category/${primaryCategory.id}` }]
+        ? [
+            {
+              name: primaryCategory.label,
+              path: `/blog/category/${primaryCategory.id}`,
+            },
+          ]
         : []),
       { name: post.title, path: `/blog/${post.slug}` },
     ]),
     ...(post.faq.length >= 2 ? [faqJsonLd(post.faq)] : []),
   ];
 
+  // Keep the example between the opening paragraphs and the first section.
+  const firstSection = post.contentHtml.indexOf("<h2 ");
+  const intro = firstSection > 0 ? post.contentHtml.slice(0, firstSection) : "";
+  const body = post.contentHtml.slice(intro.length);
+  const contents = (
+    <ol className={s.contents}>
+      <li>
+        <a href="#example">Infomiiのブロック構成例</a>
+      </li>
+      {tocHeadings.map((h) => (
+        <li key={h.id}>
+          <a href={`#${h.id}`}>{h.text}</a>
+        </li>
+      ))}
+    </ol>
+  );
+
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-10 sm:px-6">
+    <main className={s.wrap}>
       <JsonLd data={jsonLd} />
-      <article className="mx-auto w-full max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <nav aria-label="パンくず" className="flex flex-wrap items-center gap-1 text-xs font-medium text-slate-500">
-          <Link href="/blog" className="hover:text-emerald-700">
-            ブログ
-          </Link>
-          {primaryCategory ? (
-            <>
-              <span aria-hidden className="text-slate-300">
-                /
-              </span>
-              <Link href={`/blog/category/${primaryCategory.id}`} className="hover:text-emerald-700">
-                {primaryCategory.label}
-              </Link>
-            </>
-          ) : null}
+      <article>
+        <nav aria-label="パンくず" className={s.crumb}>
+          <Link href="/blog">ブログ</Link>
+          {categories.map((c) => (
+            <Link key={c.id} href={`/blog/category/${c.id}`}>
+              {c.label}
+            </Link>
+          ))}
         </nav>
-        <p className="mt-4 text-xs font-medium text-slate-500">
-          公開 {post.date}
-          {post.updated ? ` · 更新 ${post.updated}` : ""}
-        </p>
-        <h1 className="mt-2 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">{post.title}</h1>
-        <p className="mt-4 text-sm leading-7 text-slate-600">{post.description}</p>
-        {categories.length > 0 ? (
-          <div className="mt-4 flex flex-wrap gap-2">
-            {categories.map((category) => (
-              <Link
-                key={category.id}
-                href={`/blog/category/${category.id}`}
-                className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50/70 px-3 py-1 text-xs font-semibold text-emerald-700 transition hover:border-emerald-300 hover:bg-emerald-50"
-              >
-                {category.label}
-              </Link>
-            ))}
+        <header className={s.lead}>
+          <div>
+            <p className={s.meta}>
+              公開 {post.date} {post.updated && `　更新 ${post.updated}`}
+            </p>
+            <h1>
+              {post.title.split("｜")[0]}
+              {post.title.includes("｜") && (
+                <small>{post.title.split("｜").slice(1).join("｜")}</small>
+              )}
+            </h1>
+            <p>{post.description}</p>
           </div>
-        ) : null}
-
-        {tocHeadings.length >= 3 ? (
-          <nav
-            aria-label="目次"
-            className="mt-8 rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-4"
-          >
-            <p className="text-xs font-semibold uppercase tracking-widest text-slate-500">目次</p>
-            <ol className="mt-3 space-y-2 text-sm">
-              {tocHeadings.map((heading) => (
-                <li key={heading.id}>
-                  <a
-                    href={`#${heading.id}`}
-                    className="text-slate-700 underline-offset-2 hover:text-emerald-700 hover:underline"
-                  >
-                    {heading.text}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-        ) : null}
-
-        <div
-          className="mt-8 text-[15px]"
-          dangerouslySetInnerHTML={{ __html: post.contentHtml }}
-        />
-
-        <section className="mt-10 rounded-xl border border-emerald-200 bg-emerald-50 p-5">
-          <h2 className="text-lg font-semibold text-emerald-900">無料で館内案内を作る</h2>
-          <p className="mt-2 text-sm leading-7 text-emerald-800">
-            現場の案内をそのままQR化したい場合は、InfomiiのLPからすぐに無料で始められます。
-          </p>
-          <Link
-            href="/lp/business"
-            className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold !text-white hover:bg-emerald-700"
-          >
-            無料で館内案内を作る
-          </Link>
-        </section>
+          <Cover post={post} large />
+        </header>
+        <div className={s.columns}>
+          <aside>
+            <nav aria-label="目次">
+              <strong>この記事の目次</strong>
+              {contents}
+              <Link className={s.button} href="/lp/business">
+                Infomiiの使い方を見る →
+              </Link>
+            </nav>
+          </aside>
+          <div>
+            <details className={s.mobile}>
+              <summary>この記事の目次</summary>
+              {contents}
+            </details>
+            {intro && (
+              <div
+                className={s.prose}
+                dangerouslySetInnerHTML={{ __html: intro }}
+              />
+            )}
+            <Example category={primaryCategory?.id} />
+            <div
+              className={s.prose}
+              dangerouslySetInnerHTML={{ __html: body }}
+            />
+          </div>
+        </div>
       </article>
-
-      {relatedPosts.length > 0 ? (
-        <aside className="mx-auto mt-8 w-full max-w-3xl">
-          <h2 className="text-lg font-bold tracking-tight text-slate-900">関連する記事</h2>
-          <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {relatedPosts.map((related) => (
-              <li key={related.slug}>
-                <Link
-                  href={`/blog/${related.slug}`}
-                  className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md"
-                >
-                  <span className="text-sm font-semibold leading-snug text-slate-900">{related.title}</span>
-                  <span className="mt-2 line-clamp-2 text-xs leading-6 text-slate-500">{related.description}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </aside>
-      ) : null}
+      {relatedPosts.length > 0 && (
+        <section className={s.archive}>
+          <h2>関連する記事</h2>
+          <Articles posts={relatedPosts} />
+        </section>
+      )}
     </main>
   );
 }
-

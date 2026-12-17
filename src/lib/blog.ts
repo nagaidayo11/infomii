@@ -140,6 +140,17 @@ function headingIdFromText(text: string, used: Set<string>): string {
   return id;
 }
 
+const headingLabels = new Map([
+  ["① 共感", "現場でよくある悩み"],
+  ["② 問題提起", "どこでつまずくのか"],
+  ["③ 解決策比較（比較表）", "解決方法を比較する"],
+  ["④ ベストな方法", "おすすめの進め方"],
+  ["⑤ CTA", "今日から始めるには"],
+  ["CTA", "今日から始めるには"],
+  ["内部リンク候補", "あわせて読みたい記事"],
+  ["内部リンク", "あわせて読みたい記事"],
+]);
+
 const TOC_SKIP_HEADINGS = /^(内部リンク候補|内部リンク|⑤ CTA)/;
 
 function extractFaqFromMarkdown(markdown: string): BlogFaqItem[] {
@@ -207,7 +218,8 @@ function renderMarkdownToHtml(markdown: string): { html: string; headings: BlogH
     if (heading) {
       const level = heading[1].length as 1 | 2 | 3;
       const rawText = heading[2].trim();
-      const text = parseInlineMarkdown(rawText);
+      const label = headingLabels.get(rawText) ?? rawText;
+      const text = parseInlineMarkdown(label);
       const id = headingIdFromText(rawText, usedIds);
       const cls =
         level === 1
@@ -217,7 +229,7 @@ function renderMarkdownToHtml(markdown: string): { html: string; headings: BlogH
             : "mt-6 scroll-mt-24 text-lg font-semibold text-slate-900";
       out.push(`<h${level} id="${escapeHtml(id)}" class="${cls}">${text}</h${level}>`);
       if ((level === 2 || level === 3) && !TOC_SKIP_HEADINGS.test(plainMarkdownText(rawText))) {
-        headings.push({ id, text: plainMarkdownText(rawText), level });
+        headings.push({ id, text: plainMarkdownText(label), level });
       }
       i += 1;
       continue;
