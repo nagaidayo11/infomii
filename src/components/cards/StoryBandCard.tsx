@@ -55,7 +55,7 @@ export function StoryBandCard({ card, locale = "ja" }: StoryBandCardProps) {
         </p>
       ) : null}
       {(editable || title) && (
-        <h3 className="pres-story-band__title" style={getTitleFontSizeStyle()}>
+        <h3 className="pres-story-band__title" data-block-title="" style={getTitleFontSizeStyle()}>
           <InlineEditable
             value={title}
             onSave={(v) => update({ title: v })}

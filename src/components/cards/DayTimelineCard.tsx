@@ -76,7 +76,7 @@ export function DayTimelineCard({ card, locale = "ja" }: DayTimelineCardProps) {
                     placeholder={labels.time}
                   />
                 </p>
-                <p className="pres-timeline__title" style={getTitleFontSizeStyle()}>
+                <p className="pres-timeline__title" data-block-title="" style={getTitleFontSizeStyle()}>
                   <InlineEditable
                     value={getLocalizedContent(item.title as LocalizedString | undefined, locale)}
                     onSave={(v) => updateItem(i, "title", v)}

@@ -164,7 +164,7 @@ export function MapCard({ card, locale = "ja" }: MapCardProps) {
                 <div key={i} className="pres-map__pin">
                   <span className="pres-map__pin-dot" aria-hidden />
                   <div>
-                    <div className="pres-map__pin-name" style={getTitleFontSizeStyle()}>
+                    <div className="pres-map__pin-name" data-block-title="" style={getTitleFontSizeStyle()}>
                       <InlineEditable
                         value={name}
                         onSave={(v) => updatePin(i, "name", v)}

@@ -267,6 +267,16 @@ export function usesHeroColumnWidth(type: CardType | undefined): boolean {
   return Boolean(type && HERO_COLUMN_WIDTH_TYPES.has(type));
 }
 
+/** Shared by both editor canvases and the guest renderer. */
+export function blockColorClasses(style?: CardStyle) {
+  const hasColor = (value: unknown) => typeof value === "string" && value.trim();
+  return [
+    hasColor(style?.titleColor) && "block-title-colorized",
+    hasColor(style?.textColor) && "block-body-colorized",
+    hasColor(style?.titleGradientTo) && "block-title-gradient",
+  ].filter(Boolean).join(" ");
+}
+
 /**
  * Block wrapper styles for the editor / guest preview (padding, typography, inner radius).
  * Block-level box-shadow is intentionally ignored — shadows belong on entrance content
@@ -302,7 +312,7 @@ export function getBlockStyle(card: { style?: CardStyle; type?: CardType }): imp
           : typeof s.padding === "string"
             ? s.padding
             : undefined,
-    color: typeof s.textColor === "string" ? s.textColor : undefined,
+    "--block-body-color": typeof s.textColor === "string" ? s.textColor.trim() : undefined,
     textAlign:
       s.textAlign === "left" || s.textAlign === "center"
         ? s.textAlign
@@ -364,10 +374,8 @@ export function getBlockStyle(card: { style?: CardStyle; type?: CardType }): imp
       (style as Record<string, string>)["--editor-inner-surface-border"] = resolved.border;
     }
   }
-  const backgroundColor =
-    typeof (s as Record<string, unknown>).backgroundColor === "string"
-      ? (s as Record<string, unknown>).backgroundColor.trim()
-      : "";
+  const rawBackground = (s as Record<string, unknown>).backgroundColor;
+  const backgroundColor = typeof rawBackground === "string" ? rawBackground.trim() : "";
   if (backgroundColor) {
     (style as Record<string, string>)["--editor-inner-surface-bg"] = backgroundColor;
     (style as Record<string, string>)["--editor-inner-surface-border"] = backgroundColor;
@@ -795,7 +803,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
         transitionDurationMs: 500,
         showCaptions: true,
         height: "s",
-        widthMode: "inset",
+        widthMode: "full",
         slides: [
           createDefaultHeroSliderSlide(0),
           createDefaultHeroSliderSlide(1),

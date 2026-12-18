@@ -73,6 +73,7 @@ export function NoticeTickerCard({ card }: NoticeTickerCardProps) {
         ) : shouldAnimate ? (
           <div>
             <div
+              data-block-body=""
               className={`whitespace-nowrap text-slate-700 ${pauseOnHover ? "hover:[animation-play-state:paused]" : ""}`}
               style={{
                 animation: `noticeTickerMarquee ${DURATION_BY_SPEED[speed]}s linear infinite`,

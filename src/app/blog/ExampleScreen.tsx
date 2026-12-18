@@ -1,0 +1,47 @@
+"use client";
+
+import { useRef } from "react";
+import { GuestCardPageView } from "@/components/guest/GuestCardPageView";
+import type { EditorCard } from "@/components/editor/types";
+import type { GuestShellConfig } from "@/lib/guest-shell";
+import s from "./journal.module.css";
+
+export function ExampleScreen({ title, cards, shell }: {
+  title: string;
+  cards: EditorCard[];
+  shell: GuestShellConfig;
+}) {
+  const screen = useRef<HTMLDivElement>(null);
+  function jump(id: string) {
+    const pane = screen.current?.querySelector(".guest-page-main");
+    const target = pane?.querySelector(`[data-guest-card-id="${CSS.escape(id)}"]`);
+    if (!pane || !target) return;
+    pane.scrollTop += target.getBoundingClientRect().top - pane.getBoundingClientRect().top - 16;
+  }
+
+  return (
+    <div ref={screen} className={s.screen} data-phone-screen="" role="group"
+      aria-label={title + "の表示例"}
+      onClickCapture={(event) => {
+        const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#example-"]');
+        if (!link) return;
+        event.preventDefault();
+        event.stopPropagation();
+        jump(link.hash.slice(1));
+      }}>
+      <GuestCardPageView
+        title="ホテル青葉"
+        cards={cards}
+        initialLocale="ja"
+        localeLocked
+        isEmbed
+        embedFit="device"
+        preview
+        currentSlug={cards[0].id}
+        guestShell={shell}
+        onPreviewTab={(tab) => jump(tab.id)}
+        localizedTitles={{ en: "Hotel Aoba", ko: "호텔 아오바", zh: "青叶酒店" }}
+      />
+    </div>
+  );
+}

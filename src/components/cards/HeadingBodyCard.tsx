@@ -44,7 +44,7 @@ export function HeadingBodyCard({ card, isSelected = false }: HeadingBodyCardPro
   if (isNativeUi) {
     return (
       <div className="app-native-section app-native-guest-card">
-        <h3 className="app-native-heading-title" style={getTitleFontSizeStyle()}>
+        <h3 className="app-native-heading-title" data-block-title="" style={getTitleFontSizeStyle()}>
           <InlineEditable
             value={title}
             onSave={(v) => update("title", v)}

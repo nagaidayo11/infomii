@@ -2,7 +2,7 @@
 
 import { EDITOR_FONT_OPTIONS } from "@/lib/editor-font-options";
 import { useEditor2Store } from "./store";
-import { StyleChoiceBar, type StyleChoiceOption } from "./StyleChoiceBar";
+import { StyleStepSlider, type StyleChoiceOption } from "./StyleChoiceBar";
 
 const HEADER_SIZE_CHOICES: StyleChoiceOption[] = [
   { value: "xs", label: "12", ariaLabel: "12px", title: "12px" },
@@ -45,7 +45,7 @@ export function HeaderTitleSettings() {
       </div>
       <div>
         <span className={labelClass}>フォントサイズ</span>
-        <StyleChoiceBar
+        <StyleStepSlider
           ariaLabel="ヘッダータイトルのフォントサイズ"
           options={HEADER_SIZE_CHOICES}
           value={fontSize}

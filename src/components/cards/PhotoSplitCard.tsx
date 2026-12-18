@@ -82,7 +82,7 @@ export function PhotoSplitCard({ card, locale = "ja" }: PhotoSplitCardProps) {
               <div className="pres-photo-split__text">
                 <div className={copyClass}>
                   {(editable || title) && (
-                    <h3 className="pres-photo-split__title" style={getTitleFontSizeStyle()}>
+                    <h3 className="pres-photo-split__title" data-block-title="" style={getTitleFontSizeStyle()}>
                       <InlineEditable
                         value={title}
                         onSave={(v) => updateItem(index, { title: v })}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import styles from "./GuestHamburgerMenu.module.css";
 import { createPortal } from "react-dom";
 import {
   buildGuestPagePath,
@@ -23,6 +24,7 @@ type GuestHamburgerMenuProps = {
   clientApp?: boolean;
   /** Editor preview: open panels but do not navigate */
   previewMode?: boolean;
+  onPreviewTab?: (tab: GuestShellTab) => void;
   /**
    * Keep overlays inside the phone mock (`[data-phone-screen]`).
    * Defaults to true when `previewMode` is on.
@@ -94,25 +96,22 @@ export function GuestHamburgerMenu({
   preview = false,
   clientApp = false,
   previewMode = false,
+  onPreviewTab,
   contained,
 }: GuestHamburgerMenuProps) {
   const containOverlays = contained ?? previewMode;
-  const [menuMounted, setMenuMounted] = useState(false);
-  const [menuEntered, setMenuEntered] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [phoneOpen, setPhoneOpen] = useState(false);
   const [phoneValue, setPhoneValue] = useState<string | null>(null);
   const [phoneTitle, setPhoneTitle] = useState("電話");
   const [overlayHost, setOverlayHost] = useState<HTMLElement | null>(null);
   const [panelTopPx, setPanelTopPx] = useState(0);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const titleId = useId();
-  const menuOpen = menuMounted;
   const navTabs = tabs.filter((tab) => tab.type !== "locale");
 
-  const MENU_ANIM_MS = 240;
   const iconButtonClass =
-    "ui-pop-tap relative inline-flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white text-slate-800 hover:bg-slate-50";
+    "transition-colors relative inline-flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white text-slate-800 hover:bg-slate-50";
 
   function measurePanelTop(host: HTMLElement | null): number {
     if (!host) return 0;
@@ -124,10 +123,6 @@ export function GuestHamburgerMenu({
   }
 
   function openMenu() {
-    if (closeTimerRef.current) {
-      clearTimeout(closeTimerRef.current);
-      closeTimerRef.current = null;
-    }
     const host =
       triggerRef.current?.closest<HTMLElement>("[data-phone-screen]") ??
       triggerRef.current?.closest<HTMLElement>("[data-guest-page-shell]") ??
@@ -136,26 +131,12 @@ export function GuestHamburgerMenu({
       setOverlayHost(host);
       setPanelTopPx(measurePanelTop(host));
     }
-    setMenuMounted(true);
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => setMenuEntered(true));
-    });
+    setMenuOpen(true);
   }
 
   function closeMenu() {
-    setMenuEntered(false);
-    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-    closeTimerRef.current = setTimeout(() => {
-      setMenuMounted(false);
-      closeTimerRef.current = null;
-    }, MENU_ANIM_MS);
+    setMenuOpen(false);
   }
-
-  useEffect(() => {
-    return () => {
-      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-    };
-  }, []);
 
   useEffect(() => {
     if (!containOverlays) {
@@ -193,6 +174,10 @@ export function GuestHamburgerMenu({
   function handleTab(tab: GuestShellTab) {
     if (tab.type === "locale") return;
     if (previewMode) {
+      if (onPreviewTab) {
+        closeMenu();
+        return onPreviewTab(tab);
+      }
       if (tab.type === "phone") openPhoneSheet(tab);
       return;
     }
@@ -241,17 +226,17 @@ export function GuestHamburgerMenu({
       <button
         ref={triggerRef}
         type="button"
-        onClick={() => (menuMounted ? closeMenu() : openMenu())}
+        onClick={() => (menuOpen ? closeMenu() : openMenu())}
         className={iconButtonClass}
-        aria-label={menuEntered ? menuCopy.close : menuCopy.open}
-        aria-expanded={menuEntered}
+        aria-label={menuOpen ? menuCopy.close : menuCopy.open}
+        aria-expanded={menuOpen}
         aria-haspopup="dialog"
       >
         <span className="relative block h-5 w-5" aria-hidden>
           <svg
             className={
-              "absolute inset-0 h-5 w-5 transition-[opacity,transform] duration-[240ms] ease-out " +
-              (menuEntered
+              "absolute inset-0 h-5 w-5 transition-[opacity,rotate,scale] duration-300 ease-in-out motion-reduce:transition-none " +
+              (menuOpen
                 ? "rotate-90 scale-75 opacity-0"
                 : "rotate-0 scale-100 opacity-100")
             }
@@ -264,8 +249,8 @@ export function GuestHamburgerMenu({
           </svg>
           <svg
             className={
-              "absolute inset-0 h-5 w-5 transition-[opacity,transform] duration-[240ms] ease-out " +
-              (menuEntered
+              "absolute inset-0 h-5 w-5 transition-[opacity,rotate,scale] duration-300 ease-in-out motion-reduce:transition-none " +
+              (menuOpen
                 ? "rotate-0 scale-100 opacity-100"
                 : "-rotate-90 scale-75 opacity-0")
             }
@@ -279,74 +264,67 @@ export function GuestHamburgerMenu({
         </span>
       </button>
 
-      {menuMounted
-        ? renderOverlay(
-            <div className={`${overlayPositionClass} inset-0 z-[80]`} role="presentation">
-              <button
-                type="button"
-                className={
-                  "absolute inset-0 cursor-default bg-slate-900/35 transition-opacity duration-[240ms] ease-out " +
-                  (menuEntered ? "opacity-100" : "opacity-0")
-                }
-                style={panelTopPx > 0 ? { top: panelTopPx } : undefined}
-                aria-label={menuCopy.close}
-                onClick={closeMenu}
-              />
-              <div
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby={titleId}
-                className={
-                  "absolute left-0 right-0 z-[1] border-b border-slate-200 bg-white shadow-[0_12px_28px_rgba(15,23,42,0.18)] " +
-                  "origin-top transition-[opacity,transform] duration-[240ms] ease-out will-change-transform " +
-                  (menuEntered
-                    ? "translate-y-0 opacity-100"
-                    : "-translate-y-2 opacity-0")
-                }
-                style={{ top: panelTopPx }}
-              >
-                <h2 id={titleId} className="sr-only">
-                  {menuCopy.menu}
-                </h2>
-                <nav className="px-2 py-2" aria-label="館内ナビ">
-                  <ul className="space-y-0.5">
-                    {navTabs.map((tab) => {
-                      const active = isGuestShellTabCurrent(tab, currentSlug, navTabs);
-                      const disabled =
-                        (tab.type === "page" && !tab.pageSlug?.trim()) ||
-                        (tab.type === "phone" && !tab.phone?.trim());
-                      const softDisabled = !previewMode && disabled && tab.type !== "phone";
-                      return (
-                        <li key={tab.id}>
-                          <button
-                            type="button"
-                            onClick={() => handleTab(tab)}
-                            disabled={softDisabled}
-                            className={
-                              "ui-pop-tap flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition " +
-                              (active
-                                ? "bg-slate-900 !text-white"
-                                : softDisabled
-                                  ? "cursor-not-allowed text-slate-300"
-                                  : "text-slate-800 hover:bg-slate-100")
-                            }
-                            style={active ? { color: "#ffffff" } : undefined}
-                            aria-current={active ? "page" : undefined}
-                          >
-                            <MenuIcon name={resolveGuestShellTabIcon(tab)} />
-                            <span className="min-w-0 flex-1 truncate">
-                              {getGuestShellTabLabelForDisplay(tab, locale, { clientApp })}
-                            </span>
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </nav>
-              </div>
-            </div>,
-          )
-        : null}
+      {renderOverlay(
+        <div
+          className={`${overlayPositionClass} inset-0 z-[80] ${styles.overlay}`}
+          inert={!menuOpen}
+          data-open={menuOpen}
+          style={{ top: panelTopPx }}
+          role="presentation"
+        >
+          <button
+            type="button"
+            className="absolute inset-0 cursor-default bg-slate-900/35"
+            aria-label={menuCopy.close}
+            onClick={closeMenu}
+          />
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            className={`${styles.panel} absolute inset-x-0 top-0 z-[1] border-b border-slate-200 bg-white shadow-[0_12px_28px_rgba(15,23,42,0.18)]`}
+          >
+            <h2 id={titleId} className="sr-only">
+              {menuCopy.menu}
+            </h2>
+            <nav className="px-2 py-2" aria-label="館内ナビ">
+              <ul className="space-y-0.5">
+                {navTabs.map((tab) => {
+                  const active = isGuestShellTabCurrent(tab, currentSlug, navTabs);
+                  const disabled =
+                    (tab.type === "page" && !tab.pageSlug?.trim()) ||
+                    (tab.type === "phone" && !tab.phone?.trim());
+                  const softDisabled = !previewMode && disabled && tab.type !== "phone";
+                  return (
+                    <li key={tab.id}>
+                      <button
+                        type="button"
+                        onClick={() => handleTab(tab)}
+                        disabled={softDisabled}
+                        className={
+                          "ui-pop-tap flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition " +
+                          (active
+                            ? "bg-slate-900 !text-white"
+                            : softDisabled
+                              ? "cursor-not-allowed text-slate-300"
+                              : "text-slate-800 hover:bg-slate-100")
+                        }
+                        style={active ? { color: "#ffffff" } : undefined}
+                        aria-current={active ? "page" : undefined}
+                      >
+                        <MenuIcon name={resolveGuestShellTabIcon(tab)} />
+                        <span className="min-w-0 flex-1 truncate">
+                          {getGuestShellTabLabelForDisplay(tab, locale, { clientApp })}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          </div>
+        </div>,
+      )}
 
       {phoneOpen
         ? renderOverlay(

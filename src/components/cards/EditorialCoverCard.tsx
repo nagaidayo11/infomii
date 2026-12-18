@@ -58,7 +58,7 @@ export function EditorialCoverCard({ card, locale = "ja" }: EditorialCoverCardPr
         </p>
       ) : null}
       {(editable || title) && (
-        <h2 className="pres-editorial-cover__title" style={getTitleFontSizeStyle()}>
+        <h2 className="pres-editorial-cover__title" data-block-title="" style={getTitleFontSizeStyle()}>
           <InlineEditable
             value={title}
             onSave={(v) => update({ title: v })}

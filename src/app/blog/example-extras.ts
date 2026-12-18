@@ -119,8 +119,8 @@ export const exampleExtras: Record<string, [Row, Row]> = {
     r(t("承認が要るもの", "Needs approval", "승인이 필요한 것", "需要批准的内容"), t("料金とアレルギー表示", "Prices and allergy notes", "요금과 알레르기 표시", "价格和过敏原说明")),
   ],
   "guest-satisfaction-guide-touchpoints": [
-    r(t("お部屋", "In the room", "객실", "客房"), t("テレビの音量は深夜控えめに", "Keep the TV low late at night", "심야에는 TV 음량을 낮춰 주세요", "深夜请把电视音量调低")),
-    r(t("相談", "If you need us", "상담", "联系"), t("他の客室の音は内線9。部屋番号を添えて", "Noise from another room: dial 9 and give the room number", "다른 객실 소음은 내선 9. 방 번호를 알려 주세요", "其他房间的声音请拨分机9，并告知房号")),
+    r(t("大浴場", "Public bath", "대욕장", "大浴场"), t("20時台は混雑が予想されます", "Usually busy from 8 to 9 pm", "오후 8시부터 9시까지 혼잡할 수 있습니다", "预计晚上8点至9点较拥挤")),
+    r(t("おすすめの入浴時間", "Quieter bathing", "추천 입욕 시간", "建议入浴时间"), t("16時台は比較的空いています", "Try 4 to 5 pm", "오후 4시부터 5시까지 비교적 한산합니다", "下午4点至5点人较少")),
   ],
   "guide-update-drift-prevention": [
     r(t("紙", "Paper", "종이", "纸质"), t("入口掲示の朝食時間も同じ時刻に差し替え", "Replace the door sign with the same breakfast time", "입구 게시의 조식 시간도 같은 시각으로 교체", "入口告示的早餐时间也换成同一时刻")),
@@ -164,7 +164,7 @@ export const exampleExtras: Record<string, [Row, Row]> = {
   ],
   "hotel-information-smartphone": [
     r(t("紙から外したもの", "Removed from paper", "종이에서 뺀 것", "从纸上拿掉的内容"), t("毎週変わる宴会プラン", "Banquet plans that change every week", "매주 바뀌는 연회 플랜", "每周都变的宴会方案")),
-    r(t("紙に残したもの", "Kept on paper", "종이에 남긴 것", "留在纸上的内容"), t("内線番号の一覧", "The list of extension numbers", "내선 번호 목록", "分机号码一览")),
+    r(t("客室の案内カード", "Room guide card", "객실 안내 카드", "客房指南卡"), t("内線番号は電話横のカードでも確認できます", "Find extension numbers on the card beside the phone", "전화기 옆 카드에서도 내선 번호를 확인할 수 있습니다", "也可在电话旁的卡片上查看分机号码")),
   ],
   "hotel-paper-qr-hybrid-guide": [
     r(t("通信できないとき", "Without a signal", "통신이 안 될 때", "没有信号时"), t("冊子の最終ページに内線とWi-Fi名", "The booklet’s last page has extensions and the Wi-Fi name", "책자 마지막에 내선과 Wi-Fi 이름", "册子最后一页有分机和Wi-Fi名称")),
@@ -203,7 +203,7 @@ export const exampleExtras: Record<string, [Row, Row]> = {
     r(t("所要", "Time", "소요", "时间"), t("徒歩5分。雨の日は正面のタクシー乗り場", "Five minutes on foot. In rain, use the taxi stand out front", "도보 5분. 비 오는 날은 정면 택시 승강장", "步行5分钟。下雨请用正门出租车候车点")),
   ],
   "infomii-block-editor": [
-    r(t("写真の下に置く文", "Under the photo", "사진 아래 문장", "放在照片下的句子"), t("宿泊者専用。外来の方はご利用いただけません", "Guests only. Not open to visitors", "투숙객 전용. 외부 손님은 이용할 수 없습니다", "仅限住客。外来客人不能使用")),
+    r(t("ご利用条件", "Access", "이용 조건", "使用条件"), t("宿泊者専用。外来の方はご利用いただけません", "Guests only. Not open to visitors", "투숙객 전용. 외부 손님은 이용할 수 없습니다", "仅限住客。外来客人不能使用")),
     r(t("時刻", "Hours", "시간", "时间"), t("コーヒーは8:00〜11:00。カップは返却棚へ", "Coffee 8:00–11:00. Return cups to the shelf", "커피는 8:00–11:00. 컵은 반납 선반으로", "咖啡8:00–11:00。杯子请放回架上")),
   ],
   "infomii-features-overview": [
@@ -259,8 +259,8 @@ export const exampleExtras: Record<string, [Row, Row]> = {
     r(t("直す場所", "Where to fix it", "고칠 곳", "要改的地方"), t("電話台本とWebの両方に最終入場を書く", "Put last entry in both the phone script and the web page", "전화 대본과 웹 양쪽에 입장 마감을 적기", "电话稿和网页都写上最晚入场")),
   ],
   "qr-content-landing-design": [
-    r(t("スクロール前", "Before you scroll", "스크롤 전에", "滚动之前"), t("Wi-Fi名とパスワードを最初の画面に", "Wi-Fi name and password on the first screen", "Wi-Fi 이름과 비밀번호를 첫 화면에", "Wi-Fi名称和密码放在第一屏")),
-    r(t("その下", "Below that", "그 아래", "再往下"), t("食事・浴場・チェックアウトの順", "Then meals, the bath, and checkout", "그다음 식사·욕장·체크아웃 순", "然后是用餐、浴场、退房")),
+    r(t("Wi-Fi", "Wi-Fi", "Wi-Fi", "Wi-Fi"), t("Stay-Guest（パスワードは客室カードに記載）", "Stay-Guest · Password on your room card", "Stay-Guest · 비밀번호는 객실 카드에 있습니다", "Stay-Guest · 密码见房卡")),
+    r(t("チェックアウト", "Check-out", "체크아웃", "退房"), t("11時までに1階フロントへ", "By 11:00 at the 1F front desk", "11시까지 1층 프런트에서", "请于11点前到一楼前台办理")),
   ],
   "repeat-guest-loyalty-messaging": [
     r(t("前回との違い", "Since your last stay", "지난 숙박과 다른 점", "和上次不同的地方"), t("ラウンジの開店が7時になりました", "The lounge now opens at 7:00", "라운지 개점이 7시로 바뀌었습니다", "酒廊改为7点开门")),

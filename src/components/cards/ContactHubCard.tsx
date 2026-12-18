@@ -74,7 +74,7 @@ export function ContactHubCard({ card }: { card: EditorCard; isSelected?: boolea
       <CardTitleInline title={title} onSave={(v) => editor.setPlainField("title", v)} placeholder="お問い合わせ" bind={bind} />
       <div className="mt-3 space-y-2 text-sm" style={getBodyFontSizeStyle()}>
         {visibleRows.map((row) => (
-          <div key={row.key} data-inner-surface className={rowClass}>
+          <div key={row.key} data-block-body="" data-inner-surface className={rowClass}>
             {row.label}:{" "}
             <PlainInline
               value={row.value}

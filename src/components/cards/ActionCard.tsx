@@ -40,7 +40,7 @@ export function ActionCard({ card, locale = "ja" }: ActionCardProps) {
         onClick={(e) => editable && e.preventDefault()}
         aria-disabled={editable ? true : undefined}
       >
-        <span style={getTitleFontSizeStyle()}>
+        <span data-block-title="" style={getTitleFontSizeStyle()}>
           <InlineEditable value={label} onSave={(v) => update("label", v)} editable={editable} onActivate={onActivate} className="text-white" placeholder={labels.placeholder} />
         </span>
       </a>

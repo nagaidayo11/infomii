@@ -54,14 +54,16 @@ export function ButtonCard({ card, locale = "ja" }: ButtonCardProps) {
           onClick={editable ? (e) => e.preventDefault() : undefined}
           aria-disabled={editable ? true : undefined}
         >
-          <InlineEditable
-            value={label}
-            onSave={(v) => updateKey("label", v)}
-            editable={editable}
-            onActivate={onActivate}
-            className="text-white"
-            placeholder={labels.buttonPlaceholder}
-          />
+          <span data-block-title="">
+            <InlineEditable
+              value={label}
+              onSave={(v) => updateKey("label", v)}
+              editable={editable}
+              onActivate={onActivate}
+              className="text-white"
+              placeholder={labels.buttonPlaceholder}
+            />
+          </span>
         </a>
       </div>
     );
@@ -76,7 +78,9 @@ export function ButtonCard({ card, locale = "ja" }: ButtonCardProps) {
         onClick={editable ? (e) => e.preventDefault() : undefined}
         aria-disabled={editable ? true : undefined}
       >
-        <InlineEditable value={label} onSave={(v) => updateKey("label", v)} editable={editable} onActivate={onActivate} className="text-white" placeholder={labels.buttonPlaceholder} />
+        <span data-block-title="">
+          <InlineEditable value={label} onSave={(v) => updateKey("label", v)} editable={editable} onActivate={onActivate} className="text-white" placeholder={labels.buttonPlaceholder} />
+        </span>
       </a>
     </Card>
   );

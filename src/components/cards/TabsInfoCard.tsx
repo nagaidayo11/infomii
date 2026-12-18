@@ -93,7 +93,7 @@ export function TabsInfoCard({ card }: TabsInfoCardProps) {
 
   return (
     <section
-      className={"pres-block" + (imageFullBleed ? " pres-tabs--image-bleed" : "")}
+      className="pres-block"
       style={{ ["--pres-accent" as string]: accent }}
       onClick={bind.editable ? bind.onActivate : undefined}
     >

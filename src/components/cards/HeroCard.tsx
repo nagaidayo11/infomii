@@ -109,7 +109,7 @@ export function HeroCard({ card, locale = "ja" }: HeroCardProps) {
 
   const titleField = (className: string, style?: CSSProperties) =>
     editable || title ? (
-      <h2 className={className} style={style}>
+      <h2 data-block-title="" className={className} style={style}>
         <InlineEditable
           value={title}
           onSave={(v) => update("title", v)}

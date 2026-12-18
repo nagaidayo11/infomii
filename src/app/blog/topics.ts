@@ -260,13 +260,13 @@ const topics: Record<string, Topic> = {
     tip: "定例作業と変更時の判断を分けます。",
   },
   "guest-satisfaction-guide-touchpoints": {
-    layout: "story",
-    title: "静かにお過ごしいただくために",
+    layout: "desk",
+    title: "館内の混雑予想",
     rows: [
-      { label: "静音時間", value: "22時〜翌7時" },
-      { label: "お困りのとき", value: "フロント内線9" },
+      { label: "朝食会場", value: "8時台は混雑が予想されます" },
+      { label: "おすすめの朝食時間", value: "7時台は比較的空いています" },
     ],
-    tip: "お願いと相談先を一緒に載せます。",
+    tip: "混みやすい時間帯と、代わりに選べる時間帯を並べます。",
   },
   "guide-update-drift-prevention": {
     layout: "steps",
@@ -581,7 +581,7 @@ const topics: Record<string, Topic> = {
       { label: "お食事", value: "朝食は庭園側の2階へ" },
       { label: "お風呂", value: "大浴場は地下1階へ" },
     ],
-    tip: "写真から行き先を選べるように施設名と階を添えます。",
+    tip: "Wi-Fiの接続先を先に見せ、食事・入浴・チェックアウトの順で案内します。",
   },
   "repeat-guest-loyalty-messaging": {
     layout: "story",

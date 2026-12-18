@@ -4051,9 +4051,9 @@ export function CardSettings({
   const proLocked = isProOnlyCard && !canUseProBlocks;
   const businessLocked = isBusinessOnlyCard && !isBusinessEnabled;
   const planLocked = proLocked || businessLocked;
-  const noTextFormattingCardTypes: Array<EditorCard["type"]> = ["image", "video", "divider", "space"];
-  const noTitleTypographyCardTypes: Array<EditorCard["type"]> = ["text", "image", "video", "divider", "space"];
-  const noBodyTypographyCardTypes: Array<EditorCard["type"]> = ["button", "action", "image", "video", "divider", "space"];
+  const noTextFormattingCardTypes: Array<EditorCard["type"]> = ["divider", "space"];
+  const noTitleTypographyCardTypes: Array<EditorCard["type"]> = ["text", "image", "divider", "space"];
+  const noBodyTypographyCardTypes: Array<EditorCard["type"]> = ["button", "action", "divider", "space"];
   const noTextAlignCardTypes: Array<EditorCard["type"]> = [
     "action",
     "button",
@@ -4089,10 +4089,13 @@ export function CardSettings({
   const supportsLineHeight = !noLineHeightCardTypes.includes(card.type);
   const supportsBoxColor = showsBoxColor(card.type, content);
   // Size/weight are per title & body only — no block-wide「全体」bulk control.
-  const supportsTitleFontSize = !noTitleTypographyCardTypes.includes(card.type);
-  const supportsBodyFontSize = !noBodyTypographyCardTypes.includes(card.type);
-  const supportsTitleFontWeight = supportsTitleFontSize;
-  const supportsBodyFontWeight = supportsBodyFontSize;
+  const supportsTitleTypography = !noTitleTypographyCardTypes.includes(card.type);
+  const supportsBodyTypography =
+    !noBodyTypographyCardTypes.includes(card.type) &&
+    !(card.type === "hero_slider" && content.showCaptions === false) &&
+    !(card.type === "image_tiles" && content.showLabels === false);
+  const supportsTitleFontWeight = supportsTitleTypography;
+  const supportsBodyFontWeight = supportsBodyTypography;
   const canEditCard = Boolean(onDuplicateCard || onRemoveCard);
   const canReorderCard = Boolean(onMoveCardUp || onMoveCardDown);
   const jumpToSection = (sectionId: string) => {
@@ -7245,18 +7248,22 @@ export function CardSettings({
                     ))}
                   </select>
                 </div>
-                <ColorField
-                  label="本文の色"
-                  value={(style.textColor as string) ?? ""}
-                  fallback={DEFAULT_BODY_COLOR}
-                  onChange={(next) => updateStyle("textColor", next)}
-                />
-                <ColorField
-                  label="タイトルの色"
-                  value={(style.titleColor as string) ?? ""}
-                  fallback={DEFAULT_TITLE_COLOR}
-                  onChange={(next) => updateStyle("titleColor", next)}
-                />
+                {supportsTitleTypography ? (
+                  <ColorField
+                    label={card.type === "quote" ? "引用元の色" : "タイトルの色"}
+                    value={(style.titleColor as string) ?? ""}
+                    fallback={DEFAULT_TITLE_COLOR}
+                    onChange={(next) => updateStyle("titleColor", next)}
+                  />
+                ) : null}
+                {supportsBodyTypography ? (
+                  <ColorField
+                    label="本文の色"
+                    value={(style.textColor as string) ?? ""}
+                    fallback={DEFAULT_BODY_COLOR}
+                    onChange={(next) => updateStyle("textColor", next)}
+                  />
+                ) : null}
                 {supportsBoxColor ? (
                   <ColorField
                     label="ブロックの色"
@@ -7265,32 +7272,36 @@ export function CardSettings({
                     onChange={(next) => updateStyle("backgroundColor", next)}
                   />
                 ) : null}
-                <label className={checkboxInlineRowClass + " min-h-0 px-0"}>
-                  <input
-                    type="checkbox"
-                    checked={
-                      typeof style.titleGradientTo === "string" && style.titleGradientTo.trim().length > 0
-                    }
-                    onChange={(e) =>
-                      updateStyle(
-                        "titleGradientTo",
-                        e.target.checked
-                          ? (typeof style.titleGradientTo === "string" && style.titleGradientTo.trim()) ||
-                            "#059669"
-                          : undefined,
-                      )
-                    }
-                    className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary"
-                  />
-                  <span>グラデーションにする</span>
-                </label>
-                {typeof style.titleGradientTo === "string" && style.titleGradientTo.trim() ? (
-                  <ColorField
-                    label="終わりの色"
-                    value={style.titleGradientTo}
-                    onChange={(next) => updateStyle("titleGradientTo", next || "#059669")}
-                    placeholder="#059669"
-                  />
+                {supportsTitleTypography ? (
+                  <>
+                    <label className={checkboxInlineRowClass + " min-h-0 px-0"}>
+                      <input
+                        type="checkbox"
+                        checked={
+                          typeof style.titleGradientTo === "string" && style.titleGradientTo.trim().length > 0
+                        }
+                        onChange={(e) =>
+                          updateStyle(
+                            "titleGradientTo",
+                            e.target.checked
+                              ? (typeof style.titleGradientTo === "string" && style.titleGradientTo.trim()) ||
+                                "#059669"
+                              : undefined,
+                          )
+                        }
+                        className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary"
+                      />
+                      <span>グラデーションにする</span>
+                    </label>
+                    {typeof style.titleGradientTo === "string" && style.titleGradientTo.trim() ? (
+                      <ColorField
+                        label="終わりの色"
+                        value={style.titleGradientTo}
+                        onChange={(next) => updateStyle("titleGradientTo", next || "#059669")}
+                        placeholder="#059669"
+                      />
+                    ) : null}
+                  </>
                 ) : null}
                 {supportsBusinessTonePreset ? (
                   <div className="w-full">
@@ -7321,9 +7332,9 @@ export function CardSettings({
                 ) : null}
                 {activePalette === "appearance-spacing" ? (
                   <div id={appearanceSpacingId} className="space-y-4">
-                  {supportsTitleFontSize || supportsBodyFontSize ? (
+                  {supportsTitleTypography || supportsBodyTypography ? (
                     <div className="space-y-3">
-                      {supportsTitleFontSize ? (
+                      {supportsTitleTypography ? (
                         <div className="w-full">
                           <label className={labelClass}>タイトル</label>
                           <StyleStepSlider
@@ -7334,7 +7345,7 @@ export function CardSettings({
                           />
                         </div>
                       ) : null}
-                      {supportsBodyFontSize ? (
+                      {supportsBodyTypography ? (
                         <div className="w-full">
                           <label className={labelClass}>サブテキスト</label>
                           <StyleStepSlider

@@ -163,7 +163,7 @@ export function CampaignTimerCard({ card }: { card: EditorCard; isSelected?: boo
         className={`${editorInnerRadiusClassName} flex flex-col gap-3 overflow-hidden border border-amber-200 bg-amber-50/80 px-3 py-2.5`}
       >
         <div className="flex flex-col gap-1">
-          <p className="text-base leading-snug text-amber-900" style={getTitleFontSizeStyle()}>
+          <p className="text-base leading-snug text-amber-900" data-block-title="" style={getTitleFontSizeStyle()}>
             <PlainInline
               value={title}
               onSave={(v) => editor.setPlainField("title", v)}

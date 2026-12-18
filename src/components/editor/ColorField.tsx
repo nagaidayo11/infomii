@@ -32,6 +32,7 @@ function collectPageColors(cards: Array<{ style?: unknown; content?: unknown }>)
 export const DEFAULT_BODY_COLOR = "#475569";
 export const DEFAULT_TITLE_COLOR = "#1e293b";
 export const DEFAULT_BOX_COLOR = "#f8fafc";
+const PINNED_COLORS = [DEFAULT_TITLE_COLOR, DEFAULT_BODY_COLOR, DEFAULT_BOX_COLOR];
 
 export function ColorField({
   label,
@@ -52,6 +53,9 @@ export function ColorField({
   hint?: string;
 }) {
   const cards = useEditor2Store((s) => s.cards);
+  const field = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const picker = useRef<HTMLInputElement>(null);
   const pickerChanged = useRef(false);
   const [open, setOpen] = useState(false);
   const [saved, setSaved] = useState<string[]>(() => readSavedColors());
@@ -59,13 +63,26 @@ export function ColorField({
   const shown = value.trim() ? value : fallback || "";
   const pickerValue =
     normalizeHexColor(shown) ?? normalizeHexColor(placeholder) ?? fallbackHex ?? "#0f172a";
-  const quick = [...saved];
+  const quick = [...new Set([...PINNED_COLORS, ...saved])];
   for (const color of collectPageColors(cards)) {
-    if (quick.length >= 8) break;
+    if (quick.length >= PINNED_COLORS.length + 8) break;
     if (!quick.includes(color)) quick.push(color);
   }
 
   useEffect(() => subscribeSavedColors(setSaved), []);
+
+  useEffect(() => {
+    if (!open) return;
+    const dismiss = (event: Event) => {
+      if (!field.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, [open]);
 
   const apply = (next: string | undefined) => onChange(next);
 
@@ -76,13 +93,34 @@ export function ColorField({
   };
 
   return (
-    <div className="w-full">
+    <div
+      ref={field}
+      className="relative w-full"
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          event.stopPropagation();
+          setOpen(false);
+          trigger.current?.focus();
+        }
+      }}
+    >
       <div className="flex items-center gap-2">
         <span className="min-w-0 flex-1 text-xs text-slate-600">{label}</span>
+        <button
+          ref={trigger}
+          type="button"
+          aria-label={label + "のパレット"}
+          aria-expanded={open}
+          onClick={() => setOpen((prev) => !prev)}
+          className="h-7 w-7 shrink-0 rounded-full border border-slate-200 p-0.5"
+        >
+          <span className="block h-full rounded-full" style={{ backgroundColor: pickerValue }} />
+        </button>
         <input
+          ref={picker}
+          tabIndex={-1}
           type="color"
           value={pickerValue}
-          onFocus={() => setOpen(true)}
           onChange={(e) => {
             pickerChanged.current = true;
             apply(e.target.value);
@@ -92,15 +130,14 @@ export function ColorField({
               pickerChanged.current = false;
               if (normalizeHexColor(e.target.value)) rememberColor(e.target.value);
             }
-            setOpen(false);
           }}
-          className="h-7 w-7 shrink-0 cursor-pointer rounded-full border border-slate-200 bg-white p-0.5"
+          className="pointer-events-none absolute bottom-0 left-0 h-px w-px opacity-0"
           aria-label={label}
         />
         <input
           type="text"
+          aria-label={label + "のカラーコード"}
           value={shown}
-          onFocus={() => setOpen(true)}
           onChange={(e) => {
             const next = e.target.value.trim();
             const normalized = normalizeHexColor(next);
@@ -115,7 +152,6 @@ export function ColorField({
             } else if (normalized) {
               rememberColor(next);
             }
-            setOpen(false);
           }}
           placeholder={fallback || emptyLabel}
           className="w-[6.75rem] rounded-md border border-slate-200 px-2 py-1 font-mono text-xs text-slate-700"
@@ -131,8 +167,8 @@ export function ColorField({
           </button>
         ) : null}
       </div>
-      {open && quick.length > 0 ? (
-        <div className="mt-1.5 flex flex-wrap gap-1.5 pl-0">
+      {open ? (
+        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
           {quick.map((color) => (
             <button
               key={color}
@@ -145,6 +181,17 @@ export function ColorField({
               style={{ background: color }}
             />
           ))}
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              picker.current?.focus({ preventScroll: true });
+              picker.current?.click();
+            }}
+            className="rounded-md border border-slate-200 px-2 py-1 text-xs text-slate-600 hover:bg-slate-50"
+          >
+            その他の色
+          </button>
         </div>
       ) : null}
     </div>

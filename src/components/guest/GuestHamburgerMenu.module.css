@@ -1,0 +1,31 @@
+.overlay {
+  --menu-duration: 300ms;
+  --menu-easing: cubic-bezier(0.25, 0.1, 0.25, 1);
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--menu-duration) var(--menu-easing),
+    visibility 0s var(--menu-duration);
+}
+
+.overlay[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+.panel {
+  transform: translateY(-8px);
+  transition: transform var(--menu-duration) var(--menu-easing);
+}
+
+.overlay[data-open="true"] .panel {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .panel {
+    transition: none;
+  }
+}

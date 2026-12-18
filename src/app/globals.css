@@ -754,28 +754,20 @@ body.lux-shell:has(.lp-page)::before {
   filter: brightness(0.97);
 }
 
-.editor-card-colorized :is(p, h1, h2, h3, h4, h5, h6, li, dt, dd, small, label, span):not(
-    .pres-block__title,
-    .pres-section-title__heading,
-    .pres-welcome__title,
-    .pres-hero__title,
-    .pres-story-band__title,
-    .pres-photo-split__title,
-    .guest-card-title
+/* InlineEditable can add nested spans or an input with its own text color.
+   Body overrides must never enter a title, even when its color is unset. */
+.block-body-colorized
+  :is(p, li, dt, dd, small, label, span, th, td, blockquote, a[href^="tel:"], .pres-tabs__tab, .editor-inline-field, [data-block-body]):not(
+    .guest-card-title, .pres-block__title, .app-section-header__title, [data-block-title],
+    :is(.guest-card-title, .pres-block__title, .app-section-header__title, [data-block-title]) *
   ) {
-  color: var(--editor-card-text-color) !important;
+  color: var(--block-body-color) !important;
 }
 
-.editor-card-colorized :is(
-    .pres-block__title,
-    .pres-section-title__heading,
-    .pres-welcome__title,
-    .pres-hero__title,
-    .pres-story-band__title,
-    .pres-photo-split__title,
-    .guest-card-title
-  ) {
-  color: var(--block-title-color, var(--editor-card-text-color)) !important;
+.block-title-colorized :is(.guest-card-title, .pres-block__title, .app-section-header__title, [data-block-title]) {
+  &, & :is(span, .editor-inline-field) {
+    color: var(--block-title-color) !important;
+  }
 }
 
 /* Editor typography rule: non-canvas uses LP POP font */
@@ -1628,13 +1620,8 @@ body.lux-shell:has(.lp-page)::before {
   color: var(--block-title-color, var(--guest-title-color, #1e293b));
 }
 
-.block-title-gradient .guest-card-title,
-.block-title-gradient .pres-block__title,
-.block-title-gradient .pres-section-title__heading,
-.block-title-gradient .pres-welcome__title,
-.block-title-gradient .pres-hero__title,
-.block-title-gradient .pres-story-band__title,
-.block-title-gradient .pres-photo-split__title {
+.block-title-gradient :is(a, button)[data-block-title] > span,
+.block-title-gradient :is(.guest-card-title, .pres-block__title, .app-section-header__title, [data-block-title]):not(a, button) {
   background-image: linear-gradient(
     90deg,
     var(--block-title-color, currentColor),

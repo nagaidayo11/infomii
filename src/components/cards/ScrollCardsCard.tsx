@@ -101,7 +101,7 @@ export function ScrollCardsCard({ card, locale = "ja" }: ScrollCardsCardProps) {
                 </div>
                 <div className="pres-scroll-cards__body">
                   {label.trim() ? (
-                    <p className="pres-scroll-cards__label" style={getTitleFontSizeStyle()}>
+                    <p className="pres-scroll-cards__label" data-block-title="" style={getTitleFontSizeStyle()}>
                       <InlineEditable
                         value={label}
                         onSave={(v) => updateItem(i, "label", v)}

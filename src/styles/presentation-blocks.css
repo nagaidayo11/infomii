@@ -442,10 +442,6 @@
   padding-right: var(--guest-gutter, 1rem);
 }
 
-.pres-tabs--image-bleed .pres-block__title {
-  margin-top: 0.75rem;
-}
-
 .pres-tabs__body {
   margin: 0;
   white-space: pre-line;

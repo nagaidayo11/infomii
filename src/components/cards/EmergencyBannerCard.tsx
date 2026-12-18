@@ -24,7 +24,7 @@ export function EmergencyBannerCard({ card }: { card: EditorCard; isSelected?: b
   return (
     <Card padding="none">
       <section data-inner-surface className={`${editorInnerRadiusClassName} flex flex-col gap-1.5 border px-3 py-2.5 ${tone}`}>
-        <p className="leading-snug" style={getTitleFontSizeStyle()}>
+        <p className="leading-snug" data-block-title="" style={getTitleFontSizeStyle()}>
           <PlainInline
             value={title}
             onSave={(v) => editor.setPlainField("title", v)}

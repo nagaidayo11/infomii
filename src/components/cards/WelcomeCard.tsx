@@ -87,7 +87,7 @@ export function WelcomeCard({ card, locale = "ja" }: WelcomeCardProps) {
       return (
         <section className="pres-welcome pres-welcome--plain" onClick={onActivate}>
           {(editable || title) ? (
-            <h3 className="pres-welcome__title" style={getTitleFontSizeStyle()}>
+            <h3 className="pres-welcome__title" data-block-title="" style={getTitleFontSizeStyle()}>
               {titleEditable("pres-welcome__title")}
             </h3>
           ) : null}
@@ -107,7 +107,7 @@ export function WelcomeCard({ card, locale = "ja" }: WelcomeCardProps) {
           onClick={onActivate}
         >
           {(editable || title) ? (
-            <h3 className="pres-welcome__title" style={getTitleFontSizeStyle()}>
+            <h3 className="pres-welcome__title" data-block-title="" style={getTitleFontSizeStyle()}>
               {titleEditable("pres-welcome__title")}
             </h3>
           ) : null}
@@ -162,7 +162,7 @@ export function WelcomeCard({ card, locale = "ja" }: WelcomeCardProps) {
         style={{ ["--pres-accent" as string]: accent }}
       >
         {(editable || title) ? (
-          <h3 className="pres-welcome__title" style={getTitleFontSizeStyle()}>
+          <h3 className="pres-welcome__title" data-block-title="" style={getTitleFontSizeStyle()}>
             {titleEditable("pres-welcome__title")}
           </h3>
         ) : null}

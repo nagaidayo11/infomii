@@ -33,7 +33,7 @@ import {
   type GuestShellConfig,
 } from "@/lib/guest-shell";
 import { resolveGuestNavLinkLimit } from "@/lib/plan-limits";
-import { cardInnerSurfaceOverridden, getBlockStyle, isMediaCardType, usesHeroColumnWidth, type CardType, type EditorCard } from "./types";
+import { blockColorClasses, cardInnerSurfaceOverridden, getBlockStyle, isMediaCardType, usesHeroColumnWidth, type CardType, type EditorCard } from "./types";
 const DEFAULT_W = 280;
 const DEFAULT_H = 96;
 const MIN_W = 120;
@@ -1301,11 +1301,6 @@ export function FreeformCanvas({
               backgroundColor: shellBackgroundColor as string,
               "--editor-card-surface": "transparent",
               ...blockStyle,
-              ...((card.style as Record<string, unknown> | undefined)?.textColor
-                ? ({
-                    ["--editor-card-text-color"]: (card.style as Record<string, unknown>).textColor as string,
-                  } as Record<string, string>)
-                : {}),
             };
             const selectedOutlineStyle =
               unframed && isSelected
@@ -1457,10 +1452,7 @@ export function FreeformCanvas({
                             ? "ring-2 ring-blue-300 "
                             : "ring-2 ring-blue-300 ring-offset-2 "
                         : "") +
-                      ((card.style as Record<string, unknown> | undefined)?.textColor ? "editor-card-colorized " : "") +
-                      ((card.style as Record<string, unknown> | undefined)?.titleGradientTo
-                        ? "block-title-gradient "
-                        : "") +
+                      blockColorClasses(card.style) + " " +
                       (cardInnerSurfaceOverridden(card.style) ? "editor-inner-surface-overridden " : "")
                     }
                     style={{ ...shellStyle, ...selectedOutlineStyle }}

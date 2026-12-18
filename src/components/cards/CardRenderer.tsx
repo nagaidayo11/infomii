@@ -1,7 +1,7 @@
 "use client";
 
 import type { EditorCard } from "@/components/editor/types";
-import { cardInnerSurfaceOverridden, getBlockStyle } from "@/components/editor/types";
+import { blockColorClasses, cardInnerSurfaceOverridden, getBlockStyle } from "@/components/editor/types";
 import { useLocale } from "@/components/locale-context";
 import { getLocalizedContent } from "@/lib/localized-content";
 import { HeroCard } from "./HeroCard";
@@ -322,30 +322,18 @@ export function CardRenderer(props: CardRendererProps) {
       <>
         {sorted.map((card, idx) => {
           const blockStyle = getBlockStyle(card);
-          const textColor =
-            card.style && typeof card.style === "object" && typeof card.style.textColor === "string"
-              ? card.style.textColor
-              : undefined;
           return (
             <div
               key={card.id}
               data-guest-card-id={card.id}
               className={
-                (textColor ? "editor-card-colorized " : "") +
+                blockColorClasses(card.style) + " " +
                 (cardInnerSurfaceOverridden(card.style) ? "editor-inner-surface-overridden " : "") +
-                (typeof card.style?.titleGradientTo === "string" && card.style.titleGradientTo.trim()
-                  ? "block-title-gradient "
-                  : "") +
                 guestCardChromeClass(card) +
                 (appearAnimation ? " ui-pop-appear" : "")
               }
               style={{
                 ...blockStyle,
-                ...(textColor
-                  ? ({
-                      ["--editor-card-text-color"]: textColor,
-                    } as Record<string, string>)
-                  : {}),
                 ...(appearAnimation ? { animationDelay: `${Math.min(idx, 5) * 40}ms` } : {}),
               }}
             >

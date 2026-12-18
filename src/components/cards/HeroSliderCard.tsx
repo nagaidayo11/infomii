@@ -6,7 +6,7 @@ import { EditorCoverImage } from "@/components/editor/EditorCoverImage";
 import { HERO_SLIDER_MAX_ITEMS } from "@/components/editor/types";
 import { CARD_BLOCK_TITLE_CLASS, getTitleFontSizeStyle, getBodyFontSizeStyle } from "@/components/editor/types";
 import { editorInnerRadiusClassName } from "@/components/editor/inner-radius";
-import { readCardWidthMode, GUEST_HERO_FLUSH_TOP_CLASS } from "@/lib/editor/card-width-mode";
+import { CARD_INSET_GUTTER_CLASS, readCardWidthMode, GUEST_HERO_FLUSH_TOP_CLASS } from "@/lib/editor/card-width-mode";
 import { useCardContentEditor } from "./card-content-edit";
 import { CardTitleInline, PlainInline } from "./card-inline-fields";
 import { optionalText } from "@/lib/optional-text";
@@ -352,7 +352,7 @@ export function HeroSliderCard({ card }: { card: EditorCard; isSelected?: boolea
 
   if (!hasSlides || !current || normalizedSlides.length === 0) {
     return (
-      <section data-inner-surface className={`${editorInnerRadiusClassName} border border-dashed border-slate-300 bg-slate-50 p-4 text-sm text-slate-500`}>
+      <section data-inner-surface className={`${fullBleed ? CARD_INSET_GUTTER_CLASS : ""} ${editorInnerRadiusClassName} border border-dashed border-slate-300 bg-slate-50 p-4 text-sm text-slate-500`}>
         {bind.editable ? (
           <CardTitleInline
             title={title}
@@ -372,17 +372,21 @@ export function HeroSliderCard({ card }: { card: EditorCard; isSelected?: boolea
 
   return (
     <section className="w-full space-y-3">
-      {bind.editable ? (
-        <CardTitleInline
-          title={title}
-          onSave={(v) => editor.setPlainField("title", v)}
-          placeholder="見出し（任意）"
-          bind={bind}
-        />
-      ) : title ? (
-        <h3 className={`text-base ${CARD_BLOCK_TITLE_CLASS}`} style={getTitleFontSizeStyle()}>
-          {title}
-        </h3>
+      {bind.editable || title ? (
+        <div className={fullBleed ? CARD_INSET_GUTTER_CLASS : undefined}>
+          {bind.editable ? (
+            <CardTitleInline
+              title={title}
+              onSave={(v) => editor.setPlainField("title", v)}
+              placeholder="見出し（任意）"
+              bind={bind}
+            />
+          ) : (
+            <h3 className={`text-base ${CARD_BLOCK_TITLE_CLASS}`} style={getTitleFontSizeStyle()}>
+              {title}
+            </h3>
+          )}
+        </div>
       ) : null}
       <div
         data-inner-surface
@@ -436,6 +440,7 @@ export function HeroSliderCard({ card }: { card: EditorCard; isSelected?: boolea
               "absolute inset-x-0 bottom-0 z-20 flex min-h-14 items-end bg-gradient-to-t from-black/65 to-transparent px-3 pb-4 pt-2 text-sm text-white sm:pb-5 " +
               (bind.editable ? "pointer-events-auto" : "pointer-events-none")
             }
+            data-block-body=""
             style={{ ...getBodyFontSizeStyle(), fontWeight: titleFontWeight }}
           >
             {bind.editable ? (

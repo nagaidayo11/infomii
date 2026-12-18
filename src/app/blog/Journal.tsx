@@ -10,7 +10,7 @@ import {
 import s from "./journal.module.css";
 
 import { thumbnail, topicFor } from "./topics";
-import { GuestCardPageView } from "@/components/guest/GuestCardPageView";
+import { ExampleScreen } from "./ExampleScreen";
 import type { EditorCard } from "@/components/editor/types";
 import type { GuestShellConfig } from "@/lib/guest-shell";
 import { BRAND_ACCENT } from "@/lib/brand-accent";
@@ -94,159 +94,116 @@ export function Articles({
 type Localized = { ja: string; en: string; ko: string; zh: string };
 type ExampleRow = { label: Localized; value: Localized };
 
-const copy = {
-  noticeTitle: { ja: "ご確認ください", en: "Please check", ko: "확인해 주세요", zh: "请确认" },
-  steps: { ja: "手順", en: "Steps", ko: "이용 절차", zh: "步骤" },
-  checklist: { ja: "当日の確認", en: "Before you go", ko: "당일 확인", zh: "当天确认" },
-  gallery: { ja: "写真で見る", en: "In photos", ko: "사진으로 보기", zh: "图片介绍" },
-  table: { ja: "項目別のご案内", en: "Service details", ko: "항목별 안내", zh: "分项指南" },
-  info: { ja: "ご案内", en: "Information", ko: "안내", zh: "指南" },
-  more: { ja: "あわせて", en: "Also", ko: "함께 확인", zh: "另外" },
-  hours: { ja: "時間と場所", en: "Hours and place", ko: "시간과 장소", zh: "时间与地点" },
-  contact: { ja: "フロントへ", en: "Front desk", ko: "프런트", zh: "前台" },
-  home: { ja: "ホーム", en: "Home", ko: "홈", zh: "首页" },
-  guide: { ja: "案内", en: "Guide", ko: "안내", zh: "指南" },
-  front: { ja: "フロント", en: "Front desk", ko: "프론트", zh: "前台" },
-  wifi: { ja: "Wi-Fi", en: "Wi-Fi", ko: "Wi-Fi", zh: "Wi-Fi" },
+const home = { ja: "ホーム", en: "Home", ko: "홈", zh: "首页" };
+const details = { ja: "ご案内", en: "Details", ko: "안내", zh: "指南" };
+const more = { ja: "ご利用の前に", en: "Before you go", ko: "이용 전 안내", zh: "使用须知" };
+const steps = { ja: "手順", en: "Steps", ko: "이용 절차", zh: "步骤" };
+const gallery = { ja: "館内写真", en: "Photos", ko: "시설 사진", zh: "设施照片" };
+
+type Icon = NonNullable<GuestShellConfig["tabs"][number]["icon"]>;
+type Section = {
+  card: EditorCard;
+  name: string;
+  label: Localized;
+  icon: Icon;
 };
 
-const GALLERY = [
-  { src: "/block-defaults/breakfast.webp", alt: "朝食会場" },
-  { src: "/block-defaults/public-bath.webp", alt: "大浴場" },
-  { src: "/block-defaults/lobby.webp", alt: "ロビー" },
-  { src: "/block-defaults/garden.webp", alt: "庭" },
-  { src: "/block-defaults/guest-room.webp", alt: "客室" },
-  { src: "/block-defaults/restaurant.webp", alt: "レストラン" },
-  { src: "/block-defaults/lounge.webp", alt: "ラウンジ" },
-  { src: "/block-defaults/check-in.webp", alt: "フロント" },
-];
-
-function jaOf(field: Localized | string): string {
-  return typeof field === "string" ? field : field.ja;
+function section(type: EditorCard["type"], name: string, label: Localized, icon: Icon,
+  content: EditorCard["content"]): Section {
+  return { name, label, icon, card: { type, id: "example-" + type, order: 0, content } };
 }
 
-function pickPhotos(slug: string, count: number) {
-  const start = [...slug].reduce((sum, char) => sum + char.charCodeAt(0), 0) % GALLERY.length;
-  return Array.from({ length: count }, (_, index) => GALLERY[(start + index) % GALLERY.length]);
-}
+const photoPairs: Record<string, [string, string]> = {
+  "how-to-create-hotel-guide": ["check-in", "breakfast"],
+  "infomii-block-editor": ["lounge", "coffee"],
+  "breakfast-guide-block-design": ["restaurant", "breakfast"],
+  "boutique-hotel-tone-guide": ["cafe", "garden"],
+  "digital-hotel-floor-map": ["public-bath", "check-in"],
+};
 
-function heroCard(order: number, title: Localized, image: string, stacked: boolean): EditorCard {
-  return {
-    id: "example-hero",
-    order,
-    type: "hero",
-    content: {
-      title,
-      image,
-      layout: stacked ? "stack" : "overlay",
-      widthMode: "full",
-    },
-  };
-}
-
-function accentSplit(order: number, rows: ExampleRow[], cover: string, second: string): EditorCard {
-  const pair = rows.slice(0, 2);
-  return {
-    id: "example-split",
-    order,
-    type: "photoSplit",
-    content: {
-      accentColor: BRAND_ACCENT,
-      items: pair.map((row, index) => ({
-        image: index === 0 ? cover : second,
-        imageAlt: jaOf(row.label),
-        title: row.label,
-        body: row.value,
-        reverse: index === 1,
-        mediaSize: "md",
-        align: "left",
-        valign: "center",
-        mark: "bar",
-      })),
-    },
-  };
-}
-
-function galleryCard(order: number, slug: string, rows: ExampleRow[]): EditorCard {
-  const photos = pickPhotos(slug, Math.min(4, Math.max(rows.length, 2)));
-  return {
-    id: "example-gallery",
-    order,
-    type: "image_tiles",
-    content: {
-      title: copy.gallery,
-      columns: 2,
-      showLabels: true,
-      layout: "caption",
-      items: photos.map((photo, index) => ({
-        src: photo.src,
-        label: rows[index]?.label ?? { ja: photo.alt, en: photo.alt, ko: photo.alt, zh: photo.alt },
-        linkEnabled: false,
-        linkType: "page" as const,
-        pageSlug: "",
-        link: "",
-      })),
-    },
-  };
-}
-
-function infoCard(order: number, rows: ExampleRow[], table: boolean, id = "example-info"): EditorCard {
-  return {
-    id,
-    order,
-    type: "info",
-    content: {
-      title: table ? copy.table : copy.info,
-      layout: table ? "table" : "cards",
-      tone: table ? "sky" : "emerald",
-      rows,
-    },
-  };
-}
-
-function shellFor(slug: string, hamburger: boolean): GuestShellConfig {
-  const tabs: GuestShellConfig["tabs"] = [
-    {
-      id: "home",
-      type: "home",
-      label: copy.home,
-      enabled: true,
-      pageSlug: slug,
-      icon: "home",
-    },
-    {
-      id: "guide",
-      type: "page",
-      label: copy.guide,
-      enabled: true,
-      pageSlug: slug,
-      icon: "page",
-    },
-    {
-      id: "front",
-      type: "phone",
-      label: copy.front,
-      enabled: true,
-      phone: "03-1234-5678",
-      icon: "phone",
-    },
-  ];
-  if (hamburger) {
-    tabs.push({
-      id: "wifi",
-      type: "page",
-      label: copy.wifi,
-      enabled: true,
-      pageSlug: slug,
-      icon: "wifi",
+function sectionsFor(slug: string, layout: ReturnType<typeof topicFor>["layout"], rows: ExampleRow[]) {
+  const [a, b, c, d] = rows;
+  const info = (items: ExampleRow[], table = false, title = details) =>
+    section("info", table ? "項目別の表" : "情報カード", title, "page", {
+      title, rows: items, layout: table ? "table" : "cards", tone: table ? "sky" : "emerald",
     });
+  const notice = (row: ExampleRow, warning = false) =>
+    section("notice", "お知らせ", row.label, "menu", {
+      title: row.label, body: row.value, variant: warning ? "warning" : "info",
+    });
+  const flow = (items: ExampleRow[]) => section("steps", "手順ガイド", steps, "menu", {
+    title: steps, items: items.map(row => ({ title: row.label, description: row.value })),
+  });
+  if (["hotel-qr-guide", "business-hotel-guide-minimum", "guest-info-mobile-ux"].includes(slug)) {
+    const wifi = { ja: "Wi-Fi", en: "Wi-Fi", ko: "Wi-Fi", zh: "Wi-Fi" };
+    return [
+      section("info", "Wi-Fi接続案内", wifi, "wifi", {
+        title: wifi, rows: [a, c], layout: "cards", tone: "emerald",
+      }),
+      section("info", "館内情報", details, "page", {
+        title: details, rows: [b, d], layout: "table", tone: "sky",
+      }),
+    ].map((item, index) => ({ ...item, card: { ...item.card, id: "example-info-" + index } }));
   }
-  return {
-    enabled: true,
-    navStyle: hamburger ? "hamburger" : "tabs",
-    tabs,
-  };
+  const photos = photoPairs[slug]?.map(key => "/block-defaults/" + key + ".webp");
+  if (photos && (slug === "digital-hotel-floor-map" || slug === "infomii-block-editor")) {
+    return [
+      section("image_tiles", "写真ギャラリー", gallery, "camera", {
+        title: gallery, columns: 2, showLabels: true, layout: "caption",
+        items: [a, b].map((row, i) => ({ src: photos[i], label: row.label, linkEnabled: false })),
+      }),
+      info([a, b, c], true),
+      notice(d),
+    ];
+  }
+  if (photos) {
+    return [
+      section("photoSplit", "写真と説明", details, "camera", {
+        accentColor: BRAND_ACCENT,
+        items: [a, b].map((row, i) => ({
+          image: photos[i], title: row.label, body: row.value, reverse: i === 1,
+          mediaSize: "md", align: "left", valign: "center", mark: "bar",
+        })),
+      }),
+      info([c, d], false, more),
+    ];
+  }
+  if (slug === "checkin-guide-page-build") return [info([c], false, more), flow([a, d, b])];
+  if (slug === "checkin-congestion-guide-fix") return [flow([a, c, b]), notice(d)];
+  if (slug === "guest-satisfaction-guide-touchpoints") {
+    return [info([a, b], true, a.label), info([c, d], true, c.label)].map((item, index) =>
+      ({ ...item, card: { ...item.card, id: "example-time-" + index } }));
+  }
+  if (slug === "qr-content-landing-design") {
+    return [
+      section("notice", "Wi-Fi接続案内", c.label, "wifi", { title: c.label, body: c.value, variant: "info" }),
+      info([a, b, d]),
+    ];
+  }
+  if (slug === "hotel-guide-pdf-vs-web") return [info([a], true), notice(b)];
+  if (slug === "guest-info-multilingual-basics") return [info([a, b], true), notice(c)];
+  if (slug === "inquiry-reduction-playbook") return [info([a, c, b], true), notice(d)];
+  if (slug === "multilingual-qr-placement") return [info([c, b]), notice(d)];
+  if (slug === "hotel-information-smartphone" || slug === "repeat-guest-loyalty-messaging") {
+    return [info([a, b]), notice(d)];
+  }
+  if (slug === "typhoon-hotel-guest-notice") return [notice(a, true), info([c, b])];
+  if (slug === "inbound-efficiency-guide-flow") return [flow([a, b]), notice(d)];
+  if (/emergency|overnight|complaint/.test(slug)) {
+    return [notice(a, true), info([b, c, d])];
+  }
+  if (slug === "wifi-qr-guide-setup") return [flow([a, c]), info([b, d], false, more)];
+  if (layout === "steps") return [flow([a, b]), info([c], false, more), notice(d)];
+  if (layout === "compare") return [info([a, b, c], true), notice(d)];
+  if (layout === "story") return [info([a, b, c]), notice(d)];
+  return [info([a, b, c], true), notice(d)];
 }
+
+const shortcuts = new Set([
+  "how-to-create-hotel-guide", "hotel-qr-guide", "guest-info-mobile-ux",
+  "infomii-features-overview", "guest-info-content-items",
+  "multilingual-qr-placement", "business-hotel-guide-minimum",
+]);
 
 export function Example({ slug }: { slug: string }) {
   const topic = topicFor(slug);
@@ -254,187 +211,45 @@ export function Example({ slug }: { slug: string }) {
   if (!example) return null;
   const { layout, tip } = topic;
   const title = example.title.ja;
-  const rows = example.rows as ExampleRow[];
-  const cover = thumbnail(slug);
-  const photos = pickPhotos(slug, 4);
-  const hamburger = layout === "story" || layout === "desk";
-  const notice: EditorCard = {
-    id: "example-notice",
-    order: 4,
-    type: "notice",
-    content: {
-      title: copy.noticeTitle,
-      body: tip,
-      variant: layout === "desk" ? "warning" : "info",
-    },
+  const rows = example.rows;
+  const quick = slug === "qr-content-landing-design";
+  const hero = section("hero", "トップ写真", home, "home", {
+    title: example.title, image: thumbnail(slug),
+    layout: layout === "story" && !quick ? "stack" : "overlay", widthMode: "full",
+  });
+  const sections = sectionsFor(slug, layout, rows);
+  const hamburger = layout === "desk" || layout === "story";
+  const shell: GuestShellConfig = {
+    enabled: true,
+    navStyle: hamburger ? "hamburger" : "tabs",
+    tabs: [hero, ...sections].map(({ card, label, icon }) => ({
+      id: card.id, type: card === hero.card ? "home" : "page",
+      label, icon, enabled: true, pageSlug: card.id,
+    })),
   };
-  let cards: EditorCard[];
-  let blockList: string;
-  if (layout === "story") {
-    cards = [
-      heroCard(0, example.title, cover, true),
-      accentSplit(1, rows, cover, photos[1].src),
-      galleryCard(2, slug, rows),
-      ...(rows.length > 2
-        ? [
-            infoCard(3, rows.slice(2), false, "example-more"),
-          ]
-        : []),
-      notice,
-    ];
-    blockList = [
-      "トップ写真",
-      "縦アクセントバー",
-      "写真ギャラリー",
-      rows.length > 2 ? "項目リスト" : "",
-      "お知らせ",
-      "右上のハンバーガー",
-    ]
-      .filter(Boolean)
-      .join(" ＋ ");
-  } else if (layout === "steps") {
-    cards = [
-      heroCard(0, example.title, cover, false),
-      {
-        id: "example-steps",
-        order: 1,
-        type: "steps",
-        content: {
-          title: copy.steps,
-          items: rows.map((row) => ({
-            title: row.label,
-            description: row.value,
-          })),
-        },
-      },
-      {
-        id: "example-check",
-        order: 2,
-        type: "checklist",
-        content: {
-          title: copy.checklist,
-          items: rows.map((row) => ({
-            text: `${jaOf(row.label)}：${jaOf(row.value)}`,
-            checked: false,
-          })),
-        },
-      },
-      {
-        id: "example-highlight",
-        order: 3,
-        type: "highlight",
-        content: {
-          title: copy.noticeTitle,
-          body: tip,
-          accent: "emerald",
-        },
-      },
-    ];
-    blockList = "トップ写真 ＋ 手順 ＋ チェックリスト ＋ アクセント枠 ＋ フッター";
-  } else if (layout === "compare") {
-    cards = [
-      heroCard(0, example.title, cover, false),
-      {
-        id: "example-section",
-        order: 1,
-        type: "sectionTitle",
-        content: {
-          title: example.title,
-          subtitle: tip,
-          align: "left",
-          showLine: true,
-          accentColor: BRAND_ACCENT,
-        },
-      },
-      infoCard(2, rows, true),
-      {
-        id: "example-tabs",
-        order: 3,
-        type: "tabs_info",
-        content: {
-          title: copy.more,
-          defaultIndex: 0,
-          accentColor: BRAND_ACCENT,
-          imageWidthMode: "inset",
-          tabs: rows.slice(0, 3).map((row, index) => ({
-            label: jaOf(row.label),
-            body: jaOf(row.value),
-            imageSrc: photos[index].src,
-          })),
-        },
-      },
-    ];
-    blockList = "トップ写真 ＋ 区切り見出し ＋ 表 ＋ タブ ＋ フッター";
-  } else {
-    cards = [
-      heroCard(0, example.title, cover, false),
-      infoCard(1, rows.slice(0, 2), false),
-      {
-        id: "example-hours",
-        order: 2,
-        type: "schedule",
-        content: {
-          title: copy.hours,
-          dynamicEnabled: false,
-          timezone: "Asia/Tokyo",
-          rules: [],
-          items: rows.map((row) => ({
-            day: jaOf(row.label),
-            time: "",
-            label: jaOf(row.value),
-          })),
-        },
-      },
-      {
-        id: "example-contact",
-        order: 3,
-        type: "contact_hub",
-        content: {
-          title: copy.contact,
-          phone: "03-1234-5678",
-          email: "",
-          lineUrl: "",
-          mapUrl: "",
-          note: tip,
-        },
-      },
-      galleryCard(4, slug, rows),
-    ];
-    blockList = "トップ写真 ＋ 項目リスト ＋ 時間表 ＋ 連絡先 ＋ 写真ギャラリー ＋ 右上のハンバーガー";
+  const blocks = [hero];
+  if (shortcuts.has(slug)) {
+    blocks.push(section("icon_shortcuts", "アイコンリンク", details, "menu", {
+      columns: 2, styleVariant: "circle",
+      items: sections.map(({ card, label, icon }) => ({
+        label, icon: icon === "page" ? "map" : icon === "menu" ? "bell" : icon,
+        linkType: "url", link: "#" + card.id,
+      })),
+    }));
   }
-  cards = cards.map((card, order) => ({ ...card, order }));
+  blocks.push(...sections);
+  const cards = blocks.map(({ card }, order) => ({ ...card, order }));
   return (
     <figure className={s.example} id="example">
       <figcaption>
         <div className={s.kicker}>Infomii のブロック構成例</div>
         <h2>{title}</h2>
         <p>{tip}</p>
-        <p>{blockList}</p>
+        <p>{cards.length}ブロック　{blocks.map(block => block.name).join(" ＋ ")}</p>
+        <p>{hamburger ? "右上のメニュー" : "フッターメニュー"}から各項目に移動できます。</p>
         <Link href="/lp/business">Infomiiのデモを見る →</Link>
       </figcaption>
-      <div
-        className={s.screen}
-        data-phone-screen=""
-        role="group"
-        aria-label={title + "の表示例"}
-      >
-        <GuestCardPageView
-          title="ホテル青葉"
-          cards={cards}
-          initialLocale="ja"
-          localeLocked
-          isEmbed
-          embedFit="device"
-          preview
-          currentSlug={slug}
-          guestShell={shellFor(slug, hamburger)}
-          localizedTitles={{
-            en: "Hotel Aoba",
-            ko: "호텔 아오바",
-            zh: "青叶酒店",
-          }}
-        />
-      </div>
+      <ExampleScreen title={title} cards={cards} shell={shell} />
     </figure>
   );
 }

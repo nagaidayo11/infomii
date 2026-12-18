@@ -18,6 +18,7 @@ import {
   getGuestShellNavStyle,
   resolveVisibleGuestShellTabs,
   type GuestShellConfig,
+  type GuestShellTab,
 } from "@/lib/guest-shell";
 import {
   GUEST_CARD_STACK_CLASS,
@@ -68,6 +69,7 @@ type GuestCardPageViewProps = {
   currentSlug?: string;
   /** Preview mode for guest links */
   preview?: boolean;
+  onPreviewTab?: (tab: GuestShellTab) => void;
   /** App WebView client */
   clientApp?: boolean;
   /** Edge-to-edge hero/list (hospitality home). */
@@ -99,6 +101,7 @@ export function GuestCardPageView({
   guestShell = null,
   currentSlug = "",
   preview = false,
+  onPreviewTab,
   clientApp = false,
   contentInset = "default",
 }: GuestCardPageViewProps) {
@@ -157,6 +160,8 @@ export function GuestCardPageView({
         locale={locale}
         preview={preview}
         clientApp={clientApp}
+        previewMode={!!onPreviewTab}
+        onPreviewTab={onPreviewTab}
         contained
       />
     ) : null;
@@ -194,6 +199,7 @@ export function GuestCardPageView({
       locale={locale}
       preview={preview}
       clientApp={clientApp}
+      onPreviewTab={onPreviewTab}
       previewMode={isEmbed || disableInteractions}
     />
   ) : null;

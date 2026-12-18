@@ -48,7 +48,7 @@ export function personalDefaultContent(type: CardType): Record<string, unknown> 
         transitionDurationMs: 500,
         showCaptions: true,
         height: "s",
-        widthMode: "inset",
+        widthMode: "full",
         slides: Array.from({ length: HERO_SLIDER_MAX_ITEMS }, (_, i) => createPersonalHeroSliderSlide(i)),
       };
     case "heading_body":

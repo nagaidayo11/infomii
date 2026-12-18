@@ -63,7 +63,7 @@ export function HighlightCard({ card, isSelected = false, locale = "ja" }: Highl
     return (
       <div className="app-native-highlight app-native-guest-card" onClick={onActivate}>
         {(editable || title) ? (
-          <p className="app-native-highlight-title" style={getTitleFontSizeStyle()}>
+          <p className="app-native-highlight-title" data-block-title="" style={getTitleFontSizeStyle()}>
             <InlineEditable
               value={title}
               onSave={(v) => update({ title: v })}
@@ -100,7 +100,7 @@ export function HighlightCard({ card, isSelected = false, locale = "ja" }: Highl
         {(editable || title) ? (
           <h3
             className="leading-[var(--guest-title-leading,1.35)]"
-            style={getTitleFontSizeStyle()}
+            data-block-title="" style={getTitleFontSizeStyle()}
           >
             <InlineEditable
               value={title}

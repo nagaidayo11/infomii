@@ -50,7 +50,7 @@ export function PhotoCompareCard({ card, locale = "ja" }: PhotoCompareCardProps)
         )}
       </div>
       {label ? (
-        <p className="pres-photo-compare__label" style={getTitleFontSizeStyle()}>
+        <p className="pres-photo-compare__label" data-block-title="" style={getTitleFontSizeStyle()}>
           <InlineEditable
             value={label}
             onSave={(v) => update({ [labelKey]: v })}

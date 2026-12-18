@@ -53,7 +53,7 @@ export function QuoteCard({ card, isSelected = false, locale = "ja" }: QuoteCard
             placeholder={labels.quotePlaceholder}
           />
         </blockquote>
-        <p className="app-native-quote-author" style={getTitleFontSizeStyle()}>
+        <p className="app-native-quote-author" data-block-title="" style={getTitleFontSizeStyle()}>
           <InlineEditable
             value={author}
             onSave={(v) => update({ author: v })}
@@ -88,7 +88,7 @@ export function QuoteCard({ card, isSelected = false, locale = "ja" }: QuoteCard
           placeholder={labels.quotePlaceholder}
         />
       </blockquote>
-      <p className="mt-3 text-slate-500" style={getTitleFontSizeStyle()}>
+      <p className="mt-3 text-slate-500" data-block-title="" style={getTitleFontSizeStyle()}>
         <InlineEditable
           value={author}
           onSave={(v) => update({ author: v })}

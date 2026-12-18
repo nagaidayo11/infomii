@@ -34,7 +34,7 @@ export function ScheduledBannerCard({ card }: { card: EditorCard; isSelected?: b
         data-inner-surface
         className={`${editorInnerRadiusClassName} flex flex-col gap-1.5 border border-violet-200 bg-violet-50 px-3 py-2.5`}
       >
-        <p className="leading-snug text-violet-900" style={getTitleFontSizeStyle()}>
+        <p className="leading-snug text-violet-900" data-block-title="" style={getTitleFontSizeStyle()}>
           <PlainInline
             value={title}
             onSave={(v) => editor.setPlainField("title", v)}

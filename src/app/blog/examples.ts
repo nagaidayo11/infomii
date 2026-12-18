@@ -356,27 +356,9 @@ const examples: Record<
     zh: ["秋日赏枫", "日期", "11月1日至30日", "参观", "日落前从庭院入口进入"],
   },
   "guest-satisfaction-guide-touchpoints": {
-    en: [
-      "A peaceful stay",
-      "Quiet hours",
-      "22:00–7:00",
-      "Need help?",
-      "Dial 9 for reception",
-    ],
-    ko: [
-      "편안한 휴식 안내",
-      "정숙 시간",
-      "22:00–다음 날 7:00",
-      "도움이 필요하면",
-      "프런트 내선 9번",
-    ],
-    zh: [
-      "安静入住须知",
-      "静音时段",
-      "22:00至次日7:00",
-      "需要帮助",
-      "请拨前台分机9",
-    ],
+    en: ["Expected busy times", "Breakfast", "Usually busy from 8 to 9 am", "Quieter breakfast", "Try 7 to 8 am"],
+    ko: ["혼잡 예상 시간", "조식당", "오전 8시부터 9시까지 혼잡할 수 있습니다", "추천 조식 시간", "오전 7시부터 8시까지 비교적 한산합니다"],
+    zh: ["预计高峰时段", "早餐厅", "预计上午8点至9点较拥挤", "建议用餐时间", "上午7点至8点人较少"],
   },
   "happy-hour-digital-notice": {
     en: [

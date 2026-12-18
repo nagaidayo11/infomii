@@ -236,7 +236,7 @@ export function MenuTimeBandCard({ card, locale = "ja" }: { card: EditorCard; is
   ) : (
     <>
       {title ? (
-        <p className="font-semibold text-slate-900" style={getTitleFontSizeStyle()}>
+        <p className="font-semibold text-slate-900" data-block-title="" style={getTitleFontSizeStyle()}>
           {title}
         </p>
       ) : null}

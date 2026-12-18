@@ -48,7 +48,7 @@ export function SectionTitleCard({ card, locale = "ja" }: SectionTitleCardProps)
       data-align={align}
       style={{ ["--pres-accent" as string]: accent }}
     >
-      <h2 className="pres-section-title__heading" style={getTitleFontSizeStyle()}>
+      <h2 className="pres-section-title__heading" data-block-title="" style={getTitleFontSizeStyle()}>
         <InlineEditable
           value={title}
           onSave={(v) => update({ title: v })}

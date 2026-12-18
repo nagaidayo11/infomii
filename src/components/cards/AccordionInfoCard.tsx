@@ -49,7 +49,7 @@ export function AccordionInfoCard({ card }: { card: EditorCard; isSelected?: boo
             <div key={idx} className="pres-accordion__item" data-open={open ? "true" : "false"}>
               <button
                 type="button"
-                className="pres-accordion__trigger" style={getTitleFontSizeStyle()}
+                className="pres-accordion__trigger" data-block-title="" style={getTitleFontSizeStyle()}
                 aria-expanded={open}
                 onClick={(e) => {
                   e.stopPropagation();
