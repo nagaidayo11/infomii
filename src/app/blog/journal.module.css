@@ -243,10 +243,17 @@
   line-height: 2;
 }
 .prose table {
+  width: 100%;
   min-width: 540px;
 }
 .prose th {
   background: #e1f3ec;
+}
+.prose tbody td:first-child {
+  background: #edf9f4;
+  color: #065f46;
+  font-weight: 700;
+  border-right: 1px solid #d1e7de;
 }
 .example {
   margin: 42px 0;
@@ -441,7 +448,6 @@
   background: #dfeef7;
 }
 .wrap [data-format="compare"] .prose td:first-child {
-  font-weight: 700;
   min-width: 7em;
 }
 .wrap [data-format="story"] .example {

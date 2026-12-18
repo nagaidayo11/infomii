@@ -247,8 +247,12 @@ function renderMarkdownToHtml(markdown: string): { html: string; headings: BlogH
           .map((row) => row.split("|").slice(1, -1).map((cell) => parseInlineMarkdown(cell.trim())))
           .filter((cells) => cells.length > 0);
         const [header, ...bodyRows] = rows;
+        // Markdown uses the second row for column delimiters and alignment.
+        if (bodyRows[0]?.every((cell) => /^:?-+:?$/.test(cell))) {
+          bodyRows.shift();
+        }
         out.push('<div class="my-6 overflow-x-auto rounded-xl border border-slate-200">');
-        out.push('<table class="min-w-full border-collapse text-sm">');
+        out.push('<table class="border-collapse text-sm">');
         out.push('<thead class="bg-slate-50"><tr>');
         for (const cell of header) out.push(`<th scope="col" class="border-b border-slate-200 px-3 py-2 text-left font-semibold text-slate-700">${cell}</th>`);
         out.push("</tr></thead><tbody>");
