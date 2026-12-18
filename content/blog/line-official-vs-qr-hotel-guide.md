@@ -1,6 +1,8 @@
 ---
 title: ホテルのLINE公式とQR案内の使い分け｜滞在中の問い合わせを減らす設計
 date: 2026-08-23
+updated: 2026-12-18
+related: hotel-qr-guide, qr-content-landing-design, inquiry-reduction-playbook
 description: ホテルのLINE公式アカウントと客室QR案内の使い分け。予約前後はLINE、滞在中のWi-Fi・食事・設備はQRの静的ページに寄せると、友だち追加なしでも自己解決しやすい理由を解説します。
 ---
 
@@ -75,12 +77,6 @@ description: ホテルのLINE公式アカウントと客室QR案内の使い分�
 Infomiiなら、滞在中に必要な項目をスマホページとして公開し、QRは同じURLのまま内容だけ更新できます。LINEの自動応答には、その公開URLを貼るだけで足ります。
 
 [無料で館内案内を作る](/lp/business)
-
-## 内部リンク候補
-
-- [ホテル館内案内をQRコード化する方法](/blog/hotel-qr-guide)
-- [QR先コンテンツの設計](/blog/qr-content-landing-design)
-- [ホテルの問い合わせを減らす](/blog/inquiry-reduction-playbook)
 
 ## よくある質問
 

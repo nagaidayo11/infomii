@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 export default function BlogIndexPage() {
   const posts = getAllPosts();
   const pillars = getPillarPosts();
-  const [feature, ...recommended] = pillars;
+  const [feature] = pillars;
   const pillarSlugs = new Set(pillars.map((post) => post.slug));
   const rest = posts.filter((post) => !pillarSlugs.has(post.slug));
 
@@ -73,7 +73,7 @@ export default function BlogIndexPage() {
       <section id="articles" className={s.archive}>
         <h2>ホテル運営の実践記事</h2>
         <Topics />
-        <Articles posts={[...recommended, ...rest]} />
+        <Articles posts={[...pillars, ...rest]} searchable featured />
       </section>
     </main>
   );

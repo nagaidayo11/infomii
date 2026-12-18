@@ -1,6 +1,8 @@
 ---
 title: 客室タブレットとスマホQR案内の比較｜導入コストと読まれ方
 date: 2026-08-23
+updated: 2026-12-18
+related: hotel-information-smartphone, hotel-guide-app-vs-qr-web, hotel-guide-pdf-vs-web
 description: ホテルの客室タブレットとゲストスマホのQR案内を、導入コスト・充電・故障・読まれ方で比較。全室配布が向く施設と、QRの方が少人数運営に合うケースの判断基準を解説します。
 ---
 
@@ -67,12 +69,6 @@ description: ホテルの客室タブレットとゲストスマホのQR案内�
 Infomiiで作った公開URLは、客室QRにもタブレットのホームにも同じものを置けます。端末を増やす前に、まずはスマホで読める1ページを公開してください。
 
 [無料で館内案内を作る](/lp/business)
-
-## 内部リンク候補
-
-- [ホテルの館内インフォメーションをスマホ化する手順](/blog/hotel-information-smartphone)
-- [ホテル専用アプリとQR＋Web比較](/blog/hotel-guide-app-vs-qr-web)
-- [館内案内PDFとWebどちらがよい](/blog/hotel-guide-pdf-vs-web)
 
 ## よくある質問
 

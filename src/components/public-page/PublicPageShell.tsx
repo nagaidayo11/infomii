@@ -51,6 +51,7 @@ export function PageHeader({
   headerActions,
   className = "px-4 py-3",
   style,
+  embedded = false,
   isNativeUi = false,
 }: {
   title: string;
@@ -59,6 +60,7 @@ export function PageHeader({
   headerActions?: ReactNode;
   className?: string;
   style?: CSSProperties;
+  embedded?: boolean;
   isNativeUi?: boolean;
 }) {
   if (!backButton && !title.trim() && !headerActions) return null;
@@ -90,6 +92,7 @@ export function PageHeader({
                     className="h-8 w-8 shrink-0 rounded-full object-cover ring-1 ring-slate-200/80"
                   />
                   <GuestHeaderTitle
+                    as={embedded ? "div" : "h1"}
                     title={title}
                     className={
                       "text-[15px] leading-tight " +
@@ -101,6 +104,7 @@ export function PageHeader({
                 </div>
               ) : (
                 <GuestHeaderTitle
+                  as={embedded ? "div" : "h1"}
                   title={title}
                   className={
                     "text-[15px] leading-tight " +
@@ -134,17 +138,21 @@ function PageContent({
   contentClassName,
   guestGutter,
   contentInset,
+  embedded = false,
   isNativeUi = false,
 }: Omit<PublicPageShellProps, "isEmbed" | "pageBackground" | "hardNavigation"> & {
   headerClassName?: string;
   headerStyle?: CSSProperties;
   contentClassName?: string;
   guestGutter?: string;
+  embedded?: boolean;
   isNativeUi?: boolean;
 }) {
+  const Content = embedded ? "div" : "main";
   return (
     <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
       <PageHeader
+        embedded={embedded}
         title={title}
         brandLogoSrc={brandLogoSrc}
         backButton={backButton}
@@ -153,7 +161,7 @@ function PageContent({
         style={headerStyle}
         isNativeUi={isNativeUi}
       />
-      <main
+      <Content
         className="guest-page guest-content-gutter guest-page-main template-preview-scroll min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain"
         data-guest-gutter={guestGutter}
         data-guest-content-inset={contentInset}
@@ -171,7 +179,7 @@ function PageContent({
         >
           {children}
         </div>
-      </main>
+      </Content>
       {contactActions ? (
         <footer className="app-page-enter shrink-0 border-t border-slate-200/80 bg-white px-4 py-5" style={{ animationDelay: "180ms" }}>
           <div className="mx-auto w-full" style={{ maxWidth: GUEST_PAGE_MAX_CONTENT_WIDTH_PX }}>
@@ -251,6 +259,7 @@ export function PublicPageShell({
       >
         <div className="relative z-[1] flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
           <PageContent
+            embedded
             title={title}
             brandLogoSrc={brandLogoSrc}
             backButton={backButton}

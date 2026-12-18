@@ -1,7 +1,8 @@
 ---
 title: Infomiiの料金プラン比較｜Free・Pro・Businessの違い
 date: 2026-04-28
-updated: 2026-07-19
+updated: 2026-12-18
+related: infomii-features-overview, how-to-create-hotel-guide, hotel-qr-guide
 description: InfomiiのFree・Pro・Businessプランの料金、公開ページ数、分析、多言語、チーム管理の違いを比較。ホテル・旅館・民泊の規模と運用方法に合うプランの選び方を解説します。
 ---
 
@@ -9,7 +10,7 @@ Infomiiには、無料で始められるFreeと、運用を拡張するPro、施
 
 この記事では、各プランの料金と主な違い、どのような場合にアップグレードを検討すべきかを整理します。
 
-> 料金と機能は2026年7月時点です。契約前に[公式プランページ](/lp/business#pricing)の最新表示も確認してください。
+料金と機能は2026年7月時点です。契約前に[公式プランページ](/lp/business#pricing)の最新表示も確認してください。
 
 ## 料金の比較
 
@@ -100,9 +101,3 @@ Proは年12,800円、Businessは年34,800円で、月払い12か月分と比べ�
 - 多言語と複数スタッフでの施設運用ならBusiness
 
 [Infomiiを無料で始める](/lp/business)
-
-## 関連記事
-
-- [Infomiiの機能と料金](/blog/infomii-features-overview)
-- [ホテル・民泊の館内案内の作り方](/blog/how-to-create-hotel-guide)
-- [ホテル館内案内をQRコード化する方法](/blog/hotel-qr-guide)

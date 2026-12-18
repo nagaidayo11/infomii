@@ -1,3 +1,4 @@
+import { exampleFor } from "../examples";
 import { topicFor } from "../topics";
 import s from "../journal.module.css";
 import { Articles, Cover, Example } from "../Journal";
@@ -69,7 +70,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   const categories = getPostCategories(post.slug);
   const primaryCategory = categories[0] ?? null;
-  const relatedPosts = getRelatedPosts(post.slug, 4);
+  const relatedPosts = getRelatedPosts(
+    post.slug,
+    Math.max(3, post.relatedSlugs?.length ?? 0),
+    post.relatedSlugs,
+  );
   const tocHeadings = post.headings.filter((heading) => heading.level === 2);
   const jsonLd = [
     organizationJsonLd(),
@@ -98,22 +103,27 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     ...(post.faq.length >= 2 ? [faqJsonLd(post.faq)] : []),
   ];
 
-  const { layout, title } = topicFor(slug);
+  const topic = topicFor(slug);
+  const { layout } = topic;
+  const example = exampleFor(slug, topic);
   const sections = post.contentHtml.split(/(?=<h2 )/);
   const intro = sections[0].startsWith("<h2 ") ? "" : (sections.shift() ?? "");
   const afterTable = sections.findIndex((html) => html.includes("<table")) + 1;
-  const position = Math.min(
-    sections.length,
-    { story: 0, steps: 1, desk: 2, compare: afterTable || 1 }[layout],
-  );
+  const position = !example
+    ? 0
+    : Math.min(
+        sections.length,
+        { story: 0, steps: 1, desk: 2, compare: afterTable || 1 }[layout],
+      );
   const before = sections.slice(0, position).join("");
   const body = sections.slice(position).join("");
   const headings = [...tocHeadings];
-  headings.splice(
-    headings.filter((h) => before.includes(`id="${h.id}"`)).length,
-    0,
-    { id: "example", level: 2, text: "構成例　" + title },
-  );
+  if (example)
+    headings.splice(
+      headings.filter((h) => before.includes(`id="${h.id}"`)).length,
+      0,
+      { id: "example", level: 2, text: "構成例　" + example.title.ja },
+    );
   const contents = (
     <ol className={s.contents}>
       {headings.map((h) => (
@@ -178,7 +188,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 dangerouslySetInnerHTML={{ __html: before }}
               />
             )}
-            <Example slug={slug} />
+            {example && <Example slug={slug} />}
             <div
               className={s.prose}
               dangerouslySetInnerHTML={{ __html: body }}
@@ -186,6 +196,20 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
         </div>
       </article>
+      <nav
+        className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 py-6"
+        aria-label="記事を読み終えた方へ"
+      >
+        <Link
+          className="font-semibold underline underline-offset-4"
+          href="/blog#articles"
+        >
+          ← 記事一覧へ
+        </Link>
+        <Link className={s.button} href="/lp/business">
+          Infomiiで館内案内を作る方法を見る →
+        </Link>
+      </nav>
       {relatedPosts.length > 0 && (
         <section className={s.archive}>
           <h2>関連する記事</h2>

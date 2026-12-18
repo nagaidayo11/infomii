@@ -1,3 +1,5 @@
+import { ArticleSearch } from "./ArticleSearch";
+import { exampleFor } from "./examples";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -8,7 +10,7 @@ import {
 import s from "./journal.module.css";
 
 import { thumbnail, topicFor } from "./topics";
-import { CardRenderer } from "@/components/cards/CardRenderer";
+import { GuestCardPageView } from "@/components/guest/GuestCardPageView";
 import type { EditorCard } from "@/components/editor/types";
 
 export function Cover({
@@ -54,28 +56,46 @@ export function Topics({ active }: { active?: string }) {
   );
 }
 
-export function Articles({ posts }: { posts: BlogPostMeta[] }) {
+export function Articles({
+  posts,
+  searchable,
+  featured,
+}: {
+  posts: BlogPostMeta[];
+  searchable?: boolean;
+  featured?: boolean;
+}) {
+  const cards = posts.map((post) => (
+    <li key={post.slug}>
+      <Link href={`/blog/${post.slug}`}>
+        <Cover post={post} />
+        <span className={s.meta}>
+          {getPostCategories(post.slug)[0]?.label ?? "館内案内"}
+          <time>{post.updated ?? post.date}</time>
+        </span>
+        <strong>{post.title}</strong>
+        <span className={s.summary}>{post.description}</span>
+      </Link>
+    </li>
+  ));
+  if (!searchable) return <ul className={s.cards}>{cards}</ul>;
   return (
-    <ul className={s.cards}>
-      {posts.map((post) => (
-        <li key={post.slug}>
-          <Link href={`/blog/${post.slug}`}>
-            <Cover post={post} />
-            <span className={s.meta}>
-              {getPostCategories(post.slug)[0]?.label ?? "館内案内"}
-              <time>{post.updated ?? post.date}</time>
-            </span>
-            <strong>{post.title}</strong>
-            <span className={s.summary}>{post.description}</span>
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <ArticleSearch
+      featured={featured}
+      index={posts.map((post) => post.title + " " + post.description)}
+    >
+      {cards}
+    </ArticleSearch>
   );
 }
 
 export function Example({ slug }: { slug: string }) {
-  const { layout, title, rows, tip } = topicFor(slug);
+  const topic = topicFor(slug);
+  const example = exampleFor(slug, topic);
+  if (!example) return null;
+  const { layout, tip } = topic;
+  const title = example.title.ja;
+  const rows = example.rows;
   const steps = layout === "steps";
   const table = layout === "compare";
   const cards: EditorCard[] = [
@@ -84,7 +104,7 @@ export function Example({ slug }: { slug: string }) {
       order: 0,
       type: "hero",
       content: {
-        title,
+        title: example.title,
         image: thumbnail(slug),
         layout: layout === "story" ? "stack" : "overlay",
         widthMode: "full",
@@ -96,7 +116,7 @@ export function Example({ slug }: { slug: string }) {
           order: 1,
           type: "steps",
           content: {
-            title: "手順",
+            title: { ja: "手順", en: "Steps", ko: "이용 절차", zh: "步骤" },
             items: rows.map((row) => ({
               title: row.label,
               description: row.value,
@@ -108,7 +128,14 @@ export function Example({ slug }: { slug: string }) {
           order: 1,
           type: "info",
           content: {
-            title: table ? "項目別のご案内" : "ご案内",
+            title: table
+              ? {
+                  ja: "項目別のご案内",
+                  en: "Service details",
+                  ko: "항목별 안내",
+                  zh: "分项指南",
+                }
+              : { ja: "ご案内", en: "Information", ko: "안내", zh: "指南" },
             layout: table ? "table" : "cards",
             tone: table ? "sky" : "emerald",
             rows,
@@ -128,11 +155,19 @@ export function Example({ slug }: { slug: string }) {
         <Link href="/lp/business">Infomiiのデモを見る →</Link>
       </figcaption>
       <div className={s.screen} role="group" aria-label={title + "の表示例"}>
-        <div className="guest-page guest-content-gutter guest-page-main">
-          <div className="guest-card-stack">
-            <CardRenderer cards={cards} appearAnimation={false} />
-          </div>
-        </div>
+        <GuestCardPageView
+          title="ホテル青葉"
+          cards={cards}
+          initialLocale="ja"
+          localeLocked
+          isEmbed
+          embedFit="device"
+          localizedTitles={{
+            en: "Hotel Aoba",
+            ko: "호텔 아오바",
+            zh: "青叶酒店",
+          }}
+        />
       </div>
     </figure>
   );

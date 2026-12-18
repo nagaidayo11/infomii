@@ -1,7 +1,7 @@
 ---
 title: Infomiiとは？ホテル館内案内をQRで作成・更新できる機能と料金
 date: 2026-04-25
-updated: 2026-07-19
+updated: 2026-12-18
 description: Infomiiでできることをホテル・旅館・民泊向けに解説。館内案内ページ作成、QR公開、更新、閲覧分析、多言語、チーム管理の機能と、Free・Pro・Businessの違いを紹介します。
 ---
 

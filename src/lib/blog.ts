@@ -21,6 +21,7 @@ export type BlogFaqItem = {
 };
 
 export type BlogPost = BlogPostMeta & {
+  relatedSlugs?: string[];
   content: string;
   contentHtml: string;
   headings: BlogHeading[];
@@ -249,7 +250,7 @@ function renderMarkdownToHtml(markdown: string): { html: string; headings: BlogH
         out.push('<div class="my-6 overflow-x-auto rounded-xl border border-slate-200">');
         out.push('<table class="min-w-full border-collapse text-sm">');
         out.push('<thead class="bg-slate-50"><tr>');
-        for (const cell of header) out.push(`<th class="border-b border-slate-200 px-3 py-2 text-left font-semibold text-slate-700">${cell}</th>`);
+        for (const cell of header) out.push(`<th scope="col" class="border-b border-slate-200 px-3 py-2 text-left font-semibold text-slate-700">${cell}</th>`);
         out.push("</tr></thead><tbody>");
         for (const row of bodyRows) {
           out.push('<tr class="odd:bg-white even:bg-slate-50/40">');
@@ -314,6 +315,7 @@ function readMarkdownFile(filePath: string): BlogPost {
     date,
     ...(updated ? { updated } : {}),
     description,
+    relatedSlugs: frontmatter.related?.split(/,\s*/),
     content: body,
     contentHtml: rendered.html,
     headings: rendered.headings,
@@ -533,7 +535,7 @@ function slugTokens(slug: string): string[] {
 }
 
 /** カテゴリ一致 + slug トークン重複でスコア付けした関連記事。弱関連は出さない。 */
-export function getRelatedPosts(slug: string, limit = 4): BlogPostMeta[] {
+export function getRelatedPosts(slug: string, limit = 4, preferred: string[] = []): BlogPostMeta[] {
   const all = getAllPosts();
   const currentCategories = new Set(getPostCategoryIds(slug));
   const currentTokens = new Set(slugTokens(slug));
@@ -544,7 +546,8 @@ export function getRelatedPosts(slug: string, limit = 4): BlogPostMeta[] {
       const categoryScore =
         getPostCategoryIds(post.slug).filter((id) => currentCategories.has(id)).length * 3;
       const tokenScore = slugTokens(post.slug).filter((token) => currentTokens.has(token)).length;
-      return { post, score: categoryScore + tokenScore };
+      const rank = preferred.indexOf(post.slug);
+      return { post, score: rank >= 0 ? 1000 - rank : categoryScore + tokenScore };
     })
     .filter((entry) => entry.score > 0)
     .sort((a, b) => b.score - a.score || (a.post.date < b.post.date ? 1 : -1))

@@ -272,10 +272,28 @@
   font-size: 14px;
   font-weight: 700;
 }
+.screen::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30%;
+  height: 22px;
+  background: #171717;
+  border-radius: 99px;
+  pointer-events: none;
+}
 .screen {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: clamp(510px, 72svh, 650px);
+  border: 7px solid #171717;
   min-width: 0;
   background: white;
-  border-radius: 16px;
+  border-radius: 34px;
   overflow: hidden;
   box-shadow: 0 10px 22px #153c3214;
 }
@@ -468,5 +486,41 @@
   }
   .wrap [data-format="steps"] .example {
     grid-template-columns: 46% 1fr;
+  }
+}
+
+.search {
+  margin: 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: #405963;
+}
+.search input {
+  min-width: 0;
+  flex: 1;
+  max-width: 450px;
+  padding: 10px 14px;
+  border: 1px solid #a1b9b2;
+  border-radius: 9px;
+  color: #102a32;
+  font-size: 16px;
+}
+.search input:focus-visible {
+  outline: 2px solid var(--green);
+}
+.prose td,
+.prose th {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .prose table:has(tr:first-child > :last-child:nth-child(-n + 3)) {
+    min-width: 100%;
+  }
+  .prose th,
+  .prose td {
+    padding: 8px;
   }
 }

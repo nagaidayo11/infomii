@@ -1,6 +1,8 @@
 ---
 title: セルフチェックイン導入時の館内案内｜到着後に迷わせない設計
 date: 2026-08-23
+updated: 2026-12-18
+related: checkin-qr-placement-hotel, hotel-dx-getting-started, understaffed-front-guide-split
 description: ホテルのセルフチェックイン導入で失敗しやすいのは、鍵渡しの後の案内不足。到着〜入室〜最初の1時間に必要な情報をQRで先出しし、無人ホテルとは分けて設計する手順を解説します。
 ---
 
@@ -10,7 +12,7 @@ description: ホテルのセルフチェックイン導入で失敗しやすい�
 
 この記事では、セルフチェックイン導入時に必要な館内案内の順番と、置き場所を整理します。
 
-## セルフCI後に増える問い合わせ
+## セルフチェックイン後に増える問い合わせ
 
 導入直後によく残る質問です。
 
@@ -73,15 +75,9 @@ description: ホテルのセルフチェックイン導入で失敗しやすい�
 
 ## Infomiiで入室後案内を先に作る
 
-Infomiiは、セルフCI後に読ませる項目をテンプレから公開できます。キオスクやスマートロックの画面には、公開URLのQRを置くだけで足ります。
+Infomiiは、セルフチェックイン後に読ませる項目をテンプレから公開できます。キオスクやスマートロックの画面には、公開URLのQRを置くだけで足ります。
 
 [無料で館内案内を作る](/lp/business)
-
-## 内部リンク候補
-
-- [チェックイン導線のQR設計](/blog/checkin-qr-placement-hotel)
-- [ホテルDXの始め方](/blog/hotel-dx-getting-started)
-- [フロント人手不足でも回る館内案内](/blog/understaffed-front-guide-split)
 
 ## よくある質問
 

@@ -27,6 +27,7 @@ import type { PageBackgroundStyle } from "@/lib/storage";
 
 type GuestCardPageViewProps = {
   title: string;
+  localizedTitles?: Partial<Record<SupportedLocale, string>>;
   cards: EditorCard[];
   initialLocale: SupportedLocale;
   /** `?lang=xx` 指定時はブラウザ言語で上書きしない */
@@ -77,6 +78,7 @@ type GuestCardPageViewProps = {
  */
 export function GuestCardPageView({
   title,
+  localizedTitles,
   cards,
   initialLocale,
   localeLocked = false,
@@ -158,7 +160,7 @@ export function GuestCardPageView({
     ) : null;
 
   const shareAction = isNativeUi ? (
-    <GuestShareButton title={title} disabled={disableInteractions} />
+    <GuestShareButton title={localizedTitles?.[locale] ?? title} disabled={disableInteractions} />
   ) : null;
 
   const headerActions =
@@ -197,7 +199,7 @@ export function GuestCardPageView({
   return (
     <LocaleProvider value={locale}>
       <PublicPageShell
-        title={title}
+        title={localizedTitles?.[locale] ?? title}
         brandLogoSrc={brandLogoSrc}
         backButton={parentHref ? <GuestHeaderBackButton href={parentHref} /> : backButton}
         pageBackground={pageBackground}

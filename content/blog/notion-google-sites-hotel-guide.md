@@ -1,6 +1,8 @@
 ---
 title: Notion・Googleサイトで館内案内を作る限界｜無料ツールとの違い
 date: 2026-08-23
+updated: 2026-12-18
+related: hotel-guide-pdf-vs-web, initial-setup-first-guide-page, infomii-features-overview
 description: NotionやGoogleサイトでホテルの館内案内を無料公開する方法と限界。更新権限、スマホ表示、QR運用、現場スタッフ編集の観点で、Canvaや専用ツールとの違いを解説します。
 ---
 
@@ -8,7 +10,7 @@ description: NotionやGoogleサイトでホテルの館内案内を無料公開�
 
 ただし宿泊現場では、作れることと**毎日直せることは別**です。権限、スマホでの読みやすさ、印刷したQRとの相性で、数週間後に行き詰まる施設もあります。
 
-Canvaとの比較は [Canva案内と専用ツールの使い分け](/blog/canva-vs-guide-platform) にまとめています。この記事では、ドキュメント系の無料ツールに検索意図を限定します。
+Canvaとの比較は [Canva案内と専用ツールの使い分け](/blog/canva-vs-guide-platform) にまとめています。
 
 ## 無料ツールが最初にうまく見える理由
 
@@ -84,12 +86,6 @@ Canvaとの比較は [Canva案内と専用ツールの使い分け](/blog/canva-
 Infomiiは、宿泊向けテンプレから案内ページを公開できます。NotionやGoogleサイトで試した項目を、ブロックに移すだけで始められます。Freeプランあり、クレジットカード不要です。
 
 [無料で館内案内を作る](/lp/business)
-
-## 内部リンク候補
-
-- [館内案内PDFとWebどちらがよい](/blog/hotel-guide-pdf-vs-web)
-- [初期設定で迷わない｜最初の館内案内ページを10分で作る手順](/blog/initial-setup-first-guide-page)
-- [Infomiiの機能と料金](/blog/infomii-features-overview)
 
 ## よくある質問
 

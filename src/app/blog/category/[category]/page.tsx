@@ -80,7 +80,7 @@ export default async function BlogCategoryPage({
         <h1>{category.label}</h1>
         <p>{category.description}</p>
         <Topics active={category.id} />
-        <Articles posts={posts} />
+        <Articles posts={posts} searchable />
       </section>
     </main>
   );

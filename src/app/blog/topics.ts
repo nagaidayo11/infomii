@@ -1,3 +1,5 @@
+import { photos } from "./photos";
+
 type Topic = {
   layout: "story" | "steps" | "desk" | "compare";
   title: string;
@@ -686,5 +688,5 @@ export function topicFor(slug: string) {
   return topics[slug] ?? topics["how-to-create-hotel-guide"];
 }
 export function thumbnail(slug: string) {
-  return topics[slug] ? `/blog/topics/${slug}.webp` : "/blog/guide.webp";
+  return photos[slug] ?? "/blog/guide.webp";
 }
