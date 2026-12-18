@@ -7,44 +7,9 @@ import {
 } from "@/lib/blog";
 import s from "./journal.module.css";
 
-function photo(slug: string) {
-  if (slug === "how-to-create-hotel-guide") return "/blog/guide.webp";
-  if (slug === "hotel-qr-guide") return "/lp/story/01.webp";
-  if (slug === "hotel-information-smartphone") return "/lp/story/03.webp";
-  if (slug === "hotel-dx-getting-started") return "/lp/hero/hotel-desk-qr.png";
-  const themes: [RegExp, string][] = [
-    [/breakfast|food/, "breakfast"],
-    [/bath|onsen/, "public-bath"],
-    [/ryokan|inn-/, "inn"],
-    [/checkin|checkout|front/, "check-in"],
-    [/station|access/, "station"],
-    [/room|wifi/, "guest-room"],
-    [/resort|season/, "garden"],
-    [/drink|happy-hour/, "restaurant-wine"],
-  ];
-  const match = themes.find(([pattern]) => pattern.test(slug));
-  if (match) return `/block-defaults/${match[1]}.webp`;
-  const choices: Record<string, string[]> = {
-    qr: ["01", "02", "05"],
-    operations: ["04", "05", "06"],
-    inbound: ["03", "04"],
-    "getting-started": ["02", "04", "06"],
-    cx: ["01", "03", "06"],
-  };
-  const pool = choices[getPostCategories(slug)[0]?.id] ?? [
-    "lobby",
-    "lounge",
-    "twin",
-    "facilities",
-  ];
-  const name =
-    pool[
-      Array.from(slug).reduce((n, c) => n + c.charCodeAt(0), 0) % pool.length
-    ];
-  return /^\d/.test(name)
-    ? `/lp/story/${name}.webp`
-    : `/block-defaults/${name}.webp`;
-}
+import { thumbnail, topicFor } from "./topics";
+import { CardRenderer } from "@/components/cards/CardRenderer";
+import type { EditorCard } from "@/components/editor/types";
 
 export function Cover({
   post,
@@ -56,7 +21,7 @@ export function Cover({
   return (
     <span className={s.cover}>
       <Image
-        src={photo(post.slug)}
+        src={thumbnail(post.slug)}
         fill
         priority={large}
         sizes={
@@ -64,11 +29,7 @@ export function Cover({
             ? "(min-width: 900px) 620px, 100vw"
             : "(min-width: 900px) 380px, 100vw"
         }
-        alt={
-          post.slug === "how-to-create-hotel-guide"
-            ? "客室の卓上に置いたQRコードと、スマホで館内案内を見る宿泊客"
-            : ""
-        }
+        alt=""
       />
     </span>
   );
@@ -113,56 +74,66 @@ export function Articles({ posts }: { posts: BlogPostMeta[] }) {
   );
 }
 
-const examples = [
-  [
-    "写真ギャラリー",
-    "朝食会場とフロントを写真で並べ、すぐ下にWi-Fiの接続情報を置きます。",
-    "客室のQRコードから開くページなら、到着後すぐに使う情報を上にまとめましょう。",
-  ],
-  [
-    "写真と手順",
-    "接続手順は番号順に、朝食会場とフロントは写真の横に場所と時間を添えます。",
-    "多言語で案内するときは、翻訳後も写真と説明を見比べられるよう、一つの手順を短く区切ります。",
-  ],
-  [
-    "表形式の案内",
-    "Wi-Fiの接続情報を表にし、館内の営業時間と鍵の返却方法を続けます。",
-    "営業時間を変更するときは、会場名と時刻が同じ行にあると、スタッフも更新箇所を見つけやすくなります。",
-  ],
-];
-
-export function Example({ category }: { category?: string }) {
-  const i =
-    category === "inbound" || category === "cx"
-      ? 1
-      : category === "operations" || category === "checkin"
-        ? 2
-        : 0;
-  const [label, description, tip] = examples[i];
+export function Example({ slug }: { slug: string }) {
+  const { layout, title, rows, tip } = topicFor(slug);
+  const steps = layout === "steps";
+  const table = layout === "compare";
+  const cards: EditorCard[] = [
+    {
+      id: "example-hero",
+      order: 0,
+      type: "hero",
+      content: {
+        title,
+        image: thumbnail(slug),
+        layout: layout === "story" ? "stack" : "overlay",
+        widthMode: "full",
+      },
+    },
+    steps
+      ? {
+          id: "example-steps",
+          order: 1,
+          type: "steps",
+          content: {
+            title: "手順",
+            items: rows.map((row) => ({
+              title: row.label,
+              description: row.value,
+            })),
+          },
+        }
+      : {
+          id: "example-info",
+          order: 1,
+          type: "info",
+          content: {
+            title: table ? "項目別のご案内" : "ご案内",
+            layout: table ? "table" : "cards",
+            tone: table ? "sky" : "emerald",
+            rows,
+          },
+        },
+  ];
   return (
     <figure className={s.example} id="example">
       <figcaption>
         <div className={s.kicker}>Infomii のブロック構成例</div>
-        <h2>{label}</h2>
-        <p>{description}</p>
+        <h2>{title}</h2>
         <p>{tip}</p>
-        <Link href="/lp/business">3つのレイアウトをデモで見る →</Link>
+        <p>
+          トップ写真 ＋{" "}
+          {steps ? "手順" : table ? "情報（表形式）" : "情報（カード形式）"}
+        </p>
+        <Link href="/lp/business">Infomiiのデモを見る →</Link>
       </figcaption>
-      <div
-        className={s.screen}
-        tabIndex={0}
-        role="region"
-        aria-label="スクロールして案内例を見る"
-      >
-        <Image
-          width={620}
-          height={1980}
-          sizes="310px"
-          alt={label + "を使ったホテル青葉の館内案内"}
-          src={`/blog/blocks-${i}.webp`}
-        />
+      <div className={s.screen} role="group" aria-label={title + "の表示例"}>
+        <div className="guest-page guest-content-gutter guest-page-main">
+          <div className="guest-card-stack">
+            <CardRenderer cards={cards} appearAnimation={false} />
+          </div>
+        </div>
       </div>
-      <span>画面内をスクロール ↓</span>
     </figure>
   );
 }

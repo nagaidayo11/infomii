@@ -1,3 +1,4 @@
+import { topicFor } from "../topics";
 import s from "../journal.module.css";
 import { Articles, Cover, Example } from "../Journal";
 import type { Metadata } from "next";
@@ -97,16 +98,25 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     ...(post.faq.length >= 2 ? [faqJsonLd(post.faq)] : []),
   ];
 
-  // Keep the example between the opening paragraphs and the first section.
-  const firstSection = post.contentHtml.indexOf("<h2 ");
-  const intro = firstSection > 0 ? post.contentHtml.slice(0, firstSection) : "";
-  const body = post.contentHtml.slice(intro.length);
+  const { layout, title } = topicFor(slug);
+  const sections = post.contentHtml.split(/(?=<h2 )/);
+  const intro = sections[0].startsWith("<h2 ") ? "" : (sections.shift() ?? "");
+  const afterTable = sections.findIndex((html) => html.includes("<table")) + 1;
+  const position = Math.min(
+    sections.length,
+    { story: 0, steps: 1, desk: 2, compare: afterTable || 1 }[layout],
+  );
+  const before = sections.slice(0, position).join("");
+  const body = sections.slice(position).join("");
+  const headings = [...tocHeadings];
+  headings.splice(
+    headings.filter((h) => before.includes(`id="${h.id}"`)).length,
+    0,
+    { id: "example", level: 2, text: "構成例　" + title },
+  );
   const contents = (
     <ol className={s.contents}>
-      <li>
-        <a href="#example">Infomiiのブロック構成例</a>
-      </li>
-      {tocHeadings.map((h) => (
+      {headings.map((h) => (
         <li key={h.id}>
           <a href={`#${h.id}`}>{h.text}</a>
         </li>
@@ -117,7 +127,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   return (
     <main className={s.wrap}>
       <JsonLd data={jsonLd} />
-      <article>
+      <article data-format={layout}>
         <nav aria-label="パンくず" className={s.crumb}>
           <Link href="/blog">ブログ</Link>
           {categories.map((c) => (
@@ -162,7 +172,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 dangerouslySetInnerHTML={{ __html: intro }}
               />
             )}
-            <Example category={primaryCategory?.id} />
+            {before && (
+              <div
+                className={s.prose}
+                dangerouslySetInnerHTML={{ __html: before }}
+              />
+            )}
+            <Example slug={slug} />
             <div
               className={s.prose}
               dangerouslySetInnerHTML={{ __html: body }}
