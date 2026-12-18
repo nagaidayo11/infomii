@@ -37,6 +37,7 @@ import {
   hardReplaceAppPath,
 } from "@/lib/auth-redirect";
 import { ACCESS_REVOKED_MESSAGE, isAccessRevokedError } from "@/lib/access-revoked";
+import { useBootAutoReload } from "@/lib/boot-auto-reload";
 import { isNativeAppWebView, useNotifyNativeAppShellWhenReady } from "@/lib/native-app-bridge";
 import {
   trackLoginSuccess,
@@ -129,6 +130,12 @@ function LoginForm() {
   const [agreedToTerms, setAgreedToTerms] = useState(false);
 
   useNotifyNativeAppShellWhenReady(isAppShell && !loading && !user);
+  const waitingToEnter =
+    Boolean(user) &&
+    searchParams.get("access") !== "revoked" &&
+    searchParams.get("mobile") !== "1" &&
+    !(typeof window !== "undefined" && readPendingInviteCode());
+  const showBootRecovery = useBootAutoReload(waitingToEnter, isAppShell);
 
   useEffect(() => {
     const stored = readPendingInviteCode();
@@ -403,11 +410,20 @@ function LoginForm() {
       <div
         className={
           isAppShell
-            ? "flex min-h-[100dvh] items-center justify-center bg-[var(--app-bg)]"
-            : "flex min-h-screen items-center justify-center bg-slate-50"
+            ? "flex min-h-[100dvh] flex-col items-center justify-center bg-[var(--app-bg)]"
+            : "flex min-h-screen flex-col items-center justify-center bg-slate-50"
         }
       >
         {showInvite ? <p>招待コードを適用しています…</p> : <InfomiiLoader />}
+        {showBootRecovery ? (
+          <button
+            type="button"
+            className="mt-4 text-sm font-medium text-emerald-700 underline underline-offset-2"
+            onClick={() => window.location.reload()}
+          >
+            進まないときは再読み込み
+          </button>
+        ) : null}
       </div>
     );
   }

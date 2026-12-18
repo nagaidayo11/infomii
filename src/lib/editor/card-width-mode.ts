@@ -38,7 +38,12 @@ export function normalizeCardWidthModeContent(
       ? content
       : { ...content, imageWidthMode: mode };
   }
-  if (type !== "hero" && type !== "hero_slider") return content;
+  if (type === "hero_slider") {
+    const mode = readCardWidthMode(content, "inset");
+    if (content.widthMode === mode) return content;
+    return { ...content, widthMode: mode };
+  }
+  if (type !== "hero") return content;
   const mode = readCardWidthMode(content, "full");
   if (content.widthMode === mode) return content;
   return { ...content, widthMode: mode };
@@ -62,7 +67,11 @@ export function isCardFullBleed(card: Pick<EditorCard, "type" | "content">): boo
   if (card.type === "tabs_info") {
     return readTabsInfoImageWidthMode(card.content) === "full";
   }
-  if (card.type !== "hero" && card.type !== "hero_slider") return false;
+  if (card.type === "hero_slider") {
+    // Title sits above the photo, so the pair stays in the page gutter unless set to full.
+    return readCardWidthMode(card.content, "inset") === "full";
+  }
+  if (card.type !== "hero") return false;
   // Heroes default to full-bleed (same as defaultContent / marketplace seeds).
   return readCardWidthMode(card.content, "full") === "full";
 }

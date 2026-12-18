@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
-import { useEditor2Store } from "./store";
+import { pageStyleFromEditorState, useEditor2Store } from "./store";
 import { savePageCards } from "@/lib/storage";
 
 const DEBOUNCE_MS = 800;
@@ -9,12 +9,14 @@ const DEBOUNCE_MS = 800;
 /** カード＋ページ背景変更検知用。 */
 function cardsSignature(
   cards: { id: string; order: number; content?: unknown; style?: unknown }[],
-  pageBackground: {
+  pageChrome: {
     mode: "solid" | "gradient";
     color: string;
     from: string;
     to: string;
     angle: number;
+    headerTitleFontFamily: string;
+    headerTitleFontSize: string;
   }
 ): string {
   const normalize = (value: unknown): unknown => {
@@ -31,7 +33,7 @@ function cardsSignature(
   };
   return [
     cards.map((c) => `${c.id}:${c.order}:${JSON.stringify(normalize(c.content))}:${JSON.stringify(normalize(c.style ?? {}))}`).join("|"),
-    JSON.stringify(normalize(pageBackground)),
+    JSON.stringify(normalize(pageChrome)),
   ].join("::");
 }
 
@@ -63,15 +65,7 @@ async function saveAndMerge(
 ) {
   const store = useEditor2Store.getState();
   const cards = store.cards;
-  const pageStyle = {
-    background: {
-      mode: store.pageBackgroundMode,
-      color: store.pageBackgroundColor,
-      from: store.pageGradientFrom,
-      to: store.pageGradientTo,
-      angle: store.pageGradientAngle,
-    },
-  } as const;
+  const pageStyle = pageStyleFromEditorState(store);
   store.setAutosaveStatus({ isSaving: true });
   try {
     const { updatedIds, liveOpsContentById } = await savePageCards(pageId, cards, { pageStyle });
@@ -91,15 +85,7 @@ async function saveAndMerge(
 async function flushSave(pageId: string) {
   const store = useEditor2Store.getState();
   const cards = store.cards;
-  const pageStyle = {
-    background: {
-      mode: store.pageBackgroundMode,
-      color: store.pageBackgroundColor,
-      from: store.pageGradientFrom,
-      to: store.pageGradientTo,
-      angle: store.pageGradientAngle,
-    },
-  } as const;
+  const pageStyle = pageStyleFromEditorState(store);
   store.setAutosaveStatus({ isSaving: true, saveError: null });
   try {
     const { updatedIds, liveOpsContentById } = await savePageCards(pageId, cards, { pageStyle });
@@ -139,6 +125,8 @@ export function useAutoSaveCards(pageId: string | null) {
       from: s.pageGradientFrom,
       to: s.pageGradientTo,
       angle: s.pageGradientAngle,
+      headerTitleFontFamily: s.headerTitleFontFamily,
+      headerTitleFontSize: s.headerTitleFontSize,
     });
   }, [pageId]);
 
@@ -167,6 +155,8 @@ export function useAutoSaveCards(pageId: string | null) {
       from: s.pageGradientFrom,
       to: s.pageGradientTo,
       angle: s.pageGradientAngle,
+      headerTitleFontFamily: s.headerTitleFontFamily,
+      headerTitleFontSize: s.headerTitleFontSize,
     });
 
     const unsubscribe = useEditor2Store.subscribe(() => {
@@ -177,6 +167,8 @@ export function useAutoSaveCards(pageId: string | null) {
         from: state.pageGradientFrom,
         to: state.pageGradientTo,
         angle: state.pageGradientAngle,
+        headerTitleFontFamily: state.headerTitleFontFamily,
+        headerTitleFontSize: state.headerTitleFontSize,
       });
       if (sig === lastSignatureRef.current) return;
       lastSignatureRef.current = sig;
@@ -194,6 +186,8 @@ export function useAutoSaveCards(pageId: string | null) {
               from: s.pageGradientFrom,
               to: s.pageGradientTo,
               angle: s.pageGradientAngle,
+              headerTitleFontFamily: s.headerTitleFontFamily,
+              headerTitleFontSize: s.headerTitleFontSize,
             });
           }
         } catch {

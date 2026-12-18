@@ -5,6 +5,7 @@ import { useState, type ReactNode } from "react";
 import type { EditorTopBarProps } from "@/components/editor/EditorTopBar";
 import { buildAppSharePageLabel } from "@/lib/app-branding";
 import { shareViaNativeApp } from "@/lib/native-app-bridge";
+import { HeaderTitleSettings } from "@/components/editor/HeaderTitleSettings";
 import { AppShellLink } from "./AppShellLink";
 import { AppBottomSheet } from "./primitives/AppBottomSheet";
 import { AppSwitch } from "./primitives/AppSwitch";
@@ -450,6 +451,9 @@ export function EditorAppTopBar({
                 setRenameOpen(false);
               }}
             />
+            <div className="mt-3">
+              <HeaderTitleSettings />
+            </div>
             <div className="mt-3 flex gap-2">
               <button
                 type="button"

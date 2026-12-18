@@ -4896,9 +4896,27 @@ export type PageBackgroundStyle = {
   angle: number;
 };
 
+export type PageHeaderTitleStyle = {
+  fontFamily?: string;
+  fontSize?: string;
+};
+
 export type PageStyleForSave = {
   background?: PageBackgroundStyle;
+  headerTitle?: PageHeaderTitleStyle;
 };
+
+function readHeaderTitleStyle(raw: unknown): PageHeaderTitleStyle | undefined {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
+  const obj = raw as Record<string, unknown>;
+  const fontFamily = typeof obj.fontFamily === "string" ? obj.fontFamily.trim() : "";
+  const fontSize = typeof obj.fontSize === "string" ? obj.fontSize.trim() : "";
+  if (!fontFamily && !fontSize) return undefined;
+  return {
+    ...(fontFamily ? { fontFamily } : {}),
+    ...(fontSize ? { fontSize } : {}),
+  };
+}
 
 /** Read page-level style (stored in first card content._pageStyle). */
 export function getPageStyleFromRows(rows: PageCardRow[]): PageStyleForSave | null {
@@ -4909,8 +4927,11 @@ export function getPageStyleFromRows(rows: PageCardRow[]): PageStyleForSave | nu
   const raw = (first.content as Record<string, unknown>)[PAGE_STYLE_KEY];
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const obj = raw as Record<string, unknown>;
+  const headerTitle = readHeaderTitleStyle(obj.headerTitle);
   const bg = obj.background;
-  if (!bg || typeof bg !== "object" || Array.isArray(bg)) return null;
+  if (!bg || typeof bg !== "object" || Array.isArray(bg)) {
+    return headerTitle ? { headerTitle } : null;
+  }
   const background = bg as Record<string, unknown>;
   const mode = background.mode === "gradient" ? "gradient" : "solid";
   return {
@@ -4921,6 +4942,7 @@ export function getPageStyleFromRows(rows: PageCardRow[]): PageStyleForSave | nu
       to: typeof background.to === "string" ? background.to : "#e2e8f0",
       angle: typeof background.angle === "number" ? background.angle : 180,
     },
+    ...(headerTitle ? { headerTitle } : {}),
   };
 }
 
@@ -5456,7 +5478,7 @@ export async function savePageCards(
     !!pageStyle &&
     typeof pageStyle === "object" &&
     !Array.isArray(pageStyle) &&
-    pageStyle.background != null;
+    (pageStyle.background != null || pageStyle.headerTitle != null);
 
   const keysNeeded = new Set<LiveOpsKey>();
   for (const c of cards) {

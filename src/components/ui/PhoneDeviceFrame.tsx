@@ -19,6 +19,8 @@ const CHASSIS_COLOR = "#1c1917";
  * Bezel is padding (not CSS border) so the screen sits inset from the chassis curve.
  */
 const SCREEN_RADIUS = `calc(${OUTER_RADIUS_REM}rem - ${BEZEL_PX}px)`;
+/** Island sits 10px below the screen top and is 28px tall. Keep the header under it. */
+const NOTCH_CLEARANCE_PX = 10 + 28 + 10;
 
 type PhoneDeviceFrameProps = {
   children: ReactNode;
@@ -129,12 +131,10 @@ export function PhoneDeviceFrame({
         ) : null}
 
         <div
-          className={
-            "relative flex min-h-0 flex-1 flex-col bg-white " +
-            (showNotch ? "pt-9" : "pt-1")
-          }
+          className="relative flex min-h-0 flex-1 flex-col bg-white"
           style={{
             ...screenStyle,
+            paddingTop: showNotch ? NOTCH_CLEARANCE_PX : 4,
             borderRadius: SCREEN_RADIUS,
             overflow: "hidden",
             // clip-path survives backdrop-filter stacking (footer blur) better than overflow alone

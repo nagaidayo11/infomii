@@ -100,7 +100,7 @@ export function ImageCard({ card, isSelected, locale = "ja" }: ImageCardProps) {
       )}
       {alt ? (
         <p
-          className="mt-2 px-[var(--guest-card-pad-x,0.75rem)] text-slate-500"
+          className="mt-2 text-slate-500"
           style={getBodyFontSizeStyle()}
         >
           <InlineEditable

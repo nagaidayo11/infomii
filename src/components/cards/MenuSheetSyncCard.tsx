@@ -149,7 +149,7 @@ export function MenuSheetSyncCard({ card, locale = "ja" }: { card: EditorCard; i
                   className="inline font-semibold text-slate-800"
                   placeholder="価格"
                 />
-                {tag || bind.editable ? (
+                {tag.trim() ? (
                   <span className="ml-2 inline-block">
                     <PlainInline
                       value={tag}

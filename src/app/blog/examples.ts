@@ -1,3 +1,5 @@
+import { extraRowsFor } from "./example-extras";
+
 // Only articles with a guest-facing example have an entry.
 type Copy = [
   title: string,
@@ -937,6 +939,9 @@ export function exampleFor(
   });
   return {
     title: field(0),
-    rows: [1, 3].map((i) => ({ label: field(i), value: field(i + 1) })),
+    rows: [
+      ...[1, 3].map((i) => ({ label: field(i), value: field(i + 1) })),
+      ...extraRowsFor(slug),
+    ],
   };
 }

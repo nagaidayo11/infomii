@@ -118,6 +118,7 @@ export function MenuCategoriesNativeSettings({
                 <div>
                   <AppFieldLabel>カテゴリ画像</AppFieldLabel>
                   <ImageUpload
+                    previewUrl={typeof cat.imageSrc === "string" ? cat.imageSrc : ""}
                     onUploaded={(url) => {
                       const next = [...categories];
                       next[ci] = { ...cat, imageSrc: url };

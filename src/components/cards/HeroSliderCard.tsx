@@ -96,6 +96,7 @@ export function HeroSliderCard({ card }: { card: EditorCard; isSelected?: boolea
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [suppressTapUntil, setSuppressTapUntil] = useState(0);
   const indexRef = useRef(0);
+  const movingRef = useRef(false);
   const slotLoadWaiterRef = useRef<{ slot: 0 | 1; resolve: () => void } | null>(null);
   const transitionTimerRef = useRef<number | null>(null);
   const moveToRef = useRef<(nextIndex: number, dir: 1 | -1) => void>(() => {});
@@ -125,13 +126,21 @@ export function HeroSliderCard({ card }: { card: EditorCard; isSelected?: boolea
     void normalizedSlides.forEach((slide) => decodeImageUrl(slide.src));
   }, [normalizedSlides]);
 
+  const slideSignature = normalizedSlides.map((slide) => slide.src).join("\0");
+  const slideSignatureRef = useRef(slideSignature);
+
   useEffect(() => {
+    // Locale resolution builds a new slides array on every parent render.
+    // Reset only when the photos themselves change, or the dots jump back to the first slide.
+    if (slideSignatureRef.current === slideSignature) return;
+    slideSignatureRef.current = slideSignature;
+    indexRef.current = 0;
     setSlotIndices([0, 0]);
     setFrontSlot(0);
     setIndex(0);
     setAnimating(false);
     setOutgoingSlot(null);
-  }, [normalizedSlides]);
+  }, [slideSignature]);
 
   useEffect(() => {
     return () => {
@@ -156,7 +165,7 @@ export function HeroSliderCard({ card }: { card: EditorCard; isSelected?: boolea
       : heightPreset === "l"
         ? "h-72 sm:h-80"
         : "h-56 sm:h-64";
-  const fullBleed = readCardWidthMode(content, "full") === "full";
+  const fullBleed = readCardWidthMode(content, "inset") === "full";
   // Inset keeps all four corners rounded. Flush-top is only for edge-to-edge under the header.
   const frameRadiusClass = fullBleed
     ? `rounded-none ${GUEST_HERO_FLUSH_TOP_CLASS}`
@@ -197,55 +206,57 @@ export function HeroSliderCard({ card }: { card: EditorCard; isSelected?: boolea
 
   const moveTo = useCallback(
     async (nextIndex: number, dir: 1 | -1) => {
-      if (animating || nextIndex === currentIndex) return;
-      const target = normalizedSlides[nextIndex];
+      const count = normalizedSlides.length;
+      if (count === 0 || movingRef.current) return;
+      const wrapped = ((nextIndex % count) + count) % count;
+      if (wrapped === indexRef.current) return;
+      const target = normalizedSlides[wrapped];
       if (!target) return;
-      if (target.src) await decodeImageUrl(target.src);
+      // Dots follow the press immediately. Updating them only after the fade
+      // left the previous dot lit while the next photo was already showing.
+      movingRef.current = true;
+      indexRef.current = wrapped;
+      setIndex(wrapped);
+      try {
+        if (target.src) await decodeImageUrl(target.src);
 
-      if (!useDoubleBuffer) {
-        setIndex(nextIndex);
-        setSlotIndices([nextIndex, nextIndex]);
-        return;
-      }
-
-      const backSlot = (frontSlot === 0 ? 1 : 0) as 0 | 1;
-      setSlotIndices((prev) => {
-        const next: [number, number] = [...prev];
-        next[backSlot] = nextIndex;
-        return next;
-      });
-      await waitForSlotReady(backSlot);
-      if (target.src) {
-        const probe = new Image();
-        probe.src = target.src;
-        if (probe.complete) {
-          const waiter = slotLoadWaiterRef.current;
-          if (waiter?.slot === backSlot) waiter.resolve();
+        if (!useDoubleBuffer) {
+          setSlotIndices([wrapped, wrapped]);
+          return;
         }
+
+        const backSlot = (frontSlot === 0 ? 1 : 0) as 0 | 1;
+        setSlotIndices((prev) => {
+          const next: [number, number] = [...prev];
+          next[backSlot] = wrapped;
+          return next;
+        });
+        await waitForSlotReady(backSlot);
+
+        if (!shouldAnimate) {
+          setFrontSlot(backSlot);
+          return;
+        }
+
+        setDirection(dir);
+        setOutgoingSlot(frontSlot);
+        setAnimating(true);
+
+        await new Promise<void>((resolve) => {
+          if (transitionTimerRef.current != null) window.clearTimeout(transitionTimerRef.current);
+          transitionTimerRef.current = window.setTimeout(() => {
+            transitionTimerRef.current = null;
+            setFrontSlot(backSlot);
+            setAnimating(false);
+            setOutgoingSlot(null);
+            resolve();
+          }, transitionDurationMs);
+        });
+      } finally {
+        movingRef.current = false;
       }
-
-      if (!shouldAnimate) {
-        setFrontSlot(backSlot);
-        setIndex(nextIndex);
-        return;
-      }
-
-      setDirection(dir);
-      setOutgoingSlot(frontSlot);
-      setAnimating(true);
-
-      if (transitionTimerRef.current != null) window.clearTimeout(transitionTimerRef.current);
-      transitionTimerRef.current = window.setTimeout(() => {
-        transitionTimerRef.current = null;
-        setFrontSlot(backSlot);
-        setIndex(nextIndex);
-        setAnimating(false);
-        setOutgoingSlot(null);
-      }, transitionDurationMs);
     },
     [
-      animating,
-      currentIndex,
       frontSlot,
       normalizedSlides,
       shouldAnimate,
@@ -362,16 +373,14 @@ export function HeroSliderCard({ card }: { card: EditorCard; isSelected?: boolea
   return (
     <section className="w-full space-y-3">
       {bind.editable ? (
-        <div className="px-3">
-          <CardTitleInline
-            title={title}
-            onSave={(v) => editor.setPlainField("title", v)}
-            placeholder="見出し（任意）"
-            bind={bind}
-          />
-        </div>
+        <CardTitleInline
+          title={title}
+          onSave={(v) => editor.setPlainField("title", v)}
+          placeholder="見出し（任意）"
+          bind={bind}
+        />
       ) : title ? (
-        <h3 className={`px-3 text-base ${CARD_BLOCK_TITLE_CLASS}`} style={getTitleFontSizeStyle()}>
+        <h3 className={`text-base ${CARD_BLOCK_TITLE_CLASS}`} style={getTitleFontSizeStyle()}>
           {title}
         </h3>
       ) : null}

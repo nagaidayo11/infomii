@@ -4,6 +4,13 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { InfomiiWordmark } from "@/components/brand/InfomiiWordmark";
 import { Button, Container } from "@/components/ui";
+import {
+  LP_HEADER_BAR_CLASS,
+  LP_HEADER_BRAND_CLASS,
+  LP_HEADER_CTA_CLASS,
+  LP_HEADER_CTA_DESKTOP_CLASS,
+  LP_HEADER_NAV_LINK_CLASS,
+} from "@/lib/lp/hotel-accent";
 
 type LpSaasHeaderProps = {
   loginHref: string;
@@ -14,11 +21,6 @@ export function LpSaasHeader({ loginHref, ctaHref }: LpSaasHeaderProps) {
   const homeHref = "/lp/business";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const firstMenuLinkRef = useRef<HTMLAnchorElement | null>(null);
-  const navLinkClass =
-    "inline-flex min-h-[44px] items-center rounded-lg px-2 py-2 text-sm font-semibold text-slate-600 transition-colors duration-200 " +
-    "motion-safe:hover:-translate-y-px motion-safe:hover:bg-emerald-50/60 motion-safe:hover:text-emerald-800 " +
-    "sm:px-3";
-
   useEffect(() => {
     if (!mobileMenuOpen) return;
     const onEsc = (event: KeyboardEvent) => {
@@ -39,31 +41,28 @@ export function LpSaasHeader({ loginHref, ctaHref }: LpSaasHeaderProps) {
   }, [mobileMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-md transition-shadow duration-300 motion-safe:hover:shadow-sm">
+    <header className={LP_HEADER_BAR_CLASS}>
       <Container className="flex h-14 items-center gap-2 sm:gap-3">
-        <Link
-          href={homeHref}
-          className="shrink-0 text-lg font-semibold tracking-tight text-slate-900 transition-colors duration-200 motion-safe:hover:text-emerald-800"
-        >
+        <Link href={homeHref} className={LP_HEADER_BRAND_CLASS}>
           <InfomiiWordmark />
         </Link>
 
         <div className="min-w-0 flex-1 md:flex-none" />
 
         <nav className="ml-auto hidden shrink-0 flex-wrap items-center justify-end gap-0.5 sm:gap-1 md:flex">
-          <a href="#operations" className={navLinkClass}>
+          <a href="#operations" className={LP_HEADER_NAV_LINK_CLASS}>
             現場のメリット
           </a>
-          <a href="#live-demo" className={navLinkClass}>
+          <a href="#live-demo" className={LP_HEADER_NAV_LINK_CLASS}>
             デモ
           </a>
-          <a href="#pricing" className={navLinkClass}>
+          <a href="#pricing" className={LP_HEADER_NAV_LINK_CLASS}>
             料金
           </a>
-          <Link href="/blog" className={navLinkClass}>
+          <Link href="/blog" className={LP_HEADER_NAV_LINK_CLASS}>
             ブログ
           </Link>
-          <Link href="/contact" className={navLinkClass}>
+          <Link href="/contact" className={LP_HEADER_NAV_LINK_CLASS}>
             ご相談
           </Link>
           <Button href={loginHref} variant="ghost" size="md" className="min-h-[44px] rounded-lg px-2 sm:px-4">
@@ -72,7 +71,7 @@ export function LpSaasHeader({ loginHref, ctaHref }: LpSaasHeaderProps) {
           <Button
             href={ctaHref}
             size="md"
-            className="min-h-[44px] px-3 sm:px-4 !border-ds-accent/30 !bg-ds-accent hover:!bg-ds-accent-strong hover:!shadow-[0_2px_8px_rgba(5,150,105,0.22)]"
+            className={LP_HEADER_CTA_DESKTOP_CLASS}
           >
             無料ではじめる
           </Button>
@@ -116,34 +115,34 @@ export function LpSaasHeader({ loginHref, ctaHref }: LpSaasHeaderProps) {
             <a
               ref={firstMenuLinkRef}
               href="#operations"
-              className={navLinkClass}
+              className={LP_HEADER_NAV_LINK_CLASS}
               onClick={() => setMobileMenuOpen(false)}
             >
               現場のメリット
             </a>
             <a
               href="#live-demo"
-              className={navLinkClass}
+              className={LP_HEADER_NAV_LINK_CLASS}
               onClick={() => setMobileMenuOpen(false)}
             >
               デモ
             </a>
-            <a href="#pricing" className={navLinkClass} onClick={() => setMobileMenuOpen(false)}>
+            <a href="#pricing" className={LP_HEADER_NAV_LINK_CLASS} onClick={() => setMobileMenuOpen(false)}>
               料金
             </a>
-            <Link href="/blog" className={navLinkClass} onClick={() => setMobileMenuOpen(false)}>
+            <Link href="/blog" className={LP_HEADER_NAV_LINK_CLASS} onClick={() => setMobileMenuOpen(false)}>
               ブログ
             </Link>
-            <Link href="/contact" className={navLinkClass} onClick={() => setMobileMenuOpen(false)}>
+            <Link href="/contact" className={LP_HEADER_NAV_LINK_CLASS} onClick={() => setMobileMenuOpen(false)}>
               ご相談
             </Link>
-            <Link href={loginHref} className={navLinkClass} onClick={() => setMobileMenuOpen(false)}>
+            <Link href={loginHref} className={LP_HEADER_NAV_LINK_CLASS} onClick={() => setMobileMenuOpen(false)}>
               ログイン
             </Link>
             <Button
               href={ctaHref}
               size="md"
-              className="min-h-[44px] justify-center !border-ds-accent/30 !bg-ds-accent hover:!bg-ds-accent-strong hover:!shadow-[0_2px_8px_rgba(5,150,105,0.22)]"
+              className={`${LP_HEADER_CTA_CLASS} justify-center`}
             >
               無料ではじめる
             </Button>

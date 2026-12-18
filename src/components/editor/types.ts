@@ -271,7 +271,7 @@ export function usesHeroColumnWidth(type: CardType | undefined): boolean {
  * Block wrapper styles for the editor / guest preview (padding, typography, inner radius).
  * Block-level box-shadow is intentionally ignored — shadows belong on entrance content
  * (pageLinks / iconAccordion tiles & icons), not the outer card chrome.
- * Block background / transparency / inner-surface colors are not user-configurable.
+ * A stored backgroundColor tints inner boxes (あいさつ文のボックスなど).
  */
 export function getBlockStyle(card: { style?: CardStyle; type?: CardType }): import("react").CSSProperties {
   const s = card.style;
@@ -364,12 +364,28 @@ export function getBlockStyle(card: { style?: CardStyle; type?: CardType }): imp
       (style as Record<string, string>)["--editor-inner-surface-border"] = resolved.border;
     }
   }
+  const backgroundColor =
+    typeof (s as Record<string, unknown>).backgroundColor === "string"
+      ? (s as Record<string, unknown>).backgroundColor.trim()
+      : "";
+  if (backgroundColor) {
+    (style as Record<string, string>)["--editor-inner-surface-bg"] = backgroundColor;
+    (style as Record<string, string>)["--editor-inner-surface-border"] = backgroundColor;
+  }
   if (isMediaCardType(card.type)) {
     // Media blocks should blend with page background by default.
     (style as Record<string, string>)["--editor-block-surface"] = "transparent";
     (style as Record<string, string>)["--editor-card-surface"] = "transparent";
   }
   return style as import("react").CSSProperties;
+}
+
+/** True when a block style should recolor `[data-inner-surface]` boxes. */
+export function cardInnerSurfaceOverridden(style: unknown): boolean {
+  if (!style || typeof style !== "object") return false;
+  const record = style as Record<string, unknown>;
+  if (typeof record.innerTonePreset === "string" && record.innerTonePreset.trim()) return true;
+  return typeof record.backgroundColor === "string" && record.backgroundColor.trim().length > 0;
 }
 
 /** Card structure: id, type, content, style, order. Rendered in order. */
@@ -779,7 +795,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
         transitionDurationMs: 500,
         showCaptions: true,
         height: "s",
-        widthMode: "full",
+        widthMode: "inset",
         slides: [
           createDefaultHeroSliderSlide(0),
           createDefaultHeroSliderSlide(1),

@@ -46,6 +46,23 @@ function hasLocalizedPayload(value: unknown): boolean {
   return Object.values(obj).some((item) => hasLocalizedPayload(item));
 }
 
+function readHeaderTitleStyle(rows: Array<{ content: Record<string, unknown> }>): { fontFamily?: string; fontSize?: string } | null {
+  const first = rows[0];
+  if (!first || typeof first.content !== "object" || !first.content || Array.isArray(first.content)) return null;
+  const raw = first.content[PAGE_STYLE_KEY];
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const header = (raw as Record<string, unknown>).headerTitle;
+  if (!header || typeof header !== "object" || Array.isArray(header)) return null;
+  const obj = header as Record<string, unknown>;
+  const fontFamily = typeof obj.fontFamily === "string" ? obj.fontFamily.trim() : "";
+  const fontSize = typeof obj.fontSize === "string" ? obj.fontSize.trim() : "";
+  if (!fontFamily && !fontSize) return null;
+  return {
+    ...(fontFamily ? { fontFamily } : {}),
+    ...(fontSize ? { fontSize } : {}),
+  };
+}
+
 function readPageBackground(rows: Array<{ content: Record<string, unknown> }>): PageBackgroundStyle | null {
   const first = rows[0];
   if (!first || typeof first.content !== "object" || !first.content || Array.isArray(first.content)) {
@@ -182,7 +199,9 @@ export default async function PublicCardPageBySlug({ params, searchParams }: Pag
   const guestNavMaxVisible = resolveGuestNavLinkLimit(plan);
 
   if (cardsError) notFound();
-  const pageBackground = readPageBackground((rows ?? []) as Array<{ content: Record<string, unknown> }>);
+  const pageRows = (rows ?? []) as Array<{ content: Record<string, unknown> }>;
+  const pageBackground = readPageBackground(pageRows);
+  const headerTitleStyle = readHeaderTitleStyle(pageRows);
 
   const cards: EditorCard[] = migrateCardsForEditor((rows ?? []).map((r) => ({
     // Keep public rendering in sync with editor persistence:
@@ -257,6 +276,7 @@ export default async function PublicCardPageBySlug({ params, searchParams }: Pag
       initialLocale={initialLocale}
       localeLocked={Boolean(forcedFromUrl)}
       pageBackground={pageBackground}
+      headerTitleStyle={headerTitleStyle}
       unpublishedPreview={false}
       showLocaleToggle={showLocaleToggle}
       businessFeaturesEnabled={canShowLocaleToggle}

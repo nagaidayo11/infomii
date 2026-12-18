@@ -784,6 +784,11 @@ body.lux-shell:has(.lp-page)::before {
   font-family: var(--editor-card-font-family, "M PLUS Rounded 1c", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif);
 }
 
+/* Phone header title chooses its own face. Child spans must follow that, not the chrome font above. */
+[data-editor-layout] [data-guest-header] :is(h1, span) {
+  font-family: inherit;
+}
+
 /* Canvas area now follows unified POP font as well. */
 
 /* iOS Safari: focused inputs under 16px trigger page zoom */
@@ -1769,6 +1774,11 @@ body.lux-shell:has(.lp-page)::before {
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
   cursor: grabbing;
+}
+
+/* Dots must snap. The editor button transition otherwise fades two dots at once. */
+.editor-interactions .hero-slider-dot {
+  transition: none;
 }
 
 @keyframes heroSliderFadeIn {

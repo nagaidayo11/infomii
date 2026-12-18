@@ -170,6 +170,7 @@ export function MenuItemsNativeSettings({
                     <div>
                       <AppFieldLabel>画像</AppFieldLabel>
                       <ImageUpload
+                        previewUrl={typeof item.imageSrc === "string" ? item.imageSrc : ""}
                         onUploaded={(url) => updateItem(i, "imageSrc", url)}
                         className="!items-start !rounded-[var(--app-radius-md)] !border !border-[var(--app-border)] !bg-[var(--app-surface)] !p-3"
                       />

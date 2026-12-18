@@ -8,8 +8,8 @@ import {
 } from "@/lib/editor/card-width-mode";
 import { GUEST_PAGE_MAX_CONTENT_WIDTH_PX } from "@/lib/guest-page-layout";
 import { interceptGuestAnchorHardNavigation } from "@/lib/guest-hard-navigation";
-import type { PageBackgroundStyle } from "@/lib/storage";
-import { GuestHeaderTitle } from "@/components/guest/GuestHeaderTitle";
+import type { PageBackgroundStyle, PageHeaderTitleStyle } from "@/lib/storage";
+import { GuestHeaderTitle, headerTitleStyle } from "@/components/guest/GuestHeaderTitle";
 import { PhoneDeviceFrame } from "@/components/ui/PhoneDeviceFrame";
 import { useClientShell } from "@/components/app-shell/useClientShell";
 
@@ -28,6 +28,8 @@ type PublicPageShellProps = {
   bottomChrome?: ReactNode;
   /** Optional actions rendered on the same row as title (e.g. language toggle) */
   headerActions?: ReactNode;
+  /** Font and size for the page name in the header. */
+  headerTitleStyle?: PageHeaderTitleStyle | null;
   /** Embed mode: no outer padding, no header chrome */
   isEmbed?: boolean;
   /**
@@ -49,6 +51,7 @@ export function PageHeader({
   brandLogoSrc,
   backButton,
   headerActions,
+  headerTitleStyle: headerTitleFont,
   className = "px-4 py-3",
   style,
   embedded = false,
@@ -58,6 +61,7 @@ export function PageHeader({
   brandLogoSrc?: string | null;
   backButton?: ReactNode;
   headerActions?: ReactNode;
+  headerTitleStyle?: PageHeaderTitleStyle | null;
   className?: string;
   style?: CSSProperties;
   embedded?: boolean;
@@ -94,24 +98,16 @@ export function PageHeader({
                   <GuestHeaderTitle
                     as={embedded ? "div" : "h1"}
                     title={title}
-                    className={
-                      "text-[15px] leading-tight " +
-                      (isNativeUi
-                        ? "font-extrabold tracking-tight text-[var(--app-text)]"
-                        : "font-bold tracking-tight text-slate-900")
-                    }
+                    style={headerTitleStyle(headerTitleFont ?? undefined)}
+                    className={isNativeUi ? "text-[var(--app-text)]" : "text-slate-900"}
                   />
                 </div>
               ) : (
                 <GuestHeaderTitle
                   as={embedded ? "div" : "h1"}
                   title={title}
-                  className={
-                    "text-[15px] leading-tight " +
-                    (isNativeUi
-                      ? "font-extrabold tracking-tight text-[var(--app-text)]"
-                      : "font-bold tracking-tight text-slate-900")
-                  }
+                  style={headerTitleStyle(headerTitleFont ?? undefined)}
+                  className={isNativeUi ? "text-[var(--app-text)]" : "text-slate-900"}
                 />
               )
             ) : (
@@ -133,6 +129,7 @@ function PageContent({
   contactActions,
   bottomChrome,
   headerActions,
+  headerTitleStyle: headerTitleFont,
   headerClassName,
   headerStyle,
   contentClassName,
@@ -157,6 +154,7 @@ function PageContent({
         brandLogoSrc={brandLogoSrc}
         backButton={backButton}
         headerActions={headerActions}
+        headerTitleStyle={headerTitleFont}
         className={headerClassName}
         style={headerStyle}
         isNativeUi={isNativeUi}
@@ -208,6 +206,7 @@ export function PublicPageShell({
   contactActions,
   bottomChrome,
   headerActions,
+  headerTitleStyle: headerTitleFont = null,
   isEmbed = false,
   embedFit = "card",
   pageBackground = null,
@@ -266,6 +265,7 @@ export function PublicPageShell({
             contactActions={contactActions}
             bottomChrome={bottomChrome}
             headerActions={headerActions}
+            headerTitleStyle={headerTitleFont}
             headerClassName={headerClassName}
             headerStyle={deviceEmbed ? { paddingTop: "2.75rem" } : undefined}
             contentClassName={contentClassName}
@@ -289,6 +289,7 @@ export function PublicPageShell({
         contactActions={contactActions}
         bottomChrome={bottomChrome}
         headerActions={headerActions}
+        headerTitleStyle={headerTitleFont}
         headerClassName={headerClassName}
         contentClassName={contentClassName}
         guestGutter={guestGutter}
@@ -316,7 +317,7 @@ export function PublicPageShell({
       </div>
 
       {/* Desktop: fixed 400 screen width, with top/bottom inset */}
-      <div className="hidden h-full min-h-0 w-full flex-1 md:block">
+      <div className="hidden h-full min-h-0 w-full flex-1 md:flex">
         <PhoneDeviceFrame
           width={350}
           fillHeight

@@ -23,7 +23,7 @@ import {
   GUEST_CARD_STACK_CLASS,
   GUEST_CARD_STACK_FLUSH_CLASS,
 } from "@/lib/editor/card-width-mode";
-import type { PageBackgroundStyle } from "@/lib/storage";
+import type { PageBackgroundStyle, PageHeaderTitleStyle } from "@/lib/storage";
 
 type GuestCardPageViewProps = {
   title: string;
@@ -37,6 +37,7 @@ type GuestCardPageViewProps = {
   /** Flush nesting for CSS phone shells (avoids double border-radius). */
   embedFit?: "card" | "device";
   pageBackground?: PageBackgroundStyle | null;
+  headerTitleStyle?: PageHeaderTitleStyle | null;
   unpublishedPreview?: boolean;
   /** 言語トグル押下時の軽い案内ポップ（LPデモ用） */
   localeToggleHint?: string | null;
@@ -85,6 +86,7 @@ export function GuestCardPageView({
   isEmbed = false,
   embedFit = "card",
   pageBackground = null,
+  headerTitleStyle = null,
   localeToggleHint = null,
   disableLocaleSwitch = false,
   showLocaleToggle = true,
@@ -204,6 +206,7 @@ export function GuestCardPageView({
         backButton={parentHref ? <GuestHeaderBackButton href={parentHref} /> : backButton}
         pageBackground={pageBackground}
         headerActions={headerActions}
+        headerTitleStyle={headerTitleStyle}
         bottomChrome={bottomChrome}
         isEmbed={isEmbed}
         embedFit={embedFit}

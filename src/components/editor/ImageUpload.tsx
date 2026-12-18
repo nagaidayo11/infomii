@@ -12,10 +12,13 @@ export function ImageUpload({
   onUploaded,
   disabled,
   className = "",
+  previewUrl,
 }: {
   onUploaded: (url: string) => void;
   disabled?: boolean;
   className?: string;
+  /** Image already saved on this block. Shown so the field is not an empty dropzone. */
+  previewUrl?: string;
 }) {
   const pageId = useEditor2Store((s) => s.pageMeta.pageId);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -81,6 +84,7 @@ export function ImageUpload({
   };
 
   const onDragOver = (e: React.DragEvent) => e.preventDefault();
+  const preview = previewUrl?.trim() ?? "";
 
   return (
     <div
@@ -102,11 +106,17 @@ export function ImageUpload({
         onChange={onInputChange}
         disabled={disabled || uploading}
       />
+      {preview ? (
+        // eslint-disable-next-line @next/next/no-img-element -- settings preview of the saved image
+        <img src={preview} alt="" className="mb-2 h-28 w-full rounded-lg object-cover" draggable={false} />
+      ) : null}
       {uploading ? (
         <span className="text-sm text-slate-500">軽量化してアップロード中…</span>
       ) : (
         <>
-          <span className="text-sm font-medium text-slate-600">クリックまたはドロップでアップロード</span>
+          <span className="text-sm font-medium text-slate-600">
+            {preview ? "クリックまたはドロップで差し替え" : "クリックまたはドロップでアップロード"}
+          </span>
           <span className="mt-1 text-xs text-slate-400">
             JPEG / PNG / WebP / GIF（最大20MB・自動で軽量化）
           </span>

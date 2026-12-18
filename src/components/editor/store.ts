@@ -3,6 +3,7 @@
 import { create } from "zustand";
 import { nanoid } from "nanoid";
 import { moveCardInStack } from "@/lib/freeform-stack";
+import type { PageStyleForSave } from "@/lib/storage";
 import type { CardStyle, EditorCard, CardType } from "./types";
 import { CARD_TYPE_LABELS, createEmptyCard } from "./types";
 
@@ -58,6 +59,10 @@ export type Editor2State = {
   pageGradientTo: string;
   /** Gradient angle (deg). */
   pageGradientAngle: number;
+  /** Guest header title font. Empty keeps the system face. */
+  headerTitleFontFamily: string;
+  /** Guest header title size key. Empty keeps the 15px default. */
+  headerTitleFontSize: string;
   setCards: (cards: EditorCard[]) => void;
   setShowGrid: (show: boolean) => void;
   setPageTheme: (theme: "light" | "dark") => void;
@@ -68,6 +73,7 @@ export type Editor2State = {
     to?: string;
     angle?: number;
   }) => void;
+  setHeaderTitleStyle: (patch: { fontFamily?: string; fontSize?: string }) => void;
   setAutosaveStatus: (payload: { isSaving?: boolean; lastSavedAt?: number | null; saveError?: string | null }) => void;
   setPageMeta: (meta: Partial<EditorPageMeta>) => void;
   /** Highlight cards (e.g. from template). Auto-clears after 3s. */
@@ -181,6 +187,8 @@ export const useEditor2Store = create<Editor2State>((set, get) => ({
   pageGradientFrom: "#f8fafc",
   pageGradientTo: "#e2e8f0",
   pageGradientAngle: 180,
+  headerTitleFontFamily: "",
+  headerTitleFontSize: "",
 
   setCards: (cards) => set({ cards }),
 
@@ -193,6 +201,12 @@ export const useEditor2Store = create<Editor2State>((set, get) => ({
       ...(patch.from !== undefined ? { pageGradientFrom: patch.from } : {}),
       ...(patch.to !== undefined ? { pageGradientTo: patch.to } : {}),
       ...(patch.angle !== undefined ? { pageGradientAngle: patch.angle } : {}),
+    })),
+
+  setHeaderTitleStyle: (patch) =>
+    set(() => ({
+      ...(patch.fontFamily !== undefined ? { headerTitleFontFamily: patch.fontFamily } : {}),
+      ...(patch.fontSize !== undefined ? { headerTitleFontSize: patch.fontSize } : {}),
     })),
 
   setAutosaveStatus: (payload) =>
@@ -434,3 +448,28 @@ export const useEditor2Store = create<Editor2State>((set, get) => ({
     });
   },
 }));
+
+export function pageStyleFromEditorState(state: {
+  pageBackgroundMode: "solid" | "gradient";
+  pageBackgroundColor: string;
+  pageGradientFrom: string;
+  pageGradientTo: string;
+  pageGradientAngle: number;
+  headerTitleFontFamily: string;
+  headerTitleFontSize: string;
+}): PageStyleForSave {
+  const fontFamily = state.headerTitleFontFamily.trim();
+  const fontSize = state.headerTitleFontSize.trim();
+  return {
+    background: {
+      mode: state.pageBackgroundMode,
+      color: state.pageBackgroundColor,
+      from: state.pageGradientFrom,
+      to: state.pageGradientTo,
+      angle: state.pageGradientAngle,
+    },
+    ...(fontFamily || fontSize
+      ? { headerTitle: { ...(fontFamily ? { fontFamily } : {}), ...(fontSize ? { fontSize } : {}) } }
+      : {}),
+  };
+}

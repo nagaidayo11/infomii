@@ -14,7 +14,14 @@ import { PageHelp } from "@/components/help/PageHelp";
 import { FIELD_HELP } from "@/lib/page-help-content";
 import { readTabsInfoImageWidthMode } from "@/lib/editor/card-width-mode";
 
-type TabsInfoItem = { label?: string; body?: string; imageSrc?: string };
+type TabsInfoItem = {
+  label?: string;
+  body?: string;
+  imageSrc?: string;
+  linkEnabled?: boolean;
+  linkType?: "internal" | "external";
+  href?: string;
+};
 
 function readJaText(value: unknown): string {
   return getLocalizedContent(value as LocalizedString | undefined, "ja");
@@ -48,6 +55,11 @@ export function TabsInfoNativeSettings({
   const updateItem = (index: number, field: keyof TabsInfoItem, value: string) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: value };
+    setItems(next);
+  };
+  const patchItem = (index: number, patch: Partial<TabsInfoItem>) => {
+    const next = [...items];
+    next[index] = { ...(next[index] ?? {}), ...patch };
     setItems(next);
   };
   const addItem = () => {
@@ -221,6 +233,7 @@ export function TabsInfoNativeSettings({
                       <div>
                         <AppFieldLabel>画像（任意）</AppFieldLabel>
                         <ImageUpload
+                          previewUrl={item.imageSrc}
                           onUploaded={(url) => updateItem(i, "imageSrc", url)}
                           className="!items-start !rounded-lg !border !border-[var(--app-border)] !bg-white !p-3"
                         />
@@ -232,6 +245,48 @@ export function TabsInfoNativeSettings({
                           >
                             画像を外す
                           </button>
+                        ) : null}
+                        <label className={"mt-3 flex items-center gap-2 text-sm text-[var(--app-text)]" + (item.imageSrc ? "" : " opacity-50")}>
+                          <input
+                            type="checkbox"
+                            checked={Boolean(item.imageSrc) && item.linkEnabled === true}
+                            disabled={!item.imageSrc}
+                            onChange={(e) => patchItem(i, { linkEnabled: e.target.checked })}
+                            className="h-4 w-4 rounded border-slate-300 disabled:cursor-not-allowed"
+                          />
+                          この画像からページへ進む
+                        </label>
+                        {item.imageSrc ? null : (
+                          <p className="mt-1 text-xs text-[var(--app-text-muted)]">
+                            画像を入れると、その画像からページへ進めるようになります。
+                          </p>
+                        )}
+                        {item.imageSrc && item.linkEnabled === true ? (
+                          <div className="mt-2 space-y-2">
+                            <AppFieldLabel>遷移先</AppFieldLabel>
+                            <select
+                              value={
+                                item.linkType === "external" ||
+                                (!item.linkType && /^https?:\/\//i.test((item.href ?? "").trim()))
+                                  ? "external"
+                                  : "internal"
+                              }
+                              onChange={(e) =>
+                                patchItem(i, { linkType: e.target.value === "external" ? "external" : "internal" })
+                              }
+                              className="app-field-input"
+                            >
+                              <option value="internal">内部ページ</option>
+                              <option value="external">外部URL</option>
+                            </select>
+                            <AppFieldInput
+                              value={item.href ?? ""}
+                              onChange={(e) => patchItem(i, { href: e.target.value })}
+                              placeholder={
+                                item.linkType === "external" ? "https://example.com" : "/p/sample または /v/sample"
+                              }
+                            />
+                          </div>
                         ) : null}
                       </div>
                       <div>

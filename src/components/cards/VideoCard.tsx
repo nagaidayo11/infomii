@@ -149,12 +149,10 @@ export function VideoCard({ card, isSelected = false, locale = "ja" }: VideoCard
     );
   }
 
-  const textInset = "px-[var(--guest-card-pad-x,0.75rem)]";
-
   return (
     <Card padding="none" style={{ backgroundColor: "transparent" }} className="overflow-hidden">
       {(title || isSelected) && (
-        <p className={`${textInset} pt-[var(--guest-card-pad-y,0.75rem)] ${CARD_BLOCK_TITLE_CLASS}`} style={getTitleFontSizeStyle()}>
+        <p className={`pt-[var(--guest-card-pad-y,0.75rem)] ${CARD_BLOCK_TITLE_CLASS}`} style={getTitleFontSizeStyle()}>
           <InlineEditable
             value={title}
             onSave={(v) => updateKey("title", v)}
@@ -198,7 +196,7 @@ export function VideoCard({ card, isSelected = false, locale = "ja" }: VideoCard
       </div>
 
       {caption ? (
-        <p className={`mt-2 ${textInset} pb-[var(--guest-card-pad-y,0.75rem)] text-xs text-slate-500`} style={getBodyFontSizeStyle()}>
+        <p className="mt-2 pb-[var(--guest-card-pad-y,0.75rem)] text-xs text-slate-500" style={getBodyFontSizeStyle()}>
           <InlineEditable
             value={caption}
             onSave={(v) => updateKey("caption", v)}

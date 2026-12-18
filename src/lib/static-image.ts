@@ -9,6 +9,7 @@ export function shouldUseUnoptimizedImage(src: string): boolean {
     src.startsWith("/preset-") ||
     src.startsWith("/lp/") ||
     src.startsWith("/hero-") ||
-    src.startsWith("/onboarding/")
+    src.startsWith("/onboarding/") ||
+    src.startsWith("/block-defaults/")
   );
 }

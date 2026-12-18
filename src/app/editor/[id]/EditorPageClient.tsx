@@ -39,6 +39,7 @@ export function EditorPageClient({ pageId, fromTemplate }: EditorPageClientProps
   const selectCard = useEditor2Store((s) => s.selectCard);
   const setAutosaveStatus = useEditor2Store((s) => s.setAutosaveStatus);
   const setPageBackground = useEditor2Store((s) => s.setPageBackground);
+  const setHeaderTitleStyle = useEditor2Store((s) => s.setHeaderTitleStyle);
   const highlightFromTemplate = useEditor2Store((s) => s.highlightFromTemplate);
 
   useEffect(() => {
@@ -80,6 +81,10 @@ export function EditorPageClient({ pageId, fromTemplate }: EditorPageClientProps
       }
       setPageFound(!!page);
       const pageStyle = getPageStyleFromRows(rows);
+      setHeaderTitleStyle({
+        fontFamily: pageStyle?.headerTitle?.fontFamily ?? "",
+        fontSize: pageStyle?.headerTitle?.fontSize ?? "",
+      });
       if (pageStyle?.background) {
         setPageBackground({
           mode: pageStyle.background.mode,
@@ -154,7 +159,7 @@ export function EditorPageClient({ pageId, fromTemplate }: EditorPageClientProps
     return () => {
       cancelled = true;
     };
-  }, [pageId, fromTemplate, router, setCards, selectCard, setAutosaveStatus, setPageBackground, highlightFromTemplate]);
+  }, [pageId, fromTemplate, router, setCards, selectCard, setAutosaveStatus, setPageBackground, setHeaderTitleStyle, highlightFromTemplate]);
 
   useEffect(() => {
     if (!pageId || loaded) return;

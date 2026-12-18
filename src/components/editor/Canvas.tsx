@@ -28,7 +28,7 @@ import {
   isCardFullBleed,
 } from "@/lib/editor/card-width-mode";
 import { CardEditProvider } from "@/components/cards/card-inline-edit";
-import { getBlockStyle, isMediaCardType, type EditorCard } from "./types";
+import { cardInnerSurfaceOverridden, getBlockStyle, isMediaCardType, type EditorCard } from "./types";
 
 /** Guest viewport widths (matches public page). */
 const VIEWPORT_SIZES = [
@@ -271,7 +271,7 @@ function SortableCardWrapper({
               "editor-card relative min-w-0 w-full border-0 transition-[background-color] duration-250 ease-out " +
               overflowClass +
               " " +
-              ((card.style as Record<string, unknown> | undefined)?.innerTonePreset ? "editor-inner-surface-overridden " : "") +
+              (cardInnerSurfaceOverridden(card.style) ? "editor-inner-surface-overridden " : "") +
               (card.type === "space" || isMediaCardType(card.type) ? "bg-transparent " : "bg-white ")
             }
             style={getBlockStyle(card)}

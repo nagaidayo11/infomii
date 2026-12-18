@@ -2,47 +2,37 @@
   --ink: #102a32;
   --green: #007858;
   --rule: #dce6e3;
+  display: flow-root;
   background: white;
   color: var(--ink);
   line-height: 1.8;
   overflow-wrap: anywhere;
 }
+.bar {
+  background: white;
+}
 .journal :is(h1, h2, h3, strong) {
   font-weight: 750;
   text-shadow: none;
 }
-.wrap,
-.header > div {
-  width: min(1180px, 92%);
-  margin: auto;
+.wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
 }
-.header {
-  border-bottom: 1px solid var(--rule);
+@media (min-width: 640px) {
+  .wrap {
+    padding-inline: 1.5rem;
+  }
 }
-.header > div,
-.header nav,
 .meta,
 .topics,
 .crumb {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-}
-.header > div {
-  justify-content: space-between;
-  min-height: 76px;
-  font-size: 24px;
-  font-weight: 800;
-}
-.header a > span:last-child {
-  color: var(--green);
-  font-weight: 500;
-  font-size: 0.82em;
-}
-.header nav {
-  gap: 32px;
-  font-size: 14px;
-  font-weight: 650;
 }
 .journal a:hover {
   color: var(--green);
@@ -204,8 +194,8 @@
 }
 .columns aside nav {
   position: sticky;
-  top: 24px;
-  max-height: calc(100dvh - 48px);
+  top: calc(3.5rem + 1.25rem);
+  max-height: calc(100dvh - 3.5rem - 2.5rem);
   overflow: auto;
 }
 .contents {
@@ -364,18 +354,6 @@
   .feature h2,
   .lead h1 {
     margin: 8px 0;
-  }
-  .header > div {
-    min-height: 62px;
-    font-size: 19px;
-  }
-  .header nav {
-    gap: 12px;
-    font-size: 12px;
-  }
-  .header .button {
-    padding: 7px 10px;
-    font-size: 12px;
   }
   .topics {
     gap: 10px 15px;

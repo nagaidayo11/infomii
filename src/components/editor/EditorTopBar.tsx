@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { PageHelp } from "@/components/help/PageHelp";
 import { PAGE_HELP } from "@/lib/page-help-content";
+import { HeaderTitleSettings } from "./HeaderTitleSettings";
 
 export type EditorTopBarProps = {
   backHref?: string;
@@ -46,6 +47,104 @@ export type EditorTopBarProps = {
   /** When set, show front-desk quick ops entries for live crowd blocks on this page. */
   liveOpsQuickLinks?: Array<{ href: string; label: string; title?: string }> | null;
 };
+
+function PageTitleEditButton({
+  pageTitle,
+  onRenamePageTitle,
+}: {
+  pageTitle: string;
+  onRenamePageTitle?: (nextTitle: string) => Promise<void> | void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [draft, setDraft] = useState(pageTitle ?? "");
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) setDraft(pageTitle ?? "");
+  }, [open, pageTitle]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (rootRef.current?.contains(target)) return;
+      setOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  async function commitTitle() {
+    if (!onRenamePageTitle) return;
+    const next = draft.trim();
+    const prev = (pageTitle ?? "").trim();
+    if (!next || next === prev) return;
+    await onRenamePageTitle(next);
+  }
+
+  return (
+    <div ref={rootRef} className="relative shrink-0">
+      <button
+        type="button"
+        aria-label="ページ名、フォント、フォントサイズを変更"
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        onClick={() => setOpen((value) => !value)}
+        className="grid size-7 place-items-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800"
+      >
+        <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden>
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={1.75}
+            d="M16.862 3.487a2.25 2.25 0 1 1 3.182 3.182L8.25 18.463 4 19.5l1.037-4.25L16.862 3.487z"
+          />
+        </svg>
+      </button>
+      {open ? (
+        <div
+          role="dialog"
+          aria-label="ページ名とヘッダー文字"
+          className="absolute left-0 top-full mt-2"
+          style={{
+            width: 320,
+            zIndex: 120,
+            padding: 12,
+            borderRadius: 12,
+            border: "1px solid #e2e8f0",
+            background: "#fff",
+            boxShadow: "0 12px 32px rgba(15, 23, 42, 0.12)",
+          }}
+        >
+          {onRenamePageTitle ? (
+            <label className="mb-3 block">
+              <span className="mb-1.5 block text-xs font-medium text-slate-500">名称</span>
+              <input
+                value={draft}
+                onChange={(e) => setDraft(e.target.value)}
+                onBlur={() => void commitTitle()}
+                onKeyDown={(e) => {
+                  if (e.key !== "Enter") return;
+                  e.preventDefault();
+                  void commitTitle();
+                }}
+                className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-sm font-semibold text-slate-900 outline-none focus:border-slate-400"
+              />
+            </label>
+          ) : null}
+          <HeaderTitleSettings />
+        </div>
+      ) : null}
+    </div>
+  );
+}
 
 function formatSavedAt(ms: number): string {
   const sec = Math.floor((Date.now() - ms) / 1000);
@@ -156,8 +255,6 @@ export function EditorTopBar({
   publishNotice = null,
   liveOpsQuickLinks = null,
 }: EditorTopBarProps) {
-  const [editingTitle, setEditingTitle] = useState(false);
-  const [titleValue, setTitleValue] = useState(pageTitle ?? "");
   const [moreOpen, setMoreOpen] = useState(false);
   const moreMenuRef = useRef<HTMLDivElement>(null);
   const moreMenuPanelRef = useRef<HTMLDivElement>(null);
@@ -299,14 +396,6 @@ export function EditorTopBar({
       </div>
     ) : null;
 
-  async function commitTitle() {
-    const next = titleValue.trim();
-    const prev = (pageTitle ?? "").trim();
-    setEditingTitle(false);
-    if (!onRenamePageTitle || next === prev) return;
-    await onRenamePageTitle(next);
-  }
-
   const previewQrBtnClass =
     "ui-pop-tap inline-flex shrink-0 items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-50";
 
@@ -344,44 +433,13 @@ export function EditorTopBar({
       {/* Page title */}
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
-          {editingTitle ? (
-            <input
-              value={titleValue}
-              onChange={(e) => setTitleValue(e.target.value)}
-              onBlur={() => void commitTitle()}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  e.preventDefault();
-                  void commitTitle();
-                }
-                if (e.key === "Escape") {
-                  setTitleValue(pageTitle ?? "");
-                  setEditingTitle(false);
-                }
-              }}
-              autoFocus
-              className="w-full max-w-[280px] rounded-md border border-slate-300 px-2 py-1 text-sm font-semibold text-slate-900 outline-none focus:border-slate-400"
-            />
-          ) : (
-            <h1
-              className="truncate text-sm font-semibold text-slate-900 "
-              title={pageTitle}
-            >
-              {pageTitle || ""}
-            </h1>
-          )}
-          {!demoMode && onRenamePageTitle && !editingTitle && (
-            <button
-              type="button"
-              onClick={() => {
-                setTitleValue(pageTitle ?? "");
-                setEditingTitle(true);
-              }}
-              className="hidden shrink-0 rounded-md px-2 py-1 text-xs text-slate-500 hover:bg-slate-100 lg:inline-flex"
-            >
-              名前変更
-            </button>
-          )}
+          <h1
+            className="truncate text-sm font-semibold text-slate-900"
+            title={pageTitle}
+          >
+            {pageTitle || ""}
+          </h1>
+          <PageTitleEditButton pageTitle={pageTitle ?? ""} onRenamePageTitle={demoMode ? undefined : onRenamePageTitle} />
           {demoMode && (
             <span className="rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
               デモ
@@ -730,20 +788,6 @@ export function EditorTopBar({
                       : publishNotice === "unpublished_changes"
                         ? `● ${publishActionLabel}`
                         : publishActionLabel}
-                  </button>
-                )}
-                {!demoMode && onRenamePageTitle && (
-                  <button
-                    type="button"
-                    role="menuitem"
-                    className="flex w-full px-4 py-3 text-left text-sm font-medium text-slate-800 hover:bg-slate-50"
-                    onClick={() => {
-                      setMoreOpen(false);
-                      setTitleValue(pageTitle ?? "");
-                      setEditingTitle(true);
-                    }}
-                  >
-                    ページ名を変更
                   </button>
                 )}
                 <div className="border-t border-slate-100" />

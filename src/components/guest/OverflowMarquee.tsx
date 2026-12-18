@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 
 /** One pixel keeps the last glyph from being shaved, without a visible gap. */
 const END_PADDING_PX = 1;
@@ -12,9 +12,12 @@ const FADE_MS = 700;
 export function OverflowMarquee({
   text,
   className = "",
+  style,
 }: {
   text: string;
   className?: string;
+  /** Applied on the glyphs so an ancestor font rule cannot restyle the span. */
+  style?: CSSProperties;
 }) {
   const viewRef = useRef<HTMLSpanElement>(null);
   const trackRef = useRef<HTMLSpanElement>(null);
@@ -69,12 +72,13 @@ export function OverflowMarquee({
   }, [text]);
 
   return (
-    <span ref={viewRef} className={"block min-w-0 max-w-full overflow-hidden text-left " + className}>
+    <span ref={viewRef} className={"block min-w-0 max-w-full overflow-hidden text-left " + className} style={style}>
       <span
         ref={trackRef}
         className="inline-flex w-max max-w-none whitespace-nowrap [overflow-wrap:normal] [word-break:keep-all]"
+        style={style}
       >
-        <span ref={textRef}>{text}</span>
+        <span ref={textRef} style={style}>{text}</span>
       </span>
     </span>
   );

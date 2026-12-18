@@ -1,7 +1,7 @@
 "use client";
 
 import type { EditorCard } from "@/components/editor/types";
-import { getBlockStyle } from "@/components/editor/types";
+import { cardInnerSurfaceOverridden, getBlockStyle } from "@/components/editor/types";
 import { useLocale } from "@/components/locale-context";
 import { getLocalizedContent } from "@/lib/localized-content";
 import { HeroCard } from "./HeroCard";
@@ -332,6 +332,7 @@ export function CardRenderer(props: CardRendererProps) {
               data-guest-card-id={card.id}
               className={
                 (textColor ? "editor-card-colorized " : "") +
+                (cardInnerSurfaceOverridden(card.style) ? "editor-inner-surface-overridden " : "") +
                 (typeof card.style?.titleGradientTo === "string" && card.style.titleGradientTo.trim()
                   ? "block-title-gradient "
                   : "") +

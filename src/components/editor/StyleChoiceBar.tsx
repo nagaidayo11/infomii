@@ -355,15 +355,14 @@ export function normalizeBodyFontWeightChoice(value: unknown): string {
 }
 
 export const LINE_HEIGHT_CHOICES: StyleChoiceOption[] = [
-  { value: "", label: "標準", ariaLabel: "行間：標準" },
   { value: "1.3", label: "狭", ariaLabel: "行間：狭め", title: "狭め" },
-  { value: "1.5", label: "普", ariaLabel: "行間：標準(1.5)", title: "標準 1.5" },
+  { value: "", label: "標準", ariaLabel: "行間：標準", title: "標準" },
   { value: "1.7", label: "広", ariaLabel: "行間：広め", title: "広め" },
   { value: "2", label: "最広", ariaLabel: "行間：広い", title: "広い" },
 ];
 
 /** Coerce stored line-height (number or string) for StyleChoiceBar matching. */
 export function normalizeLineHeightChoice(value: unknown): string {
-  if (value == null || value === "") return "";
+  if (value == null || value === "" || value === 1.5 || value === "1.5") return "";
   return String(value);
 }

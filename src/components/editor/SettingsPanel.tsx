@@ -10,7 +10,7 @@ import type { LocalizedString } from "@/lib/localized-content";
 import { PageHelp } from "@/components/help/PageHelp";
 import { FIELD_HELP } from "@/lib/page-help-content";
 import { Input } from "@/components/ui/Input";
-import { ColorField } from "./ColorField";
+import { ColorField, DEFAULT_BODY_COLOR, DEFAULT_BOX_COLOR, DEFAULT_TITLE_COLOR } from "./ColorField";
 import { INFO_TONE_FIELD } from "@/components/cards/desk-tone";
 import { ImageUpload } from "./ImageUpload";
 import { ImageFramingControl } from "./ImageFramingControl";
@@ -260,6 +260,40 @@ const NOTICE_PRIORITY_PRESETS = [
 type CardUpdatePatch = { content?: Record<string, unknown>; style?: Record<string, unknown> };
 type SettingsPalette = "content" | "appearance" | "appearance-spacing";
 
+const BOX_SURFACE_CARD_TYPES = new Set<EditorCard["type"]>([
+  "quote",
+  "highlight",
+  "notice",
+  "faq",
+  "checklist",
+  "steps",
+  "kpi",
+  "compare",
+  "schedule",
+  "contact_hub",
+  "pageLinks",
+  "iconAccordion",
+  "accordion_info",
+  "coupon",
+  "wifi",
+  "laundry",
+  "restaurant",
+  "parking",
+  "breakfast",
+  "checkout",
+  "nearby",
+  "spa",
+  "open_status",
+  "notice_ticker",
+  "icon",
+]);
+
+function showsBoxColor(type: EditorCard["type"], content: Record<string, unknown>): boolean {
+  if (type === "welcome") return content.layout !== "plain" && content.layout !== "quote";
+  if (type === "info") return content.layout !== "inline" && content.layout !== "table";
+  return BOX_SURFACE_CARD_TYPES.has(type);
+}
+
 export type CardSettingsProps = {
   card: EditorCard | null;
   onUpdate: (id: string, patch: CardUpdatePatch) => void;
@@ -466,7 +500,14 @@ type TimeSlotRow = {
   items?: MenuTagItem[];
 };
 type InfoRowItem = { label?: string; value?: string; show?: boolean; tel?: boolean; key?: string };
-type TabsInfoItem = { label?: string; body?: string; imageSrc?: string };
+type TabsInfoItem = {
+  label?: string;
+  body?: string;
+  imageSrc?: string;
+  linkEnabled?: boolean;
+  linkType?: "internal" | "external";
+  href?: string;
+};
 type HeroSliderItem = {
   src?: string;
   alt?: string;
@@ -495,11 +536,16 @@ function getHeroSlideLinkValidation(item: HeroSliderItem): { level: "error" | "h
 function PageNavigationSettings({
   content,
   update,
+  disabled = false,
+  disabledHint,
 }: {
   content: Record<string, unknown>;
   update: (key: string, value: unknown) => void;
+  /** Image-backed links stay off until that image exists. */
+  disabled?: boolean;
+  disabledHint?: string;
 }) {
-  const enabled = content.linkEnabled === true;
+  const enabled = !disabled && content.linkEnabled === true;
   const destination =
     typeof content.href === "string"
       ? content.href
@@ -518,15 +564,17 @@ function PageNavigationSettings({
 
   return (
     <div className="w-full rounded-xl border border-slate-200 bg-slate-50/70 p-3">
-      <label className={checkboxRowClass + " px-0"}>
+      <label className={checkboxRowClass + " px-0" + (disabled ? " opacity-50" : "")}>
         <input
           type="checkbox"
           checked={enabled}
+          disabled={disabled}
           onChange={(e) => update("linkEnabled", e.target.checked)}
-          className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary"
+          className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary disabled:cursor-not-allowed"
         />
         ページ遷移を有効化
       </label>
+      {disabled && disabledHint ? <p className={"mt-1.5 " + hintMutedClass}>{disabledHint}</p> : null}
       {enabled ? (
         <div className="mt-2 space-y-2">
           <div className="w-full">
@@ -673,7 +721,7 @@ function GalleryItemsEditor({
   const rawColumns = typeof content.columns === "number" ? content.columns : Number(content.columns);
   const columns = rawColumns === 2 || rawColumns === 3 || rawColumns === 4 ? rawColumns : 2;
   const setItems = (next: GalleryImageItem[]) => onUpdate("items", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof GalleryImageItem, value: string) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value) };
@@ -719,12 +767,14 @@ function GalleryItemsEditor({
             count={items.length}
             onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
             onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onReorder={(to) => reorderKeepingExpanded(items, i, to, setItems)}
             onRemove={() => {
               setItems(items.filter((_, idx) => idx !== i));
               afterRemove(i, items.length - 1);
             }}
           >
             <ImageUpload
+            previewUrl={items[i]?.src}
             onUploaded={(url) => updateItem(i, "src", url)}
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
@@ -787,7 +837,7 @@ function IconShortcutsItemsEditor({
       ? rawTileShadow
       : "md";
   const setItems = (next: IconShortcutItem[]) => onUpdate("items", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof IconShortcutItem, value: string) => {
     const next = [...items];
     next[index] = {
@@ -894,6 +944,7 @@ function IconShortcutsItemsEditor({
             count={items.length}
             onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
             onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onReorder={(to) => reorderKeepingExpanded(items, i, to, setItems)}
             onRemove={() => {
               setItems(items.filter((_, idx) => idx !== i));
               afterRemove(i, items.length - 1);
@@ -993,7 +1044,7 @@ function ImageTilesItemsEditor({
   const rawColumns = typeof content.columns === "number" ? content.columns : Number(content.columns);
   const columns = rawColumns === 2 || rawColumns === 3 ? rawColumns : 2;
   const setItems = (next: ImageTileItem[]) => onUpdate("items", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof ImageTileItem, value: string | boolean) => {
     const next = [...items];
     next[index] = {
@@ -1054,12 +1105,14 @@ function ImageTilesItemsEditor({
             count={items.length}
             onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
             onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onReorder={(to) => reorderKeepingExpanded(items, i, to, setItems)}
             onRemove={() => {
               setItems(items.filter((_, idx) => idx !== i));
               afterRemove(i, items.length - 1);
             }}
           >
             <ImageUpload
+            previewUrl={item.src}
             onUploaded={(url) => updateItem(i, "src", url)}
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
@@ -1148,7 +1201,7 @@ function DayTimelineItemsEditor({
     description?: string;
   }>;
   const setItems = (next: typeof items) => onUpdate("items", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: "time" | "title" | "description", value: string) => {
     const next = [...items];
     next[index] = {
@@ -1188,6 +1241,7 @@ function DayTimelineItemsEditor({
             count={items.length}
             onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
             onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onReorder={(to) => reorderKeepingExpanded(items, i, to, setItems)}
             onRemove={() => {
               setItems(items.filter((_, idx) => idx !== i));
               afterRemove(i, items.length - 1);
@@ -1222,7 +1276,7 @@ function PhotoSplitItemsEditor({
 }) {
   const items = normalizePhotoSplitItems(content.items);
   const setItems = (next: PhotoSplitItem[]) => onUpdate("items", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, patch: Partial<PhotoSplitItem>) => {
     const next = items.map((item, i) => (i === index ? { ...item, ...patch } : item));
     setItems(next);
@@ -1255,12 +1309,14 @@ function PhotoSplitItemsEditor({
             count={items.length}
             onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
             onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onReorder={(to) => reorderKeepingExpanded(items, i, to, setItems)}
             onRemove={() => {
               setItems(items.filter((_, idx) => idx !== i));
               afterRemove(i, items.length - 1);
             }}
           >
             <ImageUpload
+            previewUrl={typeof item.image === "string" ? item.image : ""}
             onUploaded={(url) => updateItem(i, { image: url })}
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
@@ -1380,7 +1436,7 @@ function ScrollCardsItemsEditor({
     href?: string;
   }>;
   const setItems = (next: typeof items) => onUpdate("items", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: string, value: string | boolean) => {
     const next = [...items];
     next[index] = {
@@ -1420,12 +1476,14 @@ function ScrollCardsItemsEditor({
             count={items.length}
             onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
             onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onReorder={(to) => reorderKeepingExpanded(items, i, to, setItems)}
             onRemove={() => {
               setItems(items.filter((_, idx) => idx !== i));
               afterRemove(i, items.length - 1);
             }}
           >
             <ImageUpload
+            previewUrl={typeof item.src === "string" ? item.src : ""}
             onUploaded={(url) => updateItem(i, "src", url)}
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
@@ -1491,7 +1549,7 @@ function HeroSliderItemsEditor({
   const items = (Array.isArray(content.slides) ? content.slides : []) as HeroSliderItem[];
   const visibleItems = items.slice(0, HERO_SLIDER_MAX_ITEMS);
   const setItems = (next: HeroSliderItem[]) => onUpdate("slides", next.slice(0, HERO_SLIDER_MAX_ITEMS));
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } =
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } =
     useCollapsibleItemIndex(visibleItems.length);
   const updateItem = (index: number, field: keyof HeroSliderItem, value: unknown) => {
     const next = [...items];
@@ -1526,8 +1584,8 @@ function HeroSliderItemsEditor({
         <CollapsibleItemSection
           key={i}
           label={
-            (items[i]?.caption ?? "").trim() ||
-            (items[i]?.alt ?? "").trim() ||
+            readJaText(items[i]?.caption).trim() ||
+            readJaText(items[i]?.alt).trim() ||
             `スライド ${i + 1}`
           }
           expanded={expandedIndex === i}
@@ -1536,25 +1594,27 @@ function HeroSliderItemsEditor({
           count={visibleItems.length}
           onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
           onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+          onReorder={(to) => reorderKeepingExpanded(items, i, to, setItems)}
           onRemove={() => {
             setItems(items.filter((_, idx) => idx !== i));
             afterRemove(i, visibleItems.length - 1);
           }}
         >
           <ImageUpload
+            previewUrl={items[i]?.src}
             onUploaded={(url) => updateItem(i, "src", url)}
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
           <Input
             label="代替テキスト"
-            value={items[i]?.alt ?? ""}
-            onChange={(e) => updateItem(i, "alt", e.target.value)}
+            value={readJaText(items[i]?.alt)}
+            onChange={(e) => updateItem(i, "alt", writeEditorJapanese(items[i]?.alt, e.target.value))}
             placeholder="任意"
           />
           <Input
             label="キャプション（任意）"
-            value={items[i]?.caption ?? ""}
-            onChange={(e) => updateItem(i, "caption", e.target.value)}
+            value={readJaText(items[i]?.caption)}
+            onChange={(e) => updateItem(i, "caption", writeEditorJapanese(items[i]?.caption, e.target.value))}
             placeholder="空欄にすると表示しません"
           />
           <p className={hintClass}>空欄にするとページ上では非表示になります</p>
@@ -1629,7 +1689,7 @@ function NearbyItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as NearbyItem[];
   const setItems = (next: NearbyItem[]) => onUpdate("items", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof NearbyItem, value: string) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value) };
@@ -1662,6 +1722,7 @@ function NearbyItemsEditor({
             count={items.length}
             onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
             onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onReorder={(to) => reorderKeepingExpanded(items, i, to, setItems)}
             onRemove={() => {
               setItems(items.filter((_, idx) => idx !== i));
               afterRemove(i, items.length - 1);
@@ -1701,7 +1762,7 @@ function FaqItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as FaqItem[];
   const setItems = (next: FaqItem[]) => onUpdate("items", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof FaqItem, value: string) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value) };
@@ -1734,6 +1795,7 @@ function FaqItemsEditor({
             count={items.length}
             onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
             onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onReorder={(to) => reorderKeepingExpanded(items, i, to, setItems)}
             onRemove={() => {
               setItems(items.filter((_, idx) => idx !== i));
               afterRemove(i, items.length - 1);
@@ -1772,7 +1834,7 @@ function TabsInfoItemsEditor({
 }) {
   const items = (Array.isArray(content.tabs) ? content.tabs : []) as TabsInfoItem[];
   const setItems = (next: TabsInfoItem[]) => onUpdate("tabs", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } =
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } =
     useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof TabsInfoItem, value: string) => {
     const next = [...items];
@@ -1805,6 +1867,7 @@ function TabsInfoItemsEditor({
           count={items.length}
           onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
           onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+          onReorder={(to) => reorderKeepingExpanded(items, i, to, setItems)}
           onRemove={() => {
             setItems(items.filter((_, idx) => idx !== i));
             afterRemove(i, items.length - 1);
@@ -1817,6 +1880,7 @@ function TabsInfoItemsEditor({
             placeholder={`タブ ${i + 1}`}
           />
           <ImageUpload
+            previewUrl={item.imageSrc}
             onUploaded={(url) => updateItem(i, "imageSrc", url)}
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
@@ -1829,6 +1893,16 @@ function TabsInfoItemsEditor({
               画像を外す
             </button>
           ) : null}
+          <PageNavigationSettings
+            content={item as Record<string, unknown>}
+            disabled={!item.imageSrc}
+            disabledHint="画像を入れると、その画像からページへ進めるようになります。"
+            update={(key, value) => {
+              const next = [...items];
+              next[i] = { ...(next[i] ?? {}), [key]: value };
+              setItems(next);
+            }}
+          />
           <div className="w-full">
             <label className={labelClass}>本文</label>
             <textarea
@@ -1854,7 +1928,7 @@ function TickerItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as string[];
   const setItems = (next: string[]) => onUpdate("items", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } =
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } =
     useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, value: string) => {
     const next = [...items];
@@ -1884,6 +1958,7 @@ function TickerItemsEditor({
           count={items.length}
           onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
           onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+          onReorder={(to) => reorderKeepingExpanded(items, i, to, setItems)}
           onRemove={() => {
             setItems(items.filter((_, idx) => idx !== i));
             afterRemove(i, items.length - 1);
@@ -1910,7 +1985,7 @@ function AccordionItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as Array<{ title?: string; body?: string }>;
   const setItems = (next: Array<{ title?: string; body?: string }>) => onUpdate("items", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: "title" | "body", value: string) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value) };
@@ -1936,6 +2011,7 @@ function AccordionItemsEditor({
             count={items.length}
             onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
             onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onReorder={(to) => reorderKeepingExpanded(items, i, to, setItems)}
             onRemove={() => {
               setItems(items.filter((_, idx) => idx !== i));
               afterRemove(i, items.length - 1);
@@ -1981,7 +2057,7 @@ function IconAccordionItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as IconAccordionItem[];
   const setItems = (next: IconAccordionItem[]) => onUpdate("items", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof IconAccordionItem, value: string) => {
     const next = [...items];
     next[index] = {
@@ -2016,6 +2092,7 @@ function IconAccordionItemsEditor({
             count={items.length}
             onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
             onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onReorder={(to) => reorderKeepingExpanded(items, i, to, setItems)}
             onRemove={() => {
               setItems(items.filter((_, idx) => idx !== i));
               afterRemove(i, items.length - 1);
@@ -2070,7 +2147,7 @@ function MapPinsEditor({
     note?: string;
   }>;
   const setPins = (next: typeof pins) => onUpdate("pins", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(pins.length);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(pins.length);
   const updatePin = (index: number, field: "name" | "walk" | "note", value: string) => {
     const next = [...pins];
     next[index] = {
@@ -2106,6 +2183,7 @@ function MapPinsEditor({
             count={pins.length}
             onMoveUp={() => moveKeepingExpanded(pins, i, -1, setPins)}
             onMoveDown={() => moveKeepingExpanded(pins, i, 1, setPins)}
+            onReorder={(to) => reorderKeepingExpanded(pins, i, to, setPins)}
             onRemove={() => {
               setPins(pins.filter((_, idx) => idx !== i));
               afterRemove(i, pins.length - 1);
@@ -2154,7 +2232,7 @@ function SocialLinksItemsEditor({
   const setItems = (
     next: Array<{ platform?: string; label?: string; href?: string; handle?: string }>,
   ) => onUpdate("items", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } =
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } =
     useCollapsibleItemIndex(items.length);
   const updateItem = (
     index: number,
@@ -2225,6 +2303,7 @@ function SocialLinksItemsEditor({
             count={items.length}
             onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
             onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onReorder={(to) => reorderKeepingExpanded(items, i, to, setItems)}
             onRemove={() => {
               setItems(items.filter((_, idx) => idx !== i));
               afterRemove(i, items.length - 1);
@@ -2281,7 +2360,7 @@ function ProgressItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as Array<{ label?: string; done?: boolean }>;
   const setItems = (next: Array<{ label?: string; done?: boolean }>) => onUpdate("items", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
@@ -2302,6 +2381,7 @@ function ProgressItemsEditor({
             count={items.length}
             onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
             onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onReorder={(to) => reorderKeepingExpanded(items, i, to, setItems)}
             onRemove={() => {
               setItems(items.filter((_, idx) => idx !== i));
               afterRemove(i, items.length - 1);
@@ -2365,7 +2445,7 @@ function PageLinksItemsEditor({
       ? content.accentColor.trim()
       : BRAND_ACCENT;
   const setItems = (next: PageLinksItem[]) => onUpdate("items", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof PageLinksItem, value: string) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value) };
@@ -2505,6 +2585,7 @@ function PageLinksItemsEditor({
             count={items.length}
             onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
             onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onReorder={(to) => reorderKeepingExpanded(items, i, to, setItems)}
             onRemove={() => {
               setItems(items.filter((_, idx) => idx !== i));
               afterRemove(i, items.length - 1);
@@ -2614,7 +2695,7 @@ function ChecklistItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as ChecklistItem[];
   const setItems = (next: ChecklistItem[]) => onUpdate("items", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof ChecklistItem, value: string | boolean) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value) };
@@ -2644,6 +2725,7 @@ function ChecklistItemsEditor({
             count={items.length}
             onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
             onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onReorder={(to) => reorderKeepingExpanded(items, i, to, setItems)}
             onRemove={() => {
               setItems(items.filter((_, idx) => idx !== i));
               afterRemove(i, items.length - 1);
@@ -2679,7 +2761,7 @@ function StepsItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as StepsItem[];
   const setItems = (next: StepsItem[]) => onUpdate("items", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof StepsItem, value: string) => {
     const next = [...items];
     const current = (next[index] ?? {}) as Record<string, unknown>;
@@ -2712,6 +2794,7 @@ function StepsItemsEditor({
             count={items.length}
             onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
             onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onReorder={(to) => reorderKeepingExpanded(items, i, to, setItems)}
             onRemove={() => {
               setItems(items.filter((_, idx) => idx !== i));
               afterRemove(i, items.length - 1);
@@ -2750,7 +2833,7 @@ function KpiItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as KpiItem[];
   const setItems = (next: KpiItem[]) => onUpdate("items", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof KpiItem, value: string) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value) };
@@ -2780,6 +2863,7 @@ function KpiItemsEditor({
             count={items.length}
             onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
             onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onReorder={(to) => reorderKeepingExpanded(items, i, to, setItems)}
             onRemove={() => {
               setItems(items.filter((_, idx) => idx !== i));
               afterRemove(i, items.length - 1);
@@ -3332,6 +3416,7 @@ function MenuHeroFields({
     <div className="space-y-2 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 p-3">
       <p className="text-xs font-medium text-slate-600">カード上部ヒーロー（任意）</p>
       <ImageUpload
+        previewUrl={typeof content.heroSrc === "string" ? content.heroSrc : ""}
         onUploaded={(url) => onUpdate("heroSrc", url)}
         className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
       />
@@ -3354,7 +3439,7 @@ function MenuItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as MenuItem[];
   const setItems = (next: MenuItem[]) => onUpdate("items", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof MenuItem, value: string) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value) };
@@ -3384,6 +3469,7 @@ function MenuItemsEditor({
             count={items.length}
             onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
             onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onReorder={(to) => reorderKeepingExpanded(items, i, to, setItems)}
             onRemove={() => {
               setItems(items.filter((_, idx) => idx !== i));
               afterRemove(i, items.length - 1);
@@ -3409,6 +3495,7 @@ function MenuItemsEditor({
           />
           <p className={hintClass}>空欄にするとページ上では非表示になります</p>
           <ImageUpload
+            previewUrl={item.imageSrc}
             onUploaded={(url) => updateItem(i, "imageSrc", url)}
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
@@ -3431,7 +3518,7 @@ function MenuTagItemsEditor({
   items: MenuTagItem[];
   onChange: (next: MenuTagItem[]) => void;
 }) {
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } =
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } =
     useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof MenuTagItem, value: string) => {
     const next = [...items];
@@ -3462,6 +3549,7 @@ function MenuTagItemsEditor({
           count={items.length}
           onMoveUp={() => moveKeepingExpanded(items, i, -1, onChange)}
           onMoveDown={() => moveKeepingExpanded(items, i, 1, onChange)}
+          onReorder={(to) => reorderKeepingExpanded(items, i, to, onChange)}
           onRemove={() => {
             onChange(items.filter((_, idx) => idx !== i));
             afterRemove(i, items.length - 1);
@@ -3478,6 +3566,7 @@ function MenuTagItemsEditor({
           <p className={hintClass}>空欄にするとページ上では非表示になります</p>
           <Input label="タグ（任意）" value={item.tag ?? ""} onChange={(e) => updateItem(i, "tag", e.target.value)} placeholder="人気 / 新作" />
           <ImageUpload
+            previewUrl={item.imageSrc}
             onUploaded={(url) => updateItem(i, "imageSrc", url)}
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
@@ -3502,7 +3591,7 @@ function MenuCategoriesGroupsEditor({
 }) {
   const categories = (Array.isArray(content.categories) ? content.categories : []) as MenuCategoryRow[];
   const setCategories = (next: MenuCategoryRow[]) => onUpdate("categories", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(categories.length);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(categories.length);
   const updateCatTitle = (ci: number, title: string) => {
     const next = [...categories];
     next[ci] = { ...(next[ci] ?? {}), title };
@@ -3550,6 +3639,7 @@ function MenuCategoriesGroupsEditor({
             count={categories.length}
             onMoveUp={() => moveKeepingExpanded(categories, ci, -1, setCategories)}
             onMoveDown={() => moveKeepingExpanded(categories, ci, 1, setCategories)}
+            onReorder={(to) => reorderKeepingExpanded(categories, ci, to, setCategories)}
             onRemove={() => {
               setCategories(categories.filter((_, idx) => idx !== ci));
               afterRemove(ci, categories.length - 1);
@@ -3564,6 +3654,7 @@ function MenuCategoriesGroupsEditor({
           />
           <p className="mt-3 text-[11px] font-medium text-slate-500">カテゴリ画像（任意・バナー）</p>
           <ImageUpload
+            previewUrl={typeof categories[ci]?.imageSrc === "string" ? categories[ci]?.imageSrc : ""}
             onUploaded={(url) => updateCatField(ci, "imageSrc", url)}
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
@@ -3594,7 +3685,7 @@ function DrinkItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as DrinkItem[];
   const setItems = (next: DrinkItem[]) => onUpdate("items", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof DrinkItem, value: string) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value) };
@@ -3623,6 +3714,7 @@ function DrinkItemsEditor({
             count={items.length}
             onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
             onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onReorder={(to) => reorderKeepingExpanded(items, i, to, setItems)}
             onRemove={() => {
               setItems(items.filter((_, idx) => idx !== i));
               afterRemove(i, items.length - 1);
@@ -3632,6 +3724,7 @@ function DrinkItemsEditor({
           <Input label="サイズ・価格" value={item.sizes ?? ""} onChange={(e) => updateItem(i, "sizes", e.target.value)} placeholder="S 350円 / L 450円" />
           <Input label="備考" value={item.note ?? ""} onChange={(e) => updateItem(i, "note", e.target.value)} placeholder="ICE/HOT" />
           <ImageUpload
+            previewUrl={item.imageSrc}
             onUploaded={(url) => updateItem(i, "imageSrc", url)}
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
@@ -3651,7 +3744,7 @@ function SalonItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as SalonItem[];
   const setItems = (next: SalonItem[]) => onUpdate("items", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof SalonItem, value: string) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value) };
@@ -3680,6 +3773,7 @@ function SalonItemsEditor({
             count={items.length}
             onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
             onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onReorder={(to) => reorderKeepingExpanded(items, i, to, setItems)}
             onRemove={() => {
               setItems(items.filter((_, idx) => idx !== i));
               afterRemove(i, items.length - 1);
@@ -3696,6 +3790,7 @@ function SalonItemsEditor({
           />
           <p className={hintClass}>空欄にするとページ上では非表示になります</p>
           <ImageUpload
+            previewUrl={item.imageSrc}
             onUploaded={(url) => updateItem(i, "imageSrc", url)}
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
@@ -3715,7 +3810,7 @@ function ComboItemsEditor({
 }) {
   const items = (Array.isArray(content.items) ? content.items : []) as ComboItem[];
   const setItems = (next: ComboItem[]) => onUpdate("items", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(items.length);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof ComboItem, value: string) => {
     const next = [...items];
     next[index] = { ...(next[index] ?? {}), [field]: writeJaTextPreserving((next[index] as Record<string, unknown> | undefined)?.[field], value) };
@@ -3744,6 +3839,7 @@ function ComboItemsEditor({
             count={items.length}
             onMoveUp={() => moveKeepingExpanded(items, i, -1, setItems)}
             onMoveDown={() => moveKeepingExpanded(items, i, 1, setItems)}
+            onReorder={(to) => reorderKeepingExpanded(items, i, to, setItems)}
             onRemove={() => {
               setItems(items.filter((_, idx) => idx !== i));
               afterRemove(i, items.length - 1);
@@ -3753,6 +3849,7 @@ function ComboItemsEditor({
           <Input label="内容" value={item.includes ?? ""} onChange={(e) => updateItem(i, "includes", e.target.value)} />
           <Input label="価格" value={item.price ?? ""} onChange={(e) => updateItem(i, "price", e.target.value)} />
           <ImageUpload
+            previewUrl={item.imageSrc}
             onUploaded={(url) => updateItem(i, "imageSrc", url)}
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
@@ -3772,7 +3869,7 @@ function MenuTimeBandSlotsEditor({
 }) {
   const slots = (Array.isArray(content.slots) ? content.slots : []) as TimeSlotRow[];
   const setSlots = (next: TimeSlotRow[]) => onUpdate("slots", next);
-  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded } = useCollapsibleItemIndex(slots.length);
+  const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(slots.length);
   const updateSlot = (si: number, patch: Partial<TimeSlotRow>) => {
     const next = [...slots];
     next[si] = { ...(next[si] ?? {}), ...patch };
@@ -3811,6 +3908,7 @@ function MenuTimeBandSlotsEditor({
             count={slots.length}
             onMoveUp={() => moveKeepingExpanded(slots, si, -1, setSlots)}
             onMoveDown={() => moveKeepingExpanded(slots, si, 1, setSlots)}
+            onReorder={(to) => reorderKeepingExpanded(slots, si, to, setSlots)}
             onRemove={() => {
               setSlots(slots.filter((_, idx) => idx !== si));
               afterRemove(si, slots.length - 1);
@@ -3989,6 +4087,7 @@ export function CardSettings({
   const supportsTextFormatting = !noTextFormattingCardTypes.includes(card.type);
   const supportsTextAlign = !noTextAlignCardTypes.includes(card.type);
   const supportsLineHeight = !noLineHeightCardTypes.includes(card.type);
+  const supportsBoxColor = showsBoxColor(card.type, content);
   // Size/weight are per title & body only — no block-wide「全体」bulk control.
   const supportsTitleFontSize = !noTitleTypographyCardTypes.includes(card.type);
   const supportsBodyFontSize = !noBodyTypographyCardTypes.includes(card.type);
@@ -4012,7 +4111,7 @@ export function CardSettings({
   };
   const activatePalette = (palette: SettingsPalette, sectionId: string) => {
     setActivePalette(palette);
-    jumpToSection(sectionId);
+    window.setTimeout(() => jumpToSection(sectionId), 0);
   };
   const handleDuplicateCard = () => {
     if (!card || !onDuplicateCard) return;
@@ -4362,7 +4461,7 @@ export function CardSettings({
           (isNativeUi ? "app-native-settings-scroll" : "px-4 py-3 pb-8")
         }
       >
-        <div id={contentSectionId} className={isNativeUi ? "space-y-6" : "space-y-4"}>
+        <div id={contentSectionId} hidden={activePalette !== "content"} className={isNativeUi ? "space-y-6" : "space-y-4"}>
           {card.type === "welcome" && (
             isNativeUi ? (
               <WelcomeNativeSettings
@@ -4445,7 +4544,7 @@ export function CardSettings({
                 </div>
                 <div className="w-full">
                   <label className={labelClass}>画像</label>
-                  <ImageUpload onUploaded={(url) => update("image", url)} className="mt-1.5" />
+                  <ImageUpload previewUrl={typeof content.image === "string" ? content.image : ""} onUploaded={(url) => update("image", url)} className="mt-1.5" />
                 </div>
                 {typeof content.image === "string" && content.image.trim() ? (
                   <div className="w-full">
@@ -4491,7 +4590,7 @@ export function CardSettings({
               </div>
               <div className="w-full">
                 <label className={labelClass}>画像</label>
-                <ImageUpload onUploaded={(url) => update("image", url)} className="mt-1.5" />
+                <ImageUpload previewUrl={typeof content.image === "string" ? content.image : ""} onUploaded={(url) => update("image", url)} className="mt-1.5" />
               </div>
               {typeof content.image === "string" && content.image.trim() ? (
                 <div className="w-full">
@@ -4791,6 +4890,7 @@ export function CardSettings({
                 <div className="w-full">
                   <label className={labelClass}>画像</label>
                   <ImageUpload
+                    previewUrl={typeof content.src === "string" ? content.src : ""}
                     onUploaded={(url) => update("src", url)}
                     className="mt-1.5"
                   />
@@ -4812,6 +4912,7 @@ export function CardSettings({
                 <div className="w-full">
                   <label className={labelClass}>画像</label>
                   <ImageUpload
+                    previewUrl={typeof content.src === "string" ? content.src : ""}
                     onUploaded={(url) => update("src", url)}
                     className="mt-1.5"
                   />
@@ -5206,7 +5307,7 @@ export function CardSettings({
                 />
                 <p className={hintClass}>空欄にするとページ上では非表示になります</p>
               </div>
-              <ImageUpload onUploaded={(url) => update("image", url)} className="mt-1.5" />
+              <ImageUpload previewUrl={typeof content.image === "string" ? content.image : ""} onUploaded={(url) => update("image", url)} className="mt-1.5" />
               <PageNavigationSettings content={content} update={update} />
               <label className={checkboxInlineRowClass}>
                 <input
@@ -5282,7 +5383,7 @@ export function CardSettings({
                 onChange={(e) => updateLocalized("fact", e.target.value)}
                 placeholder="任意"
               />
-              <ImageUpload onUploaded={(url) => update("image", url)} className="mt-1.5" />
+              <ImageUpload previewUrl={typeof content.image === "string" ? content.image : ""} onUploaded={(url) => update("image", url)} className="mt-1.5" />
               <PageNavigationSettings content={content} update={update} />
             </SettingsSection>
           )}
@@ -5382,7 +5483,7 @@ export function CardSettings({
               />
               <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
                 <p className="text-xs font-medium text-slate-500">左側</p>
-                <ImageUpload onUploaded={(url) => update("leftSrc", url)} />
+                <ImageUpload previewUrl={typeof content.leftSrc === "string" ? content.leftSrc : ""} onUploaded={(url) => update("leftSrc", url)} />
                 <Input
                   label="ラベル（任意）"
                   value={display("leftLabel")}
@@ -5392,7 +5493,7 @@ export function CardSettings({
               </div>
               <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
                 <p className="text-xs font-medium text-slate-500">右側</p>
-                <ImageUpload onUploaded={(url) => update("rightSrc", url)} />
+                <ImageUpload previewUrl={typeof content.rightSrc === "string" ? content.rightSrc : ""} onUploaded={(url) => update("rightSrc", url)} />
                 <Input
                   label="ラベル（任意）"
                   value={display("rightLabel")}
@@ -5934,7 +6035,6 @@ export function CardSettings({
                   title={display("title")}
                   onTitleChange={(v) => updateLocalized("title", v)}
                 />
-                <PageNavigationSettings content={content} update={update} />
               </>
             ) : (
               <SettingsSection title="コンテンツ">
@@ -6002,7 +6102,6 @@ export function CardSettings({
                   </p>
                 </div>
                 <TabsInfoItemsEditor content={content} onUpdate={update} />
-                <PageNavigationSettings content={content} update={update} />
               </SettingsSection>
             )
           )}
@@ -6879,7 +6978,11 @@ export function CardSettings({
             )
           )}
 
+        </div>
+        <div hidden={activePalette === "content"} className={isNativeUi ? "space-y-6" : "space-y-4"}>
           <SettingsSection title="見た目の調整" sectionId={appearanceSectionId}>
+            {activePalette === "appearance" ? (
+            <>
             {card.type === "info" ? (
               <div className="mb-4 space-y-2 rounded-xl border border-slate-200 bg-slate-50/80 p-3">
                 <p className={labelClass}>並びの見え方</p>
@@ -7103,6 +7206,8 @@ export function CardSettings({
                 ) : null}
               </div>
             ) : null}
+            </>
+            ) : null}
             {demoMode ? (
               <button
                 type="button"
@@ -7115,8 +7220,8 @@ export function CardSettings({
               </button>
             ) : (
               <>
-                <div className="space-y-2">
-                  <StyleGroup summary="文字の見やすさを整える" defaultOpen>
+                {activePalette === "appearance" ? (
+                <div className="space-y-2.5">
             {supportsTextFormatting ? (
               <>
                 <div id={appearanceTypographyId} className="w-full">
@@ -7143,13 +7248,23 @@ export function CardSettings({
                 <ColorField
                   label="本文の色"
                   value={(style.textColor as string) ?? ""}
+                  fallback={DEFAULT_BODY_COLOR}
                   onChange={(next) => updateStyle("textColor", next)}
                 />
                 <ColorField
                   label="タイトルの色"
                   value={(style.titleColor as string) ?? ""}
+                  fallback={DEFAULT_TITLE_COLOR}
                   onChange={(next) => updateStyle("titleColor", next)}
                 />
+                {supportsBoxColor ? (
+                  <ColorField
+                    label="ブロックの色"
+                    value={typeof style.backgroundColor === "string" ? style.backgroundColor : ""}
+                    fallback={DEFAULT_BOX_COLOR}
+                    onChange={(next) => updateStyle("backgroundColor", next)}
+                  />
+                ) : null}
                 <label className={checkboxInlineRowClass + " min-h-0 px-0"}>
                   <input
                     type="checkbox"
@@ -7202,10 +7317,12 @@ export function CardSettings({
             ) : (
               <p className={hintMutedClass}>このブロックは文字スタイル設定の対象外です。</p>
             )}
-                  </StyleGroup>
-                  <div id={appearanceSpacingId} className="space-y-2">
+                </div>
+                ) : null}
+                {activePalette === "appearance-spacing" ? (
+                  <div id={appearanceSpacingId} className="space-y-4">
                   {supportsTitleFontSize || supportsBodyFontSize ? (
-                    <StyleGroup summary="サイズ" defaultOpen={false}>
+                    <div className="space-y-3">
                       {supportsTitleFontSize ? (
                         <div className="w-full">
                           <label className={labelClass}>タイトル</label>
@@ -7228,10 +7345,10 @@ export function CardSettings({
                           />
                         </div>
                       ) : null}
-                    </StyleGroup>
+                    </div>
                   ) : null}
                   {supportsTitleFontWeight || supportsBodyFontWeight ? (
-                    <StyleGroup summary="ウェイト" defaultOpen={false}>
+                    <div className="space-y-3">
                       {supportsTitleFontWeight ? (
                         <div className="w-full">
                           <label className={labelClass}>タイトル</label>
@@ -7256,10 +7373,10 @@ export function CardSettings({
                           />
                         </div>
                       ) : null}
-                    </StyleGroup>
+                    </div>
                   ) : null}
                   {supportsTextAlign || supportsLineHeight ? (
-                    <StyleGroup summary="配置・行間" defaultOpen={false}>
+                    <div className="space-y-3">
                       {supportsTextAlign ? (
                         <div className="w-full">
                           <label className={labelClass}>寄せ</label>
@@ -7287,10 +7404,10 @@ export function CardSettings({
                           />
                         </div>
                       ) : null}
-                    </StyleGroup>
+                    </div>
                   ) : null}
                   </div>
-                </div>
+                ) : null}
               </>
             )}
           </SettingsSection>

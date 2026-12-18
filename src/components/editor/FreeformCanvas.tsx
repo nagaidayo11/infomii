@@ -23,7 +23,7 @@ import { cardHeightSignature, contentAwareDefaultHeight } from "@/lib/editor/car
 import { GuestBottomTabBar } from "@/components/guest/GuestBottomTabBar";
 import { GuestHamburgerMenu } from "@/components/guest/GuestHamburgerMenu";
 import { GuestHeaderBackButton } from "@/components/guest/GuestHeaderBackButton";
-import { GuestHeaderTitle } from "@/components/guest/GuestHeaderTitle";
+import { GuestHeaderTitle, headerTitleStyle } from "@/components/guest/GuestHeaderTitle";
 import { GuestLanguageToggle } from "@/components/guest/GuestLanguageToggle";
 import { LocaleProvider } from "@/components/locale-context";
 import { PhoneDeviceFrame } from "@/components/ui/PhoneDeviceFrame";
@@ -33,7 +33,7 @@ import {
   type GuestShellConfig,
 } from "@/lib/guest-shell";
 import { resolveGuestNavLinkLimit } from "@/lib/plan-limits";
-import { getBlockStyle, isMediaCardType, usesHeroColumnWidth, type CardType, type EditorCard } from "./types";
+import { cardInnerSurfaceOverridden, getBlockStyle, isMediaCardType, usesHeroColumnWidth, type CardType, type EditorCard } from "./types";
 const DEFAULT_W = 280;
 const DEFAULT_H = 96;
 const MIN_W = 120;
@@ -339,6 +339,8 @@ type FreeformCanvasProps = {
   pageSlug?: string;
   /** Shown in phone header when hamburger nav is on (matches guest preview). */
   pageTitle?: string;
+  headerTitleFontFamily?: string;
+  headerTitleFontSize?: string;
   isBusinessPlan?: boolean;
   /** Guest nav visible-link ceiling (Free = few links). */
   guestNavMaxVisible?: number;
@@ -360,6 +362,8 @@ export function FreeformCanvas({
   showChildBack = false,
   pageSlug = "",
   pageTitle = "",
+  headerTitleFontFamily = "",
+  headerTitleFontSize = "",
   isBusinessPlan = false,
   guestNavMaxVisible,
   unframed = false,
@@ -1192,7 +1196,11 @@ export function FreeformCanvas({
               {showChildBack ? <GuestHeaderBackButton /> : null}
               <GuestHeaderTitle
                 title={pageTitle.trim() || "（無題）"}
-                className="text-[15px] font-bold leading-tight tracking-tight text-slate-900"
+                style={headerTitleStyle({
+                  fontFamily: headerTitleFontFamily,
+                  fontSize: headerTitleFontSize,
+                })}
+                className="text-slate-900"
               />
               <div className="flex shrink-0 items-center gap-1.5">
                 {isBusinessPlan ? (
@@ -1453,7 +1461,7 @@ export function FreeformCanvas({
                       ((card.style as Record<string, unknown> | undefined)?.titleGradientTo
                         ? "block-title-gradient "
                         : "") +
-                      ((card.style as Record<string, unknown> | undefined)?.innerTonePreset ? "editor-inner-surface-overridden " : "")
+                      (cardInnerSurfaceOverridden(card.style) ? "editor-inner-surface-overridden " : "")
                     }
                     style={{ ...shellStyle, ...selectedOutlineStyle }}
                   >

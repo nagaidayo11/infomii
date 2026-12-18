@@ -1,0 +1,313 @@
+type L = { ja: string; en: string; ko: string; zh: string };
+type Row = { label: L; value: L };
+
+const t = (ja: string, en: string, ko: string, zh: string): L => ({ ja, en, ko, zh });
+const r = (label: L, value: L): Row => ({ label, value });
+
+/** Two extra facts per article, shown in the icon menu and the detail block. */
+export const exampleExtras: Record<string, [Row, Row]> = {
+  "ancillary-revenue-guide-placements": [
+    r(t("支払い", "Payment", "결제", "付款"), t("部屋付け、またはフロントで現金", "Charge to the room, or cash at the desk", "객실 후불 또는 프런트 현금", "可挂房账，或在前台付现金")),
+    r(t("アレルギー", "Allergies", "알레르기", "过敏"), t("注文時に内線6へお伝えください", "Tell extension 6 when you order", "주문 시 내선 6번으로 알려 주세요", "点单时请拨分机6告知")),
+  ],
+  "boutique-hotel-tone-guide": [
+    r(t("ご予約", "Reservation", "예약", "预约"), t("満席の日は前日までに内線4", "Call extension 4 by the day before when full", "만석일은 전날까지 내선 4번", "客满请于前一天拨分机4")),
+    r(t("服装", "Dress", "복장", "着装"), t("水着や部屋着のままはご遠慮ください", "Swimwear and sleepwear are not suitable", "수영복·잠옷 차림은 삼가 주세요", "请勿穿着泳衣或睡衣入座")),
+  ],
+  "breakfast-guide-block-design": [
+    r(t("最終入場", "Last entry", "입장 마감", "最晚入场"), t("9:30。閉店は10:00です", "9:30. The room closes at 10:00", "9:30. 마감은 10:00입니다", "9:30。10:00结束")),
+    r(t("アレルギー", "Allergies", "알레르기", "过敏"), t("会場入口のカードをご確認ください", "Check the card at the entrance", "입구 안내 카드를 확인해 주세요", "请查看入口处的说明卡")),
+  ],
+  "business-hotel-guide-minimum": [
+    r(t("パスワード", "Password", "비밀번호", "密码"), t("客室カードの裏面に記載", "Printed on the back of your room card", "객실 카드 뒷면에 기재", "印在房卡背面")),
+    r(t("領収書", "Receipt", "영수증", "收据"), t("精算機のボタン、または朝のフロント", "Kiosk button, or the morning desk", "정산기 버튼 또는 아침 프런트", "自助机按钮，或早晨前台")),
+  ],
+  "canva-vs-guide-platform": [
+    r(t("紙に残すもの", "Keep on paper", "종이에 남길 정보", "留在纸上的信息"), t("席番号と館内の見取り図", "Table numbers and the floor sketch", "좌석 번호와 관내 약도", "座位号和馆内简图")),
+    r(t("Webで直すもの", "Update on the web", "웹에서 고칠 정보", "在网页上改的信息"), t("本日の貸切と臨時休業", "Today’s private hire and closures", "오늘의 대관과 임시 휴업", "今日的包场和临时停业")),
+  ],
+  "checkin-congestion-guide-fix": [
+    r(t("お荷物", "Luggage", "짐", "行李"), t("列の外の台に置いてからお並びください", "Leave bags on the side table, then join the line", "줄 밖 선반에 두고 줄서 주세요", "请先把行李放在队列旁的台子上")),
+    r(t("待ち時間", "Wait", "대기", "等候"), t("18時台は15分ほどかかる場合があります", "Around 18:00 the wait can be 15 minutes", "18시대는 15분 정도 걸릴 수 있습니다", "18点左右可能需等候约15分钟")),
+  ],
+  "checkin-guide-page-build": [
+    r(t("必要なもの", "What to bring", "준비물", "所需物品"), t("予約名と本人確認の書類", "The booking name and an ID", "예약자명과 신분증", "预订姓名和身份证件")),
+    r(t("エレベーター", "Elevator", "엘리베이터", "电梯"), t("カードをかざすと客室階が開きます", "Tap your card to unlock guest floors", "카드를 대면 객실 층이 열립니다", "刷卡后客房楼层才会开放")),
+  ],
+  "checkin-qr-placement-hotel": [
+    r(t("夜の入口", "Night door", "야간 출입구", "夜间入口"), t("22時以降は正面玄関の右扉", "After 22:00 use the right-hand main door", "22시 이후는 정문 오른쪽", "22点后请走正门右侧")),
+    r(t("フロント", "Front desk", "프런트", "前台"), t("道に迷ったら内線9", "If you get lost, dial 9", "길을 잃으면 내선 9번", "迷路请拨分机9")),
+  ],
+  "checkout-guide-reduce-calls": [
+    r(t("延泊", "Late checkout", "레이트 체크아웃", "延迟退房"), t("1時間1,000円。10時までに内線9", "1,000 yen per hour. Call 9 by 10:00", "1시간 1,000엔. 10시까지 내선 9번", "每小时1000日元。请在10点前拨分机9")),
+    r(t("荷物", "Luggage", "짐", "行李"), t("当日18時まで1階でお預かりします", "Stored on 1F until 18:00 today", "당일 18시까지 1층에서 보관", "当天可在一楼寄存至18点")),
+  ],
+  "city-hotel-inbound-guide": [
+    r(t("所要時間", "Journey", "소요 시간", "所需时间"), t("空港まで約50分。満席の便は次のバスへ", "About 50 minutes. If full, take the next bus", "공항까지 약 50분. 만석이면 다음 버스", "到机场约50分钟。满员请乘下一班")),
+    r(t("切符", "Tickets", "표", "车票"), t("乗車時に係員へ。事前購入は不要", "Pay the attendant on board. No advance ticket", "승차 시 직원에게. 사전 구매 불필요", "上车付给工作人员，无需提前买票")),
+  ],
+  "digital-hotel-floor-map": [
+    r(t("2階", "2F", "2층", "二楼"), t("朝食会場と自動販売機", "Breakfast room and vending machines", "조식 장소와 자판기", "早餐餐厅和自动售货机")),
+    r(t("夜間", "At night", "야간", "夜间"), t("地下の浴場入口は23時に施錠", "The basement bath door locks at 23:00", "지하 욕장 입구는 23시에 잠급니다", "地下浴场入口23点上锁")),
+  ],
+  "fireworks-event-stay-guide": [
+    r(t("帰館", "Return", "귀관", "返回"), t("終了後は駅前が混みます。徒歩約15分", "The station is crowded after. About a 15-minute walk", "종료 후 역 앞은 혼잡. 도보 약 15분", "结束后车站拥挤。步行约15分钟")),
+    r(t("お子さま", "Children", "어린이", "儿童"), t("音が苦手な方は中庭側のお部屋をご相談ください", "Ask for a courtyard room if noise is a concern", "소리가 걱정되면 안뜰 쪽 객실을 문의", "怕吵请咨询中庭侧客房")),
+  ],
+  "guest-info-bilingual-ops-routine": [
+    r(t("そろえる語", "Match the wording", "맞출 표현", "要对齐的说法"), t("「最終入場」は Last entry と対にします", "Pair 最終入場 with “Last entry”", "「최종 입장」은 Last entry와 짝", "「最终入场」对应 Last entry")),
+    r(t("公開前", "Before publishing", "공개 전", "发布前"), t("英語画面で時刻が9:00のままか確認", "On the English screen, confirm the time still says 9:00", "영어 화면에서 9:00인지 확인", "在英文画面确认时间仍是9:00")),
+  ],
+  "guest-info-clear-writing": [
+    r(t("預けられないもの", "Not accepted", "맡길 수 없는 물건", "不能寄存的物品"), t("貴重品と生ものはフロントでお断りします", "Valuables and fresh food are declined", "귀중품과 신선식품은 거절합니다", "贵重物品和生鲜恕不寄存")),
+    r(t("営業", "Hours", "운영", "时间"), t("預かりは9時から18時まで", "Storage is 9:00–18:00", "보관은 9시부터 18시", "寄存时间为9点至18点")),
+  ],
+  "guest-info-collaboration-safeguards": [
+    r(t("掲示期間", "Display period", "게시 기간", "展示期限"), t("開始日と終了日を原稿に書きます", "Write the start and end dates in the draft", "시작일과 종료일을 원고에 적습니다", "在稿件里写开始日和结束日")),
+    r(t("公開", "Publish", "공개", "发布"), t("確認担当の承認後にのみ公開", "Publish only after the reviewer approves", "확인 담당 승인 후에만 공개", "确认人批准后才发布")),
+  ],
+  "guest-info-content-items": [
+    r(t("大浴場", "Public bath", "대욕장", "大浴场"), t("15:00〜23:00。タオルは客室から", "15:00–23:00. Bring a towel from your room", "15:00–23:00. 타월은 객실에서", "15:00–23:00。请从客房带毛巾")),
+    r(t("緊急", "Emergency", "긴급", "紧急"), t("体調不良はまず内線9。救急は119", "If you feel unwell, dial 9 first. Emergency: 119", "몸이 불편하면 먼저 내선 9. 응급은 119", "身体不适先拨分机9。急救119")),
+  ],
+  "guest-info-emergency-notice-kit": [
+    r(t("代わりの経路", "Alternate route", "대체 경로", "替代路线"), t("東館のエレベーターをご利用ください", "Please use the east-wing elevators", "동관 엘리베이터를 이용해 주세요", "请使用东馆电梯")),
+    r(t("対象外", "Not affected", "영향 없음", "不受影响"), t("客室階の廊下と非常階段は通常どおり", "Corridors and fire stairs are unchanged", "객실 복도와 비상계단은 평소와 같습니다", "客房走廊和消防楼梯照常")),
+  ],
+  "guest-info-inquiry-driven-improvement": [
+    r(t("枚数", "How many", "수량", "数量"), t("お一人2枚まで。追加は翌朝", "Two per person. More from tomorrow morning", "1인 2장까지. 추가는 다음날 아침", "每人两张。加领请等明早")),
+    r(t("時間", "Hours", "시간", "时间"), t("リネンコーナーは7時から21時", "The linen nook is open 7:00–21:00", "린넨 코너는 7시부터 21시", "布草角7点至21点开放")),
+  ],
+  "guest-info-kpi-triage-guide": [
+    r(t("先に直す案内", "Fix first", "먼저 고칠 안내", "优先修改"), t("説明時間が長い駐車場からページを分割", "Split the parking page first — it takes the longest to explain", "설명이 긴 주차장부터 페이지를 나눔", "先拆分解释最久的停车场页面")),
+    r(t("計測", "Count", "집계", "统计"), t("1件あたりの分数を掛けて優先順位にします", "Multiply minutes per call to rank the work", "건당 시간을 곱해 우선순위를 정함", "用单次分钟数相乘来排优先级")),
+  ],
+  "guest-info-mobile-ux": [
+    r(t("パスワード", "Password", "비밀번호", "密码"), t("welcome2026（英小文字）", "welcome2026 (lowercase)", "welcome2026（영문 소문자）", "welcome2026（英文小写）")),
+    r(t("つながらないとき", "If it fails", "연결 안 되면", "连不上时"), t("機内モードを一度切ってから再接続", "Toggle airplane mode, then reconnect", "비행기 모드를 껐다 켜고 다시 연결", "开关一次飞行模式后再连")),
+  ],
+  "guest-info-month-end-rollforward": [
+    r(t("外すもの", "Remove", "뺄 항목", "要撤下的内容"), t("終了した紅葉案内と期限切れクーポン", "The ended foliage note and expired coupons", "끝난 단풍 안내와 만료 쿠폰", "已结束的红叶通知和过期优惠券")),
+    r(t("担当", "Owner", "담당", "负责人"), t("月末営業日の遅番が確認して残します", "The late shift on the last open day checks and signs off", "월말 영업일 늦번이 확인하고 남김", "月末营业日的晚班确认并交接")),
+  ],
+  "guest-info-multi-property-standard": [
+    r(t("朝食", "Breakfast", "조식", "早餐"), t("本館2階。別館からの移動は屋根付き通路", "Main building 2F. Covered walkway from the annex", "본관 2층. 별관에서는 지붕 통로", "本馆二楼。别馆走有顶连廊")),
+    r(t("連絡先", "Contact", "연락처", "联系方式"), t("この館のフロントは内線21", "This building’s desk is extension 21", "이 관의 프런트는 내선 21", "本馆前台是分机21")),
+  ],
+  "guest-info-multilingual-basics": [
+    r(t("言語", "Language", "언어", "语言"), t("右上の Language から切り替え", "Switch from Language at the top right", "오른쪽 위 Language에서 전환", "从右上角 Language 切换")),
+    r(t("同じ順番", "Same order", "같은 순서", "相同顺序"), t("会場、時刻、最終入場の順は言語が違っても同じ", "Venue, time, then last entry — in every language", "장소, 시간, 입장 마감 순서는 언어가 달라도 같음", "场地、时间、最晚入场的顺序各语言相同")),
+  ],
+  "guest-info-proactive-complaint-guardrails": [
+    r(t("音の目安", "Noise", "소음", "噪音"), t("会話ができる程度。ドリル音はありません", "Conversation-level. No drilling", "대화가 가능한 정도. 드릴 소리는 없음", "大约是交谈的音量。没有钻孔声")),
+    r(t("部屋の変更", "Room change", "객실 변경", "换房"), t("空室があれば中庭の反対側へ。前日17時まで", "If available, the far side of the courtyard. By 17:00 the day before", "공실이 있으면 안뜰 반대편. 전날 17시까지", "有空房可换到中庭另一侧。请于前一天17点前")),
+  ],
+  "guest-info-safe-live-editing": [
+    r(t("控える数字", "Write down", "적어 둘 숫자", "先记下的数字"), t("変更前の開店と最終入場", "The old opening time and last entry", "변경 전 개점과 입장 마감", "修改前的开门时间和最晚入场")),
+    r(t("照合", "Check", "대조", "核对"), t("公開後、客室のQRをログインせずに開く", "After publishing, open the room QR signed out", "공개 후 객실 QR을 로그인 없이 열기", "发布后，不登录打开客房二维码")),
+  ],
+  "guest-info-seasonal-content-swap": [
+    r(t("終了日", "Last day", "종료일", "结束日"), t("11月30日の日没で公開終了", "Viewing ends at sunset on 30 November", "11월 30일 일몰에 종료", "11月30日日落结束")),
+    r(t("ライトアップ", "Lighting", "라이트업", "灯光"), t("金土は17時から21時。雨天は中止", "Fri–Sat 17:00–21:00. Cancelled in rain", "금·토 17–21시. 우천 중지", "周五周六17点至21点。雨天取消")),
+  ],
+  "guest-info-template-branching": [
+    r(t("送迎", "Shuttle", "셔틀", "班车"), t("別館発は7:20と7:50。本館玄関に到着", "Annex departures 7:20 and 7:50, arriving at the main entrance", "별관 출발 7:20, 7:50. 본관 현관 도착", "别馆7:20和7:50发车，到本馆门口")),
+    r(t("共通のまま", "Shared", "공통", "共用"), t("チェックアウト11時とWi-Fi名は両館同じ", "11:00 checkout and the Wi-Fi name are the same in both buildings", "체크아웃 11시와 Wi-Fi 이름은 양쪽 동일", "11点退房和Wi-Fi名称两馆相同")),
+  ],
+  "guest-info-update-governance": [
+    r(t("休む日", "Days off", "쉬는 날", "休息日"), t("担当不在でも遅番が臨時休業を載せられます", "The late shift can post a closure if the owner is off", "담당이 쉬어도 늦번이 임시 휴업을 올릴 수 있음", "负责人休息时，晚班也可以发布临时停业")),
+    r(t("承認が要るもの", "Needs approval", "승인이 필요한 것", "需要批准的内容"), t("料金とアレルギー表示", "Prices and allergy notes", "요금과 알레르기 표시", "价格和过敏原说明")),
+  ],
+  "guest-satisfaction-guide-touchpoints": [
+    r(t("お部屋", "In the room", "객실", "客房"), t("テレビの音量は深夜控えめに", "Keep the TV low late at night", "심야에는 TV 음량을 낮춰 주세요", "深夜请把电视音量调低")),
+    r(t("相談", "If you need us", "상담", "联系"), t("他の客室の音は内線9。部屋番号を添えて", "Noise from another room: dial 9 and give the room number", "다른 객실 소음은 내선 9. 방 번호를 알려 주세요", "其他房间的声音请拨分机9，并告知房号")),
+  ],
+  "guide-update-drift-prevention": [
+    r(t("紙", "Paper", "종이", "纸质"), t("入口掲示の朝食時間も同じ時刻に差し替え", "Replace the door sign with the same breakfast time", "입구 게시의 조식 시간도 같은 시각으로 교체", "入口告示的早餐时间也换成同一时刻")),
+    r(t("口頭", "Spoken", "구두", "口头"), t("早番の申し送りノートに新しい最終入場を一行", "One line in the morning handover: the new last entry", "아침 인수인계 노트에 새 입장 마감을 한 줄", "在早班交接本上写一行新的最晚入场")),
+  ],
+  "happy-hour-digital-notice": [
+    r(t("対象外", "Not included", "제외", "不含"), t("ボトルと食事メニューは通常料金", "Bottles and the food menu stay at full price", "보틀과 식사 메뉴는 정상가", "整瓶酒和餐食按原价")),
+    r(t("席", "Seating", "좌석", "座位"), t("ロビーラウンジのみ。客室への提供はありません", "Lobby lounge only. Not served in rooms", "로비 라운지만. 객실 제공 없음", "仅大堂酒廊。不送客房")),
+  ],
+  "hotel-chatbot-vs-guide-page": [
+    r(t("このページで足りること", "Answered here", "이 페이지로 충분한 것", "本页能解决的"), t("場所・時刻・料金の定型", "Place, time, and set prices", "장소·시간·정해진 요금", "地点、时间、固定价格")),
+    r(t("人に聞くこと", "Ask a person", "사람에게 물을 것", "要问人的事"), t("アレルギーの個別対応と当日の空室", "Individual allergies and today’s vacancies", "알레르기 개별 대응과 당일 공실", "过敏的个别安排和当天空房")),
+  ],
+  "hotel-digital-signage-vs-qr": [
+    r(t("モニターに出す字", "On the screen", "모니터에 넣을 글", "屏幕上的字"), t("時刻と会場名だけを大きく", "Only the time and room name, in large type", "시간과 장소 이름만 크게", "只把时间和场地名称写大")),
+    r(t("QRの先", "Behind the QR", "QR 너머", "二维码后面"), t("座席表と雨天時の会場変更", "The seating chart and the rain venue", "좌석표와 우천 시 장소 변경", "座位表和雨天改到的场地")),
+  ],
+  "hotel-dx-getting-started": [
+    r(t("最初の1枚", "First page", "첫 페이지", "第一页"), t("Wi-Fi・朝食・チェックアウトの3つだけ", "Only Wi-Fi, breakfast, and checkout", "Wi-Fi·조식·체크아웃 세 가지만", "只放Wi-Fi、早餐、退房三件")),
+    r(t("更新する人", "Who updates", "수정하는 사람", "谁来更新"), t("早番が営業時間、遅番が臨時のお知らせ", "Morning shift: hours. Late shift: sudden notices", "아침번은 영업시간, 늦번은 임시 안내", "早班改营业时间，晚班发临时通知")),
+  ],
+  "hotel-guide-app-vs-qr-web": [
+    r(t("登録", "Sign-up", "가입", "注册"), t("館内案内の閲覧に会員登録は不要", "No membership is required to read the guide", "관내 안내를 보는 데 회원 가입은 불필요", "查看馆内指南不需要注册会员")),
+    r(t("アプリが向く機能", "Better in an app", "앱이 나은 기능", "更适合放在App里的功能"), t("来館後のポイントと次回予約", "Points and the next booking, after the stay", "퇴실 후 포인트와 다음 예약", "离店后的积分和下次预订")),
+  ],
+  "hotel-guide-outsourcing-vs-saas": [
+    r(t("当日中に直すもの", "Same-day edits", "당일 수정", "当天要改的"), t("臨時休業とエレベーター停止", "Sudden closures and a stopped elevator", "임시 휴업과 엘리베이터 정지", "临时停业和电梯停运")),
+    r(t("外注のまま", "Leave with the studio", "외주에 맡길 것", "仍交给制作方"), t("季節の写真と館内図の描き直し", "Seasonal photos and redrawn floor plans", "계절 사진과 관내도 다시 그리기", "季节照片和馆内图重绘")),
+  ],
+  "hotel-guide-pdf-vs-web": [
+    r(t("PDFに残す行", "Keep in the PDF", "PDF에 남길 행", "留在PDF里的行"), t("通常ダイヤの毎時30分発", "The regular :30 departures", "정규 매시 30분 출발", "常规每小时30分发车")),
+    r(t("Webだけに書く行", "Web only", "웹에만 적을 행", "只写在网页上的行"), t("本日の増便と欠便", "Today’s extra and cancelled runs", "오늘의 증편과 결행", "今天的加班车和停开")),
+  ],
+  "hotel-guide-scenarios-by-property": [
+    r(t("ビジネス", "Business hotel", "비즈니스", "商务酒店"), t("先頭は精算と領収書", "Lead with payment and receipts", "맨 앞은 정산과 영수증", "开头放结账和收据")),
+    r(t("リゾート", "Resort", "리조트", "度假酒店"), t("先頭は体験の集合場所", "Lead with where activities meet", "맨 앞은 체험 집합 장소", "开头放体验的集合地点")),
+  ],
+  "hotel-guide-template-picks": [
+    r(t("民泊で足すブロック", "Add for a rental", "민박에 더할 블록", "民宿要加的区块"), t("ゴミの曜日と近所への静音", "Trash days and quiet hours for neighbors", "쓰레기 요일과 이웃을 위한 정숙", "垃圾日和对邻居的安静时间")),
+    r(t("旅館で足すブロック", "Add for a ryokan", "료칸에 더할 블록", "旅馆要加的区块"), t("夕食の席と湯の男女入替", "Dinner seating and the bath rotation", "저녁 좌석과 욕장 남녀 교대", "晚餐座位和浴场男女轮换")),
+  ],
+  "hotel-information-smartphone": [
+    r(t("紙から外したもの", "Removed from paper", "종이에서 뺀 것", "从纸上拿掉的内容"), t("毎週変わる宴会プラン", "Banquet plans that change every week", "매주 바뀌는 연회 플랜", "每周都变的宴会方案")),
+    r(t("紙に残したもの", "Kept on paper", "종이에 남긴 것", "留在纸上的内容"), t("内線番号の一覧", "The list of extension numbers", "내선 번호 목록", "分机号码一览")),
+  ],
+  "hotel-paper-qr-hybrid-guide": [
+    r(t("通信できないとき", "Without a signal", "통신이 안 될 때", "没有信号时"), t("冊子の最終ページに内線とWi-Fi名", "The booklet’s last page has extensions and the Wi-Fi name", "책자 마지막에 내선과 Wi-Fi 이름", "册子最后一页有分机和Wi-Fi名称")),
+    r(t("QRで見るもの", "On the QR page", "QR로 보는 것", "通过二维码看的内容"), t("本日の浴場混雑と臨時休業", "Today’s bath crowding and any closure", "오늘 욕장 혼잡과 임시 휴업", "今天浴场拥挤情况和临时停业")),
+  ],
+  "hotel-paperless-guide-path": [
+    r(t("最初の1フロア", "First floor", "첫 층", "先试的楼层"), t("質問が多い3階だけ紙を減らす", "Reduce paper only on floor 3, where questions are frequent", "질문이 많은 3층만 종이를 줄임", "只在问询多的三楼减少纸张")),
+    r(t("全室の条件", "Before every room", "전 객실 조건", "铺到全部客房的条件"), t("1週間、朝食の電話が半分になったら", "After one week, if breakfast calls drop by half", "1주일간 조식 전화가 절반이 되면", "一周后，如果早餐来电减少一半")),
+  ],
+  "hotel-qr-guide": [
+    r(t("パスワード", "Password", "비밀번호", "密码"), t("客室カードと同じ stay2026", "stay2026, same as the room card", "객실 카드와 같은 stay2026", "与房卡相同：stay2026")),
+    r(t("チェックアウト", "Check-out", "체크아웃", "退房"), t("11時。延長は1時間1,000円", "11:00. Late checkout is 1,000 yen per hour", "11시. 연장은 1시간 1,000엔", "11点。延迟每小时1000日元")),
+  ],
+  "hotel-restaurant-inroom-guide": [
+    r(t("届けられない時間", "Not delivered", "배달 불가 시간", "不配送的时间"), t("21時以降の注文は翌朝の朝食会場へ", "Orders after 21:00 are for the breakfast room next morning", "21시 이후 주문은 다음날 조식 장소로", "21点后的订单请改到明早早餐餐厅")),
+    r(t("料金の目安", "Price guide", "요금 안내", "价格参考"), t("麺類900円から。部屋付け可", "Noodles from 900 yen. Charge to the room", "면류 900엔부터. 객실 후불 가능", "面食900日元起。可挂房账")),
+  ],
+  "housekeeping-digital-handoff": [
+    r(t("ゲストに見せる文", "What guests see", "게스트에게 보이는 문장", "给客人看的句子"), t("タオルの追加は2階、7時〜21時", "Extra towels on 2F, 7:00–21:00", "추가 타월은 2층, 7시–21시", "加毛巾在二楼，7点至21点")),
+    r(t("スタッフだけの欄", "Staff only", "직원 전용", "仅员工"), t("部屋別の依頼は清掃表に残し、案内ページには出さない", "Room requests stay on the housekeeping sheet, not the guest page", "객실별 요청은 청소표에만, 안내 페이지에는 올리지 않음", "按房间的请求只留在清扫表，不放上指南页")),
+  ],
+  "how-to-create-hotel-guide": [
+    r(t("Wi-Fi", "Wi-Fi", "Wi-Fi", "Wi-Fi"), t("ネットワーク名 Stay-Guest／パスワードは客室カード", "Network Stay-Guest. Password on the room card", "네트워크 Stay-Guest／비밀번호는 객실 카드", "网络名 Stay-Guest。密码在房卡上")),
+    r(t("チェックアウト", "Check-out", "체크아웃", "退房"), t("11時までに1階。荷物は18時まで預かります", "1F by 11:00. Luggage stored until 18:00", "11시까지 1층. 짐은 18시까지 보관", "11点前到一楼。行李可寄存到18点")),
+  ],
+  "in-room-tablet-vs-smartphone-qr": [
+    r(t("タブレットに固定", "Fixed on the tablet", "태블릿에 고정", "固定在平板上"), t("館内図とチャンネル一覧", "The floor plan and the channel list", "관내도와 채널 목록", "馆内图和电视频道表")),
+    r(t("スマホに持たせる", "On the guest’s phone", "스마트폰에 담는 것", "放在客人手机上"), t("帰館の道と本日の送迎", "The way back and today’s shuttle", "귀관 길과 오늘 셔틀", "回酒店的路和今天的班车")),
+  ],
+  "inbound-complaint-guide-fix": [
+    r(t("単位", "Unit", "단위", "计费单位"), t("1時間ごと、1室ごと。人数では加算しません", "Per hour, per room. Not per person", "1시간당, 1객실당. 인원으로 더하지 않음", "按小时、按房间。不按人数加收")),
+    r(t("支払い", "Payment", "결제", "付款"), t("クレジットカード可。現金は1階フロント", "Cards accepted. Cash at the 1F desk", "신용카드 가능. 현금은 1층 프런트", "可用信用卡。现金请到一楼前台")),
+  ],
+  "inbound-efficiency-guide-flow": [
+    r(t("写真", "Photo", "사진", "照片"), t("東口の青い看板をページ上にも掲載", "The blue east-exit sign is also on this page", "동쪽 출구의 파란 간판을 페이지에도 게재", "东口的蓝色指示牌也放在本页")),
+    r(t("所要", "Time", "소요", "时间"), t("徒歩5分。雨の日は正面のタクシー乗り場", "Five minutes on foot. In rain, use the taxi stand out front", "도보 5분. 비 오는 날은 정면 택시 승강장", "步行5分钟。下雨请用正门出租车候车点")),
+  ],
+  "infomii-block-editor": [
+    r(t("写真の下に置く文", "Under the photo", "사진 아래 문장", "放在照片下的句子"), t("宿泊者専用。外来の方はご利用いただけません", "Guests only. Not open to visitors", "투숙객 전용. 외부 손님은 이용할 수 없습니다", "仅限住客。外来客人不能使用")),
+    r(t("時刻", "Hours", "시간", "时间"), t("コーヒーは8:00〜11:00。カップは返却棚へ", "Coffee 8:00–11:00. Return cups to the shelf", "커피는 8:00–11:00. 컵은 반납 선반으로", "咖啡8:00–11:00。杯子请放回架上")),
+  ],
+  "infomii-features-overview": [
+    r(t("在庫", "Stock", "재고", "库存"), t("アイロンは2台。使用中はお待ちいただくことがあります", "Two irons. You may need to wait", "다리미 2대. 사용 중이면 기다리실 수 있습니다", "熨斗两台。使用中可能需要等候")),
+    r(t("返却", "Return", "반납", "归还"), t("充電器はチェックアウト時にフロントへ", "Return chargers to the desk at checkout", "충전기는 체크아웃 때 프런트로", "充电器请在退房时交还前台")),
+  ],
+  "infomii-pricing-plans": [
+    r(t("ページ数", "Pages", "페이지 수", "页面数"), t("客室案内と朝食と採用を分けるなら3ページ", "Three pages if room guide, breakfast, and hiring are separate", "객실 안내·조식·채용을 나누면 3페이지", "客房指南、早餐和招聘分开的话是3页")),
+    r(t("人数", "People", "인원", "人数"), t("早番と支配人の2人で更新するならチーム機能", "Two editors, morning shift and manager, need the team tools", "아침번과 지배인 2명이면 팀 기능", "早班和经理两人更新就需要团队功能")),
+  ],
+  "initial-setup-first-guide-page": [
+    r(t("必須3項目", "Three required lines", "필수 3항목", "必填三项"), t("館名、フロント電話、チェックアウト時刻", "Property name, desk phone, checkout time", "시설명, 프런트 전화, 체크아웃 시각", "馆名、前台电话、退房时间")),
+    r(t("公開前の確認", "Before you publish", "공개 전 확인", "发布前确认"), t("ログインしていないスマホでQRを読む", "Read the QR on a phone that is signed out", "로그인하지 않은 스마트폰으로 QR을 읽기", "用未登录的手机读取二维码")),
+  ],
+  "inquiry-reduction-playbook": [
+    r(t("傘", "Umbrellas", "우산", "雨伞"), t("1室1本。返却は玄関のカサ立て", "One per room. Return it to the stand by the door", "1실 1개. 반납은 현관 우산꽂이", "每间一把。请放回门口伞架")),
+    r(t("発送", "Shipping", "발송", "寄送"), t("伝票はフロント。集荷は16時", "Forms at the desk. Pickup is at 16:00", "전표는 프런트. 집하는 16시", "运单在前台。16点揽收")),
+  ],
+  "large-bath-house-rules-guide": [
+    r(t("入浴時間", "Bath hours", "입욕 시간", "入浴时间"), t("15:00〜23:00、朝は6:00〜9:30", "15:00–23:00, and 6:00–9:30 in the morning", "15:00–23:00, 아침 6:00–9:30", "15:00–23:00，早晨6:00–9:30")),
+    r(t("入れ替え", "Rotation", "교대", "轮换"), t("奇数日は朝、男性が庭園側", "On odd dates, men use the garden side in the morning", "홀수일은 아침 남성이 정원 쪽", "奇数日早晨，男性使用庭园侧")),
+  ],
+  "line-official-vs-qr-hotel-guide": [
+    r(t("LINEに書くこと", "Put in LINE", "LINE에 적을 것", "写在LINE里的"), t("明日だけの変更。古いトークは流れます", "Tomorrow’s change only. Older chats scroll away", "내일만의 변경. 오래된 톡은 흘러감", "只发明天的变更。旧消息会被刷走")),
+    r(t("QRに残すこと", "Keep on the QR page", "QR에 남길 것", "留在二维码页的"), t("いま有効な出発時刻。ページを開けば最新", "The departure time that is valid now. Opening the page shows the latest", "지금 유효한 출발 시각. 페이지를 열면 최신", "当前有效的出发时间。打开页面就是最新")),
+  ],
+  "minpaku-qr-guest-guide": [
+    r(t("ゴミ", "Trash", "쓰레기", "垃圾"), t("燃えるゴミは火曜と金曜の朝8時まで", "Burnable trash by 8:00 on Tuesday and Friday mornings", "타는 쓰레기는 화·금 아침 8시까지", "可燃垃圾请在周二和周五早8点前")),
+    r(t("静音", "Quiet hours", "정숙", "安静"), t("22時以降は屋外での会話をお控えください", "After 22:00, please don’t talk outside", "22시 이후 야외 대화는 삼가 주세요", "22点后请不要在室外交谈")),
+  ],
+  "multilingual-qr-placement": [
+    r(t("切り替え", "Switch", "전환", "切换"), t("右上の Language。ページを開き直す必要はありません", "Language at the top right. You don’t need to reload", "오른쪽 위 Language. 페이지를 다시 열 필요 없음", "右上角 Language。不必重新打开页面")),
+    r(t("読めないとき", "If you can’t read it", "읽기 어려우면", "看不懂时"), t("内線9。言語が違ってもスタッフが対応します", "Dial 9. Staff can help in another language", "내선 9. 언어가 달라도 직원이 대응합니다", "拨分机9。语言不同也可以找员工")),
+  ],
+  "notion-google-sites-hotel-guide": [
+    r(t("ゲストに出ないもの", "Hidden from guests", "게스트에게 안 보이는 것", "不给客人看的"), t("仕入れ値とスタッフの個人連絡先", "Costs and staff personal numbers", "매입가와 직원 개인 연락처", "进货价和员工私人电话")),
+    r(t("ゲストに出すもの", "Shown to guests", "게스트에게 보이는 것", "给客人看的"), t("確定した営業時間と行き方だけ", "Only confirmed hours and directions", "확정된 영업시간과 길만", "只有确定的营业时间和路线")),
+  ],
+  "obon-hotel-guide-checklist": [
+    r(t("代わりの時間", "A quieter time", "한산한 시간", "较空的时间"), t("浴場は16時台、朝食は7時前", "The bath around 16:00, breakfast before 7:00", "욕장은 16시대, 조식은 7시 전", "浴场16点左右，早餐7点前")),
+    r(t("対象日", "Dates", "대상일", "适用日期"), t("8月13日〜16日。前後は通常どおり", "13–16 August. Other days are as usual", "8월 13–16일. 그 전후는 평소와 같음", "8月13日至16日。前后照常")),
+  ],
+  "operations-manual-qr-standard": [
+    r(t("見る人", "Who can open it", "볼 수 있는 사람", "谁能打开"), t("スタッフ用QRは事務室の内側だけに貼る", "The staff QR stays inside the office", "직원용 QR은 사무실 안쪽에만 부착", "员工二维码只贴在办公室内侧")),
+    r(t("更新", "Updates", "수정", "更新"), t("手順が変わった週の月曜に責任者が差し替え", "The lead replaces it on Monday when steps change", "절차가 바뀐 주 월요일에 책임자가 교체", "步骤变更的那周，周一由负责人更换")),
+  ],
+  "overnight-trouble-contact-guide": [
+    r(t("客室から", "From the room", "객실에서", "从客房"), t("内線9。外線は0のあと番号", "Extension 9. For an outside line, press 0 then the number", "내선 9. 외선은 0 다음에 번호", "分机9。外线先按0再拨号码")),
+    r(t("建物の外から", "From outside", "건물 밖에서", "从楼外"), t("正面の呼び出し。22時以降もつながります", "The bell at the front door. It rings after 22:00 too", "정면 호출. 22시 이후에도 연결됩니다", "正门呼叫铃。22点后也能接通")),
+  ],
+  "phone-inquiry-mismatch-audit": [
+    r(t("抜けていた条件", "The missing condition", "빠졌던 조건", "漏掉的条件"), t("10時は閉店。席に着けるのは9時半まで", "10:00 is closing. You can be seated until 9:30", "10시는 마감. 착석은 9시 30분까지", "10点是结束。9点半前才能入座")),
+    r(t("直す場所", "Where to fix it", "고칠 곳", "要改的地方"), t("電話台本とWebの両方に最終入場を書く", "Put last entry in both the phone script and the web page", "전화 대본과 웹 양쪽에 입장 마감을 적기", "电话稿和网页都写上最晚入场")),
+  ],
+  "qr-content-landing-design": [
+    r(t("スクロール前", "Before you scroll", "스크롤 전에", "滚动之前"), t("Wi-Fi名とパスワードを最初の画面に", "Wi-Fi name and password on the first screen", "Wi-Fi 이름과 비밀번호를 첫 화면에", "Wi-Fi名称和密码放在第一屏")),
+    r(t("その下", "Below that", "그 아래", "再往下"), t("食事・浴場・チェックアウトの順", "Then meals, the bath, and checkout", "그다음 식사·욕장·체크아웃 순", "然后是用餐、浴场、退房")),
+  ],
+  "repeat-guest-loyalty-messaging": [
+    r(t("前回との違い", "Since your last stay", "지난 숙박과 다른 점", "和上次不同的地方"), t("ラウンジの開店が7時になりました", "The lounge now opens at 7:00", "라운지 개점이 7시로 바뀌었습니다", "酒廊改为7点开门")),
+    r(t("そのままのもの", "Unchanged", "그대로인 것", "没有变的"), t("チェックアウトは11時のままです", "Checkout is still 11:00", "체크아웃은 11시 그대로입니다", "退房仍是11点")),
+  ],
+  "resort-hotel-activity-guide": [
+    r(t("持ち物", "What to bring", "준비물", "携带物品"), t("濡れてもよい服装、タオル、マリンシューズ", "Clothes that can get wet, a towel, and water shoes", "젖어도 되는 옷, 타월, 마린 슈즈", "可湿的衣服、毛巾、溯溪鞋")),
+    r(t("中止", "Cancellation", "중지", "取消"), t("波が高い日は9時にビーチハウスで判断。料金は返金", "If the waves are high, we decide at 9:00 at the beach house. The fee is refunded", "파도가 높은 날은 9시에 비치하우스에서 판단. 요금은 환불", "浪大的日子9点在海滩小屋决定。费用退还")),
+  ],
+  "ryokan-onsen-guide-blocks": [
+    r(t("タオル", "Towels", "타월", "毛巾"), t("浴場にはありません。客室のタオルをお持ちください", "None at the bath. Bring the towels from your room", "욕장에는 없습니다. 객실 타월을 지참", "浴场不提供。请带客房的毛巾")),
+    r(t("貸切", "Private use", "전세", "包场"), t("空いていれば40分2,200円。内線7", "40 minutes for 2,200 yen when free. Extension 7", "비어 있으면 40분 2,200엔. 내선 7", "空闲时可包场40分钟2200日元。分机7")),
+  ],
+  "self-checkin-hotel-guide": [
+    r(t("番号が通らないとき", "If the code fails", "번호가 안 되면", "号码无法通过时"), t("予約メールの6桁。ハイフンは入れません", "The 6 digits in the booking email. No hyphen", "예약 메일의 6자리. 하이픈은 넣지 않음", "预订邮件里的6位数字。不要输入连字符")),
+    r(t("それでも出ないとき", "If the key still doesn’t come out", "그래도 안 나오면", "钥匙还是不出来时"), t("画面右の通話ボタン。夜間もつながります", "The call button on the right of the screen. It works at night", "화면 오른쪽 통화 버튼. 야간에도 연결", "屏幕右侧的通话按钮。夜间也能接通")),
+  ],
+  "staff-guide-adoption-barriers": [
+    r(t("開く場所", "Where to open it", "여는 곳", "在哪里打开"), t("事務室の掲示。客室のQRとは別のページです", "The office notice. A different page from the room QR", "사무실 게시. 객실 QR과는 다른 페이지", "办公室告示。和客房二维码不是同一页")),
+    r(t("朝礼で読む一行", "One line at briefing", "조회에서 읽을 한 줄", "晨会上读的一行"), t("本日の変更は最終入場9:30だけ", "Today’s only change: last entry 9:30", "오늘 변경은 입장 마감 9:30뿐", "今天的变更只有最晚入场9:30")),
+  ],
+  "staff-training-guide-shortcut": [
+    r(t("質問の例", "A practice question", "질문 예", "练习问题"), t("「朝食はどこですか」と聞かれたら2階と開始時刻を答える", "If asked where breakfast is, say 2F and the start time", "「조식은 어디인가요」에는 2층과 시작 시각을 답함", "被问「早餐在哪」时，回答二楼和开始时间")),
+    r(t("見ながら説明する", "Explain while showing", "보여 주며 설명", "边看边说明"), t("ゲストと同じ画面を開き、写真の順に指でたどる", "Open the guest’s screen and follow the photos with a finger", "게스트와 같은 화면을 열고 사진 순서로 손가락으로 따라감", "打开和客人相同的画面，按照片顺序用手指走一遍")),
+  ],
+  "summer-family-hotel-guide": [
+    r(t("対象年齢", "Ages", "대상 연령", "适用年龄"), t("子ども用プールは小学生まで。幼児は保護者同伴", "The children’s pool is for elementary age and under. Toddlers with a guardian", "어린이 풀은 초등학생까지. 유아는 보호자 동반", "儿童泳池至小学生。幼儿需监护人陪同")),
+    r(t("持参", "Bring", "지참", "自带"), t("水着とタオル。浮き輪の持込は不可", "Swimwear and a towel. Outside rings are not allowed", "수영복과 타월. 외부 튜브는 반입 불가", "泳衣和毛巾。不能自带泳圈")),
+  ],
+  "typhoon-hotel-guest-notice": [
+    r(t("代わりに使える場所", "Still open", "대신 이용", "仍可使用的地方"), t("室内ジムは通常どおり6:00〜22:00", "The indoor gym is open as usual, 6:00–22:00", "실내 짐은 평소처럼 6:00–22:00", "室内健身房照常6:00–22:00")),
+    r(t("更新", "Next update", "다음 안내", "下次更新"), t("明朝8時。このページの先頭に時刻を出します", "8:00 tomorrow morning. The time will show at the top of this page", "내일 아침 8시. 이 페이지 맨 위에 시각을 표시", "明早8点。时间会显示在本页最上方")),
+  ],
+  "understaffed-front-guide-split": [
+    r(t("受付で伝える", "Say at the desk", "접수에서 말할 것", "在前台口头说的"), t("部屋番号とエレベーターのカードの使い方だけ", "Only the room number and how to tap the elevator card", "방 번호와 엘리베이터 카드 사용법만", "只说房号和电梯刷卡方法")),
+    r(t("QRに回す", "Leave on the QR page", "QR로 돌릴 것", "放到二维码页的"), t("朝食、貸出品、チェックアウトの手順", "Breakfast, loan items, and checkout steps", "조식, 대여품, 체크아웃 절차", "早餐、借用品、退房步骤")),
+  ],
+  "unmanned-hotel-self-guide": [
+    r(t("名前が違うとき", "If the name doesn’t match", "이름이 다를 때", "姓名不一致时"), t("予約者の姓をローマ字ではなく日本語で入力", "Enter the guest’s family name in Japanese, not romaji", "예약자 성을 로마자가 아닌 일본어로 입력", "预订人的姓请用日文输入，不要用罗马字")),
+    r(t("通話", "The call button", "통화", "通话"), t("端末の右。夜も当番につながります", "On the right of the kiosk. It reaches the night attendant", "기기 오른쪽. 밤에도 당직으로 연결", "在机器右侧。夜间也会接到值班人员")),
+  ],
+  "wifi-qr-guide-setup": [
+    r(t("パスワード", "Password", "비밀번호", "密码"), t("guest-wifi-2026。大文字小文字を区別します", "guest-wifi-2026. Case sensitive", "guest-wifi-2026. 대소문자를 구분합니다", "guest-wifi-2026。区分大小写")),
+    r(t("それでも無理なとき", "If it still fails", "그래도 안 되면", "还是不行时"), t("機内モードを切り、内線9。部屋番号を伝えてください", "Toggle airplane mode, then dial 9 and give your room number", "비행기 모드를 끄고 내선 9. 방 번호를 알려 주세요", "关闭飞行模式后拨分机9，并告知房号")),
+  ],
+};
+
+export function extraRowsFor(slug: string): Row[] {
+  return exampleExtras[slug] ? [...exampleExtras[slug]] : [];
+}

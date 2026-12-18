@@ -14,37 +14,9 @@ import {
 } from "@/lib/session-resume-cache";
 import { ensureUserHotelScope } from "@/lib/storage";
 import { isAccessRevokedError } from "@/lib/access-revoked";
+import { useBootAutoReload } from "@/lib/boot-auto-reload";
 
 const SCOPE_CHECK_TIMEOUT_MS = 7_000;
-const WEB_BOOT_AUTO_RELOAD_MS = 2_500;
-const APP_BOOT_AUTO_RELOAD_MS = 7_000;
-const APP_BOOT_RECOVERY_MS = 14_000;
-const APP_BOOT_AUTO_RELOAD_COOLDOWN_MS = 60_000;
-
-function appBootAutoReloadKey(pathname: string | null): string {
-  return `infomii-app-boot-auto-reload:${pathname ?? "/dashboard"}`;
-}
-
-function autoReloadCurrentAppRoute(pathname: string | null, asAppShell: boolean): boolean {
-  if (typeof window === "undefined") return false;
-  try {
-    const key = appBootAutoReloadKey(pathname);
-    const lastReloadedAt = Number(window.sessionStorage.getItem(key) ?? "0");
-    if (Number.isFinite(lastReloadedAt) && Date.now() - lastReloadedAt < APP_BOOT_AUTO_RELOAD_COOLDOWN_MS) {
-      return false;
-    }
-    window.sessionStorage.setItem(key, String(Date.now()));
-    const currentPath = `${window.location.pathname}${window.location.search}${window.location.hash}`;
-    const fallback = pathname || "/dashboard";
-    const next = asAppShell
-      ? withAppClientQuery(currentPath || fallback)
-      : currentPath || fallback;
-    window.location.replace(next);
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
   return new Promise((resolve, reject) => {
@@ -70,26 +42,9 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
   const { isAppShell } = useClientShell();
   const { user, loading, enabled } = useAuth();
   const [scopeChecked, setScopeChecked] = useState(false);
-  const [showRecovery, setShowRecovery] = useState(false);
   const checkingScopeUserIdRef = useRef<string | null>(null);
   const bootWaiting = enabled && (loading || !user || Boolean(user && !scopeChecked && !hasCachedAuthScope(user.id)));
-
-  useEffect(() => {
-    if (!bootWaiting) {
-      setShowRecovery(false);
-      return;
-    }
-    const reloadAfterMs = isAppShell ? APP_BOOT_AUTO_RELOAD_MS : WEB_BOOT_AUTO_RELOAD_MS;
-    const reloadTimer = window.setTimeout(() => {
-      if (autoReloadCurrentAppRoute(pathname, isAppShell)) return;
-      setShowRecovery(true);
-    }, reloadAfterMs);
-    const timer = window.setTimeout(() => setShowRecovery(true), APP_BOOT_RECOVERY_MS);
-    return () => {
-      window.clearTimeout(reloadTimer);
-      window.clearTimeout(timer);
-    };
-  }, [bootWaiting, isAppShell, pathname]);
+  const showRecovery = useBootAutoReload(bootWaiting, isAppShell);
 
   useEffect(() => {
     if (!enabled || loading || user) {

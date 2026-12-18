@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { createPortal } from "react-dom";
 import type { SupportedLocale } from "@/lib/localized-content";
 
 type GuestLanguageToggleProps = {
@@ -45,6 +46,66 @@ function menuCopy(locale: SupportedLocale) {
   if (locale === "zh") return { list: "语言", close: "关闭" };
   if (locale === "en") return { list: "Language", close: "Close" };
   return { list: "言語", close: "閉じる" };
+}
+
+const EDITOR_HINT_COPY =
+  "編集中は日本語で表示します。プレビュー・公開・公開更新時に自動翻訳されます。翻訳結果はプレビューまたは公開ページの「Language」で確認できます。";
+
+/** Editor-only note. Sits in the gray space to the right of the phone, outside the clipped screen. */
+function EditorLanguageHint({
+  open,
+  anchorRef,
+}: {
+  open: boolean;
+  anchorRef: RefObject<HTMLDivElement | null>;
+}) {
+  const [box, setBox] = useState<{ top: number; left: number; width: number } | null>(null);
+
+  useLayoutEffect(() => {
+    if (!open) return;
+    const place = () => {
+      const anchor = anchorRef.current;
+      if (!anchor) return;
+      const button = anchor.getBoundingClientRect();
+      const screen = anchor.closest("[data-phone-screen]");
+      const canvas = anchor.closest("[data-editor-column='canvas']");
+      const phoneBox = screen?.parentElement?.getBoundingClientRect();
+      const canvasBox = canvas?.getBoundingClientRect();
+      const gap = 14;
+      const left = (phoneBox?.right ?? button.right) + gap;
+      const gutterRight = (canvasBox?.right ?? window.innerWidth) - 12;
+      let width = Math.min(280, gutterRight - left);
+      let finalLeft = left;
+      if (width < 168) {
+        width = Math.min(280, Math.max(168, window.innerWidth - 24));
+        finalLeft = Math.max(12, Math.min(button.left, window.innerWidth - width - 12));
+      }
+      const height = 140;
+      let top = Math.max(12, button.top - 4);
+      if (top + height > window.innerHeight - 12) top = Math.max(12, window.innerHeight - height - 12);
+      setBox({ top, left: finalLeft, width });
+    };
+    place();
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, true);
+    return () => {
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, true);
+    };
+  }, [open, anchorRef]);
+
+  if (!open || !box || typeof document === "undefined") return null;
+  return createPortal(
+    <div
+      data-editor-language-hint
+      role="status"
+      className="fixed z-[80] rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-left text-[13px] font-medium leading-relaxed text-slate-700 shadow-[0_12px_32px_rgba(15,23,42,0.16)]"
+      style={{ top: box.top, left: box.left, width: box.width }}
+    >
+      {EDITOR_HINT_COPY}
+    </div>,
+    document.body,
+  );
 }
 
 /**
@@ -100,7 +161,9 @@ export function GuestLanguageToggle({
     const onPointerDown = (event: PointerEvent) => {
       const root = rootRef.current;
       if (!root) return;
-      if (event.target instanceof Node && !root.contains(event.target)) {
+      const target = event.target;
+      if (target instanceof Element && target.closest("[data-editor-language-hint]")) return;
+      if (target instanceof Node && !root.contains(target)) {
         closeMenu();
       }
     };
@@ -127,22 +190,20 @@ export function GuestLanguageToggle({
         <span>Language</span>
       </button>
 
-      {mounted ? (
+      {editorHint ? <EditorLanguageHint open={mounted} anchorRef={rootRef} /> : null}
+
+      {mounted && !editorHint ? (
         <div
           id={listId}
-          role={editorHint ? "status" : "listbox"}
-          aria-label={editorHint ? undefined : copy.list}
+          role="listbox"
+          aria-label={copy.list}
           className={
             "absolute right-0 top-[calc(100%+4px)] z-[100] min-w-[8.5rem] overflow-hidden rounded-lg border border-slate-200 bg-white py-1 shadow-[0_8px_24px_rgba(15,23,42,0.14)] " +
             "origin-top transition-[opacity,transform] duration-150 ease-out will-change-transform " +
             (entered ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0")
           }
         >
-          {editorHint ? (
-            <p className="w-56 whitespace-normal px-3 py-2 text-left text-xs font-medium leading-relaxed text-slate-700">
-              編集中は日本語で表示します。プレビュー・公開・公開更新時に自動翻訳されます。翻訳結果はプレビューまたは公開ページの「Language」で確認できます。
-            </p>
-          ) : LOCALES.map((item) => {
+          {LOCALES.map((item) => {
             const active = locale === item.code;
             return (
               <button

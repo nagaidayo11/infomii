@@ -29,12 +29,17 @@ function collectPageColors(cards: Array<{ style?: unknown; content?: unknown }>)
   return colors;
 }
 
+export const DEFAULT_BODY_COLOR = "#475569";
+export const DEFAULT_TITLE_COLOR = "#1e293b";
+export const DEFAULT_BOX_COLOR = "#f8fafc";
+
 export function ColorField({
   label,
   value,
   onChange,
   placeholder = "#0f172a",
   emptyLabel = "なし",
+  fallback,
 }: {
   label: string;
   value: string;
@@ -42,13 +47,18 @@ export function ColorField({
   placeholder?: string;
   /** Text shown in the hex field when no custom color is set. */
   emptyLabel?: string;
+  /** Always-visible default hex. The field shows this code until a custom color is stored. */
+  fallback?: string;
   hint?: string;
 }) {
   const cards = useEditor2Store((s) => s.cards);
   const pickerChanged = useRef(false);
   const [open, setOpen] = useState(false);
   const [saved, setSaved] = useState<string[]>(() => readSavedColors());
-  const pickerValue = normalizeHexColor(value) ?? normalizeHexColor(placeholder) ?? "#0f172a";
+  const fallbackHex = normalizeHexColor(fallback);
+  const shown = value.trim() ? value : fallback || "";
+  const pickerValue =
+    normalizeHexColor(shown) ?? normalizeHexColor(placeholder) ?? fallbackHex ?? "#0f172a";
   const quick = [...saved];
   for (const color of collectPageColors(cards)) {
     if (quick.length >= 8) break;
@@ -89,16 +99,26 @@ export function ColorField({
         />
         <input
           type="text"
-          value={value}
+          value={shown}
           onFocus={() => setOpen(true)}
-          onChange={(e) => apply(e.target.value.trim() ? e.target.value : undefined)}
+          onChange={(e) => {
+            const next = e.target.value.trim();
+            const normalized = normalizeHexColor(next);
+            if (!next || (fallbackHex && normalized === fallbackHex)) apply(undefined);
+            else apply(e.target.value);
+          }}
           onBlur={(e) => {
             const next = e.target.value.trim();
-            if (normalizeHexColor(next)) rememberColor(next);
+            const normalized = normalizeHexColor(next);
+            if (!next || (fallbackHex && normalized === fallbackHex)) {
+              if (value) apply(undefined);
+            } else if (normalized) {
+              rememberColor(next);
+            }
             setOpen(false);
           }}
-          placeholder={emptyLabel}
-          className="w-[5.5rem] rounded-md border border-slate-200 px-2 py-1 text-xs text-slate-700"
+          placeholder={fallback || emptyLabel}
+          className="w-[6.75rem] rounded-md border border-slate-200 px-2 py-1 font-mono text-xs text-slate-700"
         />
         {value ? (
           <button

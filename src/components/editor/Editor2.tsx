@@ -28,7 +28,7 @@ import { PublishModal } from "./PublishModal";
 import { PageQualityChecksPanel } from "./PageQualityChecksPanel";
 import { SlashCommandMenu } from "./SlashCommandMenu";
 import { NewPageOnboarding } from "./NewPageOnboarding";
-import { useEditor2Store } from "./store";
+import { pageStyleFromEditorState, useEditor2Store } from "./store";
 import { useAutoSaveCards } from "./useAutoSaveCards";
 import {
   canUseCardType,
@@ -111,6 +111,7 @@ const TRANSLATION_OVERLAY_LABELS = "JA / EN / 中文 / 한국어";
 function buildEditorContentSignature(payload: {
   cards: { id: string; type: string; order: number; content: unknown; style?: unknown }[];
   background: { mode: "solid" | "gradient"; color: string; from: string; to: string; angle: number };
+  headerTitle: { fontFamily: string; fontSize: string };
 }): string {
   return JSON.stringify({
     cards: payload.cards.map((card) => ({
@@ -120,6 +121,7 @@ function buildEditorContentSignature(payload: {
       style: card.style ?? null,
     })),
     background: payload.background,
+    headerTitle: payload.headerTitle,
   });
 }
 
@@ -134,6 +136,10 @@ function buildEditorContentSignatureFromStore(
       from: state.pageGradientFrom,
       to: state.pageGradientTo,
       angle: state.pageGradientAngle,
+    },
+    headerTitle: {
+      fontFamily: state.headerTitleFontFamily,
+      fontSize: state.headerTitleFontSize,
     },
   });
 }
@@ -252,6 +258,8 @@ export function Editor2({
   const selectedCardId = useEditor2Store((s) => s.selectedCardId);
   const lastAddedCardId = useEditor2Store((s) => s.lastAddedCardId);
   const pageBackgroundMode = useEditor2Store((s) => s.pageBackgroundMode);
+  const headerTitleFontFamily = useEditor2Store((s) => s.headerTitleFontFamily);
+  const headerTitleFontSize = useEditor2Store((s) => s.headerTitleFontSize);
   const pageBackgroundColor = useEditor2Store((s) => s.pageBackgroundColor);
   const pageGradientFrom = useEditor2Store((s) => s.pageGradientFrom);
   const pageGradientTo = useEditor2Store((s) => s.pageGradientTo);
@@ -692,8 +700,12 @@ export function Editor2({
           to: pageGradientTo,
           angle: pageGradientAngle,
         },
+        headerTitle: {
+          fontFamily: headerTitleFontFamily,
+          fontSize: headerTitleFontSize,
+        },
       }),
-    [cards, pageBackgroundMode, pageBackgroundColor, pageGradientFrom, pageGradientTo, pageGradientAngle]
+    [cards, pageBackgroundMode, pageBackgroundColor, pageGradientFrom, pageGradientTo, pageGradientAngle, headerTitleFontFamily, headerTitleFontSize]
   );
   const hasUnpublishedChanges =
     publishStatus === "published" &&
@@ -908,15 +920,7 @@ export function Editor2({
               if (pageId) {
                 const state = useEditor2Store.getState();
                 await savePageCards(pageId, state.cards, {
-                  pageStyle: {
-                    background: {
-                      mode: state.pageBackgroundMode,
-                      color: state.pageBackgroundColor,
-                      from: state.pageGradientFrom,
-                      to: state.pageGradientTo,
-                      angle: state.pageGradientAngle,
-                    },
-                  },
+                  pageStyle: pageStyleFromEditorState(state),
                 });
               }
             }
@@ -997,15 +1001,7 @@ export function Editor2({
       // Read store after translation so save + baseline match what the guest page gets.
       const state = useEditor2Store.getState();
       await savePageCards(pageId, state.cards, {
-        pageStyle: {
-          background: {
-            mode: state.pageBackgroundMode,
-            color: state.pageBackgroundColor,
-            from: state.pageGradientFrom,
-            to: state.pageGradientTo,
-            angle: state.pageGradientAngle,
-          },
-        },
+        pageStyle: pageStyleFromEditorState(state),
       });
       const page = await getPage(pageId);
       if (!page?.slug) {
@@ -1111,15 +1107,7 @@ export function Editor2({
     try {
       await savePageCards(pageId, [], {
         allowEmpty: true,
-        pageStyle: {
-          background: {
-            mode: state.pageBackgroundMode,
-            color: state.pageBackgroundColor,
-            from: state.pageGradientFrom,
-            to: state.pageGradientTo,
-            angle: state.pageGradientAngle,
-          },
-        },
+        pageStyle: pageStyleFromEditorState(state),
       });
       setAutosaveStatus({ isSaving: false, lastSavedAt: Date.now(), saveError: null });
     } catch (err) {
@@ -1213,15 +1201,7 @@ export function Editor2({
     try {
       const state = useEditor2Store.getState();
       await savePageCards(pageId, state.cards, {
-        pageStyle: {
-          background: {
-            mode: state.pageBackgroundMode,
-            color: state.pageBackgroundColor,
-            from: state.pageGradientFrom,
-            to: state.pageGradientTo,
-            angle: state.pageGradientAngle,
-          },
-        },
+        pageStyle: pageStyleFromEditorState(state),
       });
       const publicUrl = buildPublicUrlV(pageMeta.slug);
       setPublishState({
@@ -1306,15 +1286,7 @@ export function Editor2({
       const state = useEditor2Store.getState();
       try {
         await savePageCards(pageId, state.cards, {
-          pageStyle: {
-            background: {
-              mode: state.pageBackgroundMode,
-              color: state.pageBackgroundColor,
-              from: state.pageGradientFrom,
-              to: state.pageGradientTo,
-              angle: state.pageGradientAngle,
-            },
-          },
+          pageStyle: pageStyleFromEditorState(state),
         });
       } catch {
         // Even if save fails, allow user to inspect current public page.
@@ -1322,15 +1294,7 @@ export function Editor2({
       try {
         const after = useEditor2Store.getState();
         await savePageCards(pageId, after.cards, {
-          pageStyle: {
-            background: {
-              mode: after.pageBackgroundMode,
-              color: after.pageBackgroundColor,
-              from: after.pageGradientFrom,
-              to: after.pageGradientTo,
-              angle: after.pageGradientAngle,
-            },
-          },
+          pageStyle: pageStyleFromEditorState(after),
         });
       } catch {
         // Preview tab still opens; user may see slightly stale server content until save succeeds.
@@ -1705,6 +1669,8 @@ export function Editor2({
                   showChildBack={previewIsChildPage}
                   pageSlug={pageMeta.slug}
                   pageTitle={pageMeta.title}
+                  headerTitleFontFamily={headerTitleFontFamily}
+                  headerTitleFontSize={headerTitleFontSize}
                   isBusinessPlan={isBusinessPlan}
                   guestNavMaxVisible={resolveGuestNavLinkLimit(guestNavPlanTier)}
                   unframed={useAppEditorChrome}

@@ -127,7 +127,7 @@ export function MenuItemInlineRow({
               </span>
             </>
           ) : null}
-          {onSaveTag ? (
+          {onSaveTag && (tag ?? "").trim() ? (
             <span className="ml-2 inline-block align-middle">
               <InlineEditable
                 value={tag ?? ""}
