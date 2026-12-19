@@ -1,9 +1,9 @@
 ---
-title: ホテル・民泊の館内案内の作り方｜必要項目と無料で始める5ステップ
+title: ホテルの館内インフォメーションの作り方｜載せる項目と並べ方
 date: 2026-05-01
 updated: 2026-12-18
 related: infomii-features-overview, hotel-dx-getting-started, notion-google-sites-hotel-guide
-description: Wi-Fi、朝食、チェックアウトの3項目から、ホテルや民泊の館内案内を作ります。掲載する順番を決め、客室のQRコードから開けることを確かめるまでの5ステップです。
+description: ホテルや民泊の館内案内に、何を載せればいい？ Wi-Fi・朝食・チェックアウトなどの掲載項目と、宿泊客が探しやすい並べ方を紹介。紙・PDF・Webの選び方から、客室のQRコードをスマホで読み取って確認するまで、5ステップで解説します。
 ---
 
 ## 紙・PDF・Webの選び方
