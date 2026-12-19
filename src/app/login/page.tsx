@@ -124,7 +124,11 @@ function LoginForm() {
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [isSignUp, setIsSignUp] = useState(false);
+  const [isSignUp, setIsSignUp] = useState(
+    () =>
+      searchParams.get("mode") === "signup" ||
+      (searchParams.get("next") ?? "").includes("tab=create"),
+  );
   const [inviteInput, setInviteInput] = useState("");
   const [inviteOpen, setInviteOpen] = useState(false);
   const [agreedToTerms, setAgreedToTerms] = useState(false);

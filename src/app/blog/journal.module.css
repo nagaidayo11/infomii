@@ -210,6 +210,9 @@
 .mobile {
   display: none;
 }
+.mobileStart {
+  display: none;
+}
 .prose {
   font-size: 17px;
 }
@@ -325,8 +328,20 @@
   }
   .mobile {
     display: block;
-    margin-bottom: 28px;
+    margin-bottom: 16px;
     padding: 16px;
+  }
+  .mobileStart {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    margin: 0 0 28px;
+  }
+  .mobileStart a:last-child {
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 700;
   }
   .mobile summary {
     cursor: pointer;

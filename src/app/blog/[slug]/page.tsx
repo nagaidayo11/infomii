@@ -166,8 +166,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <nav aria-label="目次">
               <strong>この記事の目次</strong>
               {contents}
-              <Link className={s.button} href="/lp/business">
-                Infomiiの使い方を見る →
+              <Link className={s.button} href="/login?ref=blog&next=%2Fdashboard%3Ftab%3Dcreate">
+                無料ではじめる →
               </Link>
             </nav>
           </aside>
@@ -176,6 +176,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <summary>この記事の目次</summary>
               {contents}
             </details>
+            <p className={s.mobileStart}>
+              <Link className={s.button} href="/login?ref=blog&next=%2Fdashboard%3Ftab%3Dcreate">
+                無料ではじめる →
+              </Link>
+              <Link href="/demo/editor">登録なしでデモを試す</Link>
+            </p>
             {intro && (
               <div
                 className={s.prose}
@@ -206,8 +212,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         >
           ← 記事一覧へ
         </Link>
-        <Link className={s.button} href="/lp/business">
-          Infomiiで館内案内を作る方法を見る →
+        <Link className={s.button} href="/login?ref=blog&next=%2Fdashboard%3Ftab%3Dcreate">
+          無料ではじめる →
         </Link>
       </nav>
       {relatedPosts.length > 0 && (

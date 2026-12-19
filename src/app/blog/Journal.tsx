@@ -247,7 +247,7 @@ export function Example({ slug }: { slug: string }) {
         <p>{tip}</p>
         <p>{cards.length}ブロック　{blocks.map(block => block.name).join(" ＋ ")}</p>
         <p>{hamburger ? "右上のメニュー" : "フッターメニュー"}から各項目に移動できます。</p>
-        <Link href="/lp/business">Infomiiのデモを見る →</Link>
+        <Link href="/demo/editor">登録なしでデモを見る →</Link>
       </figcaption>
       <ExampleScreen title={title} cards={cards} shell={shell} />
     </figure>

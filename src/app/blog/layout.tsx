@@ -37,8 +37,8 @@ export default function BlogLayout({
             <Link href="/blog#articles" className={LP_HEADER_NAV_LINK_CLASS}>
               記事一覧
             </Link>
-            <Button href="/lp/business" size="md" className={LP_HEADER_CTA_DESKTOP_CLASS}>
-              Infomiiとは ↗
+            <Button href="/login?ref=blog&next=%2Fdashboard%3Ftab%3Dcreate" size="md" className={LP_HEADER_CTA_DESKTOP_CLASS}>
+              無料ではじめる
             </Button>
           </nav>
         </Container>
@@ -48,10 +48,10 @@ export default function BlogLayout({
         <footer className={s.footer}>
           <h2>自分の施設なら、どんな案内になる？</h2>
           <p>スマホでの見え方や、案内ページを更新する流れを確認できます。</p>
-          <Link className={s.button} href="/lp/business">
-            Infomiiの機能と料金を見る →
+          <Link className={s.button} href="/login?ref=blog&next=%2Fdashboard%3Ftab%3Dcreate">
+            無料ではじめる →
           </Link>
-          <Link href="/demo/editor">30秒デモを試す →</Link>
+          <Link href="/demo/editor">登録なしでデモを試す →</Link>
         </footer>
       </div>
     </>
