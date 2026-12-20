@@ -9,7 +9,7 @@
 .split, .steps { display: grid; gap: clamp(24px, 5vw, 72px); }
 .stage { position: relative; overflow: hidden; border-radius: 28px; min-height: 230px; background: #103831; }
 .stage img { object-fit: cover; }
-.stage span { position: absolute; bottom: 20px; left: 20px; border-radius: 30px; padding: 9px 18px; background: #0d2136cc; color: white; font-size: 14px; }
+.stage span { position: absolute; inset: auto 0 0; padding: 48px 24px 20px; background: linear-gradient(transparent, #061527e6); color: white; font-size: 14px; }
 .list { align-self: center; }
 .item { border-bottom: 1px solid #cddfdb; }
 .item button { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; font-size: clamp(15px, 1.4vw, 18px); font-weight: 700; padding-block: 19px; cursor: pointer; }

@@ -31,10 +31,10 @@ export function LpPricingCard({ plan, freeSignupHref, hasProAnnual, hasBusinessA
       <div className="flex flex-wrap items-center gap-2">
         <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{plan.name}</p>
         {plan.highlighted ? (
-          <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-bold text-white">まずはここから</span>
+          <span className="text-xs font-semibold text-emerald-700">まずはここから</span>
         ) : null}
         {plan.recommended ? (
-          <span className="rounded-full bg-emerald-500 px-2.5 py-0.5 text-[11px] font-bold text-white">おすすめ</span>
+          <span className="text-xs font-semibold text-emerald-700">おすすめ</span>
         ) : null}
       </div>
 

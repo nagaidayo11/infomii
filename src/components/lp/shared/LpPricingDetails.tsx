@@ -11,7 +11,6 @@ type LpPricingDetailsProps = {
 export function LpPricingDetails({ freeSignupHref, hasProAnnual }: LpPricingDetailsProps) {
   const no = <span className="text-slate-300">—</span>;
   const yes = <span className="font-medium text-emerald-700">✓</span>;
-  const yesBadge = <span className="font-medium text-white">✓</span>;
 
   return (
     <section
@@ -78,9 +77,7 @@ export function LpPricingDetails({ freeSignupHref, hasProAnnual }: LpPricingDeta
                 <td className="px-3 py-2.5 text-center">{no}</td>
                 <td className="border-x border-slate-100 bg-emerald-50/40 px-3 py-2.5 text-center">{no}</td>
                 <td className="px-3 py-2.5 text-center">
-                  <span className="inline-flex rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-semibold text-white">
-                    {yesBadge}
-                  </span>
+                  {yes}
                 </td>
               </tr>
               <tr>
@@ -90,9 +87,7 @@ export function LpPricingDetails({ freeSignupHref, hasProAnnual }: LpPricingDeta
                 <td className="px-3 py-2.5 text-center">{no}</td>
                 <td className="border-x border-slate-100 bg-emerald-50/40 px-3 py-2.5 text-center">{no}</td>
                 <td className="px-3 py-2.5 text-center">
-                  <span className="inline-flex rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-semibold text-white">
-                    {yesBadge}
-                  </span>
+                  {yes}
                 </td>
               </tr>
             </tbody>

@@ -14,6 +14,7 @@ import {
 import { openGuestNavigationHref } from "@/lib/guest-hard-navigation";
 import type { SupportedLocale } from "@/lib/localized-content";
 import { GuestShellTabIconGlyph } from "@/components/guest/GuestShellTabIconGlyph";
+import { OverflowMarquee } from "@/components/guest/OverflowMarquee";
 
 type GuestBottomTabBarProps = {
   tabs: GuestShellTab[];
@@ -195,9 +196,10 @@ export function GuestBottomTabBar({
                 aria-current={active ? "page" : undefined}
               >
                 <TabIcon name={resolveGuestShellTabIcon(tab)} />
-                <span className="max-w-full truncate">
-                  {getGuestShellTabLabelForDisplay(tab, locale, { clientApp })}
-                </span>
+                <OverflowMarquee
+                  text={getGuestShellTabLabelForDisplay(tab, locale, { clientApp })}
+                  className="motion-reduce:[&>span]:w-auto motion-reduce:[&>span]:whitespace-normal motion-reduce:[&>span]:[overflow-wrap:anywhere]"
+                />
               </button>
             );
           })}

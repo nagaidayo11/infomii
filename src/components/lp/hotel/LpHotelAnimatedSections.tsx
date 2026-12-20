@@ -20,7 +20,7 @@ export function LpHotelTrustMarquee({ points }: { points: readonly string[] }) {
         {points.map((point) => (
           <li key={point} className="inline-flex items-center gap-2 py-1">
             <span
-              className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 ring-1 ring-emerald-200/80"
+              className="shrink-0 text-emerald-700"
               aria-hidden
             >
               ✓
@@ -60,7 +60,7 @@ export function LpHotelValueMotion({
             key={item.title}
             className="group flex h-full flex-col rounded-2xl border border-emerald-100/80 bg-white p-5 shadow-sm ring-1 ring-slate-100/60 sm:p-6"
           >
-            <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-sm font-bold text-emerald-700 ring-1 ring-emerald-100 transition duration-300 group-hover:scale-110 group-hover:bg-emerald-100">
+            <div className="mb-3 text-base font-bold text-emerald-700">
               {String(index + 1).padStart(2, "0")}
             </div>
             <h3 className="text-base font-semibold text-emerald-900">{item.title}</h3>
@@ -101,7 +101,7 @@ export function LpHotelWorkflowMotion({
                 key={item.step}
                 className="relative rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-100/80"
               >
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-ds-accent text-base font-bold text-white shadow-[0_10px_24px_rgba(5,150,105,0.3)]">
+                <span className="text-base font-bold text-emerald-700">
                   {item.step}
                 </span>
                 <h3 className="mt-5 text-lg font-semibold text-slate-900">{item.title}</h3>
@@ -163,27 +163,20 @@ export function LpHotelScenesMarquee({
       popTitle
     >
       <StaggerReveal
-        className="mb-10 flex flex-wrap justify-center gap-2.5 sm:gap-3"
+        className="mb-6 flex flex-wrap gap-x-6 gap-y-2 text-base font-semibold text-slate-800"
         staggerDelay={0.05}
       >
         {scenes.map((scene) => (
-          <span
-            key={scene}
-            className="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-slate-100"
-          >
-            {scene}
-          </span>
+          <span key={scene}>{scene}</span>
         ))}
       </StaggerReveal>
-      <FancyStagger className="mx-auto grid max-w-3xl gap-3 text-sm text-slate-600 sm:grid-cols-2">
+      <FancyStagger className="grid gap-x-8 gap-y-3 border-t border-slate-200 pt-6 text-sm leading-7 text-slate-600 lg:grid-cols-2">
         {bullets.map((line) => (
           <div
             key={line}
-            className="flex items-start gap-2 rounded-xl bg-white/90 px-3 py-2.5 ring-1 ring-slate-100"
+            className="flex items-start gap-3"
           >
-            <span className="mt-0.5 text-emerald-500" aria-hidden>
-              ◆
-            </span>
+            <span className="mt-3 h-1 w-1 shrink-0 rounded-full bg-emerald-600" aria-hidden />
             <span>{line}</span>
           </div>
         ))}

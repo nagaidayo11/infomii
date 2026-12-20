@@ -284,7 +284,7 @@ function SoftBeforeAfterRow({
         className="hidden items-center justify-center bg-gradient-to-b from-slate-50 to-emerald-50/40 px-2 sm:flex"
         aria-hidden
       >
-        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-700 ring-1 ring-emerald-200 transition duration-300 group-hover:scale-105">
+        <span className="inline-flex h-8 w-8 items-center justify-center text-lg font-bold text-emerald-700 transition duration-300 group-hover:scale-105">
           →
         </span>
       </div>
