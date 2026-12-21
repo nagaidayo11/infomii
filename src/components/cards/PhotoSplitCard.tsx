@@ -24,8 +24,7 @@ export function PhotoSplitCard({ card, locale = "ja" }: PhotoSplitCardProps) {
   const resolveGuestHref = useGuestPageHref();
   const updateCard = useEditor2Store((s) => s.updateCard);
   const c = card.content as Record<string, unknown> | undefined;
-  const linkHref = resolveCardNavigationHref(c, editable, resolveGuestHref);
-  const items = normalizePhotoSplitItems(c?.items);
+  const items = normalizePhotoSplitItems(c?.items, c);
   const accent =
     typeof c?.accentColor === "string" && c.accentColor.trim() ? c.accentColor.trim() : BRAND_ACCENT;
 
@@ -43,7 +42,7 @@ export function PhotoSplitCard({ card, locale = "ja" }: PhotoSplitCardProps) {
       ? { title: "Title", body: "Description", photo: "Add a photo", empty: "Add a photo + text row" }
       : { title: "見出し", body: "説明文", photo: "写真を追加", empty: "写真＋テキストの列を追加" };
 
-  const photoSplitContent = (
+  return (
     <section className="pres-block pres-photo-split" style={{ ["--pres-accent" as string]: accent }}>
       {items.length === 0 ? (
         <p className="pres-photo-split__empty-block">{labels.empty}</p>
@@ -58,8 +57,11 @@ export function PhotoSplitCard({ card, locale = "ja" }: PhotoSplitCardProps) {
             "pres-photo-split__copy" +
             (item.mark === "bar" ? " pres-photo-split__copy--bar" : "");
 
+          const href = resolveCardNavigationHref(item, editable, resolveGuestHref);
+          const Row = href ? "a" : "article";
           return (
-            <article
+            <Row
+              href={href || undefined}
               key={index}
               className="pres-photo-split__row"
               data-size={item.mediaSize}
@@ -129,11 +131,10 @@ export function PhotoSplitCard({ card, locale = "ja" }: PhotoSplitCardProps) {
                   ) : null}
                 </div>
               </div>
-            </article>
+            </Row>
           );
         })
       )}
     </section>
   );
-  return linkHref ? <a href={linkHref} className="block">{photoSplitContent}</a> : photoSplitContent;
 }

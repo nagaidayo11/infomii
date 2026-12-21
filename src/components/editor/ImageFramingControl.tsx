@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { EditorCoverImage } from "@/components/editor/EditorCoverImage";
 import { imageFramingClassName, imageFramingStyle, readImageFraming } from "@/lib/image-framing";
 
@@ -12,11 +14,11 @@ type ImageFramingControlProps = {
 };
 
 const PRESETS: Array<{ label: string; focusX: number; focusY: number }> = [
-  { label: "中央", focusX: 50, focusY: 50 },
-  { label: "上", focusX: 50, focusY: 20 },
-  { label: "下", focusX: 50, focusY: 80 },
-  { label: "左", focusX: 20, focusY: 50 },
-  { label: "右", focusX: 80, focusY: 50 },
+  { label: "中央寄せ", focusX: 50, focusY: 50 },
+  { label: "上寄せ", focusX: 50, focusY: 20 },
+  { label: "下寄せ", focusX: 50, focusY: 80 },
+  { label: "左寄せ", focusX: 20, focusY: 50 },
+  { label: "右寄せ", focusX: 80, focusY: 50 },
 ];
 
 export function ImageFramingControl({
@@ -25,6 +27,7 @@ export function ImageFramingControl({
   onUpdate,
   previewAspectClass = "aspect-video",
 }: ImageFramingControlProps) {
+  const tr = useSiteText();
   const framing = readImageFraming(content);
   const style = imageFramingStyle(framing);
   const className = imageFramingClassName(framing);
@@ -46,13 +49,13 @@ export function ImageFramingControl({
             }}
             className="rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-50"
           >
-            {preset.label}
+            {tr(preset.label)}
           </button>
         ))}
       </div>
 
       <label className="block space-y-1">
-        <span className="text-[11px] font-medium text-slate-600">水平位置</span>
+        <span className="text-[11px] font-medium text-slate-600">{tr("水平位置")}</span>
         <input
           type="range"
           min={0}
@@ -64,7 +67,7 @@ export function ImageFramingControl({
       </label>
 
       <label className="block space-y-1">
-        <span className="text-[11px] font-medium text-slate-600">垂直位置</span>
+        <span className="text-[11px] font-medium text-slate-600">{tr("垂直位置")}</span>
         <input
           type="range"
           min={0}
@@ -76,7 +79,7 @@ export function ImageFramingControl({
       </label>
 
       <label className="block space-y-1">
-        <span className="text-[11px] font-medium text-slate-600">ズーム（{framing.zoom}%）</span>
+        <span className="text-[11px] font-medium text-slate-600">{tr("ズーム")} {framing.zoom}%</span>
         <input
           type="range"
           min={100}

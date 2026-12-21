@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useEffect, useRef, useState, useMemo } from "react";
 import { createPortal } from "react-dom";
 import { CARD_ICONS } from "./CardLibrary";
@@ -67,6 +69,7 @@ export function SlashCommandMenu({
   onLockedAddCard,
   libraryAudience = "hotel",
 }: SlashCommandMenuProps) {
+  const tr = useSiteText();
   const [search, setSearch] = useState("");
   const [highlightIndex, setHighlightIndex] = useState(0);
   const listRef = useRef<HTMLDivElement>(null);
@@ -153,7 +156,7 @@ export function SlashCommandMenu({
   const menu = (
     <div
       role="dialog"
-      aria-label="カードを挿入"
+      aria-label={tr("カードを挿入")}
       className="z-50 w-[340px] rounded-xl border border-slate-200 bg-white shadow-[0_8px_24px_rgba(0,0,0,0.12)]"
       style={getMenuStyle(anchorRef)}
     >
@@ -164,9 +167,9 @@ export function SlashCommandMenu({
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="検索… (例: wifi, 朝食)"
+          placeholder={tr("検索… (例: wifi, 朝食)")}
           className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none placeholder:text-slate-400 focus:border-blue-300 focus:ring-1 focus:ring-blue-200"
-          aria-label="カードを検索"
+          aria-label={tr("カードを検索")}
         />
       </div>
       <div
@@ -175,11 +178,11 @@ export function SlashCommandMenu({
       >
         {showRecentLabel && (
           <p className="mb-1 px-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-            最近使った
+            {tr("最近使った")}
           </p>
         )}
         {displayItems.length === 0 ? (
-          <p className="px-3 py-4 text-center text-sm text-slate-500">該当なし</p>
+          <p className="px-3 py-4 text-center text-sm text-slate-500">{tr("該当なし")}</p>
         ) : (
           displayItems.map((item, i) => {
             const gated = isGatedCardType(item.type);

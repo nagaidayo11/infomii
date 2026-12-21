@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   useCallback,
@@ -42,6 +44,7 @@ export function AppBottomSheet({
   size = "comfortable",
   headerTrailing,
 }: AppBottomSheetProps) {
+  const tr = useSiteText();
   const reduceMotion = useReducedMotion();
   const duration = reduceMotion ? 0.12 : 0.28;
   const sizeClass = `app-bottom-sheet-panel--size-${size}`;
@@ -120,7 +123,7 @@ export function AppBottomSheet({
           <motion.button
             type="button"
             className="app-bottom-sheet-backdrop"
-            aria-label="閉じる"
+            aria-label={tr("閉じる")}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -142,7 +145,7 @@ export function AppBottomSheet({
             <button
               type="button"
               className="app-bottom-sheet-handle-button"
-              aria-label="シートの高さを調整"
+              aria-label={tr("シートの高さを調整")}
               onPointerDown={startHandleDrag}
               onPointerMove={moveHandleDrag}
               onPointerUp={endHandleDrag}

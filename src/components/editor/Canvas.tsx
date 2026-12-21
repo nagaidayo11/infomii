@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useState, useRef, useEffect, type CSSProperties } from "react";
 import {
   DndContext,
@@ -44,8 +46,9 @@ function MobileCanvasFrame({
   children: React.ReactNode;
   width?: number;
 }) {
+  const tr = useSiteText();
   return (
-    <div className="flex shrink-0 flex-col items-center" aria-label="モバイルプレビュー（ゲスト表示）">
+    <div className="flex shrink-0 flex-col items-center" aria-label={tr("モバイルプレビュー（ゲスト表示）")}>
       <div
         className="flex min-h-[480px] min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/65 bg-white shadow-[0_12px_36px_-8px_rgba(15,23,42,0.12)]"
         style={{ width }}
@@ -88,6 +91,7 @@ function CardContextMenu({
   canMoveUp?: boolean;
   canMoveDown?: boolean;
 }) {
+  const tr = useSiteText();
   return (
     <>
       <div
@@ -111,7 +115,7 @@ function CardContextMenu({
             disabled={!canMoveUp}
             className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-50 disabled:opacity-40"
           >
-            上へ移動
+            {tr("上へ移動")}
           </button>
         )}
         {onMoveDown && (
@@ -125,7 +129,7 @@ function CardContextMenu({
             disabled={!canMoveDown}
             className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-50 disabled:opacity-40"
           >
-            下へ移動
+            {tr("下へ移動")}
           </button>
         )}
         {(onMoveUp || onMoveDown) && <div className="my-1 border-t border-slate-100" />}
@@ -138,7 +142,7 @@ function CardContextMenu({
           }}
           className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-50"
         >
-          複製
+          {tr("複製")}
         </button>
         <button
           type="button"
@@ -149,7 +153,7 @@ function CardContextMenu({
           }}
           className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-red-600 hover:bg-red-50"
         >
-          削除
+          {tr("削除")}
         </button>
       </div>
     </>
@@ -173,6 +177,7 @@ function SortableCardWrapper({
   isTemplateHighlighted?: boolean;
   children: React.ReactNode;
 }) {
+  const tr = useSiteText();
   const {
     attributes,
     listeners,
@@ -255,7 +260,7 @@ function SortableCardWrapper({
             }
             {...attributes}
             {...listeners}
-            aria-label="並べ替え"
+            aria-label={tr("並べ替え")}
           >
             <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
               <path d="M8 6h2v2H8V6zm0 5h2v2H8v-2zm0 5h2v2H8v-2zm5-10h2v2h-2V6zm0 5h2v2h-2v-2zm0 5h2v2h-2v-2z" />
@@ -266,7 +271,7 @@ function SortableCardWrapper({
             tabIndex={0}
             aria-pressed={isSelected}
             onContextMenu={onContextMenuClick}
-            aria-label={isSelected ? "カードを選択中。右パネルで編集" : "カードを選択"}
+            aria-label={isSelected ? tr("カードを選択中。右パネルで編集") : tr("カードを選択")}
             className={
               "editor-card relative min-w-0 w-full border-0 transition-[background-color] duration-250 ease-out " +
               overflowClass +
@@ -310,6 +315,7 @@ export function Canvas({
   onDuplicateCard,
   onRemoveCard,
 }: CanvasProps) {
+  const tr = useSiteText();
   const [activeCardId, setActiveCardId] = useState<string | null>(null);
   const [viewportWidth, setViewportWidth] = useState(375);
   const [contextMenu, setContextMenu] = useState<{
@@ -391,7 +397,7 @@ export function Canvas({
       >
         <div className="flex flex-1 flex-col overflow-hidden">
           <div className="flex shrink-0 items-center justify-center gap-2 border-b border-slate-200/60 bg-slate-100 py-2">
-            <span className="text-xs font-medium text-slate-500">プレビュー幅</span>
+            <span className="text-xs font-medium text-slate-500">{tr("プレビュー幅")}</span>
             {VIEWPORT_SIZES.map(({ label, width }) => (
               <button
                 key={width}
@@ -425,7 +431,7 @@ export function Canvas({
                       className="card-content-inset flex flex-col items-center justify-center rounded-[var(--guest-card-radius,0.75rem)] border-2 border-dashed border-slate-200 bg-slate-50/50 px-6 py-16 text-center"
                     >
                       <p className="text-sm font-medium text-slate-600">
-                        左のカードライブラリから追加、または <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-xs">/</kbd> でクイック挿入
+                        {tr("左のカードライブラリから追加、または")} <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-xs">/</kbd> {tr("でクイック挿入")}
                       </p>
                       <p className="mt-3 text-xs text-slate-500">
                         Click any text to edit inline · Drag to reorder · Right panel for settings

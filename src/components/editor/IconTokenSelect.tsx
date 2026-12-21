@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { LineIcon, normalizeIconToken, type LineIconName } from "@/components/cards/LineIcon";
 import { LINE_ICON_EDITOR_OPTIONS } from "@/lib/editor-line-icon-options";
 
@@ -31,6 +33,7 @@ export function IconTokenSelect({
   labelClassName,
   allowEmpty = false,
 }: IconTokenSelectProps) {
+  const tr = useSiteText();
   void _className;
   const trimmed = typeof value === "string" ? value.trim() : "";
   const normalized = allowEmpty && !trimmed ? "" : normalizeIconToken(value, "info");
@@ -61,8 +64,8 @@ export function IconTokenSelect({
               type="button"
               role="option"
               aria-selected={normalized === ""}
-              title="なし"
-              aria-label="なし"
+              title={tr("なし")}
+              aria-label={tr("なし")}
               onClick={() => onChange("")}
               className={
                 "inline-flex h-9 w-full items-center justify-center rounded-md border text-[10px] font-medium transition " +
@@ -71,7 +74,7 @@ export function IconTokenSelect({
                   : "border-slate-200 bg-white text-slate-500 hover:bg-slate-50")
               }
             >
-              なし
+              {tr("なし")}
             </button>
           ) : null}
           {LINE_ICON_EDITOR_OPTIONS.map((opt) => {
@@ -82,8 +85,8 @@ export function IconTokenSelect({
                 type="button"
                 role="option"
                 aria-selected={selected}
-                title={opt.label}
-                aria-label={opt.label}
+                title={tr(opt.label)}
+                aria-label={tr(opt.label)}
                 onClick={() => onChange(opt.value)}
                 className={
                   "inline-flex h-9 w-full items-center justify-center rounded-md border transition " +

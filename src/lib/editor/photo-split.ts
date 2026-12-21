@@ -1,3 +1,5 @@
+import type { CardNavigationContent } from "./card-navigation";
+
 export const PHOTO_SPLIT_MAX_ITEMS = 8;
 
 export type PhotoSplitMediaSize = "sm" | "md" | "lg";
@@ -6,6 +8,10 @@ export type PhotoSplitVAlign = "start" | "center" | "end";
 export type PhotoSplitMark = "none" | "bar" | "dots";
 
 export type PhotoSplitItem = {
+  linkEnabled?: boolean;
+  linkType?: "internal" | "external";
+  href?: string;
+  linkUrl?: string;
   image?: string;
   imageAlt?: string;
   title?: unknown;
@@ -35,6 +41,7 @@ export function isPhotoSplitMark(value: unknown): value is PhotoSplitMark {
 
 export function createEmptyPhotoSplitItem(): PhotoSplitItem {
   return {
+    linkEnabled: false,
     image: "",
     imageAlt: "",
     title: "見出し",
@@ -47,13 +54,20 @@ export function createEmptyPhotoSplitItem(): PhotoSplitItem {
   };
 }
 
-export function normalizePhotoSplitItems(raw: unknown): PhotoSplitItem[] {
+export function normalizePhotoSplitItems(raw: unknown, legacy?: CardNavigationContent): PhotoSplitItem[] {
   if (!Array.isArray(raw)) return [];
   return raw.slice(0, PHOTO_SPLIT_MAX_ITEMS).map((entry) => {
     const item = entry && typeof entry === "object" && !Array.isArray(entry)
       ? (entry as PhotoSplitItem)
       : {};
+    // Older blocks used one destination for all existing rows.
+    const link = item.linkEnabled === undefined && legacy && !item.href && !item.linkUrl
+      ? legacy
+      : item;
     return {
+      linkEnabled: link.linkEnabled === true,
+      linkType: link.linkType === "external" || link.linkType === "internal" ? link.linkType : undefined,
+      href: typeof link.href === "string" ? link.href : typeof link.linkUrl === "string" ? link.linkUrl : "",
       image: typeof item.image === "string" ? item.image : "",
       imageAlt: typeof item.imageAlt === "string" ? item.imageAlt : "",
       title: item.title,

@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { getBrowserSupabaseClient } from "@/lib/supabase-browser";
@@ -20,6 +22,7 @@ function isSamePasswordError(message: string): boolean {
 }
 
 export default function ResetPasswordPage() {
+  const tr = useSiteText();
   const client = getBrowserSupabaseClient();
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -112,29 +115,29 @@ export default function ResetPasswordPage() {
               <InfomiiWordmark />
             </span>
           </Link>
-          <p className="mt-2 text-sm text-slate-500">新しいパスワードを設定</p>
+          <p className="mt-2 text-sm text-slate-500">{tr("新しいパスワードを設定")}</p>
         </div>
 
         <form
           onSubmit={handleSubmit}
           className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
         >
-          <h1 className="text-lg font-semibold text-slate-900">パスワードを更新</h1>
+          <h1 className="text-lg font-semibold text-slate-900">{tr("パスワードを更新")}</h1>
 
           {linkState === "checking" && (
-            <p className="mt-3 text-sm text-slate-500">リンクを確認中です...</p>
+            <p className="mt-3 text-sm text-slate-500">{tr("リンクを確認中です...")}</p>
           )}
 
           {linkInvalid && (
             <p className="mt-3 text-sm text-rose-600">
-              再設定リンクの有効期限（{RESET_LINK_EXPIRES_MINUTES}分）が切れているか、無効です。再度お試しください。
+              {tr("再設定リンクの有効期限（")}{RESET_LINK_EXPIRES_MINUTES}{tr("分）が切れているか、無効です。再度お試しください。")}
             </p>
           )}
 
           <div className="mt-4 space-y-4">
             <div>
               <label htmlFor="password" className="block text-sm font-medium text-slate-700">
-                新しいパスワード
+                {tr("新しいパスワード")}
               </label>
               <input
                 id="password"
@@ -147,12 +150,12 @@ export default function ResetPasswordPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 disabled={submitting || linkInvalid || linkState === "checking"}
                 className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 disabled:opacity-50"
-                placeholder="6文字以上"
+                placeholder={tr("6文字以上")}
               />
             </div>
             <div>
               <label htmlFor="confirmPassword" className="block text-sm font-medium text-slate-700">
-                新しいパスワード（確認）
+                {tr("新しいパスワード（確認）")}
               </label>
               <input
                 id="confirmPassword"
@@ -165,13 +168,13 @@ export default function ResetPasswordPage() {
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 disabled={submitting || linkInvalid || linkState === "checking"}
                 className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 disabled:opacity-50"
-                placeholder="確認のためもう一度入力"
+                placeholder={tr("確認のためもう一度入力")}
               />
             </div>
           </div>
 
           {message && (
-            <p className={`mt-4 text-sm ${updated ? "text-emerald-600" : "text-rose-600"}`}>{message}</p>
+            <p className={`mt-4 text-sm ${updated ? "text-emerald-600" : "text-rose-600"}`}>{tr(message)}</p>
           )}
 
           <div className="mt-6 space-y-2">
@@ -180,13 +183,13 @@ export default function ResetPasswordPage() {
               disabled={submitting || !hasSupabaseEnv || linkInvalid || linkState === "checking"}
               className="app-button-native w-full rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold !text-white shadow-sm transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {submitting ? "更新中..." : "パスワードを更新"}
+              {submitting ? tr("更新中...") : tr("パスワードを更新")}
             </button>
             <Link
               href={linkInvalid ? "/forgot-password" : "/login"}
               className="app-button-native block w-full rounded-xl border border-slate-200 bg-white px-4 py-2 text-center text-sm font-medium text-slate-600 shadow-sm transition hover:bg-slate-50"
             >
-              {linkInvalid ? "再設定メールを再送する" : "ログインへ戻る"}
+              {linkInvalid ? tr("再設定メールを再送する") : tr("ログインへ戻る")}
             </Link>
           </div>
         </form>

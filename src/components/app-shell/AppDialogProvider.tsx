@@ -1,5 +1,7 @@
 "use client";
 
+import { browserSiteText } from "@/lib/site/text";
+
 import {
   createContext,
   useCallback,
@@ -200,6 +202,7 @@ function AppDialogSheet({
   onPromptErrorChange: (value: string | null) => void;
   onDismiss: () => void;
 }) {
+  const tr = browserSiteText();
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -219,14 +222,14 @@ function AppDialogSheet({
     <AppBottomSheet
       open={Boolean(active)}
       onClose={onDismiss}
-      title={title}
+      title={tr(title)}
       size="compact"
       panelClassName="app-bottom-sheet-panel--dialog"
     >
       <div className="app-dialog-body px-3 pb-2">
         {active.message ? (
           <p className="app-dialog-message whitespace-pre-wrap text-sm leading-relaxed text-[var(--app-text-muted)]">
-            {active.message}
+            {tr(active.message)}
           </p>
         ) : null}
 
@@ -240,7 +243,7 @@ function AppDialogSheet({
                 onPromptDraftChange(e.target.value);
                 onPromptErrorChange(null);
               }}
-              placeholder={active.placeholder}
+              placeholder={active.placeholder && tr(active.placeholder)}
               className="app-settings-profile-input mt-3 w-full"
               onKeyDown={(e) => {
                 if (e.key !== "Enter") return;
@@ -254,7 +257,7 @@ function AppDialogSheet({
         <div className={`flex gap-2 ${active.message || active.kind === "prompt" ? "mt-4" : ""}`}>
           {active.kind === "confirm" || active.kind === "prompt" ? (
             <button type="button" className="app-sheet-action flex-1" onClick={onDismiss}>
-              {active.cancelLabel ?? "キャンセル"}
+              {tr(active.cancelLabel ?? "キャンセル")}
             </button>
           ) : null}
           <button
@@ -277,11 +280,7 @@ function AppDialogSheet({
               active.resolve();
             }}
           >
-            {active.kind === "confirm"
-              ? active.confirmLabel ?? "OK"
-              : active.kind === "prompt"
-                ? active.confirmLabel ?? "OK"
-                : active.confirmLabel ?? "OK"}
+            {tr(active.confirmLabel ?? "OK")}
           </button>
         </div>
       </div>

@@ -1,5 +1,8 @@
 "use client";
 
+import { normalizeLocale } from "@/lib/localized-content";
+import { siteText } from "@/lib/site/text";
+
 import { useEffect, useMemo, useState } from "react";
 import type { EditorCard } from "@/components/editor/types";
 import { getTitleFontSizeStyle, getBodyFontSizeStyle } from "@/components/editor/types";
@@ -20,7 +23,8 @@ function toDate(value: unknown): Date | null {
   return Number.isNaN(d.getTime()) ? null : d;
 }
 
-export function CampaignTimerCard({ card }: { card: EditorCard; isSelected?: boolean; locale?: string }) {
+export function CampaignTimerCard({ card, locale = "ja" }: { card: EditorCard; isSelected?: boolean; locale?: string }) {
+  const tr = siteText(normalizeLocale(locale) ?? "en");
   const editor = useCardContentEditor(card);
   const { isNativeUi } = useClientShell();
   const resolveGuestHref = useGuestPageHref();
@@ -102,7 +106,7 @@ export function CampaignTimerCard({ card }: { card: EditorCard; isSelected?: boo
             />
           </p>
         </div>
-        <p className="text-xs font-normal tracking-wide text-[var(--app-text-muted)]">{statusLabel}</p>
+        <p className="text-xs font-normal tracking-wide text-[var(--app-text-muted)]">{tr(statusLabel)}</p>
         {(state === "before" || state === "during") && (
           <div className="app-native-campaign-timer">
             <div className="app-native-campaign-unit">
@@ -184,7 +188,7 @@ export function CampaignTimerCard({ card }: { card: EditorCard; isSelected?: boo
           </p>
         </div>
         <div className="flex items-center justify-between gap-2">
-          <p className="text-xs font-normal tracking-wide text-amber-800" style={getBodyFontSizeStyle()}>{statusLabel}</p>
+          <p className="text-xs font-normal tracking-wide text-amber-800" style={getBodyFontSizeStyle()}>{tr(statusLabel)}</p>
           {(state === "before" || state === "during") && (
             <div className="flex items-center gap-1.5 font-mono text-sm font-normal tabular-nums text-amber-900" style={getBodyFontSizeStyle()}>
               <span>{days}d</span>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AuthGate } from "@/components/auth-gate";
@@ -23,6 +25,7 @@ import { PageHelp } from "@/components/help/PageHelp";
 import { PAGE_HELP } from "@/lib/page-help-content";
 
 export function QrManagementPanel() {
+  const tr = useSiteText();
   const { isAppShell } = useClientShell();
   const [informations, setInformations] = useState<Information[]>([]);
   const [metrics, setMetrics] = useState<HotelViewMetrics | null>(null);
@@ -91,9 +94,9 @@ export function QrManagementPanel() {
       <div className="app-main-container space-y-6">
         <header className="app-page-header flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">
-            <h1 className="app-page-title">QR管理</h1>
+            <h1 className="app-page-title">{tr("QR管理")}</h1>
             <p className="app-page-subtitle">
-              ゲストページ用QRの発行・印刷とスキャン分析
+              {tr("ゲストページ用QRの発行・印刷とスキャン分析")}
             </p>
           </div>
           <PageHelp
@@ -109,19 +112,19 @@ export function QrManagementPanel() {
             href="/dashboard/qr-generator"
             className="text-sm font-medium text-slate-600 hover:text-slate-900"
           >
-            QR作成・印刷
+            {tr("QR作成・印刷")}
           </Link>
           <Link
             href="/dashboard"
             className="text-sm font-medium text-slate-600 hover:text-slate-900"
           >
-            ← ダッシュボード
+            {tr("← ダッシュボード")}
           </Link>
         </div>
 
         {error && (
           <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
-            {error}
+            {tr(error)}
           </div>
         )}
 
@@ -141,15 +144,15 @@ export function QrManagementPanel() {
 
             <section>
               <h2 className="text-lg font-semibold text-slate-900">
-                ページ別QR
+                {tr("ページ別QR")}
               </h2>
                 <p className="mt-1 text-sm text-slate-500">
-                  表示・PNG保存・A4印刷・URLコピー
+                  {tr("表示・PNG保存・A4印刷・URLコピー")}
                 </p>
                 <div className="mt-4 space-y-4">
                   {informations.length === 0 && (
                     <p className="rounded-lg border border-dashed border-[#e6e8eb] bg-white py-12 text-center text-sm text-slate-500">
-                      ページがありません。ダッシュボードから作成してください。
+                      {tr("ページがありません。ダッシュボードから作成してください。")}
                     </p>
                   )}
                   {informations.map((info) => {

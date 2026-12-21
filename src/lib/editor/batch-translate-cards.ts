@@ -1,14 +1,20 @@
 /**
- * Batch-translate card content JA → EN/ZH/KO via /api/ai/translate-content.
+ * Batch-translate card content from each field's editor language into the other locales.
  * Used on publish / preview for Business plan (not on every keystroke).
  */
 
-import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
+import {
+  contentSourceLocale,
+  getLocalizedContent,
+  SUPPORTED_LOCALES,
+  type LocalizedString,
+  type SupportedLocale,
+} from "@/lib/localized-content";
 import type { EditorCard } from "@/components/editor/types";
 import { getBrowserSupabaseClient } from "@/lib/supabase-browser";
 import {
-  getGuestShellLabelJa,
   guestShellLabelNeedsTranslation,
+  guestShellLabelSource,
   withGuestShellLabelTranslation,
   type GuestShellConfig,
 } from "@/lib/guest-shell";
@@ -39,7 +45,6 @@ const NON_TRANSLATABLE_KEYS = new Set([
   "circleIconShadowStrength",
   "columns",
   "linkType",
-  // Layout / media enums — must stay plain strings (e.g. widthMode: "full").
   "widthMode",
   "imageWidthMode",
   "imageSrc",
@@ -52,58 +57,77 @@ const NON_TRANSLATABLE_KEYS = new Set([
   "objectPosition",
   "ssid",
   "password",
-  // Status / crowd enums + timestamps — must stay plain (e.g. level: "open").
   "level",
   "updatedAt",
   "updatedBy",
+  "source",
 ]);
 
-function collectJaTargets(
+type TranslationTarget = { text: string; source: SupportedLocale };
+type LocaleBundle = Record<SupportedLocale, string>;
+
+function targetKey(target: TranslationTarget): string {
+  return `${target.source}\n${target.text}`;
+}
+
+function sourceTextOf(value: unknown): TranslationTarget | null {
+  if (typeof value === "string") {
+    const text = value.trim();
+    if (!text || /^https?:\/\//i.test(text) || /^#[0-9a-f]{3,8}$/i.test(text) || text.length < 2) return null;
+    return { text, source: "ja" };
+  }
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const localized = value as Record<string, unknown>;
+  if (!("ja" in localized || "en" in localized || "zh" in localized || "ko" in localized || "source" in localized)) {
+    return null;
+  }
+  const source = contentSourceLocale(localized);
+  const text = getLocalizedContent(localized as LocalizedString, source).trim()
+    || (typeof localized[source] === "string" ? String(localized[source]).trim() : "");
+  if (!text || text.length < 2 || /^https?:\/\//i.test(text) || /^#[0-9a-f]{3,8}$/i.test(text)) return null;
+  return { text, source };
+}
+
+function missingLocales(value: unknown, source: SupportedLocale, onlyMissingLocales: boolean): boolean {
+  if (!onlyMissingLocales) return true;
+  if (typeof value === "string") return source === "ja";
+  if (!value || typeof value !== "object" || Array.isArray(value)) return true;
+  const localized = value as Record<string, unknown>;
+  return SUPPORTED_LOCALES.some((locale) => {
+    if (locale === source) return false;
+    const val = localized[locale];
+    return typeof val !== "string" || val.trim().length === 0;
+  });
+}
+
+function collectTargets(
   value: unknown,
   key: string | undefined,
-  out: Set<string>,
+  out: Map<string, TranslationTarget>,
   onlyMissingLocales: boolean,
 ): void {
   if (key && NON_TRANSLATABLE_KEYS.has(key)) return;
-  if (typeof value === "string") {
-    const ja = value.trim();
-    if (!ja || /^https?:\/\//i.test(ja) || /^#[0-9a-f]{3,8}$/i.test(ja) || ja.length < 2) {
-      return;
-    }
-    out.add(ja);
+  const direct = sourceTextOf(value);
+  if (direct) {
+    if (missingLocales(value, direct.source, onlyMissingLocales)) out.set(targetKey(direct), direct);
     return;
   }
   if (value && typeof value === "object" && !Array.isArray(value)) {
-    const localized = value as Record<string, unknown>;
-    if ("ja" in localized || "en" in localized || "zh" in localized || "ko" in localized) {
-      const ja = getLocalizedContent(localized as LocalizedString, "ja").trim();
-      if (!ja || ja.length < 2 || /^https?:\/\//i.test(ja) || /^#[0-9a-f]{3,8}$/i.test(ja)) return;
-      if (onlyMissingLocales) {
-        const missing = (["en", "zh", "ko"] as const).some((locale) => {
-          const val = localized[locale];
-          return typeof val !== "string" || val.trim().length === 0;
-        });
-        if (!missing) return;
-      }
-      out.add(ja);
-      return;
-    }
-    for (const [k, v] of Object.entries(localized)) {
-      collectJaTargets(v, k, out, onlyMissingLocales);
+    for (const [childKey, childValue] of Object.entries(value as Record<string, unknown>)) {
+      collectTargets(childValue, childKey, out, onlyMissingLocales);
     }
     return;
   }
   if (Array.isArray(value)) {
-    for (const item of value) collectJaTargets(item, key, out, onlyMissingLocales);
+    for (const item of value) collectTargets(item, key, out, onlyMissingLocales);
   }
 }
 
 async function translateBatch(
-  targets: string[],
-  cache: Map<string, { en: string; zh: string; ko: string }>,
+  targets: TranslationTarget[],
+  cache: Map<string, LocaleBundle>,
 ): Promise<void> {
   if (targets.length === 0) return;
-  // API accepts up to 120 texts; chunk defensively.
   const CHUNK = 80;
   for (let start = 0; start < targets.length; start += CHUNK) {
     const slice = targets.slice(start, start + CHUNK);
@@ -115,17 +139,24 @@ async function translateBatch(
         "Content-Type": "application/json",
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
-      body: JSON.stringify({ texts: slice }),
+      body: JSON.stringify({ items: slice }),
     });
     if (!res.ok) throw new Error("batch translate failed");
     const data = (await res.json()) as {
-      items?: Array<{ i: number; en: string; zh: string; ko: string }>;
+      items?: Array<{ i: number; ja?: string; en?: string; zh?: string; ko?: string }>;
     };
     for (const item of Array.isArray(data.items) ? data.items : []) {
       const source = slice[item.i];
       if (!source) continue;
-      if (typeof item.en === "string" && typeof item.zh === "string" && typeof item.ko === "string") {
-        cache.set(source, { en: item.en, zh: item.zh, ko: item.ko });
+      const bundle = {
+        ja: typeof item.ja === "string" ? item.ja : "",
+        en: typeof item.en === "string" ? item.en : "",
+        zh: typeof item.zh === "string" ? item.zh : "",
+        ko: typeof item.ko === "string" ? item.ko : "",
+      };
+      bundle[source.source] = source.text;
+      if (SUPPORTED_LOCALES.every((locale) => bundle[locale].trim())) {
+        cache.set(targetKey(source), bundle);
       }
     }
   }
@@ -134,34 +165,30 @@ async function translateBatch(
 function applyTranslations(
   value: unknown,
   key: string | undefined,
-  cache: Map<string, { en: string; zh: string; ko: string }>,
+  cache: Map<string, LocaleBundle>,
 ): { value: unknown; count: number } {
   if (key && NON_TRANSLATABLE_KEYS.has(key)) return { value, count: 0 };
-  if (typeof value === "string") {
-    const ja = value.trim();
-    if (!ja || /^https?:\/\//i.test(ja) || /^#[0-9a-f]{3,8}$/i.test(ja) || ja.length < 2) {
-      return { value, count: 0 };
-    }
-    const translated = cache.get(ja);
+  const direct = sourceTextOf(value);
+  if (direct) {
+    const translated = cache.get(targetKey(direct));
     if (!translated) return { value, count: 0 };
-    return { value: { ja: value, en: translated.en, zh: translated.zh, ko: translated.ko }, count: 1 };
+    return {
+      value: {
+        ja: translated.ja,
+        en: translated.en,
+        zh: translated.zh,
+        ko: translated.ko,
+        source: direct.source,
+      },
+      count: 1,
+    };
   }
   if (value && typeof value === "object" && !Array.isArray(value)) {
-    const localized = value as Record<string, unknown>;
-    if ("ja" in localized || "en" in localized || "zh" in localized || "ko" in localized) {
-      const ja = getLocalizedContent(localized as LocalizedString, "ja");
-      const translated = cache.get(ja.trim());
-      if (!translated) return { value, count: 0 };
-      return {
-        value: { ...localized, ja, en: translated.en, zh: translated.zh, ko: translated.ko },
-        count: 1,
-      };
-    }
     const next: Record<string, unknown> = {};
     let total = 0;
-    for (const [k, v] of Object.entries(localized)) {
-      const result = applyTranslations(v, k, cache);
-      next[k] = result.value;
+    for (const [childKey, childValue] of Object.entries(value as Record<string, unknown>)) {
+      const result = applyTranslations(childValue, childKey, cache);
+      next[childKey] = result.value;
       total += result.count;
     }
     return { value: next, count: total };
@@ -179,25 +206,25 @@ function applyTranslations(
   return { value, count: 0 };
 }
 
-function collectGuestShellTargets(guestShell: GuestShellConfig | null | undefined, out: Set<string>): void {
+function collectGuestShellTargets(guestShell: GuestShellConfig | null | undefined, out: Map<string, TranslationTarget>): void {
   if (!guestShell) return;
   for (const tab of guestShell.tabs) {
     if (!guestShellLabelNeedsTranslation(tab.label, tab.labelTranslatedFrom)) continue;
-    const ja = getGuestShellLabelJa(tab.label).trim();
-    if (!ja || ja.length < 2 || /^https?:\/\//i.test(ja)) continue;
-    out.add(ja);
+    const source = guestShellLabelSource(tab.label);
+    if (!source.text || source.text.length < 2 || /^https?:\/\//i.test(source.text)) continue;
+    out.set(targetKey(source), source);
   }
 }
 
 function applyGuestShellTranslations(
   guestShell: GuestShellConfig,
-  cache: Map<string, { en: string; zh: string; ko: string }>,
+  cache: Map<string, LocaleBundle>,
 ): { guestShell: GuestShellConfig; count: number } {
   let count = 0;
   const tabs = guestShell.tabs.map((tab) => {
     if (!guestShellLabelNeedsTranslation(tab.label, tab.labelTranslatedFrom)) return tab;
-    const ja = getGuestShellLabelJa(tab.label).trim();
-    const translated = cache.get(ja);
+    const source = guestShellLabelSource(tab.label);
+    const translated = cache.get(targetKey(source));
     if (!translated) return tab;
     count += 1;
     return withGuestShellLabelTranslation(tab, translated);
@@ -205,34 +232,32 @@ function applyGuestShellTranslations(
   return { guestShell: { ...guestShell, tabs }, count };
 }
 
-/** Collect JA strings that still need EN/ZH/KO (cards and footer labels). */
+/** Collect source strings that still need the other locales. */
 export function collectMissingTranslationTargets(
   cards: EditorCard[],
   guestShell?: GuestShellConfig | null,
 ): string[] {
-  const set = new Set<string>();
+  const set = new Map<string, TranslationTarget>();
   for (const card of cards) {
-    collectJaTargets(card.content, undefined, set, true);
+    collectTargets(card.content, undefined, set, true);
   }
   collectGuestShellTargets(guestShell, set);
-  return Array.from(set);
+  return Array.from(set.values()).map((target) => target.text);
 }
 
-/**
- * Translate missing locales on cards and footer labels together.
- * One API round-trip (chunked) for the whole page — not per keystroke.
- * Footer copy uses the same translations as matching block text.
- */
 export async function batchTranslateEditorCards(
   cards: EditorCard[],
   guestShell?: GuestShellConfig | null,
 ): Promise<{ cards: EditorCard[]; guestShell: GuestShellConfig | null; translatedCount: number }> {
-  const targets = collectMissingTranslationTargets(cards, guestShell);
+  const set = new Map<string, TranslationTarget>();
+  for (const card of cards) collectTargets(card.content, undefined, set, true);
+  collectGuestShellTargets(guestShell, set);
+  const targets = Array.from(set.values());
   if (targets.length === 0) {
     return { cards, guestShell: guestShell ?? null, translatedCount: 0 };
   }
 
-  const cache = new Map<string, { en: string; zh: string; ko: string }>();
+  const cache = new Map<string, LocaleBundle>();
   await translateBatch(targets, cache);
 
   let translatedCount = 0;

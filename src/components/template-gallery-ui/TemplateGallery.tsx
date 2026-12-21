@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useState } from "react";
 import { MULTI_PAGE_TEMPLATES } from "@/lib/multi-page-templates";
 import { templatePageToInformationBlocks } from "@/lib/multi-page-templates/convert";
@@ -29,6 +31,7 @@ export function TemplateGallery({
   title = "テンプレートギャラリー",
   description = "テンプレートを選ぶと、複数の案内ページが自動作成されます。",
 }: TemplateGalleryProps) {
+  const tr = useSiteText();
   const [loadingId, setLoadingId] = useState<MultiPageTemplateId | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [previewTemplateId, setPreviewTemplateId] = useState<MultiPageTemplateId | null>(null);
@@ -78,7 +81,7 @@ export function TemplateGallery({
 
       {error && (
         <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
-          {error}
+          {tr(error)}
         </div>
       )}
 
@@ -109,10 +112,10 @@ export function TemplateGallery({
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3">
               <div>
                 <h3 className="text-base font-semibold text-slate-900">
-                  {previewTemplate.name} 実プレビュー
+                  {previewTemplate.name} {tr("実プレビュー")}
                 </h3>
                 <p className="text-xs text-slate-500">
-                  テンプレ適用後の表示を確認できます
+                  {tr("テンプレ適用後の表示を確認できます")}
                 </p>
               </div>
               <button
@@ -120,13 +123,13 @@ export function TemplateGallery({
                 onClick={closePreview}
                 className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
               >
-                閉じる
+                {tr("閉じる")}
               </button>
             </div>
             <div className="grid gap-0 md:grid-cols-[220px_1fr]">
               <aside className="border-r border-slate-200 bg-slate-50/60 p-3">
                 <p className="mb-2 text-xs font-semibold tracking-wide text-slate-600">
-                  ページ一覧
+                  {tr("ページ一覧")}
                 </p>
                 <div className="space-y-1.5">
                   {previewTemplate.pages.map((page, index) => (

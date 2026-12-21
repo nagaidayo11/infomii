@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import type { QrScanDayBucket } from "@/lib/storage";
 
 type QrChartsProps = {
@@ -13,7 +15,7 @@ type QrChartsProps = {
 
 function formatDayLabel(isoDate: string): string {
   const d = new Date(isoDate + "T12:00:00");
-  return new Intl.DateTimeFormat("ja-JP", { month: "short", day: "numeric" }).format(d);
+  return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(d);
 }
 
 /**
@@ -26,6 +28,7 @@ export function QrCharts({
   mostViewedQrCount,
   chartOnly = false,
 }: QrChartsProps) {
+  const tr = useSiteText();
   const max = Math.max(1, ...daily.map((d) => d.count));
 
   const chartPanel = chartOnly ? (
@@ -48,8 +51,8 @@ export function QrCharts({
     </div>
   ) : (
     <div className="app-panel app-panel-pad">
-      <h3 className="text-sm font-semibold text-slate-900">過去7日のQRスキャン</h3>
-      <p className="mt-1 text-xs text-slate-500">日別の推移</p>
+      <h3 className="text-sm font-semibold text-slate-900">{tr("過去7日のQRスキャン")}</h3>
+      <p className="mt-1 text-xs text-slate-500">{tr("日別の推移")}</p>
       <div className="mt-4 flex h-40 items-end justify-between gap-1 px-1">
           {daily.map((bucket) => {
             const h = Math.round((bucket.count / max) * 100);
@@ -88,14 +91,14 @@ export function QrCharts({
       {chartPanel}
 
       <div className="app-panel app-panel-pad">
-        <h3 className="text-sm font-semibold text-slate-900">QRスキャン合計</h3>
-        <p className="mt-1 text-xs text-slate-500">直近7日</p>
+        <h3 className="text-sm font-semibold text-slate-900">{tr("QRスキャン合計")}</h3>
+        <p className="mt-1 text-xs text-slate-500">{tr("直近7日")}</p>
         <p className="mt-4 text-4xl font-bold tabular-nums tracking-tight text-slate-900">
           {qrScans7d}
         </p>
         <div className="mt-6 border-t border-slate-100 pt-4">
           <h4 className="text-xs font-medium uppercase tracking-wider text-slate-500">
-            QR経由が多いページ
+            {tr("QR経由が多いページ")}
           </h4>
           {mostViewedTitle ? (
             <div className="mt-2 flex items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2">
@@ -107,7 +110,7 @@ export function QrCharts({
               </span>
             </div>
           ) : (
-            <p className="mt-2 text-sm text-slate-500">データがありません</p>
+            <p className="mt-2 text-sm text-slate-500">{tr("データがありません")}</p>
           )}
         </div>
       </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useCallback, useRef, useState } from "react";
 import { getBrowserSupabaseClient } from "@/lib/supabase-browser";
 import { useEditor2Store } from "./store";
@@ -34,6 +36,7 @@ export function VideoUpload({
   disabled?: boolean;
   className?: string;
 }) {
+  const tr = useSiteText();
   const pageId = useEditor2Store((s) => s.pageMeta.pageId);
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
@@ -120,14 +123,14 @@ export function VideoUpload({
         disabled={disabled || uploading}
       />
       {uploading ? (
-        <span className="text-sm text-slate-500">アップロード中…</span>
+        <span className="text-sm text-slate-500">{tr("アップロード中…")}</span>
       ) : (
         <>
-          <span className="text-sm font-medium text-slate-600">クリックまたはドロップで動画をアップロード</span>
-          <span className="mt-1 text-xs text-slate-400">MP4 / WebM / MOV（最大{MAX_SIZE_MB}MB）</span>
+          <span className="text-sm font-medium text-slate-600">{tr("クリックまたはドロップで動画をアップロード")}</span>
+          <span className="mt-1 text-xs text-slate-400">{tr("MP4 / WebM / MOV（最大")}{MAX_SIZE_MB}MB）</span>
         </>
       )}
-      {error ? <span className="mt-2 block text-center text-xs text-red-600">{error}</span> : null}
+      {error ? <span className="mt-2 block text-center text-xs text-red-600">{tr(error)}</span> : null}
     </div>
   );
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { moveListItem } from "@/lib/editor/move-list-item";
 
 export function moveAndKeepExpanded<T>(
@@ -26,6 +28,7 @@ export function NativeItemSectionToolbar({
   onMove: (dir: -1 | 1) => void;
   onRemove: () => void;
 }) {
+  const tr = useSiteText();
   return (
     <div className="flex shrink-0 gap-2">
       <button
@@ -33,7 +36,7 @@ export function NativeItemSectionToolbar({
         onClick={() => onMove(-1)}
         disabled={index === 0}
         className="app-native-settings-action disabled:opacity-40"
-        aria-label="上へ"
+        aria-label={tr("上へ")}
       >
         ↑
       </button>
@@ -42,7 +45,7 @@ export function NativeItemSectionToolbar({
         onClick={() => onMove(1)}
         disabled={index === count - 1}
         className="app-native-settings-action disabled:opacity-40"
-        aria-label="下へ"
+        aria-label={tr("下へ")}
       >
         ↓
       </button>
@@ -51,7 +54,7 @@ export function NativeItemSectionToolbar({
         onClick={onRemove}
         className="app-native-settings-action app-native-settings-action--danger"
       >
-        削除
+        {tr("削除")}
       </button>
     </div>
   );

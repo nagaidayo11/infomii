@@ -1,7 +1,10 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useState } from "react";
-import { getLocalizedContent, writeEditorJapanese, type LocalizedString } from "@/lib/localized-content";
+import { readEditorText, writeEditorSource, type LocalizedString } from "@/lib/localized-content";
+import { getEditorContentLocale } from "@/components/editor/editor-content-locale";
 import {
   AppFieldInput,
   AppFieldLabel,
@@ -15,7 +18,7 @@ import { NativeCollapsibleItemSection } from "@/components/editor/NativeCollapsi
 import { moveAndKeepExpanded } from "@/components/editor/NativeItemSectionToolbar";
 
 function readJaText(value: unknown): string {
-  return getLocalizedContent(value as LocalizedString | undefined, "ja");
+  return readEditorText(value, getEditorContentLocale());
 }
 
 
@@ -49,6 +52,7 @@ export function MenuCategoriesNativeSettings({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const categories = (Array.isArray(content.categories) ? content.categories : []) as MenuCategoryRow[];
   const [expandedIndex, setExpandedIndex] = useState<number | null>(categories.length > 0 ? 0 : null);
   const setCategories = (next: MenuCategoryRow[]) => onUpdate("categories", next);
@@ -56,7 +60,7 @@ export function MenuCategoriesNativeSettings({
   return (
     <div>
       <AppSectionHeader
-        title="カテゴリ"
+        title={tr("カテゴリ")}
         trailing={
           <button
             type="button"
@@ -75,13 +79,13 @@ export function MenuCategoriesNativeSettings({
               setExpandedIndex(next.length - 1);
             }}
           >
-            + 追加
+            {tr("+ 追加")}
           </button>
         }
       />
       <div className="mt-2 overflow-hidden rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-surface)]">
         {categories.length === 0 ? (
-          <p className="px-4 py-3 text-sm text-[var(--app-text-muted)]">カテゴリを追加してください</p>
+          <p className="px-4 py-3 text-sm text-[var(--app-text-muted)]">{tr("カテゴリを追加してください")}</p>
         ) : (
           categories.map((cat, ci) => {
             const expanded = expandedIndex === ci;
@@ -101,22 +105,22 @@ export function MenuCategoriesNativeSettings({
                 }}
               >
                 <div>
-                  <AppFieldLabel>カテゴリ名</AppFieldLabel>
+                  <AppFieldLabel>{tr("カテゴリ名")}</AppFieldLabel>
                   <AppFieldInput
                     value={readJaText(cat.title)}
                     onChange={(e) => {
                       const next = [...categories];
                       next[ci] = {
                         ...cat,
-                        title: writeEditorJapanese(cat.title, e.target.value),
+                        title: writeEditorSource(cat.title, e.target.value, getEditorContentLocale()),
                       };
                       setCategories(next);
                     }}
-                    placeholder="フード / ドリンク"
+                    placeholder={tr("フード / ドリンク")}
                   />
                 </div>
                 <div>
-                  <AppFieldLabel>カテゴリ画像</AppFieldLabel>
+                  <AppFieldLabel>{tr("カテゴリ画像")}</AppFieldLabel>
                   <ImageUpload
                     previewUrl={typeof cat.imageSrc === "string" ? cat.imageSrc : ""}
                     onUploaded={(url) => {
@@ -128,18 +132,18 @@ export function MenuCategoriesNativeSettings({
                   />
                 </div>
                 <div>
-                  <AppFieldLabel>代替テキスト</AppFieldLabel>
+                  <AppFieldLabel>{tr("代替テキスト")}</AppFieldLabel>
                   <AppFieldInput
                     value={readJaText(cat.imageAlt)}
                     onChange={(e) => {
                       const next = [...categories];
                       next[ci] = {
                         ...cat,
-                        imageAlt: writeEditorJapanese(cat.imageAlt, e.target.value),
+                        imageAlt: writeEditorSource(cat.imageAlt, e.target.value, getEditorContentLocale()),
                       };
                       setCategories(next);
                     }}
-                    placeholder="任意"
+                    placeholder={tr("任意")}
                   />
                 </div>
                 <MenuTagItemsNativeSettings
@@ -170,6 +174,7 @@ export function MenuTimeBandNativeSettings({
   display: (key: string) => string;
   updateLocalized: (key: string, value: string) => void;
 }) {
+  const tr = useSiteText();
   const slots = (Array.isArray(content.slots) ? content.slots : []) as TimeSlotRow[];
   const [expandedIndex, setExpandedIndex] = useState<number | null>(slots.length > 0 ? 0 : null);
   const setSlots = (next: TimeSlotRow[]) => onUpdate("slots", next);
@@ -177,7 +182,7 @@ export function MenuTimeBandNativeSettings({
   return (
     <div className="app-native-settings space-y-5">
       <div>
-        <AppFieldLabel>タイムゾーン（IANA）</AppFieldLabel>
+        <AppFieldLabel>{tr("タイムゾーン（IANA）")}</AppFieldLabel>
         <AppFieldInput
           value={typeof content.timezone === "string" ? content.timezone : "Asia/Tokyo"}
           onChange={(e) => onUpdate("timezone", e.target.value.trim() || "Asia/Tokyo")}
@@ -185,25 +190,25 @@ export function MenuTimeBandNativeSettings({
         />
       </div>
       <div>
-        <AppFieldLabel>アクティブ帯の見出し</AppFieldLabel>
+        <AppFieldLabel>{tr("アクティブ帯の見出し")}</AppFieldLabel>
         <AppFieldInput
           value={display("currentBandLabel")}
           onChange={(e) => updateLocalized("currentBandLabel", e.target.value)}
-          placeholder="ただいまのメニュー"
+          placeholder={tr("ただいまのメニュー")}
         />
       </div>
       <div>
-        <AppFieldLabel>該当なし時のメッセージ</AppFieldLabel>
+        <AppFieldLabel>{tr("該当なし時のメッセージ")}</AppFieldLabel>
         <AppFieldInput
           value={display("outsideMessage")}
           onChange={(e) => updateLocalized("outsideMessage", e.target.value)}
-          placeholder="現在この時間帯の提供メニューはありません。"
+          placeholder={tr("現在この時間帯の提供メニューはありません。")}
         />
       </div>
 
       <div>
         <AppSectionHeader
-          title="時間帯スロット"
+          title={tr("時間帯スロット")}
           trailing={
             <button
               type="button"
@@ -222,13 +227,13 @@ export function MenuTimeBandNativeSettings({
                 setExpandedIndex(next.length - 1);
               }}
             >
-              + 追加
+              {tr("+ 追加")}
             </button>
           }
         />
         <div className="mt-2 overflow-hidden rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-surface)]">
           {slots.length === 0 ? (
-            <p className="px-4 py-3 text-sm text-[var(--app-text-muted)]">スロットを追加してください</p>
+            <p className="px-4 py-3 text-sm text-[var(--app-text-muted)]">{tr("スロットを追加してください")}</p>
           ) : (
             slots.map((slot, si) => {
               const expanded = expandedIndex === si;
@@ -248,7 +253,7 @@ export function MenuTimeBandNativeSettings({
                   }}
                 >
                   <div>
-                    <AppFieldLabel>表示名</AppFieldLabel>
+                    <AppFieldLabel>{tr("表示名")}</AppFieldLabel>
                     <AppFieldInput
                       value={slot.label ?? ""}
                       onChange={(e) => {
@@ -260,7 +265,7 @@ export function MenuTimeBandNativeSettings({
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <AppFieldLabel>開始</AppFieldLabel>
+                      <AppFieldLabel>{tr("開始")}</AppFieldLabel>
                       <AppFieldInput
                         value={slot.start ?? ""}
                         onChange={(e) => {
@@ -272,7 +277,7 @@ export function MenuTimeBandNativeSettings({
                       />
                     </div>
                     <div>
-                      <AppFieldLabel>終了</AppFieldLabel>
+                      <AppFieldLabel>{tr("終了")}</AppFieldLabel>
                       <AppFieldInput
                         value={slot.end ?? ""}
                         onChange={(e) => {
@@ -284,7 +289,7 @@ export function MenuTimeBandNativeSettings({
                       />
                     </div>
                   </div>
-                  <p className="text-xs text-[var(--app-text-muted)]">同日の範囲のみ（終了は含まない）</p>
+                  <p className="text-xs text-[var(--app-text-muted)]">{tr("同日の範囲のみ（終了は含まない）")}</p>
                   <MenuTagItemsNativeSettings
                     items={Array.isArray(slot.items) ? slot.items : []}
                     onChange={(items) => {
@@ -327,6 +332,7 @@ export function MenuGridNativeSettings({
   /** Bulk update columns+rows together */
   onPatchContent: (patch: Record<string, unknown>) => void;
 }) {
+  const tr = useSiteText();
   const rawColumns = Number(content.columns ?? 3);
   const columns = Math.min(GRID_MAX, Math.max(GRID_MIN, Number.isFinite(rawColumns) ? Math.round(rawColumns) : 3));
   const rows = normalizeRows(content.rows, columns);
@@ -349,7 +355,7 @@ export function MenuGridNativeSettings({
   return (
     <div className="app-native-settings space-y-5">
       <div>
-        <AppSectionHeader title="列数" as="p" />
+        <AppSectionHeader title={tr("列数")} as="p" />
         <div className="mt-2 flex items-center gap-2">
           <button
             type="button"
@@ -357,16 +363,16 @@ export function MenuGridNativeSettings({
             disabled={columns <= GRID_MIN}
             onClick={() => setColumns(columns - 1)}
           >
-            − 列
+            {tr("− 列")}
           </button>
-          <span className="min-w-[3rem] text-center text-sm font-bold text-[var(--app-text)]">{columns}列</span>
+          <span className="min-w-[3rem] text-center text-sm font-bold text-[var(--app-text)]">{columns}{tr("列")}</span>
           <button
             type="button"
             className="app-native-settings-action"
             disabled={columns >= GRID_MAX}
             onClick={() => setColumns(columns + 1)}
           >
-            + 列
+            {tr("+ 列")}
           </button>
         </div>
       </div>
@@ -378,7 +384,7 @@ export function MenuGridNativeSettings({
           onChange={(e) => onUpdate("hasHeader", e.target.checked)}
           className="h-4 w-4 rounded border-[var(--app-border)] text-[var(--app-accent)]"
         />
-        <span className="text-sm font-medium text-[var(--app-text)]">先頭行をヘッダーにする</span>
+        <span className="text-sm font-medium text-[var(--app-text)]">{tr("先頭行をヘッダーにする")}</span>
       </label>
       <label className="flex min-h-[var(--app-tap-min)] items-center gap-3 rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface)] px-3">
         <input
@@ -387,16 +393,16 @@ export function MenuGridNativeSettings({
           onChange={(e) => onUpdate("showBorder", e.target.checked)}
           className="h-4 w-4 rounded border-[var(--app-border)] text-[var(--app-accent)]"
         />
-        <span className="text-sm font-medium text-[var(--app-text)]">罫線を表示</span>
+        <span className="text-sm font-medium text-[var(--app-text)]">{tr("罫線を表示")}</span>
       </label>
 
       <div>
-        <AppSectionHeader title="セル余白" as="p" />
+        <AppSectionHeader title={tr("セル余白")} as="p" />
         <AppOptionCardRow className="mt-2 !grid-cols-3">
           {(["sm", "md", "lg"] as const).map((pad) => (
             <AppOptionCard
               key={pad}
-              label={pad === "sm" ? "狭" : pad === "lg" ? "広" : "標準"}
+              label={pad === "sm" ? tr("狭") : pad === "lg" ? tr("広") : tr("標準")}
               selected={cellPadding === pad}
               onClick={() => onUpdate("cellPadding", pad)}
             />
@@ -406,7 +412,7 @@ export function MenuGridNativeSettings({
 
       <div>
         <AppSectionHeader
-          title="行"
+          title={tr("行")}
           trailing={
             <button
               type="button"
@@ -418,13 +424,13 @@ export function MenuGridNativeSettings({
                 setExpandedRow(next.length - 1);
               }}
             >
-              + 追加
+              {tr("+ 追加")}
             </button>
           }
         />
         <div className="mt-2 overflow-hidden rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-surface)]">
           {rows.length === 0 ? (
-            <p className="px-4 py-3 text-sm text-[var(--app-text-muted)]">行を追加してください</p>
+            <p className="px-4 py-3 text-sm text-[var(--app-text-muted)]">{tr("行を追加してください")}</p>
           ) : (
             rows.map((row, ri) => {
               const expanded = expandedRow === ri;

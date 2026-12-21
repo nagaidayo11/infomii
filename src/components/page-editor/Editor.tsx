@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import {
   DndContext,
   DragOverlay,
@@ -36,6 +38,7 @@ function SortablePreviewRow({
   block: PageBlock;
   isSelected: boolean;
 }) {
+  const tr = useSiteText();
   const selectBlock = usePageEditorStore((s) => s.selectBlock);
   const {
     attributes,
@@ -64,7 +67,7 @@ function SortablePreviewRow({
           className="flex w-9 shrink-0 cursor-grab items-center justify-center rounded-l-xl border border-r-0 border-ds-border bg-ds-bg text-slate-400 opacity-0 transition-all duration-200 group-hover:opacity-100 active:cursor-grabbing"
           {...attributes}
           {...listeners}
-          aria-label="並べ替え"
+          aria-label={tr("並べ替え")}
         >
           <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
             <path d="M8 6h2v2H8V6zm0 5h2v2H8v-2zm0 5h2v2H8v-2zm5-10h2v2h-2V6zm0 5h2v2h-2v-2zm0 5h2v2h-2v-2z" />
@@ -105,6 +108,7 @@ function PreviewDropZone({ children }: { children: React.ReactNode }) {
 }
 
 export function Editor() {
+  const tr = useSiteText();
   const blocks = usePageEditorStore((s) => s.blocks);
   const selectedId = usePageEditorStore((s) => s.selectedId);
   const selectBlock = usePageEditorStore((s) => s.selectBlock);
@@ -175,12 +179,12 @@ export function Editor() {
             className="flex min-w-0 flex-1 flex-col bg-ds-bg"
             onClick={() => selectBlock(null)}
             role="region"
-            aria-label="プレビュー"
+            aria-label={tr("プレビュー")}
           >
           <header className="flex shrink-0 items-center justify-between border-b border-ds-border bg-ds-card px-5 py-3">
             <div>
-              <h1 className="text-base font-semibold text-slate-900">ページエディタ</h1>
-              <p className="text-xs text-slate-500">ゲスト向け案内ページを作成</p>
+              <h1 className="text-base font-semibold text-slate-900">{tr("ページエディタ")}</h1>
+              <p className="text-xs text-slate-500">{tr("ゲスト向け案内ページを作成")}</p>
             </div>
             <div className="flex items-center gap-2">
               <button
@@ -188,7 +192,7 @@ export function Editor() {
                 onClick={() => setShowTemplateGallery(true)}
                 className="rounded-lg border border-ds-border bg-ds-card px-3 py-2 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
               >
-                テンプレート
+                {tr("テンプレート")}
               </button>
               <input
                 ref={fileInputRef}
@@ -213,7 +217,7 @@ export function Editor() {
                 onClick={() => fileInputRef.current?.click()}
                 className="rounded-lg border border-ds-border bg-ds-card px-3 py-2 text-xs font-medium text-slate-600 transition hover:bg-slate-50"
               >
-                JSONを読み込み
+                {tr("JSONを読み込み")}
               </button>
               <button
                 type="button"
@@ -229,10 +233,10 @@ export function Editor() {
                 }}
                 className="rounded-lg border border-ds-border bg-ds-card px-3 py-2 text-xs font-medium text-slate-600 transition hover:bg-slate-50"
               >
-                JSONを保存
+                {tr("JSONを保存")}
               </button>
               <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600">
-                {blocks.length} 枚
+                {blocks.length} {tr("枚")}
               </span>
             </div>
           </header>
@@ -247,7 +251,7 @@ export function Editor() {
               >
                 <div className="shrink-0 border-b border-ds-border bg-ds-bg px-4 py-2.5">
                   <p className="text-center text-[12px] font-medium uppercase tracking-wider text-slate-500">
-                    プレビュー
+                    {tr("プレビュー")}
                   </p>
                 </div>
                 <div className="min-h-[480px] flex-1 overflow-y-auto bg-ds-bg/50 p-4 transition-[background-color] duration-200">
@@ -261,10 +265,10 @@ export function Editor() {
                         onClick={(e) => e.stopPropagation()}
                       >
                         <p className="text-sm font-medium text-slate-600">
-                          左からカードを追加
+                          {tr("左からカードを追加")}
                         </p>
                         <p className="mt-2 text-xs text-slate-400">
-                          ドラッグ＆ドロップも可能。カードをクリックすると右で編集できます。
+                          {tr("ドラッグ＆ドロップも可能。カードをクリックすると右で編集できます。")}
                         </p>
                       </div>
                     )}
@@ -307,14 +311,14 @@ export function Editor() {
           <div className="ui-pop-in my-8 w-full max-w-5xl rounded-2xl border border-ds-border bg-ds-card p-6 shadow-[var(--shadow-ds-lg)]">
             <div className="mb-4 flex items-center justify-between">
               <h2 id="template-gallery-title" className="text-lg font-semibold text-slate-900">
-                テンプレート
+                {tr("テンプレート")}
               </h2>
               <button
                 type="button"
                 onClick={() => setShowTemplateGallery(false)}
                 className="rounded-lg border border-ds-border px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50"
               >
-                閉じる
+                {tr("閉じる")}
               </button>
             </div>
             <TemplateGallery

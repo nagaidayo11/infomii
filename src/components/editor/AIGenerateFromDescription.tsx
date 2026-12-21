@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useState } from "react";
 import { useEditor2Store } from "./store";
 import { getBrowserSupabaseClient } from "@/lib/supabase-browser";
@@ -19,6 +21,7 @@ export function AIGenerateFromDescription({
   onClose,
   className = "",
 }: AIGenerateFromDescriptionProps) {
+  const tr = useSiteText();
   const [description, setDescription] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -84,20 +87,20 @@ export function AIGenerateFromDescription({
 
   return (
     <div className={className}>
-      <h3 className="text-sm font-semibold text-slate-800">AIで構成を最適化</h3>
+      <h3 className="text-sm font-semibold text-slate-800">{tr("AIで構成を最適化")}</h3>
       <p className="mt-1 text-xs text-slate-500">
-        内容に合わせて、ブロックの種類・順番・見せ方を設計します。
+        {tr("内容に合わせて、ブロックの種類・順番・見せ方を設計します。")}
       </p>
       <form onSubmit={handleSubmit} className="mt-3 space-y-3">
         {error && (
           <div className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-800">
-            {error}
+            {tr(error)}
           </div>
         )}
         <textarea
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          placeholder="例: 朝食、Wi-Fi、大浴場、チェックアウトを見やすく案内したい"
+          placeholder={tr("例: 朝食、Wi-Fi、大浴場、チェックアウトを見やすく案内したい")}
           rows={3}
           className="w-full resize-none rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none transition-[border-color,box-shadow] duration-150 ease-out placeholder:text-slate-400 focus:border-ds-primary focus:ring-2 focus:ring-ds-primary/20 focus:shadow-[0_0_0_3px_rgba(37,99,235,0.08)]"
           disabled={loading}
@@ -108,7 +111,7 @@ export function AIGenerateFromDescription({
             disabled={loading}
             className="flex-1 rounded-xl bg-ds-primary px-3 py-2 text-sm font-medium text-white shadow-[var(--shadow-ds-sm)] transition hover:bg-ds-primary-hover disabled:opacity-60"
           >
-            {loading ? "構成を設計中…" : "AIで作成"}
+            {loading ? tr("構成を設計中…") : tr("AIで作成")}
           </button>
           {onClose && (
             <button
@@ -116,7 +119,7 @@ export function AIGenerateFromDescription({
               onClick={onClose}
               className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
             >
-              キャンセル
+              {tr("キャンセル")}
             </button>
           )}
         </div>

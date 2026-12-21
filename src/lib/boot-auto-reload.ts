@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
-const WEB_BOOT_AUTO_RELOAD_MS = 2_500;
+const WEB_BOOT_AUTO_RELOAD_MS = 6_000;
 const APP_BOOT_AUTO_RELOAD_MS = 7_000;
 const BOOT_RECOVERY_MS = 14_000;
 const BOOT_AUTO_RELOAD_COOLDOWN_MS = 60_000;
@@ -32,7 +32,7 @@ export function reloadCurrentBootRoute(pathname: string | null): boolean {
   }
 }
 
-/** While `active`, reload once during the loader. Shows a manual retry if reload is on cooldown. */
+/** Retry once per route during the cooldown. Only the native shell shows manual recovery. */
 export function useBootAutoReload(active: boolean, isAppShell: boolean): boolean {
   const pathname = usePathname();
   const [showRecovery, setShowRecovery] = useState(false);
@@ -42,11 +42,14 @@ export function useBootAutoReload(active: boolean, isAppShell: boolean): boolean
       setShowRecovery(false);
       return;
     }
-    const reloadAfterMs = isAppShell ? APP_BOOT_AUTO_RELOAD_MS : WEB_BOOT_AUTO_RELOAD_MS;
+    if (!isAppShell) {
+      const timer = window.setTimeout(() => reloadCurrentBootRoute(pathname), WEB_BOOT_AUTO_RELOAD_MS);
+      return () => window.clearTimeout(timer);
+    }
     const reloadTimer = window.setTimeout(() => {
       if (reloadCurrentBootRoute(pathname)) return;
       setShowRecovery(true);
-    }, reloadAfterMs);
+    }, APP_BOOT_AUTO_RELOAD_MS);
     const recoveryTimer = window.setTimeout(() => setShowRecovery(true), BOOT_RECOVERY_MS);
     return () => {
       window.clearTimeout(reloadTimer);
@@ -54,5 +57,5 @@ export function useBootAutoReload(active: boolean, isAppShell: boolean): boolean
     };
   }, [active, isAppShell, pathname]);
 
-  return showRecovery;
+  return isAppShell && showRecovery;
 }

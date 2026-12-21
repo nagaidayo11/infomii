@@ -47,6 +47,11 @@ yarn-error.log*
 # playwright browsers (local export only)
 .playwright-browsers/
 
+# local hotel lookup cache and outreach mailbox secrets
+/tools/outreach/.cache/
+/tools/outreach/.state/
+/tools/outreach/.mail.env
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

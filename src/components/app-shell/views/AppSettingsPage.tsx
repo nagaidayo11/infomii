@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { AccountAuthLinkSection } from "@/components/settings/AccountAuthLinkSection";
 import { BusinessAuditLogExport } from "@/components/settings/BusinessAuditLogExport";
 import { BusinessPlanSection } from "@/components/settings/BusinessPlanSection";
@@ -18,6 +20,7 @@ import { PageHelp } from "@/components/help/PageHelp";
 import { PAGE_HELP } from "@/lib/page-help-content";
 
 export function AppSettingsPage() {
+  const tr = useSiteText();
   const { isAppShell } = useClientShell();
 
   const settingsSections = (
@@ -34,35 +37,35 @@ export function AppSettingsPage() {
     return (
       <AppSettingsShell>
         <AppSettingsGroup
-          title="アカウント表示"
-          footer="作業スペース名は管理する場所の名前、表示名は共有や編集メンバーに見える名前です。"
+          title={tr("アカウント表示")}
+          footer={tr("作業スペース名は管理する場所の名前、表示名は共有や編集メンバーに見える名前です。")}
         >
           <HotelNameSection />
           <ProfileDisplayNameSection />
         </AppSettingsGroup>
 
         <AppSettingsGroup
-          title="アカウント"
-          footer="Google を連携すると、次回から Google でもログインできます。"
+          title={tr("アカウント")}
+          footer={tr("Google を連携すると、次回から Google でもログインできます。")}
         >
           <AccountAuthLinkSection />
         </AppSettingsGroup>
 
-        <AppSettingsGroup title="一般">
+        <AppSettingsGroup title={tr("一般")}>
           <AppSettingsPushSection />
         </AppSettingsGroup>
 
         <AppSettingsGroup
-          title="プラン"
-          footer="プラン確認やアップグレードはここから開けます。"
+          title={tr("プラン")}
+          footer={tr("プラン確認やアップグレードはここから開けます。")}
         >
           <AppShellLink
             href="/settings/billing"
             className="app-settings-card app-settings-plan-link app-pressable no-underline"
           >
             <span className="app-settings-plan-link-copy">
-              <span>プランを確認</span>
-              <small>必要になった時だけ見られます</small>
+              <span>{tr("プランを確認")}</span>
+              <small>{tr("必要になった時だけ見られます")}</small>
             </span>
             <span className="app-settings-plan-link-chevron" aria-hidden>›</span>
           </AppShellLink>
@@ -70,12 +73,12 @@ export function AppSettingsPage() {
 
         <AppSettingsGroup
           title="App Store"
-          footer="同じ Infomii アカウントでログインしていれば、プランは通常自動で反映されます。反映されない場合のみご利用ください。"
+          footer={tr("同じ Infomii アカウントでログインしていれば、プランは通常自動で反映されます。反映されない場合のみご利用ください。")}
         >
           <AppSettingsRestorePurchasesSection />
         </AppSettingsGroup>
 
-        <AppSettingsGroup title="サポート">
+        <AppSettingsGroup title={tr("サポート")}>
           <AppSettingsLegalSection />
         </AppSettingsGroup>
 
@@ -84,8 +87,8 @@ export function AppSettingsPage() {
         </AppSettingsGroup>
 
         <AppSettingsGroup
-          title="危険な操作"
-          footer="削除するとワークスペースのデータにアクセスできなくなります。有料プランは先に解約してください。"
+          title={tr("危険な操作")}
+          footer={tr("削除するとワークスペースのデータにアクセスできなくなります。有料プランは先に解約してください。")}
         >
           <AppSettingsAccountDeleteSection />
         </AppSettingsGroup>
@@ -97,8 +100,8 @@ export function AppSettingsPage() {
     <div className="app-main-container space-y-6 pb-10">
       <header className="app-page-header flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
-          <h1 className="app-page-title">設定</h1>
-          <p className="app-page-subtitle">プランの案内と、Business向けの設定項目です。</p>
+          <h1 className="app-page-title">{tr("設定")}</h1>
+          <p className="app-page-subtitle">{tr("プランの案内と、Business向けの設定項目です。")}</p>
         </div>
         <PageHelp
           className="shrink-0 self-start sm:self-auto"

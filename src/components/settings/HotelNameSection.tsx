@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { AppSettingsCard } from "@/components/app-shell/AppSettingsCard";
 import { AppSettingsIconFacility } from "@/components/app-shell/icons/AppSettingsIcons";
@@ -10,6 +12,7 @@ import { hasSupabaseEnv } from "@/lib/supabase-config";
 import { dispatchHotelNameUpdated } from "@/lib/use-hotel-name";
 
 export function HotelNameSection() {
+  const tr = useSiteText();
   const { isAppShell } = useClientShell();
   const { user } = useAuth();
   const [value, setValue] = useState("");
@@ -65,15 +68,15 @@ export function HotelNameSection() {
     return (
       <AppSettingsCard className="app-settings-profile-card">
         {loading ? (
-          <div className="app-shell-skeleton h-11 rounded-xl" aria-label="読み込み中" />
+          <div className="app-shell-skeleton h-11 rounded-xl" aria-label={tr("読み込み中")} />
         ) : (
           <form onSubmit={(ev) => void handleSubmit(ev)} className="app-settings-profile-form">
             <span className="app-settings-row-icon">
               <AppSettingsIconFacility size={26} />
             </span>
             <label htmlFor="hotel-name" className="app-settings-profile-label app-settings-profile-copy">
-              <span>作業スペース名</span>
-              <small>あなたが管理する場所の名前です</small>
+              <span>{tr("作業スペース名")}</span>
+              <small>{tr("あなたが管理する場所の名前です")}</small>
             </label>
             <input
               id="hotel-name"
@@ -84,14 +87,14 @@ export function HotelNameSection() {
               maxLength={80}
               autoComplete="organization"
               className="app-settings-profile-input"
-              placeholder="例: ナガイ"
+              placeholder={tr("例: ナガイ")}
             />
             <button
               type="submit"
               disabled={saving || !hasSupabaseEnv || !value.trim()}
               className="app-settings-profile-save app-pressable ui-pop-tap"
             >
-              {saving ? "保存中…" : "保存"}
+              {saving ? tr("保存中…") : tr("保存")}
             </button>
           </form>
         )}
@@ -99,7 +102,7 @@ export function HotelNameSection() {
           <p
             className={`app-settings-profile-message ${messageTone === "success" ? "is-success" : "is-error"}`}
           >
-            {message}
+            {tr(message)}
           </p>
         ) : null}
       </AppSettingsCard>
@@ -108,12 +111,12 @@ export function HotelNameSection() {
 
   return (
     <AppSettingsCard>
-      <h2 className="text-base font-semibold text-slate-900">施設名</h2>
+      <h2 className="text-base font-semibold text-slate-900">{tr("施設名")}</h2>
       <p className="mt-1 text-sm text-slate-500">
-        サイドバーやダッシュボードに表示され、チーム運用の単位になります。
+        {tr("サイドバーやダッシュボードに表示され、チーム運用の単位になります。")}
       </p>
       {loading ? (
-        <div className="app-settings-loading mt-3 app-shell-skeleton h-12 rounded-xl" aria-label="読み込み中" />
+        <div className="app-settings-loading mt-3 app-shell-skeleton h-12 rounded-xl" aria-label={tr("読み込み中")} />
       ) : (
         <form onSubmit={(ev) => void handleSubmit(ev)} className="mt-4 space-y-3">
           <div>
@@ -125,9 +128,9 @@ export function HotelNameSection() {
               onChange={(ev) => setValue(ev.target.value)}
               maxLength={80}
               autoComplete="organization"
-              aria-label="施設名"
+              aria-label={tr("施設名")}
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-400"
-              placeholder="例: Infomii Hotel"
+              placeholder={tr("例: Infomii Hotel")}
             />
           </div>
           <button
@@ -135,13 +138,13 @@ export function HotelNameSection() {
             disabled={saving || !hasSupabaseEnv || !value.trim()}
             className="app-button-native inline-flex min-h-[44px] items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold !text-white shadow-sm transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {saving ? "保存中…" : "保存"}
+            {saving ? tr("保存中…") : tr("保存")}
           </button>
         </form>
       )}
       {message ? (
         <p className={`mt-3 text-sm ${messageTone === "success" ? "text-emerald-600" : "text-rose-600"}`}>
-          {message}
+          {tr(message)}
         </p>
       ) : null}
     </AppSettingsCard>

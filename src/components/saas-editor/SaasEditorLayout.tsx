@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useState, type ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -16,6 +18,7 @@ export function SaasEditorLayout({
   canvas,
   rightPanel,
 }: SaasEditorLayoutProps) {
+  const tr = useSiteText();
   const [mobileLeftOpen, setMobileLeftOpen] = useState(false);
   const [mobileRightOpen, setMobileRightOpen] = useState(false);
 
@@ -23,7 +26,7 @@ export function SaasEditorLayout({
     <div
       className="flex h-screen w-full flex-col overflow-hidden bg-[#f5f6f8]"
       role="application"
-      aria-label="ビジュアルエディタ"
+      aria-label={tr("ビジュアルエディタ")}
     >
       {topBar != null && <>{topBar}</>}
 
@@ -110,7 +113,7 @@ export function SaasEditorLayout({
             className="rounded-[16px] bg-white px-5 py-2.5 text-sm font-semibold text-slate-700"
             style={{ boxShadow: "0 2px 12px rgba(0,0,0,0.08)" }}
           >
-            ブロック
+            {tr("ブロック")}
           </button>
           <button
             type="button"
@@ -118,7 +121,7 @@ export function SaasEditorLayout({
             className="rounded-[16px] bg-white px-5 py-2.5 text-sm font-semibold text-slate-700"
             style={{ boxShadow: "0 2px 12px rgba(0,0,0,0.08)" }}
           >
-            スタイル
+            {tr("スタイル")}
           </button>
         </div>
       </div>

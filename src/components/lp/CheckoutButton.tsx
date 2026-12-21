@@ -14,10 +14,13 @@ import { buildBillingLoginHref, isLoginRequiredMessage } from "@/lib/billing-aut
 import { isNativeIapAvailable } from "@/lib/native-iap";
 import { getBrowserSupabaseClient } from "@/lib/supabase-browser";
 import { Button } from "@/components/ui";
+import { lpText } from "@/lib/lp/lp-text";
+import type { SupportedLocale } from "@/lib/localized-content";
 
 type Plan = "pro" | "business";
 
 type CheckoutButtonProps = {
+  lang?: SupportedLocale;
   plan: Plan;
   interval?: "monthly" | "yearly";
   variant?: "primary" | "secondary";
@@ -32,6 +35,7 @@ type CheckoutButtonProps = {
  * ログイン済みなら現在プランに応じてCheckout/Portalへ、未ログインならログインへ遷移。
  */
 export function CheckoutButton({
+  lang = "ja",
   plan,
   interval = "monthly",
   variant = "primary",
@@ -40,6 +44,7 @@ export function CheckoutButton({
   showUpgradeHint = false,
   children,
 }: CheckoutButtonProps) {
+  const tr = lpText(lang);
   const [loading, setLoading] = useState(false);
   const [subscription, setSubscription] = useState<Awaited<ReturnType<typeof getCurrentHotelSubscription>>>(null);
   const [canManageBilling, setCanManageBilling] = useState(true);
@@ -75,15 +80,15 @@ export function CheckoutButton({
     if (!adaptiveBusinessCta || plan !== "business") {
       return children;
     }
-    if (!shouldOpenPortal) return "Businessプランを申し込む";
-    if (subscription?.plan === "business") return "請求情報を管理";
-    return "Businessプランへアップグレード";
-  }, [adaptiveBusinessCta, plan, shouldOpenPortal, subscription?.plan, children]);
+    if (!shouldOpenPortal) return tr("Businessプランを申し込む");
+    if (subscription?.plan === "business") return tr("請求情報を管理");
+    return tr("Businessプランへアップグレード");
+  }, [adaptiveBusinessCta, plan, shouldOpenPortal, subscription?.plan, children, lang]);
 
   const handleClick = async () => {
     if (loading) return;
     if (!canManageBilling) {
-      setMessage("課金操作はオーナーのみ可能です。オーナーに依頼してください。");
+      setMessage(tr("課金操作はオーナーのみ可能です。オーナーに依頼してください。"));
       return;
     }
     setMessage(null);
@@ -144,17 +149,17 @@ export function CheckoutButton({
             return;
           }
           setLoading(false);
-          setMessage(portalMsg || "決済ページの起動に失敗しました");
+          setMessage(portalMsg || tr("決済ページの起動に失敗しました"));
           return;
         }
       }
       if (msg.includes("Stripe顧客情報")) {
         setLoading(false);
-        setMessage("契約情報の同期中です。しばらくしてからもう一度お試しください。");
+        setMessage(tr("契約情報の同期中です。しばらくしてからもう一度お試しください。"));
         return;
       }
       setLoading(false);
-      setMessage(msg || "申し込みの開始に失敗しました");
+      setMessage(msg || tr("申し込みの開始に失敗しました"));
     }
   };
 
@@ -167,13 +172,13 @@ export function CheckoutButton({
         onClick={handleClick}
         disabled={loading || !canManageBilling}
       >
-        {loading ? "処理中…" : buttonLabel}
+        {loading ? tr("処理中…") : buttonLabel}
       </Button>
       {!canManageBilling ? (
-        <p className="text-center text-xs text-slate-500">課金操作はオーナーのみ可能です。オーナーに依頼してください。</p>
+        <p className="text-center text-xs text-slate-500">{tr("課金操作はオーナーのみ可能です。オーナーに依頼してください。")}</p>
       ) : null}
       {showUpgradeHint && plan === "business" && subscription?.plan === "pro" && isActive ? (
-        <p className="text-center text-xs text-slate-500">現在の契約から決済ページでBusinessプランへ変更できます。</p>
+        <p className="text-center text-xs text-slate-500">{tr("現在の契約から決済ページでBusinessプランへ変更できます。")}</p>
       ) : null}
       {message ? <p className="text-center text-xs text-rose-600">{message}</p> : null}
     </div>

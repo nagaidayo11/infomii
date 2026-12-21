@@ -1,9 +1,11 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import type { KeyboardEvent } from "react";
 import type { AppleIapInterval } from "@/lib/apple-iap-products";
 import { PLAN_FEATURE_BULLETS } from "@/lib/plan-limits";
-import { PLAN_ANNUAL_SAVINGS_LABEL, PLAN_PRICE_DISPLAY } from "@/lib/plan-pricing";
+import { formatYen, PLAN_ANNUAL_SAVINGS_LABEL, PLAN_ANNUAL_YEN, PLAN_PRICE_DISPLAY } from "@/lib/plan-pricing";
 import { AppSettingsPlanTierIcon, type AppPlanTierId } from "../icons/AppSettingsIcons";
 
 type PlanId = "free" | "pro" | "business";
@@ -61,6 +63,7 @@ function PlanRow({
   showPopular?: boolean;
   interactive?: boolean;
 }) {
+  const tr = useSiteText();
   const isCurrent = plan === currentPlan;
   const selectable = interactive && Boolean(onSelect);
   const action = interactive ? tierActionLabel(plan, currentPlan, busyAction === plan) : null;
@@ -69,11 +72,11 @@ function PlanRow({
       ? "¥0"
       : billingInterval === "yearly"
         ? plan === "pro"
-          ? `${PLAN_PRICE_DISPLAY.pro.annual}/年`
-          : `${PLAN_PRICE_DISPLAY.business.annual}/年`
+          ? `${PLAN_PRICE_DISPLAY.pro.annual}${tr("/年")}`
+          : `${PLAN_PRICE_DISPLAY.business.annual}${tr("/年")}`
         : plan === "pro"
-          ? PLAN_PRICE_DISPLAY.pro.monthlyPerMonth
-          : PLAN_PRICE_DISPLAY.business.monthlyPerMonth;
+          ? `${PLAN_PRICE_DISPLAY.pro.monthly}${tr("/月")}`
+          : `${PLAN_PRICE_DISPLAY.business.monthly}${tr("/月")}`;
   const annual =
     plan === "pro"
       ? PLAN_PRICE_DISPLAY.pro.annual
@@ -98,31 +101,32 @@ function PlanRow({
           <p className="app-plan-row-name">
             {plan === "free" ? "Free" : plan === "pro" ? "Pro" : "Business"}
           </p>
-          {isCurrent ? <span className="app-plan-row-badge">現在</span> : null}
-          {showPopular && !isCurrent ? <span className="app-plan-row-popular">人気</span> : null}
+          {isCurrent ? <span className="app-plan-row-badge">{tr("現在")}</span> : null}
+          {showPopular && !isCurrent ? <span className="app-plan-row-popular">{tr("人気")}</span> : null}
         </div>
         <p className="app-plan-row-price">{price}</p>
         {annual && billingInterval === "monthly" ? (
           <p className="app-plan-row-annual">
-            年払い {annual}（{PLAN_ANNUAL_SAVINGS_LABEL}）
+            {tr("年払い")} {annual} ({tr(PLAN_ANNUAL_SAVINGS_LABEL)})
           </p>
         ) : null}
         {annual && billingInterval === "yearly" ? (
           <p className="app-plan-row-annual">
+            {tr("実質")}{" "}
             {plan === "pro"
-              ? PLAN_PRICE_DISPLAY.pro.effectiveMonthlyFromAnnual
-              : PLAN_PRICE_DISPLAY.business.effectiveMonthlyFromAnnual}
+              ? `${formatYen(Math.round(PLAN_ANNUAL_YEN.pro / 12))}${tr("/月")}`
+              : `${formatYen(Math.round(PLAN_ANNUAL_YEN.business / 12))}${tr("/月")}`}
           </p>
         ) : null}
         <ul className="app-plan-row-features">
           {PLAN_FEATURES[plan].map((feature) => (
-            <li key={feature}>{feature}</li>
+            <li key={feature}>{tr(feature)}</li>
           ))}
         </ul>
       </div>
       {action ? (
         <span className="app-plan-row-action" aria-hidden>
-          {action}
+          {tr(action)}
         </span>
       ) : null}
     </div>

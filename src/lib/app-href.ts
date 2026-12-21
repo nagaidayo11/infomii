@@ -1,19 +1,26 @@
-const PREVIEW_PLACEHOLDER_HTML =
-  "<!DOCTYPE html><html lang=\"ja\"><head><meta charset=\"utf-8\"><title>プレビュー準備中</title></head>" +
-  "<body style=\"margin:0;font-family:system-ui,sans-serif;background:#f8fafc;color:#475569;\">" +
-  "<div style=\"display:flex;min-height:100vh;align-items:center;justify-content:center;padding:1.5rem;text-align:center;\">" +
-  "<div><p style=\"margin:0;font-size:1rem;font-weight:600;color:#334155;\">プレビューを準備しています…</p>" +
-  "<p style=\"margin:0.75rem 0 0;font-size:0.875rem;\">このタブはまもなくゲスト表示に切り替わります。</p></div></div></body></html>";
+import type { SupportedLocale } from "@/lib/localized-content";
+import { siteText } from "@/lib/site/text";
+
+function previewPlaceholderHtml(lang: SupportedLocale) {
+  const tr = siteText(lang);
+  return (
+    "<!DOCTYPE html><html lang=\"" + (lang === "zh" ? "zh-Hans" : lang) + "\"><head><meta charset=\"utf-8\"><title>" + tr("プレビュー準備中") + "</title></head>" +
+    "<body style=\"margin:0;font-family:system-ui,sans-serif;background:#f8fafc;color:#475569;\">" +
+    "<div style=\"display:flex;min-height:100vh;align-items:center;justify-content:center;padding:1.5rem;text-align:center;\">" +
+    "<div><p style=\"margin:0;font-size:1rem;font-weight:600;color:#334155;\">" + tr("プレビューを準備しています…") + "</p>" +
+    "<p style=\"margin:0.75rem 0 0;font-size:0.875rem;\">" + tr("このタブはまもなくゲスト表示に切り替わります。") + "</p></div></div></body></html>"
+  );
+}
 
 /** Open a placeholder tab synchronously (must run inside the user click/tap handler). */
-export function openGuestPreviewPlaceholderTab(): Window | null {
+export function openGuestPreviewPlaceholderTab(lang: SupportedLocale): Window | null {
   if (typeof window === "undefined") return null;
   const previewWindow = window.open("about:blank", "_blank");
   if (!previewWindow) return null;
   previewWindow.opener = null;
   try {
     previewWindow.document.open();
-    previewWindow.document.write(PREVIEW_PLACEHOLDER_HTML);
+    previewWindow.document.write(previewPlaceholderHtml(lang));
     previewWindow.document.close();
   } catch {
     /* location will be set after async prep */
@@ -110,12 +117,18 @@ export function buildGuestPreviewBackLink(opts: {
     if (opts.returnEditorPageId) q.set("returnEditor", opts.returnEditorPageId);
     if (opts.isAppClient) q.set("client", "app");
     const qs = q.toString();
-    return { href: `/v/${opts.fromSlug}${qs ? `?${qs}` : ""}`, label: "← 戻る" };
+    const lang = opts.lang ?? "ja";
+    const label =
+      lang === "ko" ? "← 뒤로" : lang === "zh" ? "← 返回" : lang === "en" ? "← Back" : "← 戻る";
+    return { href: `/v/${opts.fromSlug}${qs ? `?${qs}` : ""}`, label };
   }
   if (opts.returnEditorPageId) {
+    const lang = opts.lang ?? "ja";
+    const label =
+      lang === "ko" ? "← 편집으로" : lang === "zh" ? "← 返回编辑" : lang === "en" ? "← Back to editor" : "← 編集に戻る";
     return {
       href: withAppClientQuery(`/editor/${opts.returnEditorPageId}`),
-      label: "← 編集に戻る",
+      label,
     };
   }
   return null;

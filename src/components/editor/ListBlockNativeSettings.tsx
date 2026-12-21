@@ -1,7 +1,11 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useState } from "react";
-import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
+import { readEditorText, writeEditorSource, type LocalizedString } from "@/lib/localized-content";
+import { getEditorContentLocale } from "@/components/editor/editor-content-locale";
+import { editorDefaultLabel } from "@/lib/editor/localize-card-defaults";
 import {
   AppFieldInput,
   AppFieldLabel,
@@ -11,10 +15,10 @@ import { NativeCollapsibleItemSection } from "@/components/editor/NativeCollapsi
 import { moveAndKeepExpanded } from "@/components/editor/NativeItemSectionToolbar";
 
 function readJaText(value: unknown): string {
-  return getLocalizedContent(value as LocalizedString | undefined, "ja");
+  return readEditorText(value, getEditorContentLocale());
 }
 
-type ChecklistItem = { text?: string; checked?: boolean };
+type ChecklistItem = { text?: string | LocalizedString; checked?: boolean };
 
 export function ChecklistNativeSettings({
   content,
@@ -27,6 +31,7 @@ export function ChecklistNativeSettings({
   title: string;
   onTitleChange: (value: string) => void;
 }) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.items) ? content.items : []) as ChecklistItem[];
   const [expandedIndex, setExpandedIndex] = useState<number | null>(items.length > 0 ? 0 : null);
   const setItems = (next: ChecklistItem[]) => onUpdate("items", next);
@@ -34,23 +39,23 @@ export function ChecklistNativeSettings({
   return (
     <div className="app-native-settings space-y-5">
       <div>
-        <AppFieldLabel>タイトル</AppFieldLabel>
-        <AppFieldInput value={title} onChange={(e) => onTitleChange(e.target.value)} placeholder="チェックリスト" />
+        <AppFieldLabel>{tr("タイトル")}</AppFieldLabel>
+        <AppFieldInput value={title} onChange={(e) => onTitleChange(e.target.value)} placeholder={tr("チェックリスト")} />
       </div>
       <div>
         <AppSectionHeader
-          title="項目"
+          title={tr("項目")}
           trailing={
             <button
               type="button"
               className="app-native-add-btn ui-pop-tap"
               onClick={() => {
-                const next = [...items, { text: "新規", checked: false }];
+                const next = [...items, { text: editorDefaultLabel(getEditorContentLocale(), "新規"), checked: false }];
                 setItems(next);
                 setExpandedIndex(next.length - 1);
               }}
             >
-              + 追加
+              {tr("+ 追加")}
             </button>
           }
         />
@@ -72,12 +77,12 @@ export function ChecklistNativeSettings({
                 }}
               >
                 <div>
-                  <AppFieldLabel>テキスト</AppFieldLabel>
+                  <AppFieldLabel>{tr("テキスト")}</AppFieldLabel>
                   <AppFieldInput
                     value={readJaText(item.text)}
                     onChange={(e) => {
                       const next = [...items];
-                      next[i] = { ...next[i], text: e.target.value };
+                      next[i] = { ...next[i], text: writeEditorSource(next[i]?.text, e.target.value, getEditorContentLocale()) };
                       setItems(next);
                     }}
                   />
@@ -92,7 +97,7 @@ export function ChecklistNativeSettings({
                       setItems(next);
                     }}
                   />
-                  初期チェック
+                  {tr("初期チェック")}
                 </label>
               </NativeCollapsibleItemSection>
             );
@@ -103,7 +108,7 @@ export function ChecklistNativeSettings({
   );
 }
 
-type FaqItem = { q?: string; a?: string };
+type FaqItem = { q?: string | LocalizedString; a?: string | LocalizedString };
 
 export function FaqNativeSettings({
   content,
@@ -116,6 +121,7 @@ export function FaqNativeSettings({
   title: string;
   onTitleChange: (value: string) => void;
 }) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.items) ? content.items : []) as FaqItem[];
   const [expandedIndex, setExpandedIndex] = useState<number | null>(items.length > 0 ? 0 : null);
   const setItems = (next: FaqItem[]) => onUpdate("items", next);
@@ -123,8 +129,8 @@ export function FaqNativeSettings({
   return (
     <div className="app-native-settings space-y-5">
       <div>
-        <AppFieldLabel>タイトル</AppFieldLabel>
-        <AppFieldInput value={title} onChange={(e) => onTitleChange(e.target.value)} placeholder="よくある質問" />
+        <AppFieldLabel>{tr("タイトル")}</AppFieldLabel>
+        <AppFieldInput value={title} onChange={(e) => onTitleChange(e.target.value)} placeholder={tr("よくある質問")} />
       </div>
       <div>
         <AppSectionHeader
@@ -139,7 +145,7 @@ export function FaqNativeSettings({
                 setExpandedIndex(next.length - 1);
               }}
             >
-              + 追加
+              {tr("+ 追加")}
             </button>
           }
         />
@@ -162,25 +168,25 @@ export function FaqNativeSettings({
                 }}
               >
                 <div>
-                  <AppFieldLabel>質問</AppFieldLabel>
+                  <AppFieldLabel>{tr("質問")}</AppFieldLabel>
                   <AppFieldInput
                     value={readJaText(item.q)}
                     onChange={(e) => {
                       const next = [...items];
-                      next[i] = { ...next[i], q: e.target.value };
+                      next[i] = { ...next[i], q: writeEditorSource(next[i]?.q, e.target.value, getEditorContentLocale()) };
                       setItems(next);
                     }}
                   />
                 </div>
                 <div>
-                  <AppFieldLabel>回答</AppFieldLabel>
+                  <AppFieldLabel>{tr("回答")}</AppFieldLabel>
                   <textarea
                     className="app-field-input min-h-[5rem] py-2"
                     rows={3}
                     value={readJaText(item.a)}
                     onChange={(e) => {
                       const next = [...items];
-                      next[i] = { ...next[i], a: e.target.value };
+                      next[i] = { ...next[i], a: writeEditorSource(next[i]?.a, e.target.value, getEditorContentLocale()) };
                       setItems(next);
                     }}
                   />
@@ -194,7 +200,7 @@ export function FaqNativeSettings({
   );
 }
 
-type StepsItem = { title?: string; description?: string };
+type StepsItem = { title?: string | LocalizedString; description?: string | LocalizedString };
 
 export function StepsNativeSettings({
   content,
@@ -207,6 +213,7 @@ export function StepsNativeSettings({
   title: string;
   onTitleChange: (value: string) => void;
 }) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.items) ? content.items : []) as StepsItem[];
   const [expandedIndex, setExpandedIndex] = useState<number | null>(items.length > 0 ? 0 : null);
   const setItems = (next: StepsItem[]) => onUpdate("items", next);
@@ -214,12 +221,12 @@ export function StepsNativeSettings({
   return (
     <div className="app-native-settings space-y-5">
       <div>
-        <AppFieldLabel>タイトル</AppFieldLabel>
-        <AppFieldInput value={title} onChange={(e) => onTitleChange(e.target.value)} placeholder="ステップ" />
+        <AppFieldLabel>{tr("タイトル")}</AppFieldLabel>
+        <AppFieldInput value={title} onChange={(e) => onTitleChange(e.target.value)} placeholder={tr("ステップ")} />
       </div>
       <div>
         <AppSectionHeader
-          title="手順"
+          title={tr("手順")}
           trailing={
             <button
               type="button"
@@ -230,7 +237,7 @@ export function StepsNativeSettings({
                 setExpandedIndex(next.length - 1);
               }}
             >
-              + 追加
+              {tr("+ 追加")}
             </button>
           }
         />
@@ -252,25 +259,25 @@ export function StepsNativeSettings({
                 }}
               >
                 <div>
-                  <AppFieldLabel>ステップ名</AppFieldLabel>
+                  <AppFieldLabel>{tr("ステップ名")}</AppFieldLabel>
                   <AppFieldInput
                     value={readJaText(item.title)}
                     onChange={(e) => {
                       const next = [...items];
-                      next[i] = { ...next[i], title: e.target.value };
+                      next[i] = { ...next[i], title: writeEditorSource(next[i]?.title, e.target.value, getEditorContentLocale()) };
                       setItems(next);
                     }}
                   />
                 </div>
                 <div>
-                  <AppFieldLabel>説明</AppFieldLabel>
+                  <AppFieldLabel>{tr("説明")}</AppFieldLabel>
                   <textarea
                     className="app-field-input min-h-[4rem] py-2"
                     rows={2}
                     value={readJaText(item.description)}
                     onChange={(e) => {
                       const next = [...items];
-                      next[i] = { ...next[i], description: e.target.value };
+                      next[i] = { ...next[i], description: writeEditorSource(next[i]?.description, e.target.value, getEditorContentLocale()) };
                       setItems(next);
                     }}
                   />

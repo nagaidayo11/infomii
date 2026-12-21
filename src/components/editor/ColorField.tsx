@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useEffect, useRef, useState } from "react";
 import { useEditor2Store } from "@/components/editor/store";
 import {
@@ -52,6 +54,7 @@ export function ColorField({
   fallback?: string;
   hint?: string;
 }) {
+  const tr = useSiteText();
   const cards = useEditor2Store((s) => s.cards);
   const field = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -163,7 +166,7 @@ export function ColorField({
             onClick={() => apply(undefined)}
             className="shrink-0 text-[11px] text-slate-400 hover:text-slate-700"
           >
-            戻す
+            {tr("戻す")}
           </button>
         ) : null}
       </div>
@@ -190,7 +193,7 @@ export function ColorField({
             }}
             className="rounded-md border border-slate-200 px-2 py-1 text-xs text-slate-600 hover:bg-slate-50"
           >
-            その他の色
+            {tr("その他の色")}
           </button>
         </div>
       ) : null}

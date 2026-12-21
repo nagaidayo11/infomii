@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import type { PageQualityFinding } from "@/lib/editor/page-quality-checks";
 import { pageQualitySummaryTitle } from "@/lib/editor/page-quality-checks";
 
@@ -20,6 +22,7 @@ export function PageQualityChecksPanel({
   onFix,
   onContinue,
 }: PageQualityChecksPanelProps) {
+  const tr = useSiteText();
   const title = pageQualitySummaryTitle(findings, mode);
   const continueLabel = mode === "preview" ? "このままプレビュー" : "このまま公開";
   const showContinue = Boolean(onContinue);
@@ -60,7 +63,7 @@ export function PageQualityChecksPanel({
             onClick={onClose}
             className="min-h-[44px] rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
           >
-            閉じる
+            {tr("閉じる")}
           </button>
           {fixable ? (
             <button
@@ -68,7 +71,7 @@ export function PageQualityChecksPanel({
               onClick={onFix}
               className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50"
             >
-              修正する
+              {tr("修正する")}
             </button>
           ) : null}
           {showContinue ? (

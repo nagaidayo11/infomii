@@ -287,7 +287,7 @@ export function GuestHamburgerMenu({
             <h2 id={titleId} className="sr-only">
               {menuCopy.menu}
             </h2>
-            <nav className="px-2 py-2" aria-label="館内ナビ">
+            <nav className="px-2 py-2" aria-label={locale === "ko" ? "시설 안내" : locale === "zh" ? "馆内导航" : locale === "en" ? "Hotel navigation" : "館内ナビ"}>
               <ul className="space-y-0.5">
                 {navTabs.map((tab) => {
                   const active = isGuestShellTabCurrent(tab, currentSlug, navTabs);

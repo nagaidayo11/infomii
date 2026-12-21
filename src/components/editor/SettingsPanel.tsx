@@ -1,6 +1,11 @@
 "use client";
 
-import { writeEditorJapanese } from "@/lib/localized-content";
+import { useSiteText } from "@/components/SiteLanguage";
+
+import { readEditorText, writeEditorSource } from "@/lib/localized-content";
+import { editorDefaultLabel } from "@/lib/editor/localize-card-defaults";
+import { getEditorContentLocale, setEditorContentLocale } from "@/components/editor/editor-content-locale";
+import { useSiteLanguage } from "@/components/SiteLanguage";
 import { BRAND_ACCENT } from "@/lib/brand-accent";
 import { useRef, useEffect, useState } from "react";
 import { EDITOR_FONT_OPTIONS } from "@/lib/editor-font-options";
@@ -173,6 +178,7 @@ function SettingsSection({
   contentClassName?: string;
 }) {
   const { isNativeUi } = useClientShell();
+  const tr = useSiteText();
   const hideTitle = !isNativeUi && (title === "コンテンツ" || title === "見た目の調整");
   return (
     <div
@@ -187,7 +193,7 @@ function SettingsSection({
               : "text-[11px] font-medium text-slate-400"
           }
         >
-          {title}
+          {tr(title)}
         </h3>
       )}
       <div className={`space-y-2.5 ${contentClassName ?? ""}`.trim()}>{children}</div>
@@ -205,6 +211,7 @@ function StyleGroup({
   children: React.ReactNode;
 }) {
   const { isNativeUi } = useClientShell();
+  const tr = useSiteText();
   if (isNativeUi) {
     return (
       <details
@@ -212,7 +219,7 @@ function StyleGroup({
         className="group app-smooth-details rounded-xl border border-slate-200/90 bg-white [&_summary::-webkit-details-marker]:hidden"
       >
         <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2.5 text-left text-xs font-semibold text-slate-800 outline-none ring-offset-2 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-ds-primary/30 ">
-          <span>{summary}</span>
+          <span>{tr(summary)}</span>
           <span className="text-[10px] text-slate-400 transition-transform group-open:rotate-180" aria-hidden>
             ▼
           </span>
@@ -227,7 +234,7 @@ function StyleGroup({
       className="group app-smooth-details [&_summary::-webkit-details-marker]:hidden"
     >
       <summary className="flex cursor-pointer list-none items-center justify-between gap-2 py-1.5 text-left text-[11px] font-medium text-slate-500 outline-none hover:text-slate-800 focus-visible:ring-2 focus-visible:ring-ds-primary/30">
-        <span>{summary}</span>
+        <span>{tr(summary)}</span>
         <span className="text-[10px] text-slate-300 transition-transform group-open:rotate-180" aria-hidden>
           ▼
         </span>
@@ -314,6 +321,7 @@ export type CardSettingsProps = {
 };
 
 function LiveOpsCrowdOpsLink({ opsKey }: { opsKey: LiveOpsKey }) {
+  const tr = useSiteText();
   const pageId = useEditor2Store((s) => s.pageMeta.pageId);
   if (!pageId) return null;
   return (
@@ -321,7 +329,7 @@ function LiveOpsCrowdOpsLink({ opsKey }: { opsKey: LiveOpsKey }) {
       href={buildLiveOpsHref(opsKey, pageId)}
       className="inline-flex min-h-[40px] w-full items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-900 transition hover:bg-emerald-100"
     >
-      フロントデスクで切替
+      {tr("フロントデスクで切替")}
     </Link>
   );
 }
@@ -338,9 +346,10 @@ function LiveOpsCrowdOpsFields({
   content: Record<string, unknown>;
   onUpdate: (next: Record<string, unknown>) => void;
 }) {
+  const tr = useSiteText();
   const def = LIVE_OPS_DEFINITIONS[opsKey];
   const pageId = useEditor2Store((s) => s.pageMeta.pageId);
-  const noteJa = getLocalizedContent(content.note as LocalizedString | undefined, "ja");
+  const noteJa = readEditorText(content.note, getEditorContentLocale());
 
   async function persistOps(level: LiveOpsLevel, note: string) {
     const optimisticAt = nowLiveOpsUpdatedAt();
@@ -369,7 +378,7 @@ function LiveOpsCrowdOpsFields({
   return (
     <>
       <div className="w-full">
-        <label className={labelClass}>混雑レベル</label>
+        <label className={labelClass}>{tr("混雑レベル")}</label>
         <div className="grid grid-cols-2 gap-2">
           {LIVE_OPS_LEVELS.map((level) => {
             const selected = coerceLiveOpsLevel(content.level) === level;
@@ -394,7 +403,7 @@ function LiveOpsCrowdOpsFields({
         </div>
       </div>
       <fieldset className="space-y-2">
-        <legend className={labelClass}>レベルごとの表示文言（任意）</legend>
+        <legend className={labelClass}>{tr("レベルごとの表示文言（任意）")}</legend>
         {LIVE_OPS_LEVELS.map((level) => (
           <Input
             key={level}
@@ -413,7 +422,7 @@ function LiveOpsCrowdOpsFields({
         ))}
       </fieldset>
       <div className="w-full">
-        <label className={labelClass}>メモ（任意）</label>
+        <label className={labelClass}>{tr("メモ（任意）")}</label>
         <textarea
           value={noteJa}
           onChange={(e) => {
@@ -427,13 +436,13 @@ function LiveOpsCrowdOpsFields({
             void persistOps(coerceLiveOpsLevel(content.level), e.target.value);
           }}
           rows={2}
-          placeholder="例: 最終入場は9:00です"
+          placeholder={tr("例: 最終入場は9:00です")}
           className={inputClass}
         />
       </div>
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs text-slate-500">
-          {formatLiveOpsUpdatedAt(content.updatedAt) ?? "最終更新 —"}
+          {formatLiveOpsUpdatedAt(content.updatedAt) ?? tr("最終更新 —")}
         </p>
         <button
           type="button"
@@ -442,7 +451,7 @@ function LiveOpsCrowdOpsFields({
           }}
           className={addButtonClass}
         >
-          いま更新
+          {tr("いま更新")}
         </button>
       </div>
     </>
@@ -450,19 +459,29 @@ function LiveOpsCrowdOpsFields({
 }
 
 function readJaText(value: unknown): string {
-  return getLocalizedContent(value as LocalizedString | undefined, "ja");
+  return readEditorText(value, getEditorContentLocale());
 }
 
-function writeJaTextPreserving<T extends string | boolean>(_prev: unknown, value: T): T {
-  return value;
+function writeJaTextPreserving<T extends string | boolean>(prev: unknown, value: T): T {
+  if (typeof value !== "string") return value;
+  const locale = getEditorContentLocale();
+  const looksLocalized = Boolean(prev && typeof prev === "object" && !Array.isArray(prev));
+  const keepPlain =
+    !looksLocalized &&
+    (/^https?:\/\//i.test(value) ||
+      /^#[0-9a-f]{3,8}$/i.test(value) ||
+      /^[a-z][a-z0-9_-]{0,31}$/.test(value));
+  if (keepPlain) return value;
+  if (locale === "ja" && !looksLocalized) return value;
+  return writeEditorSource(prev, value, locale) as T;
 }
 
 type NearbyItem = { name?: string; description?: string; link?: string };
 type FaqItem = { q?: string; a?: string };
 type GalleryImageItem = { src?: string; alt?: string; caption?: string };
 type PageLinksItem = {
-  label?: string;
-  description?: string;
+  label?: string | import("@/lib/localized-content").LocalizedString;
+  description?: string | import("@/lib/localized-content").LocalizedString;
   icon?: string;
   linkType?: "page" | "url";
   pageSlug?: string;
@@ -545,6 +564,7 @@ function PageNavigationSettings({
   disabled?: boolean;
   disabledHint?: string;
 }) {
+  const tr = useSiteText();
   const enabled = !disabled && content.linkEnabled === true;
   const destination =
     typeof content.href === "string"
@@ -572,33 +592,33 @@ function PageNavigationSettings({
           onChange={(e) => update("linkEnabled", e.target.checked)}
           className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary disabled:cursor-not-allowed"
         />
-        ページ遷移を有効化
+        {tr("ページ遷移を有効化")}
       </label>
       {disabled && disabledHint ? <p className={"mt-1.5 " + hintMutedClass}>{disabledHint}</p> : null}
       {enabled ? (
         <div className="mt-2 space-y-2">
           <div className="w-full">
-            <label className={labelClass}>リンク種別</label>
+            <label className={labelClass}>{tr("リンク種別")}</label>
             <select
               value={linkType}
               onChange={(e) => update("linkType", e.target.value)}
               className={inputClass}
             >
-              <option value="internal">内部ページ</option>
-              <option value="external">外部URL</option>
+              <option value="internal">{tr("内部ページ")}</option>
+              <option value="external">{tr("外部URL")}</option>
             </select>
           </div>
           <Input
-            label="遷移先"
+            label={tr("遷移先")}
             value={destination}
             onChange={(e) => update("href", e.target.value)}
-            placeholder={linkType === "external" ? "https://example.com" : "/p/sample または /v/sample"}
+            placeholder={linkType === "external" ? "https://example.com" : tr("/p/sample または /v/sample")}
           />
           {invalidDestination ? (
             <p className="text-[11px] text-rose-600">
               {linkType === "external"
-                ? "外部URLは http:// または https:// で始めてください。"
-                : "内部ページは /p/... または /v/... のURLを入力してください。"}
+                ? tr("外部URLは http:// または https:// で始めてください。")
+                : tr("内部ページは /p/... または /v/... のURLを入力してください。")}
             </p>
           ) : null}
         </div>
@@ -614,6 +634,7 @@ function InfoRowsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const rows = (Array.isArray(content.rows) ? content.rows : []) as InfoRowItem[];
   const setRows = (next: InfoRowItem[]) => onUpdate("rows", next);
   const updateRow = (index: number, field: keyof InfoRowItem, value: string) => {
@@ -631,7 +652,7 @@ function InfoRowsEditor({
   return (
     <div className="space-y-3">
       <div className="w-full">
-        <label className={labelClass}>色味</label>
+        <label className={labelClass}>{tr("色味")}</label>
         <select
           value={
             ["slate", "clear", "amber", "sky", "emerald", "rose"].includes(String(content.tone))
@@ -641,34 +662,34 @@ function InfoRowsEditor({
           onChange={(e) => onUpdate("tone", e.target.value)}
           className={inputClass}
         >
-          <option value="slate">標準（グレー）</option>
-          <option value="clear">透明</option>
-          <option value="amber">アンバー（朝食など）</option>
-          <option value="sky">スカイ（スパなど）</option>
-          <option value="emerald">エメラルド</option>
-          <option value="rose">ローズ</option>
+          <option value="slate">{tr("標準（グレー）")}</option>
+          <option value="clear">{tr("透明")}</option>
+          <option value="amber">{tr("アンバー（朝食など）")}</option>
+          <option value="sky">{tr("スカイ（スパなど）")}</option>
+          <option value="emerald">{tr("エメラルド")}</option>
+          <option value="rose">{tr("ローズ")}</option>
         </select>
       </div>
       <ColorField
-        label="色"
+        label={tr("色")}
         value={typeof content.color === "string" ? content.color : ""}
         onChange={(next) => onUpdate("color", next)}
         placeholder={(INFO_TONE_FIELD[String(content.tone)] ?? INFO_TONE_FIELD.slate).hex}
         emptyLabel={(INFO_TONE_FIELD[String(content.tone)] ?? INFO_TONE_FIELD.slate).emptyLabel}
       />
-      <p className={hintMutedClass}>色を入れると、上の色味よりこちらが使われます。空にすると色味に戻ります。</p>
+      <p className={hintMutedClass}>{tr("色を入れると、上の色味よりこちらが使われます。空にすると色味に戻ります。")}</p>
       <div className="flex items-center justify-between gap-2">
-        <span className={labelClass}>行（ラベル・値）</span>
+        <span className={labelClass}>{tr("行（ラベル・値）")}</span>
         <button
           type="button"
           onClick={addRow}
           className={`shrink-0 ${addButtonClass}`}
         >
-          + 行を追加
+          {tr("+ 行を追加")}
         </button>
       </div>
       {rows.length === 0 ? (
-        <p className={hintMutedClass}>行が未設定です。追加するか、キャンバス上のブロックから編集できます。</p>
+        <p className={hintMutedClass}>{tr("行が未設定です。追加するか、キャンバス上のブロックから編集できます。")}</p>
       ) : null}
       {rows.map((row, i) => (
         <div key={i} className="space-y-2 rounded-xl border border-slate-100 bg-slate-50/90 p-3">
@@ -679,21 +700,21 @@ function InfoRowsEditor({
               onChange={(e) => toggleShow(i, e.target.checked)}
               className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary"
             />
-            <span>この行を表示</span>
+            <span>{tr("この行を表示")}</span>
           </label>
           {row.show !== false ? (
             <>
               <Input
-                label="見出し"
+                label={tr("見出し")}
                 value={readJaText(row.label)}
                 onChange={(e) => updateRow(i, "label", e.target.value)}
-                placeholder="例: ネットワーク名"
+                placeholder={tr("例: ネットワーク名")}
               />
               <Input
-                label="本文"
+                label={tr("本文")}
                 value={readJaText(row.value)}
                 onChange={(e) => updateRow(i, "value", e.target.value)}
-                placeholder="表示する内容"
+                placeholder={tr("表示する内容")}
               />
             </>
           ) : null}
@@ -702,7 +723,7 @@ function InfoRowsEditor({
             onClick={() => removeRow(i)}
             className="text-xs font-medium text-rose-600 hover:text-rose-700"
           >
-            この行を削除
+            {tr("この行を削除")}
           </button>
         </div>
       ))}
@@ -717,6 +738,7 @@ function GalleryItemsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.items) ? content.items : [{ src: "", alt: "" }]) as GalleryImageItem[];
   const rawColumns = typeof content.columns === "number" ? content.columns : Number(content.columns);
   const columns = rawColumns === 2 || rawColumns === 3 || rawColumns === 4 ? rawColumns : 2;
@@ -736,31 +758,31 @@ function GalleryItemsEditor({
   return (
     <div className="space-y-3">
       <div className="w-full">
-        <label className={labelClass}>列数</label>
+        <label className={labelClass}>{tr("列数")}</label>
         <select
           value={String(columns)}
           onChange={(e) => onUpdate("columns", Number(e.target.value))}
           className={inputClass}
         >
-          <option value="2">2列</option>
-          <option value="3">3列</option>
-          <option value="4">4列</option>
+          <option value="2">{tr("2列")}</option>
+          <option value="3">{tr("3列")}</option>
+          <option value="4">{tr("4列")}</option>
         </select>
       </div>
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">画像</span>
+        <span className="text-xs font-medium text-slate-500">{tr("画像")}</span>
         <button
           type="button"
           onClick={addItem}
           className={addButtonClass}
         >
-          + 追加
+          {tr("+ 追加")}
         </button>
       </div>
       {items.slice(0, 12).map((_, i) => (
         <CollapsibleItemSection
             key={i}
-            label={items[i]?.caption || items[i]?.alt || `画像 ${i + 1}`}
+            label={items[i]?.caption || items[i]?.alt || tr("画像 {n}").replace("{n}", String(i + 1))}
             expanded={expandedIndex === i}
             onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
             index={i}
@@ -779,18 +801,18 @@ function GalleryItemsEditor({
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
           <Input
-            label="代替テキスト"
+            label={tr("代替テキスト")}
             value={items[i]?.alt ?? ""}
             onChange={(e) => updateItem(i, "alt", e.target.value)}
-            placeholder="任意"
+            placeholder={tr("任意")}
           />
           <Input
-            label="キャプション（任意）"
+            label={tr("キャプション（任意）")}
             value={items[i]?.caption ?? ""}
             onChange={(e) => updateItem(i, "caption", e.target.value)}
-            placeholder="空欄にすると表示しません"
+            placeholder={tr("空欄にすると表示しません")}
           />
-          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+          <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
           </CollapsibleItemSection>
       ))}
     </div>
@@ -798,7 +820,7 @@ function GalleryItemsEditor({
 }
 
 type IconShortcutItem = {
-  label?: string;
+  label?: string | import("@/lib/localized-content").LocalizedString;
   icon?: string;
   linkType?: "page" | "url";
   pageSlug?: string;
@@ -812,6 +834,7 @@ function IconShortcutsItemsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const [pages, setPages] = useState<PageRow[]>([]);
   useEffect(() => {
     listPagesForHotel().then(setPages);
@@ -850,7 +873,7 @@ function IconShortcutsItemsEditor({
   const addItem = () => {
     const next = [
       ...items,
-      { label: "新規", icon: "info", linkType: "page" as const, pageSlug: defaultPageSlug, link: "" },
+      { label: editorDefaultLabel(getEditorContentLocale(), "新規"), icon: "info", linkType: "page" as const, pageSlug: defaultPageSlug, link: "" },
     ];
     setItems(next);
     expandLast(next.length);
@@ -860,78 +883,78 @@ function IconShortcutsItemsEditor({
     <div className="space-y-3">
       <StyleGroup summary="アイコン・表示・影" defaultOpen={false}>
         <div className="w-full">
-          <label className={labelClass}>列数</label>
+          <label className={labelClass}>{tr("列数")}</label>
           <select
-            aria-label="列数"
+            aria-label={tr("列数")}
             value={columns}
             onChange={(e) => onUpdate("columns", Number(e.target.value))}
             className={inputClass}
           >
-            <option value={2}>2列</option>
-            <option value={3}>3列</option>
+            <option value={2}>{tr("2列")}</option>
+            <option value={3}>{tr("3列")}</option>
           </select>
         </div>
         <div className="w-full">
-          <label className={labelClass}>アイコンサイズ</label>
+          <label className={labelClass}>{tr("アイコンサイズ")}</label>
           <select
-            aria-label="アイコンサイズ"
+            aria-label={tr("アイコンサイズ")}
             value={iconSize}
             onChange={(e) => onUpdate("iconSize", e.target.value)}
             className={inputClass}
           >
-            <option value="sm">小</option>
-            <option value="md">標準</option>
-            <option value="lg">大</option>
+            <option value="sm">{tr("小")}</option>
+            <option value="md">{tr("標準")}</option>
+            <option value="lg">{tr("大")}</option>
           </select>
         </div>
         <div className="w-full">
-          <label className={labelClass}>表示スタイル</label>
+          <label className={labelClass}>{tr("表示スタイル")}</label>
           <select
-            aria-label="表示スタイル"
+            aria-label={tr("表示スタイル")}
             value={styleVariant}
             onChange={(e) => onUpdate("styleVariant", e.target.value)}
             className={inputClass}
           >
-            <option value="tile">カード</option>
-            <option value="circle">サークル</option>
+            <option value="tile">{tr("カード")}</option>
+            <option value="circle">{tr("サークル")}</option>
           </select>
         </div>
         {styleVariant === "circle" ? (
           <div className="w-full">
-            <label className={labelClass}>丸アイコンの影</label>
+            <label className={labelClass}>{tr("丸アイコンの影")}</label>
             <select
-              aria-label="丸アイコンの影の強さ"
+              aria-label={tr("丸アイコンの影の強さ")}
               value={circleShadowStrength}
               onChange={(e) => onUpdate("circleIconShadowStrength", e.target.value)}
               className={inputClass}
             >
-              <option value="none">なし</option>
-              <option value="sm">弱い</option>
-              <option value="md">標準</option>
-              <option value="lg">強い</option>
+              <option value="none">{tr("なし")}</option>
+              <option value="sm">{tr("弱い")}</option>
+              <option value="md">{tr("標準")}</option>
+              <option value="lg">{tr("強い")}</option>
             </select>
           </div>
         ) : (
           <div className="w-full">
-            <label className={labelClass}>カードタイルの影</label>
+            <label className={labelClass}>{tr("カードタイルの影")}</label>
             <select
-              aria-label="カードタイルの影の強さ"
+              aria-label={tr("カードタイルの影の強さ")}
               value={tileShadowStrength}
               onChange={(e) => onUpdate("tileShadowStrength", e.target.value)}
               className={inputClass}
             >
-              <option value="none">なし</option>
-              <option value="sm">弱い</option>
-              <option value="md">標準</option>
-              <option value="lg">強い</option>
+              <option value="none">{tr("なし")}</option>
+              <option value="sm">{tr("弱い")}</option>
+              <option value="md">{tr("標準")}</option>
+              <option value="lg">{tr("強い")}</option>
             </select>
           </div>
         )}
       </StyleGroup>
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">ショートカット</span>
+        <span className="text-xs font-medium text-slate-500">{tr("ショートカット")}</span>
         <button type="button" onClick={addItem} className={addButtonClass}>
-          + 追加
+          {tr("+ 追加")}
         </button>
       </div>
       {items.map((item, i) => (
@@ -951,21 +974,21 @@ function IconShortcutsItemsEditor({
             }}
           >
             <Input
-            label="ラベル（任意）"
+            label={tr("ラベル（任意）")}
             value={readJaText(item.label)}
             onChange={(e) => updateItem(i, "label", e.target.value)}
-            placeholder="空欄にすると表示しません"
+            placeholder={tr("空欄にすると表示しません")}
           />
-          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+          <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
           <IconTokenSelect
-            label="アイコン"
+            label={tr("アイコン")}
             value={item.icon}
             onChange={(next) => updateItem(i, "icon", next)}
             className={inputClass}
             labelClassName={labelClass}
           />
           <div className="w-full">
-            <label className={labelClass}>リンク先</label>
+            <label className={labelClass}>{tr("リンク先")}</label>
             <select
               value={item.linkType ?? "page"}
               onChange={(e) => {
@@ -984,19 +1007,19 @@ function IconShortcutsItemsEditor({
               }}
               className={inputClass}
             >
-              <option value="page">Infomii内ページ</option>
-              <option value="url">外部URL</option>
+              <option value="page">{tr("Infomii内ページ")}</option>
+              <option value="url">{tr("外部URL")}</option>
             </select>
           </div>
           {(item.linkType ?? "page") === "page" ? (
             <div className="w-full">
-              <label className={labelClass}>ページを選択</label>
+              <label className={labelClass}>{tr("ページを選択")}</label>
               <select
                 value={readJaText(item.pageSlug) || defaultPageSlug}
                 onChange={(e) => updateItem(i, "pageSlug", e.target.value)}
                 className={inputClass}
               >
-                {pages.length === 0 ? <option value="">ページがありません</option> : null}
+                {pages.length === 0 ? <option value="">{tr("ページがありません")}</option> : null}
                 {pages.map((p) => (
                   <option key={p.id} value={p.slug}>
                     {p.title || p.slug || ""}
@@ -1035,6 +1058,7 @@ function ImageTilesItemsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const [pages, setPages] = useState<PageRow[]>([]);
   useEffect(() => {
     listPagesForHotel().then(setPages);
@@ -1069,14 +1093,14 @@ function ImageTilesItemsEditor({
   return (
     <div className="space-y-3">
       <div className="w-full">
-        <label className={labelClass}>列数</label>
+        <label className={labelClass}>{tr("列数")}</label>
         <select
           value={String(columns)}
           onChange={(e) => onUpdate("columns", Number(e.target.value))}
           className={inputClass}
         >
-          <option value="2">2列</option>
-          <option value="3">3列</option>
+          <option value="2">{tr("2列")}</option>
+          <option value="3">{tr("3列")}</option>
         </select>
       </div>
       <label className={checkboxInlineRowClass}>
@@ -1086,19 +1110,19 @@ function ImageTilesItemsEditor({
           onChange={(e) => onUpdate("showLabels", e.target.checked)}
           className="h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-400"
         />
-        ラベルを表示する
+        {tr("ラベルを表示する")}
       </label>
-      <p className={hintClass}>オフにするとすべての写真下のラベルを非表示にします。各ラベルは空欄でも非表示です。</p>
+      <p className={hintClass}>{tr("オフにするとすべての写真下のラベルを非表示にします。各ラベルは空欄でも非表示です。")}</p>
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">写真</span>
+        <span className="text-xs font-medium text-slate-500">{tr("写真")}</span>
         <button type="button" onClick={addItem} className={addButtonClass}>
-          + 追加
+          {tr("+ 追加")}
         </button>
       </div>
       {items.slice(0, 12).map((item, i) => (
         <CollapsibleItemSection
             key={i}
-            label={readJaText(item.label) || readJaText(item.alt) || `写真 ${i + 1}`}
+            label={readJaText(item.label) || readJaText(item.alt) || tr("写真 {n}").replace("{n}", String(i + 1))}
             expanded={expandedIndex === i}
             onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
             index={i}
@@ -1117,12 +1141,12 @@ function ImageTilesItemsEditor({
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
           <Input
-            label="ラベル（任意）"
+            label={tr("ラベル（任意）")}
             value={readJaText(item.label) || readJaText(item.alt)}
             onChange={(e) => updateItem(i, "label", e.target.value)}
-            placeholder="空欄にすると表示しません"
+            placeholder={tr("空欄にすると表示しません")}
           />
-          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+          <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
           <label className={checkboxRowClass}>
             <input
               type="checkbox"
@@ -1130,11 +1154,11 @@ function ImageTilesItemsEditor({
               onChange={(e) => updateItem(i, "linkEnabled", e.target.checked)}
               className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary"
             />
-            ページ遷移を有効化
+            {tr("ページ遷移を有効化")}
           </label>
           {item.linkEnabled !== false ? <>
           <div className="w-full">
-            <label className={labelClass}>リンク種別</label>
+            <label className={labelClass}>{tr("リンク種別")}</label>
             <select
               value={item.linkType ?? "page"}
               onChange={(e) => {
@@ -1153,19 +1177,19 @@ function ImageTilesItemsEditor({
               }}
               className={inputClass}
             >
-              <option value="page">Infomii内ページ</option>
-              <option value="url">外部URL</option>
+              <option value="page">{tr("Infomii内ページ")}</option>
+              <option value="url">{tr("外部URL")}</option>
             </select>
           </div>
           {(item.linkType ?? "page") === "page" ? (
             <div className="w-full">
-              <label className={labelClass}>ページを選択</label>
+              <label className={labelClass}>{tr("ページを選択")}</label>
               <select
                 value={readJaText(item.pageSlug) || defaultPageSlug}
                 onChange={(e) => updateItem(i, "pageSlug", e.target.value)}
                 className={inputClass}
               >
-                {pages.length === 0 ? <option value="">ページがありません</option> : null}
+                {pages.length === 0 ? <option value="">{tr("ページがありません")}</option> : null}
                 {pages.map((p) => (
                   <option key={p.id} value={p.slug}>
                     {p.title || p.slug || ""}
@@ -1195,10 +1219,11 @@ function DayTimelineItemsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.items) ? content.items : []) as Array<{
     time?: string;
-    title?: string;
-    description?: string;
+    title?: string | LocalizedString;
+    description?: string | LocalizedString;
   }>;
   const setItems = (next: typeof items) => onUpdate("items", next);
   const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
@@ -1213,24 +1238,24 @@ function DayTimelineItemsEditor({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">項目</span>
+        <span className="text-xs font-medium text-slate-500">{tr("項目")}</span>
         <button
           type="button"
           onClick={() => {
-            const next = [...items, { time: "", title: "新規", description: "" }];
+            const next = [...items, { time: "", title: editorDefaultLabel(getEditorContentLocale(), "新規"), description: "" }];
             setItems(next);
             expandLast(next.length);
           }}
           className={addButtonClass}
         >
-          + 追加
+          {tr("+ 追加")}
         </button>
       </div>
       {items.map((item, i) => {
         const timeLabel = readJaText(item.time).trim();
         const titleLabel = readJaText(item.title).trim();
         const collapsedLabel =
-          timeLabel && titleLabel ? `${timeLabel} ${titleLabel}` : timeLabel || titleLabel || `項目 ${i + 1}`;
+          timeLabel && titleLabel ? `${timeLabel} ${titleLabel}` : timeLabel || titleLabel || tr("項目 {n}").replace("{n}", String(i + 1));
         return (
         <CollapsibleItemSection
             key={i}
@@ -1247,18 +1272,18 @@ function DayTimelineItemsEditor({
               afterRemove(i, items.length - 1);
             }}
           >
-            <Input label="時刻" value={readJaText(item.time)} onChange={(e) => updateItem(i, "time", e.target.value)} placeholder="15:00" />
-          <Input label="タイトル" value={readJaText(item.title)} onChange={(e) => updateItem(i, "title", e.target.value)} placeholder="チェックイン" />
+            <Input label={tr("時刻")} value={readJaText(item.time)} onChange={(e) => updateItem(i, "time", e.target.value)} placeholder="15:00" />
+          <Input label={tr("タイトル")} value={readJaText(item.title)} onChange={(e) => updateItem(i, "title", e.target.value)} placeholder={tr("チェックイン")} />
           <div className="w-full">
-            <label className={labelClass}>説明（任意）</label>
+            <label className={labelClass}>{tr("説明（任意）")}</label>
             <textarea
               value={readJaText(item.description)}
               onChange={(e) => updateItem(i, "description", e.target.value)}
               rows={2}
               className={inputClass}
-              placeholder="空欄にすると表示しません"
+              placeholder={tr("空欄にすると表示しません")}
             />
-            <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+            <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
           </div>
           </CollapsibleItemSection>
         );
@@ -1274,7 +1299,8 @@ function PhotoSplitItemsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
-  const items = normalizePhotoSplitItems(content.items);
+  const tr = useSiteText();
+  const items = normalizePhotoSplitItems(content.items, content);
   const setItems = (next: PhotoSplitItem[]) => onUpdate("items", next);
   const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, patch: Partial<PhotoSplitItem>) => {
@@ -1285,7 +1311,7 @@ function PhotoSplitItemsEditor({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">列</span>
+        <span className="text-xs font-medium text-slate-500">{tr("列")}</span>
         <button
           type="button"
           disabled={items.length >= PHOTO_SPLIT_MAX_ITEMS}
@@ -1296,13 +1322,13 @@ function PhotoSplitItemsEditor({
           }}
           className={addButtonClass}
         >
-          + 列を追加
+          {tr("+ 列を追加")}
         </button>
       </div>
       {items.map((item, i) => (
         <CollapsibleItemSection
             key={i}
-            label={readJaText(item.title) || `${i + 1}列目`}
+            label={readJaText(item.title) || tr("{n}列目").replace("{n}", String(i + 1))}
             expanded={expandedIndex === i}
             onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
             index={i}
@@ -1321,15 +1347,15 @@ function PhotoSplitItemsEditor({
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
           <Input
-            label="見出し"
+            label={tr("見出し")}
             value={readJaText(item.title)}
             onChange={(e) =>
               updateItem(i, { title: writeJaTextPreserving(item.title, e.target.value) })
             }
-            placeholder="客室"
+            placeholder={tr("客室")}
           />
           <div className="w-full">
-            <label className={labelClass}>本文</label>
+            <label className={labelClass}>{tr("本文")}</label>
             <textarea
               value={readJaText(item.body)}
               onChange={(e) =>
@@ -1337,18 +1363,22 @@ function PhotoSplitItemsEditor({
               }
               rows={3}
               className={inputClass}
-              placeholder="説明文。箇条書きは改行で区切る"
+              placeholder={tr("説明文。箇条書きは改行で区切る")}
             />
           </div>
+          <PageNavigationSettings
+            content={item}
+            update={(key, value) => updateItem(i, { [key]: value })}
+          />
           <button
             type="button"
             onClick={() => updateItem(i, { reverse: !item.reverse })}
             className="app-button-native min-h-[40px] w-full rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-50"
           >
-            {item.reverse ? "配置: テキスト | 写真" : "配置: 写真 | テキスト"}（入れ替え）
+            {item.reverse ? tr("配置: テキスト | 写真") : tr("配置: 写真 | テキスト")}{tr("（入れ替え）")}
           </button>
           <div className="w-full">
-            <label className={labelClass}>写真カラムの大きさ</label>
+            <label className={labelClass}>{tr("写真カラムの大きさ")}</label>
             <select
               value={item.mediaSize}
               onChange={(e) =>
@@ -1358,14 +1388,14 @@ function PhotoSplitItemsEditor({
               }
               className={inputClass}
             >
-              <option value="sm">小</option>
-              <option value="md">中</option>
-              <option value="lg">大</option>
+              <option value="sm">{tr("小")}</option>
+              <option value="md">{tr("中")}</option>
+              <option value="lg">{tr("大")}</option>
             </select>
           </div>
           <div className="grid grid-cols-2 gap-2">
             <div className="w-full">
-              <label className={labelClass}>横位置</label>
+              <label className={labelClass}>{tr("横位置")}</label>
               <select
                 value={item.align}
                 onChange={(e) =>
@@ -1375,12 +1405,12 @@ function PhotoSplitItemsEditor({
                 }
                 className={inputClass}
               >
-                <option value="left">左揃え</option>
-                <option value="center">中央</option>
+                <option value="left">{tr("左揃え")}</option>
+                <option value="center">{tr("中央")}</option>
               </select>
             </div>
             <div className="w-full">
-              <label className={labelClass}>縦位置</label>
+              <label className={labelClass}>{tr("縦位置")}</label>
               <select
                 value={item.valign}
                 onChange={(e) =>
@@ -1390,14 +1420,14 @@ function PhotoSplitItemsEditor({
                 }
                 className={inputClass}
               >
-                <option value="start">上寄せ</option>
-                <option value="center">中央</option>
-                <option value="end">下寄せ</option>
+                <option value="start">{tr("上寄せ")}</option>
+                <option value="center">{tr("中央")}</option>
+                <option value="end">{tr("下寄せ")}</option>
               </select>
             </div>
           </div>
           <div className="w-full">
-            <label className={labelClass}>テキストの飾り</label>
+            <label className={labelClass}>{tr("テキストの飾り")}</label>
             <select
               value={item.mark}
               onChange={(e) =>
@@ -1407,9 +1437,9 @@ function PhotoSplitItemsEditor({
               }
               className={inputClass}
             >
-              <option value="none">なし</option>
-              <option value="bar">縦アクセントバー</option>
-              <option value="dots">箇条書きドット</option>
+              <option value="none">{tr("なし")}</option>
+              <option value="bar">{tr("縦アクセントバー")}</option>
+              <option value="dots">{tr("箇条書きドット")}</option>
             </select>
           </div>
           </CollapsibleItemSection>
@@ -1425,10 +1455,11 @@ function ScrollCardsItemsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.items) ? content.items : []) as Array<{
     src?: string;
-    label?: string;
-    description?: string;
+    label?: string | LocalizedString;
+    description?: string | LocalizedString;
     linkEnabled?: boolean;
     linkType?: "internal" | "external" | "page" | "url";
     pageSlug?: string;
@@ -1450,20 +1481,20 @@ function ScrollCardsItemsEditor({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">カード</span>
+        <span className="text-xs font-medium text-slate-500">{tr("カード")}</span>
         <button
           type="button"
           onClick={() => {
             const next = [
               ...items,
-              { src: "", label: "新規", description: "", linkEnabled: false, linkType: "external" as const, pageSlug: "", link: "", href: "" },
+              { src: "", label: editorDefaultLabel(getEditorContentLocale(), "新規"), description: "", linkEnabled: false, linkType: "external" as const, pageSlug: "", link: "", href: "" },
             ];
             setItems(next);
             expandLast(next.length);
           }}
           className={addButtonClass}
         >
-          + 追加
+          {tr("+ 追加")}
         </button>
       </div>
       {items.map((item, i) => (
@@ -1488,19 +1519,19 @@ function ScrollCardsItemsEditor({
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
           <Input
-            label="ラベル（任意）"
+            label={tr("ラベル（任意）")}
             value={readJaText(item.label)}
             onChange={(e) => updateItem(i, "label", e.target.value)}
-            placeholder="空欄にすると表示しません"
+            placeholder={tr("空欄にすると表示しません")}
           />
-          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+          <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
           <Input
-            label="説明（任意）"
+            label={tr("説明（任意）")}
             value={readJaText(item.description)}
             onChange={(e) => updateItem(i, "description", e.target.value)}
-            placeholder="空欄にすると表示しません"
+            placeholder={tr("空欄にすると表示しません")}
           />
-          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+          <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
           <label className={checkboxRowClass}>
             <input
               type="checkbox"
@@ -1508,26 +1539,26 @@ function ScrollCardsItemsEditor({
               onChange={(e) => updateItem(i, "linkEnabled", e.target.checked)}
               className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary"
             />
-            ページ遷移を有効化
+            {tr("ページ遷移を有効化")}
           </label>
           {item.linkEnabled !== false ? (
             <>
               <div className="w-full">
-                <label className={labelClass}>リンク種別</label>
+                <label className={labelClass}>{tr("リンク種別")}</label>
                 <select
                   value={item.linkType === "external" || item.linkType === "url" ? "external" : "internal"}
                   onChange={(e) => updateItem(i, "linkType", e.target.value)}
                   className={inputClass}
                 >
-                  <option value="internal">内部ページ</option>
-                  <option value="external">外部URL</option>
+                  <option value="internal">{tr("内部ページ")}</option>
+                  <option value="external">{tr("外部URL")}</option>
                 </select>
               </div>
               <Input
-                label="遷移先"
+                label={tr("遷移先")}
                 value={item.href ?? (item.linkType === "page" && item.pageSlug ? `/v/${item.pageSlug}` : item.link ?? "")}
                 onChange={(e) => updateItem(i, "href", e.target.value)}
-                placeholder={item.linkType === "external" || item.linkType === "url" ? "https://example.com" : "/p/sample または /v/sample"}
+                placeholder={item.linkType === "external" || item.linkType === "url" ? "https://example.com" : tr("/p/sample または /v/sample")}
               />
             </>
           ) : null}
@@ -1546,6 +1577,7 @@ function HeroSliderItemsEditor({
   onUpdate: (key: string, value: unknown) => void;
   libraryAudience?: LibraryAudience;
 }) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.slides) ? content.slides : []) as HeroSliderItem[];
   const visibleItems = items.slice(0, HERO_SLIDER_MAX_ITEMS);
   const setItems = (next: HeroSliderItem[]) => onUpdate("slides", next.slice(0, HERO_SLIDER_MAX_ITEMS));
@@ -1569,24 +1601,24 @@ function HeroSliderItemsEditor({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">スライド画像</span>
+        <span className="text-xs font-medium text-slate-500">{tr("スライド画像")}</span>
         <button
           type="button"
           onClick={addItem}
           disabled={items.length >= HERO_SLIDER_MAX_ITEMS}
           className={`${addButtonClass} disabled:cursor-not-allowed disabled:opacity-40`}
         >
-          + 追加
+          {tr("+ 追加")}
         </button>
       </div>
-      <p className="text-[11px] text-slate-500">最大 {HERO_SLIDER_MAX_ITEMS} 枚まで。3〜5枚目はテンプレ画像と既定キャプションを自動で追加します。</p>
+      <p className="text-[11px] text-slate-500">{tr("最大")} {HERO_SLIDER_MAX_ITEMS} {tr("枚まで。3〜5枚目はテンプレ画像と既定キャプションを自動で追加します。")}</p>
       {visibleItems.map((_, i) => (
         <CollapsibleItemSection
           key={i}
           label={
             readJaText(items[i]?.caption).trim() ||
             readJaText(items[i]?.alt).trim() ||
-            `スライド ${i + 1}`
+            tr("スライド {n}").replace("{n}", String(i + 1))
           }
           expanded={expandedIndex === i}
           onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
@@ -1606,18 +1638,18 @@ function HeroSliderItemsEditor({
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
           <Input
-            label="代替テキスト"
+            label={tr("代替テキスト")}
             value={readJaText(items[i]?.alt)}
-            onChange={(e) => updateItem(i, "alt", writeEditorJapanese(items[i]?.alt, e.target.value))}
-            placeholder="任意"
+            onChange={(e) => updateItem(i, "alt", writeEditorSource(items[i]?.alt, e.target.value, getEditorContentLocale()))}
+            placeholder={tr("任意")}
           />
           <Input
-            label="キャプション（任意）"
+            label={tr("キャプション（任意）")}
             value={readJaText(items[i]?.caption)}
-            onChange={(e) => updateItem(i, "caption", writeEditorJapanese(items[i]?.caption, e.target.value))}
-            placeholder="空欄にすると表示しません"
+            onChange={(e) => updateItem(i, "caption", writeEditorSource(items[i]?.caption, e.target.value, getEditorContentLocale()))}
+            placeholder={tr("空欄にすると表示しません")}
           />
-          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+          <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
           <label className={checkboxRowClass}>
             <input
               type="checkbox"
@@ -1625,12 +1657,12 @@ function HeroSliderItemsEditor({
               onChange={(e) => updateItem(i, "linkEnabled", e.target.checked)}
               className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary"
             />
-            ページ遷移を有効化
+            {tr("ページ遷移を有効化")}
           </label>
           {items[i]?.linkEnabled ? (
             <>
               <div className="w-full">
-                <label className={labelClass}>リンク種別</label>
+                <label className={labelClass}>{tr("リンク種別")}</label>
                 <select
                   value={items[i]?.linkType === "external" ? "external" : "internal"}
                   onChange={(e) =>
@@ -1638,16 +1670,16 @@ function HeroSliderItemsEditor({
                   }
                   className={inputClass}
                 >
-                  <option value="internal">内部ページ</option>
-                  <option value="external">外部URL</option>
+                  <option value="internal">{tr("内部ページ")}</option>
+                  <option value="external">{tr("外部URL")}</option>
                 </select>
               </div>
               <Input
-                label="遷移先"
+                label={tr("遷移先")}
                 value={items[i]?.href ?? ""}
                 onChange={(e) => updateItem(i, "href", e.target.value)}
                 placeholder={
-                  items[i]?.linkType === "external" ? "https://example.com" : "/p/sample または /v/sample"
+                  items[i]?.linkType === "external" ? "https://example.com" : tr("/p/sample または /v/sample")
                 }
               />
               {(() => {
@@ -1657,7 +1689,7 @@ function HeroSliderItemsEditor({
                   <p
                     className={`text-xs ${validation.level === "error" ? "text-rose-600" : "text-amber-600"}`}
                   >
-                    {validation.message}
+                    {tr(validation.message)}
                   </p>
                 );
               })()}
@@ -1669,7 +1701,7 @@ function HeroSliderItemsEditor({
                     onChange={(e) => updateItem(i, "openInNewTab", e.target.checked)}
                     className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary"
                   />
-                  新しいタブで開く
+                  {tr("新しいタブで開く")}
                 </label>
               ) : null}
             </>
@@ -1687,6 +1719,7 @@ function NearbyItemsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.items) ? content.items : []) as NearbyItem[];
   const setItems = (next: NearbyItem[]) => onUpdate("items", next);
   const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
@@ -1703,13 +1736,13 @@ function NearbyItemsEditor({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">項目</span>
+        <span className="text-xs font-medium text-slate-500">{tr("項目")}</span>
         <button
           type="button"
           onClick={addItem}
           className={addButtonClass}
         >
-          + 追加
+          {tr("+ 追加")}
         </button>
       </div>
       {items.map((item, i) => (
@@ -1729,20 +1762,20 @@ function NearbyItemsEditor({
             }}
           >
             <Input
-            label="名前"
+            label={tr("名前")}
             value={readJaText(item.name)}
             onChange={(e) => updateItem(i, "name", e.target.value)}
-            placeholder="スポット名"
+            placeholder={tr("スポット名")}
           />
           <Input
-            label="説明（任意）"
+            label={tr("説明（任意）")}
             value={readJaText(item.description)}
             onChange={(e) => updateItem(i, "description", e.target.value)}
-            placeholder="空欄にすると表示しません"
+            placeholder={tr("空欄にすると表示しません")}
           />
-          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+          <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
           <Input
-            label="リンクURL"
+            label={tr("リンクURL")}
             value={readJaText(item.link)}
             onChange={(e) => updateItem(i, "link", e.target.value)}
             placeholder="https://..."
@@ -1760,6 +1793,7 @@ function FaqItemsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.items) ? content.items : []) as FaqItem[];
   const setItems = (next: FaqItem[]) => onUpdate("items", next);
   const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
@@ -1776,13 +1810,13 @@ function FaqItemsEditor({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">質問と回答</span>
+        <span className="text-xs font-medium text-slate-500">{tr("質問と回答")}</span>
         <button
           type="button"
           onClick={addItem}
           className={addButtonClass}
         >
-          + 追加
+          {tr("+ 追加")}
         </button>
       </div>
       {items.map((item, i) => (
@@ -1802,22 +1836,22 @@ function FaqItemsEditor({
             }}
           >
             <Input
-            label="質問"
+            label={tr("質問")}
             value={readJaText(item.q)}
             onChange={(e) => updateItem(i, "q", e.target.value)}
             placeholder="Q"
-            error={readJaText(item.q).trim() ? undefined : "必須項目です"}
+            error={readJaText(item.q).trim() ? undefined : tr("必須項目です")}
           />
           <div className="w-full">
-            <label className={labelClass}>回答</label>
+            <label className={labelClass}>{tr("回答")}</label>
             <textarea
               value={readJaText(item.a)}
               onChange={(e) => updateItem(i, "a", e.target.value)}
-              placeholder="空欄にすると表示しません"
+              placeholder={tr("空欄にすると表示しません")}
               rows={2}
               className={inputClass}
             />
-            <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+            <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
           </div>
           </CollapsibleItemSection>
       ))}
@@ -1832,6 +1866,7 @@ function TabsInfoItemsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.tabs) ? content.tabs : []) as TabsInfoItem[];
   const setItems = (next: TabsInfoItem[]) => onUpdate("tabs", next);
   const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } =
@@ -1852,15 +1887,15 @@ function TabsInfoItemsEditor({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">タブ項目</span>
+        <span className="text-xs font-medium text-slate-500">{tr("タブ項目")}</span>
         <button type="button" onClick={addItem} className={addButtonClass}>
-          + 追加
+          {tr("+ 追加")}
         </button>
       </div>
       {items.map((item, i) => (
         <CollapsibleItemSection
           key={i}
-          label={readJaText(item.label) || `タブ ${i + 1}`}
+          label={readJaText(item.label) || tr("タブ {n}").replace("{n}", String(i + 1))}
           expanded={expandedIndex === i}
           onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
           index={i}
@@ -1874,10 +1909,10 @@ function TabsInfoItemsEditor({
           }}
         >
           <Input
-            label="タブラベル"
+            label={tr("タブラベル")}
             value={readJaText(item.label)}
             onChange={(e) => updateItem(i, "label", e.target.value)}
-            placeholder={`タブ ${i + 1}`}
+            placeholder={tr("タブ {n}").replace("{n}", String(i + 1))}
           />
           <ImageUpload
             previewUrl={item.imageSrc}
@@ -1890,13 +1925,13 @@ function TabsInfoItemsEditor({
               onClick={() => updateItem(i, "imageSrc", "")}
               className={removeButtonClass}
             >
-              画像を外す
+              {tr("画像を外す")}
             </button>
           ) : null}
           <PageNavigationSettings
             content={item as Record<string, unknown>}
             disabled={!item.imageSrc}
-            disabledHint="画像を入れると、その画像からページへ進めるようになります。"
+            disabledHint={tr("画像を入れると、その画像からページへ進めるようになります。")}
             update={(key, value) => {
               const next = [...items];
               next[i] = { ...(next[i] ?? {}), [key]: value };
@@ -1904,11 +1939,11 @@ function TabsInfoItemsEditor({
             }}
           />
           <div className="w-full">
-            <label className={labelClass}>本文</label>
+            <label className={labelClass}>{tr("本文")}</label>
             <textarea
               value={readJaText(item.body)}
               onChange={(e) => updateItem(i, "body", e.target.value)}
-              placeholder="タブに表示する内容"
+              placeholder={tr("タブに表示する内容")}
               rows={2}
               className={inputClass}
             />
@@ -1926,6 +1961,7 @@ function TickerItemsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.items) ? content.items : []) as string[];
   const setItems = (next: string[]) => onUpdate("items", next);
   const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } =
@@ -1943,15 +1979,15 @@ function TickerItemsEditor({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">お知らせ文</span>
+        <span className="text-xs font-medium text-slate-500">{tr("お知らせ文")}</span>
         <button type="button" onClick={addItem} className={addButtonClass}>
-          + 追加
+          {tr("+ 追加")}
         </button>
       </div>
       {items.map((item, i) => (
         <CollapsibleItemSection
           key={i}
-          label={(item ?? "").trim() || `メッセージ ${i + 1}`}
+          label={(item ?? "").trim() || tr("メッセージ {n}").replace("{n}", String(i + 1))}
           expanded={expandedIndex === i}
           onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
           index={i}
@@ -1965,10 +2001,10 @@ function TickerItemsEditor({
           }}
         >
           <Input
-            label={`メッセージ ${i + 1}`}
+            label={tr("メッセージ {n}").replace("{n}", String(i + 1))}
             value={item ?? ""}
             onChange={(e) => updateItem(i, e.target.value)}
-            placeholder="流すお知らせ文"
+            placeholder={tr("流すお知らせ文")}
           />
         </CollapsibleItemSection>
       ))}
@@ -1983,6 +2019,7 @@ function AccordionItemsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.items) ? content.items : []) as Array<{ title?: string; body?: string }>;
   const setItems = (next: Array<{ title?: string; body?: string }>) => onUpdate("items", next);
   const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
@@ -1994,12 +2031,12 @@ function AccordionItemsEditor({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">項目</span>
+        <span className="text-xs font-medium text-slate-500">{tr("項目")}</span>
         <button type="button" onClick={() => {
           const next = [...items, { title: "", body: "" }];
           setItems(next);
           expandLast(next.length);
-        }} className={addButtonClass}>+ 追加</button>
+        }} className={addButtonClass}>{tr("+ 追加")}</button>
       </div>
       {items.map((item, i) => (
         <CollapsibleItemSection
@@ -2018,22 +2055,22 @@ function AccordionItemsEditor({
             }}
           >
             <Input
-            label="見出し"
+            label={tr("見出し")}
             value={readJaText(item.title)}
             onChange={(e) => updateItem(i, "title", e.target.value)}
-            placeholder={`項目 ${i + 1}`}
-            error={readJaText(item.title).trim() ? undefined : "必須項目です"}
+            placeholder={tr("項目 {n}").replace("{n}", String(i + 1))}
+            error={readJaText(item.title).trim() ? undefined : tr("必須項目です")}
           />
           <div className="w-full">
-            <label className={labelClass}>本文</label>
+            <label className={labelClass}>{tr("本文")}</label>
             <textarea
               value={readJaText(item.body)}
               onChange={(e) => updateItem(i, "body", e.target.value)}
               rows={2}
               className={inputClass}
-              placeholder="空欄にすると折りたたみ内では表示しません"
+              placeholder={tr("空欄にすると折りたたみ内では表示しません")}
             />
-            <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+            <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
           </div>
           </CollapsibleItemSection>
       ))}
@@ -2042,10 +2079,10 @@ function AccordionItemsEditor({
 }
 
 type IconAccordionItem = {
-  label?: string;
-  description?: string;
+  label?: string | LocalizedString;
+  description?: string | LocalizedString;
   icon?: string;
-  body?: string;
+  body?: string | LocalizedString;
 };
 
 function IconAccordionItemsEditor({
@@ -2055,6 +2092,7 @@ function IconAccordionItemsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.items) ? content.items : []) as IconAccordionItem[];
   const setItems = (next: IconAccordionItem[]) => onUpdate("items", next);
   const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
@@ -2069,17 +2107,17 @@ function IconAccordionItemsEditor({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">項目</span>
+        <span className="text-xs font-medium text-slate-500">{tr("項目")}</span>
         <button
           type="button"
           onClick={() => {
-            const next = [...items, { label: "新規", description: "", icon: "info", body: "" }];
+            const next = [...items, { label: editorDefaultLabel(getEditorContentLocale(), "新規"), description: "", icon: "info", body: "" }];
             setItems(next);
             expandLast(next.length);
           }}
           className={addButtonClass}
         >
-          + 追加
+          {tr("+ 追加")}
         </button>
       </div>
       {items.map((item, i) => (
@@ -2099,33 +2137,33 @@ function IconAccordionItemsEditor({
             }}
           >
             <IconTokenSelect
-            label="アイコン"
+            label={tr("アイコン")}
             value={typeof item.icon === "string" ? item.icon : "info"}
             onChange={(next) => updateItem(i, "icon", next || "info")}
             className={inputClass}
             labelClassName={labelClass}
           />
           <Input
-            label="ラベル"
+            label={tr("ラベル")}
             value={readJaText(item.label)}
             onChange={(e) => updateItem(i, "label", e.target.value)}
-            placeholder={`項目 ${i + 1}`}
+            placeholder={tr("項目 {n}").replace("{n}", String(i + 1))}
           />
           <Input
-            label="説明（任意）"
+            label={tr("説明（任意）")}
             value={readJaText(item.description)}
             onChange={(e) => updateItem(i, "description", e.target.value)}
-            placeholder="空欄にすると表示しません"
+            placeholder={tr("空欄にすると表示しません")}
           />
-          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+          <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
           <div className="w-full">
-            <label className={labelClass}>開いたときの本文</label>
+            <label className={labelClass}>{tr("開いたときの本文")}</label>
             <textarea
               value={readJaText(item.body)}
               onChange={(e) => updateItem(i, "body", e.target.value)}
               rows={3}
               className={inputClass}
-              placeholder="タップで表示する詳しい案内"
+              placeholder={tr("タップで表示する詳しい案内")}
             />
           </div>
           </CollapsibleItemSection>
@@ -2141,6 +2179,7 @@ function MapPinsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const pins = (Array.isArray(content.pins) ? content.pins : []) as Array<{
     name?: string;
     walk?: string;
@@ -2160,7 +2199,7 @@ function MapPinsEditor({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">周辺ピン</span>
+        <span className="text-xs font-medium text-slate-500">{tr("周辺ピン")}</span>
         <button
           type="button"
           onClick={() => {
@@ -2170,7 +2209,7 @@ function MapPinsEditor({
           }}
           className={addButtonClass}
         >
-          + 追加
+          {tr("+ 追加")}
         </button>
       </div>
       {pins.map((pin, i) => (
@@ -2190,25 +2229,25 @@ function MapPinsEditor({
             }}
           >
             <Input
-            label="スポット名"
+            label={tr("スポット名")}
             value={readJaText(pin.name)}
             onChange={(e) => updatePin(i, "name", e.target.value)}
-            placeholder="コンビニ"
+            placeholder={tr("コンビニ")}
           />
           <Input
-            label="徒歩目安（任意）"
+            label={tr("徒歩目安（任意）")}
             value={readJaText(pin.walk)}
             onChange={(e) => updatePin(i, "walk", e.target.value)}
-            placeholder="空欄にすると表示しません"
+            placeholder={tr("空欄にすると表示しません")}
           />
-          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+          <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
           <Input
-            label="補足（任意）"
+            label={tr("補足（任意）")}
             value={readJaText(pin.note)}
             onChange={(e) => updatePin(i, "note", e.target.value)}
-            placeholder="空欄にすると表示しません"
+            placeholder={tr("空欄にすると表示しません")}
           />
-          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+          <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
           </CollapsibleItemSection>
       ))}
     </div>
@@ -2222,6 +2261,7 @@ function SocialLinksItemsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.items) ? content.items : []) as Array<{
     platform?: string;
     label?: string;
@@ -2263,22 +2303,22 @@ function SocialLinksItemsEditor({
   return (
     <div className="space-y-3">
       <div className="w-full">
-        <label className={labelClass}>項目の表示</label>
+        <label className={labelClass}>{tr("項目の表示")}</label>
         <select
-          aria-label="SNS項目の表示"
+          aria-label={tr("SNS項目の表示")}
           value={labelStyle}
           onChange={(e) => onUpdate("labelStyle", e.target.value === "icon" ? "icon" : "text")}
           className={inputClass}
         >
-          <option value="text">タイトルテキスト</option>
-          <option value="icon">アイコン</option>
+          <option value="text">{tr("タイトルテキスト")}</option>
+          <option value="icon">{tr("アイコン")}</option>
         </select>
         <p className="mt-1 text-[11px] leading-snug text-slate-400">
-          アイコンは公式ロゴではなく、各SNSを示すオリジナルアイコンです。
+          {tr("アイコンは公式ロゴではなく、各SNSを示すオリジナルアイコンです。")}
         </p>
       </div>
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">SNS項目</span>
+        <span className="text-xs font-medium text-slate-500">{tr("SNS項目")}</span>
         <button
           type="button"
           onClick={() => {
@@ -2288,7 +2328,7 @@ function SocialLinksItemsEditor({
           }}
           className={addButtonClass}
         >
-          + 追加
+          {tr("+ 追加")}
         </button>
       </div>
       {items.map((item, i) => {
@@ -2319,21 +2359,21 @@ function SocialLinksItemsEditor({
               >
                 {SOCIAL_PLATFORM_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
-                    {opt.label}
+                    {tr(opt.label)}
                   </option>
                 ))}
               </select>
             </div>
             {labelStyle === "text" ? (
               <Input
-                label="名称"
+                label={tr("名称")}
                 value={item.label ?? ""}
                 onChange={(e) => updateItem(i, "label", e.target.value)}
                 placeholder="Instagram"
               />
             ) : null}
             <Input
-              label="ハンドル"
+              label={tr("ハンドル")}
               value={item.handle ?? ""}
               onChange={(e) => updateItem(i, "handle", e.target.value)}
               placeholder="@example"
@@ -2358,18 +2398,19 @@ function ProgressItemsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.items) ? content.items : []) as Array<{ label?: string; done?: boolean }>;
   const setItems = (next: Array<{ label?: string; done?: boolean }>) => onUpdate("items", next);
   const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">ステップ</span>
+        <span className="text-xs font-medium text-slate-500">{tr("ステップ")}</span>
         <button type="button" onClick={() => {
           const next = [...items, { label: "", done: false }];
           setItems(next);
           expandLast(next.length);
-        }} className={addButtonClass}>+ 追加</button>
+        }} className={addButtonClass}>{tr("+ 追加")}</button>
       </div>
       {items.map((item, i) => (
         <CollapsibleItemSection
@@ -2387,18 +2428,18 @@ function ProgressItemsEditor({
               afterRemove(i, items.length - 1);
             }}
           >
-            <Input label="ラベル" value={readJaText(item.label)} onChange={(e) => {
+            <Input label={tr("ラベル")} value={readJaText(item.label)} onChange={(e) => {
             const next = [...items];
             next[i] = { ...(next[i] ?? {}), label: writeJaTextPreserving((next[i] as Record<string, unknown> | undefined)?.label, e.target.value) };
             setItems(next);
-          }} placeholder={`ステップ ${i + 1}`} />
+          }} placeholder={tr("ステップ {n}").replace("{n}", String(i + 1))} />
           <label className={checkboxInlineRowClass}>
             <input type="checkbox" checked={item.done === true} onChange={(e) => {
               const next = [...items];
               next[i] = { ...(next[i] ?? {}), done: e.target.checked };
               setItems(next);
             }} className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary" />
-            完了済み
+            {tr("完了済み")}
           </label>
           </CollapsibleItemSection>
       ))}
@@ -2413,6 +2454,7 @@ function PageLinksItemsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const [pages, setPages] = useState<PageRow[]>([]);
   useEffect(() => {
     listPagesForHotel().then(setPages);
@@ -2455,7 +2497,7 @@ function PageLinksItemsEditor({
   const addItem = () => {
     const next = [
       ...items,
-      { label: "新規", icon: "info", linkType: "page" as const, pageSlug: defaultPageSlug, link: "" },
+      { label: editorDefaultLabel(getEditorContentLocale(), "新規"), icon: "info", linkType: "page" as const, pageSlug: defaultPageSlug, link: "" },
     ];
     setItems(next);
     expandLast(next.length);
@@ -2470,48 +2512,48 @@ function PageLinksItemsEditor({
   return (
     <div className="space-y-3">
       <div className="w-full">
-        <label className={labelClass}>列数</label>
+        <label className={labelClass}>{tr("列数")}</label>
         <select
           value={String(columns)}
           onChange={(e) => onUpdate("columns", Number(e.target.value))}
           className={inputClass}
         >
-          <option value="2">2列</option>
-          <option value="3">3列</option>
-          <option value="4">4列</option>
+          <option value="2">{tr("2列")}</option>
+          <option value="3">{tr("3列")}</option>
+          <option value="4">{tr("4列")}</option>
         </select>
       </div>
       <StyleGroup summary="アイコン・表示・影" defaultOpen={false}>
         <div className="w-full">
-          <label className={labelClass}>アイコンサイズ</label>
+          <label className={labelClass}>{tr("アイコンサイズ")}</label>
           <select
-            aria-label="アイコンサイズ"
+            aria-label={tr("アイコンサイズ")}
             value={iconSize}
             onChange={(e) => onUpdate("iconSize", e.target.value)}
             className={inputClass}
           >
-            <option value="sm">小</option>
-            <option value="md">標準</option>
-            <option value="lg">大</option>
+            <option value="sm">{tr("小")}</option>
+            <option value="md">{tr("標準")}</option>
+            <option value="lg">{tr("大")}</option>
           </select>
         </div>
         <div className="w-full">
-          <label className={labelClass}>表示スタイル</label>
+          <label className={labelClass}>{tr("表示スタイル")}</label>
           <select
-            aria-label="表示スタイル"
+            aria-label={tr("表示スタイル")}
             value={styleVariant}
             onChange={(e) => onUpdate("styleVariant", e.target.value)}
             className={inputClass}
           >
-            <option value="tile">カードグリッド</option>
-            <option value="circle">サークル</option>
-            <option value="list">リスト</option>
-            <option value="poster">ポスター</option>
+            <option value="tile">{tr("カードグリッド")}</option>
+            <option value="circle">{tr("サークル")}</option>
+            <option value="list">{tr("リスト")}</option>
+            <option value="poster">{tr("ポスター")}</option>
           </select>
         </div>
         {styleVariant !== "circle" ? (
           <div className="w-full">
-            <label className={labelClass}>アクセント色</label>
+            <label className={labelClass}>{tr("アクセント色")}</label>
             <div className="flex items-center gap-2">
               <input
                 type="color"
@@ -2532,47 +2574,47 @@ function PageLinksItemsEditor({
         {styleVariant === "circle" || styleVariant === "list" ? (
           <div className="w-full">
             <label className={labelClass}>
-              {styleVariant === "list" ? "アイコンの影" : "丸アイコンの影"}
+              {styleVariant === "list" ? tr("アイコンの影") : tr("丸アイコンの影")}
             </label>
             <select
-              aria-label="アイコンの影の強さ"
+              aria-label={tr("アイコンの影の強さ")}
               value={circleShadowStrength}
               onChange={(e) => onUpdate("circleIconShadowStrength", e.target.value)}
               className={inputClass}
             >
-              <option value="none">なし</option>
-              <option value="sm">弱い</option>
-              <option value="md">標準</option>
-              <option value="lg">強い</option>
+              <option value="none">{tr("なし")}</option>
+              <option value="sm">{tr("弱い")}</option>
+              <option value="md">{tr("標準")}</option>
+              <option value="lg">{tr("強い")}</option>
             </select>
           </div>
         ) : (
           <div className="w-full">
             <label className={labelClass}>
-              {styleVariant === "poster" ? "ポスターの影" : "カードタイルの影"}
+              {styleVariant === "poster" ? tr("ポスターの影") : tr("カードタイルの影")}
             </label>
             <select
-              aria-label="カードの影の強さ"
+              aria-label={tr("カードの影の強さ")}
               value={tileShadowStrength}
               onChange={(e) => onUpdate("tileShadowStrength", e.target.value)}
               className={inputClass}
             >
-              <option value="none">なし</option>
-              <option value="sm">弱い</option>
-              <option value="md">標準</option>
-              <option value="lg">強い</option>
+              <option value="none">{tr("なし")}</option>
+              <option value="sm">{tr("弱い")}</option>
+              <option value="md">{tr("標準")}</option>
+              <option value="lg">{tr("強い")}</option>
             </select>
           </div>
         )}
       </StyleGroup>
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">リンク項目</span>
+        <span className="text-xs font-medium text-slate-500">{tr("リンク項目")}</span>
         <button
           type="button"
           onClick={addItem}
           className={addButtonClass}
         >
-          + 追加
+          {tr("+ 追加")}
         </button>
       </div>
       {items.map((item, i) => (
@@ -2592,32 +2634,32 @@ function PageLinksItemsEditor({
             }}
           >
             <Input
-            label={(item.linkType ?? "page") === "url" ? "URLラベル（任意）" : "ラベル（任意）"}
+            label={(item.linkType ?? "page") === "url" ? tr("URLラベル（任意）") : tr("ラベル（任意）")}
             value={readJaText(item.label)}
             onChange={(e) => updateItem(i, "label", e.target.value)}
-            placeholder="空欄にすると表示しません"
+            placeholder={tr("空欄にすると表示しません")}
           />
-          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+          <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
           {styleVariant !== "circle" ? (
             <>
               <Input
-                label="説明（任意）"
+                label={tr("説明（任意）")}
                 value={readJaText(item.description)}
                 onChange={(e) => updateItem(i, "description", e.target.value)}
-                placeholder="空欄にすると表示しません"
+                placeholder={tr("空欄にすると表示しません")}
               />
-              <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+              <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
             </>
           ) : null}
           <IconTokenSelect
-            label="アイコン"
+            label={tr("アイコン")}
             value={item.icon}
             onChange={(next) => updateItem(i, "icon", next)}
             className={inputClass}
             labelClassName={labelClass}
           />
           <div className="w-full">
-            <label className={labelClass}>リンク先</label>
+            <label className={labelClass}>{tr("リンク先")}</label>
             <select
               value={item.linkType ?? "page"}
               onChange={(e) => {
@@ -2636,19 +2678,19 @@ function PageLinksItemsEditor({
               }}
               className={inputClass}
             >
-              <option value="page">Infomii内で作成したページと連携する</option>
-              <option value="url">外部URL</option>
+              <option value="page">{tr("Infomii内で作成したページと連携する")}</option>
+              <option value="url">{tr("外部URL")}</option>
             </select>
           </div>
           {(item.linkType ?? "page") === "page" ? (
             <div className="w-full">
-              <label className={labelClass}>ページを選択</label>
+              <label className={labelClass}>{tr("ページを選択")}</label>
               <select
                 value={readJaText(item.pageSlug) || defaultPageSlug}
                 onChange={(e) => updateItem(i, "pageSlug", e.target.value)}
                 className={inputClass}
               >
-                {pages.length === 0 ? <option value="">ページがありません</option> : null}
+                {pages.length === 0 ? <option value="">{tr("ページがありません")}</option> : null}
                 {pages.map((p) => (
                   <option key={p.id} value={p.slug}>
                     {p.title || p.slug || ""}
@@ -2661,16 +2703,16 @@ function PageLinksItemsEditor({
                 disabled={!item.pageSlug}
                 className="mt-2 min-h-[44px] w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                リンク先ページを編集する
+                {tr("リンク先ページを編集する")}
               </button>
             </div>
           ) : (
             <>
               <Input
-                label="URLラベル"
+                label={tr("URLラベル")}
                 value={readJaText(item.label)}
                 onChange={(e) => updateItem(i, "label", e.target.value)}
-                placeholder="例: 公式サイト"
+                placeholder={tr("例: 公式サイト")}
               />
               <Input
                 label="URL"
@@ -2693,6 +2735,7 @@ function ChecklistItemsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.items) ? content.items : []) as ChecklistItem[];
   const setItems = (next: ChecklistItem[]) => onUpdate("items", next);
   const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
@@ -2710,9 +2753,9 @@ function ChecklistItemsEditor({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">チェック項目</span>
+        <span className="text-xs font-medium text-slate-500">{tr("チェック項目")}</span>
         <button type="button" onClick={addItem} className={addButtonClass}>
-          + 追加
+          {tr("+ 追加")}
         </button>
       </div>
       {items.map((item, i) => (
@@ -2732,10 +2775,10 @@ function ChecklistItemsEditor({
             }}
           >
             <Input
-            label="項目"
+            label={tr("項目")}
             value={readJaText(item.text)}
             onChange={(e) => updateItem(i, "text", e.target.value)}
-            placeholder="内容"
+            placeholder={tr("内容")}
           />
           <label className="flex items-center gap-2">
             <input
@@ -2744,7 +2787,7 @@ function ChecklistItemsEditor({
               onChange={(e) => updateItem(i, "checked", e.target.checked)}
               className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary"
             />
-            <span className="text-sm text-slate-700">初期状態を完了にする</span>
+            <span className="text-sm text-slate-700">{tr("初期状態を完了にする")}</span>
           </label>
           </CollapsibleItemSection>
       ))}
@@ -2759,6 +2802,7 @@ function StepsItemsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.items) ? content.items : []) as StepsItem[];
   const setItems = (next: StepsItem[]) => onUpdate("items", next);
   const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
@@ -2766,7 +2810,7 @@ function StepsItemsEditor({
     const next = [...items];
     const current = (next[index] ?? {}) as Record<string, unknown>;
     const prevField = current[field];
-    const localizedValue = writeEditorJapanese(prevField, value);
+    const localizedValue = writeEditorSource(prevField, value, getEditorContentLocale());
     next[index] = { ...(next[index] ?? {}), [field]: localizedValue };
     setItems(next);
   };
@@ -2779,15 +2823,15 @@ function StepsItemsEditor({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">ステップ</span>
+        <span className="text-xs font-medium text-slate-500">{tr("ステップ")}</span>
         <button type="button" onClick={addItem} className={addButtonClass}>
-          + 追加
+          {tr("+ 追加")}
         </button>
       </div>
       {items.map((item, i) => (
         <CollapsibleItemSection
             key={i}
-            label={getLocalizedContent(item.title as LocalizedString | undefined, "ja") || `Step ${i + 1}`}
+            label={readEditorText(item.title, getEditorContentLocale()) || `Step ${i + 1}`}
             expanded={expandedIndex === i}
             onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
             index={i}
@@ -2801,22 +2845,22 @@ function StepsItemsEditor({
             }}
           >
             <Input
-            label={`Step ${i + 1} タイトル`}
-            value={getLocalizedContent(item.title as LocalizedString | undefined, "ja")}
+            label={tr("Step {n} タイトル").replace("{n}", String(i + 1))}
+            value={readEditorText(item.title, getEditorContentLocale())}
             onChange={(e) => updateItem(i, "title", e.target.value)}
-            placeholder="手順名"
-            error={getLocalizedContent(item.title as LocalizedString | undefined, "ja").trim() ? undefined : "必須項目です"}
+            placeholder={tr("手順名")}
+            error={readEditorText(item.title, getEditorContentLocale()).trim() ? undefined : tr("必須項目です")}
           />
           <div className="w-full">
-            <label className={labelClass}>説明（任意）</label>
+            <label className={labelClass}>{tr("説明（任意）")}</label>
             <textarea
-              value={getLocalizedContent(item.description as LocalizedString | undefined, "ja")}
+              value={readEditorText(item.description, getEditorContentLocale())}
               onChange={(e) => updateItem(i, "description", e.target.value)}
-              placeholder="空欄にすると表示しません"
+              placeholder={tr("空欄にすると表示しません")}
               rows={2}
               className={inputClass}
             />
-            <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+            <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
           </div>
           </CollapsibleItemSection>
       ))}
@@ -2831,6 +2875,7 @@ function KpiItemsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.items) ? content.items : []) as KpiItem[];
   const setItems = (next: KpiItem[]) => onUpdate("items", next);
   const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
@@ -2848,9 +2893,9 @@ function KpiItemsEditor({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">数値項目</span>
+        <span className="text-xs font-medium text-slate-500">{tr("数値項目")}</span>
         <button type="button" onClick={addItem} className={addButtonClass}>
-          + 追加
+          {tr("+ 追加")}
         </button>
       </div>
       {items.map((item, i) => (
@@ -2870,13 +2915,13 @@ function KpiItemsEditor({
             }}
           >
             <Input
-            label="ラベル"
+            label={tr("ラベル")}
             value={readJaText(item.label)}
             onChange={(e) => updateItem(i, "label", e.target.value)}
-            placeholder="項目名"
+            placeholder={tr("項目名")}
           />
           <Input
-            label="値"
+            label={tr("値")}
             value={readJaText(item.value)}
             onChange={(e) => updateItem(i, "value", e.target.value)}
             placeholder="15:00 / 120 / 95%"
@@ -2899,6 +2944,7 @@ function ComparePricingSettings({
   content: Record<string, unknown>;
   patchContent: (patch: Record<string, unknown>) => void;
 }) {
+  const tr = useSiteText();
   const headers = Array.isArray(content.pricingColumnHeaders)
     ? ([...content.pricingColumnHeaders] as unknown[])
     : [];
@@ -3000,21 +3046,21 @@ function ComparePricingSettings({
   return (
     <div className="space-y-3">
       <p className={hintMutedClass}>
-        プラン名と各行の内容を下で編集できます。行の並びは「↑」「↓」、同じ内容を増やすときは「複製」が便利です。
+        {tr("プラン名と各行の内容を下で編集できます。行の並びは「↑」「↓」、同じ内容を増やすときは「複製」が便利です。")}
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" onClick={addColumn} disabled={headers.length >= MAX_PRICING_COLS} className={addButtonClass}>
-          列を追加（最大4）
+          {tr("列を追加（最大4）")}
         </button>
         <button type="button" onClick={removeColumn} disabled={headers.length <= MIN_PRICING_COLS} className={removeButtonClass}>
-          右端の列を削除
+          {tr("右端の列を削除")}
         </button>
         <button type="button" onClick={addRow} className={addButtonClass}>
-          + 行を追加
+          {tr("+ 行を追加")}
         </button>
       </div>
       <div className="w-full">
-        <label className={labelClass}>おすすめ列の強調（公開ページでハイライト）</label>
+        <label className={labelClass}>{tr("おすすめ列の強調（公開ページでハイライト）")}</label>
         <select
           value={highlightSelectValue}
           onChange={(e) => {
@@ -3024,28 +3070,28 @@ function ComparePricingSettings({
           }}
           className={inputClass}
         >
-          <option value="">なし</option>
+          <option value="">{tr("なし")}</option>
           {Array.from({ length: cols }, (_, i) => (
             <option key={i} value={i}>
-              {readJaText(headers[i]) || `列${i + 1}`}
+              {readJaText(headers[i]) || tr("列{n}").replace("{n}", String(i + 1))}
             </option>
           ))}
         </select>
       </div>
 
       <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/60 p-3">
-        <p className="text-[11px] font-semibold text-slate-700">プラン名（列の見出し）</p>
+        <p className="text-[11px] font-semibold text-slate-700">{tr("プラン名（列の見出し）")}</p>
         <div className="space-y-2">
           {Array.from({ length: cols }, (_, i) => (
             <div key={i} className="min-w-0">
-              <label className="mb-1 block text-[10px] font-medium text-slate-500">プラン {i + 1}</label>
+              <label className="mb-1 block text-[10px] font-medium text-slate-500">{tr("プラン")} {i + 1}</label>
               <input
                 type="text"
                 value={readJaText(headers[i])}
                 onChange={(e) => updateHeader(i, e.target.value)}
-                placeholder={planPlaceholders[i] ?? "見出し"}
+                placeholder={planPlaceholders[i] ?? tr("見出し")}
                 className={cellInputClass + " w-full min-w-0"}
-                aria-label={`列${i + 1}の見出し`}
+                aria-label={tr("列{n}の見出し").replace("{n}", String(i + 1))}
               />
             </div>
           ))}
@@ -3055,7 +3101,7 @@ function ComparePricingSettings({
       <div className="space-y-3">
         {rows.length === 0 ? (
           <p className="rounded-xl border border-dashed border-slate-200 px-3 py-6 text-center text-xs text-slate-500">
-            行がありません。「+ 行を追加」から追加してください。
+            {tr("行がありません。「+ 行を追加」から追加してください。")}
           </p>
         ) : (
           rows.map((row, ri) => {
@@ -3066,14 +3112,14 @@ function ComparePricingSettings({
               <div key={ri} className="space-y-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
                 <div className="flex items-start gap-2">
                   <div className="min-w-0 flex-1">
-                    <label className="mb-1 block text-[10px] font-medium text-slate-500">項目</label>
+                    <label className="mb-1 block text-[10px] font-medium text-slate-500">{tr("項目")}</label>
                     <input
                       type="text"
                       value={readJaText((row as Record<string, unknown>).label)}
                       onChange={(e) => updateRowLabel(ri, e.target.value)}
-                      placeholder={rowLabelPlaceholders[ri] ?? "例: 定員"}
+                      placeholder={rowLabelPlaceholders[ri] ?? tr("例: 定員")}
                       className={cellInputClass + " w-full min-w-0"}
-                      aria-label={`行${ri + 1}の見出し`}
+                      aria-label={tr("行{n}の見出し").replace("{n}", String(ri + 1))}
                     />
                   </div>
                   <div className="flex shrink-0 flex-col gap-1 pt-4">
@@ -3099,15 +3145,15 @@ function ComparePricingSettings({
                   {Array.from({ length: cols }, (_, ci) => (
                     <div key={ci} className="min-w-0">
                       <label className="mb-1 block truncate text-[10px] font-medium text-slate-500">
-                        {readJaText(headers[ci]) || `プラン ${ci + 1}`}
+                        {readJaText(headers[ci]) || tr("プラン {n}").replace("{n}", String(ci + 1))}
                       </label>
                       <input
                         type="text"
                         value={padded[ci] ?? ""}
                         onChange={(e) => updateCell(ri, ci, e.target.value)}
-                        placeholder="内容"
+                        placeholder={tr("内容")}
                         className={cellInputClass + " w-full min-w-0"}
-                        aria-label={`行${ri + 1}・列${ci + 1}`}
+                        aria-label={tr("行{r}・列{c}").replace("{r}", String(ri + 1)).replace("{c}", String(ci + 1))}
                       />
                     </div>
                   ))}
@@ -3118,10 +3164,10 @@ function ComparePricingSettings({
                     onClick={() => duplicateRow(ri)}
                     className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-50"
                   >
-                    複製
+                    {tr("複製")}
                   </button>
                   <button type="button" onClick={() => removeRow(ri)} className={`${removeButtonClass} !min-h-[30px] text-[11px]`}>
-                    削除
+                    {tr("削除")}
                   </button>
                 </div>
               </div>
@@ -3142,6 +3188,7 @@ function ScheduleItemsEditor({
   onUpdate: (key: string, value: unknown) => void;
   isBusinessEnabled: boolean;
 }) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.items) ? content.items : []) as ScheduleItem[];
   const rules = (Array.isArray(content.rules) ? content.rules : []) as ScheduleRule[];
   const dynamicEnabled = content.dynamicEnabled === true;
@@ -3191,27 +3238,27 @@ function ScheduleItemsEditor({
     ]);
   const removeRule = (index: number) => setRules(rules.filter((_, i) => i !== index));
   const dayOptions = [
-    { v: 0, label: "日" },
-    { v: 1, label: "月" },
-    { v: 2, label: "火" },
-    { v: 3, label: "水" },
-    { v: 4, label: "木" },
-    { v: 5, label: "金" },
-    { v: 6, label: "土" },
+    { v: 0, label: "日曜日" },
+    { v: 1, label: "月曜日" },
+    { v: 2, label: "火曜日" },
+    { v: 3, label: "水曜日" },
+    { v: 4, label: "木曜日" },
+    { v: 5, label: "金曜日" },
+    { v: 6, label: "土曜日" },
   ] as const;
   const daySummary = (days: number[] | undefined): string => {
     const normalized = Array.isArray(days) ? days.filter((d) => Number.isInteger(d) && d >= 0 && d <= 6) : [];
-    if (normalized.length === 7) return "毎日";
-    if (normalized.length === 0) return "未指定";
-    return normalized.map((d) => dayOptions.find((opt) => opt.v === d)?.label ?? "").join("・");
+    if (normalized.length === 7) return tr("毎日");
+    if (normalized.length === 0) return tr("未指定");
+    return normalized.map((d) => tr(dayOptions.find((opt) => opt.v === d)?.label ?? "")).join(tr("・"));
   };
 
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">日程項目</span>
+        <span className="text-xs font-medium text-slate-500">{tr("日程項目")}</span>
         <button type="button" onClick={addItem} className={addButtonClass}>
-          + 追加
+          {tr("+ 追加")}
         </button>
       </div>
       {items.map((item, i) => (
@@ -3234,33 +3281,33 @@ function ScheduleItemsEditor({
               ↓
             </button>
             <button type="button" onClick={() => removeItem(i)} className={removeButtonClass}>
-              削除
+              {tr("削除")}
             </button>
           </div>
           <Input
-            label="曜日・区分"
+            label={tr("曜日・区分")}
             value={item.day ?? ""}
             onChange={(e) => updateItem(i, "day", e.target.value)}
-            placeholder="毎日 / 平日 / 土日"
+            placeholder={tr("毎日 / 平日 / 土日")}
           />
           <Input
-            label="時間"
+            label={tr("時間")}
             value={item.time ?? ""}
             onChange={(e) => updateItem(i, "time", e.target.value)}
             placeholder="7:00-22:00"
           />
           <Input
-            label="補足（任意）"
+            label={tr("補足（任意）")}
             value={item.label ?? ""}
             onChange={(e) => updateItem(i, "label", e.target.value)}
-            placeholder="空欄にすると表示しません"
+            placeholder={tr("空欄にすると表示しません")}
           />
-          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+          <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
         </div>
       ))}
       <div className="rounded-xl border border-slate-200 bg-white p-3">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-xs font-semibold text-slate-700">動的強調（Businessプラン限定）</p>
+          <p className="text-xs font-semibold text-slate-700">{tr("動的強調（Businessプラン限定）")}</p>
           <label className="inline-flex items-center gap-2 text-xs text-slate-600">
             <input
               type="checkbox"
@@ -3269,31 +3316,31 @@ function ScheduleItemsEditor({
               onChange={(e) => onUpdate("dynamicEnabled", e.target.checked)}
               className="rounded border-slate-300"
             />
-            有効
+            {tr("有効")}
           </label>
         </div>
         {!isBusinessEnabled ? (
           <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-2 text-xs text-amber-800">
-            この機能はBusinessプランで利用できます。Businessプラン未加入では静的表示にフォールバックします。
+            {tr("この機能はBusinessプランで利用できます。Businessプラン未加入では静的表示にフォールバックします。")}
           </p>
         ) : null}
         <div className="mt-3 space-y-2">
           <Input
-            label="タイムゾーン"
+            label={tr("タイムゾーン")}
             value={typeof content.timezone === "string" ? content.timezone : "Asia/Tokyo"}
             onChange={(e) => onUpdate("timezone", e.target.value.trim() || "Asia/Tokyo")}
             placeholder="Asia/Tokyo"
             disabled={!isBusinessEnabled}
           />
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500">動的ルール</span>
+            <span className="text-xs font-medium text-slate-500">{tr("動的ルール")}</span>
             <button
               type="button"
               onClick={addRule}
               disabled={!isBusinessEnabled}
               className={`${addButtonClass} disabled:opacity-40`}
             >
-              + ルール追加
+              {tr("+ ルール追加")}
             </button>
           </div>
           {rules.map((rule, i) => {
@@ -3301,19 +3348,19 @@ function ScheduleItemsEditor({
             return (
               <div key={i} className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
                 <div className="flex justify-between">
-                  <p className="text-xs font-medium text-slate-700">ルール {i + 1}</p>
+                  <p className="text-xs font-medium text-slate-700">{tr("ルール")} {i + 1}</p>
                   <button
                     type="button"
                     onClick={() => removeRule(i)}
                     disabled={!isBusinessEnabled}
                     className={`${removeButtonClass} disabled:opacity-40`}
                   >
-                    削除
+                    {tr("削除")}
                   </button>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <div className="col-span-2">
-                    <label className={labelClass}>対象行</label>
+                    <label className={labelClass}>{tr("対象行")}</label>
                     <select
                       value={typeof rule.itemIndex === "number" ? rule.itemIndex : 0}
                       onChange={(e) => updateRule(i, { itemIndex: parseInt(e.target.value, 10) || 0 })}
@@ -3322,27 +3369,27 @@ function ScheduleItemsEditor({
                     >
                       {items.map((item, idx) => (
                         <option key={idx} value={idx}>
-                          {item.day || `行 ${idx + 1}`} / {item.time || "-"}
+                          {item.day || tr("行 {n}").replace("{n}", String(idx + 1))} / {item.time || "-"}
                         </option>
                       ))}
                     </select>
                   </div>
                   <Input
-                    label="開始時刻"
+                    label={tr("開始時刻")}
                     value={typeof rule.start === "string" ? rule.start : ""}
                     onChange={(e) => updateRule(i, { start: e.target.value })}
                     placeholder="09:00"
                     disabled={!isBusinessEnabled}
                   />
                   <Input
-                    label="終了時刻"
+                    label={tr("終了時刻")}
                     value={typeof rule.end === "string" ? rule.end : ""}
                     onChange={(e) => updateRule(i, { end: e.target.value })}
                     placeholder="18:00"
                     disabled={!isBusinessEnabled}
                   />
                   <div>
-                    <label className={labelClass}>開始日（任意）</label>
+                    <label className={labelClass}>{tr("開始日（任意）")}</label>
                     <input
                       type="date"
                       value={typeof rule.startDate === "string" ? rule.startDate : ""}
@@ -3352,7 +3399,7 @@ function ScheduleItemsEditor({
                     />
                   </div>
                   <div>
-                    <label className={labelClass}>終了日（任意）</label>
+                    <label className={labelClass}>{tr("終了日（任意）")}</label>
                     <input
                       type="date"
                       value={typeof rule.endDate === "string" ? rule.endDate : ""}
@@ -3363,7 +3410,7 @@ function ScheduleItemsEditor({
                   </div>
                 </div>
                 <div className="space-y-1.5">
-                  <p className="text-xs font-medium text-slate-500">曜日</p>
+                  <p className="text-xs font-medium text-slate-500">{tr("曜日")}</p>
                   <div className="flex flex-wrap gap-1.5">
                     {dayOptions.map((opt) => {
                       const checked = selectedDays.includes(opt.v);
@@ -3387,12 +3434,12 @@ function ScheduleItemsEditor({
                             disabled={!isBusinessEnabled}
                             className="sr-only"
                           />
-                          {opt.label}
+                          {tr(opt.label)}
                         </label>
                       );
                     })}
                   </div>
-                  <p className="text-[11px] text-slate-500">選択: {daySummary(selectedDays)}</p>
+                  <p className="text-[11px] text-slate-500">{tr("選択:")} {daySummary(selectedDays)}</p>
                 </div>
               </div>
             );
@@ -3410,21 +3457,22 @@ function MenuHeroFields({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const heroAlt = typeof content.heroAlt === "string" ? content.heroAlt : "";
 
   return (
     <div className="space-y-2 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 p-3">
-      <p className="text-xs font-medium text-slate-600">カード上部ヒーロー（任意）</p>
+      <p className="text-xs font-medium text-slate-600">{tr("カード上部ヒーロー（任意）")}</p>
       <ImageUpload
         previewUrl={typeof content.heroSrc === "string" ? content.heroSrc : ""}
         onUploaded={(url) => onUpdate("heroSrc", url)}
         className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
       />
       <Input
-        label="ヒーロー代替テキスト"
+        label={tr("ヒーロー代替テキスト")}
         value={heroAlt}
         onChange={(e) => onUpdate("heroAlt", e.target.value)}
-        placeholder="任意（アクセシビリティ）"
+        placeholder={tr("任意（アクセシビリティ）")}
       />
     </div>
   );
@@ -3437,6 +3485,7 @@ function MenuItemsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.items) ? content.items : []) as MenuItem[];
   const setItems = (next: MenuItem[]) => onUpdate("items", next);
   const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
@@ -3454,15 +3503,15 @@ function MenuItemsEditor({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">メニュー項目</span>
+        <span className="text-xs font-medium text-slate-500">{tr("メニュー項目")}</span>
         <button type="button" onClick={addItem} className={addButtonClass}>
-          + 追加
+          {tr("+ 追加")}
         </button>
       </div>
       {items.map((item, i) => (
         <CollapsibleItemSection
             key={i}
-            label={item.name || `メニュー ${i + 1}`}
+            label={item.name || tr("メニュー {n}").replace("{n}", String(i + 1))}
             expanded={expandedIndex === i}
             onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
             index={i}
@@ -3476,34 +3525,34 @@ function MenuItemsEditor({
             }}
           >
             <Input
-            label="メニュー名"
+            label={tr("メニュー名")}
             value={item.name ?? ""}
             onChange={(e) => updateItem(i, "name", e.target.value)}
-            placeholder="朝食ビュッフェ"
+            placeholder={tr("朝食ビュッフェ")}
           />
           <Input
-            label="価格"
+            label={tr("価格")}
             value={item.price ?? ""}
             onChange={(e) => updateItem(i, "price", e.target.value)}
-            placeholder="1,800円"
+            placeholder={tr("1,800円")}
           />
           <Input
-            label="説明（任意）"
+            label={tr("説明（任意）")}
             value={item.description ?? ""}
             onChange={(e) => updateItem(i, "description", e.target.value)}
-            placeholder="空欄にすると表示しません"
+            placeholder={tr("空欄にすると表示しません")}
           />
-          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+          <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
           <ImageUpload
             previewUrl={item.imageSrc}
             onUploaded={(url) => updateItem(i, "imageSrc", url)}
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
           <Input
-            label="品目画像の代替テキスト"
+            label={tr("品目画像の代替テキスト")}
             value={item.imageAlt ?? ""}
             onChange={(e) => updateItem(i, "imageAlt", e.target.value)}
-            placeholder="任意"
+            placeholder={tr("任意")}
           />
           </CollapsibleItemSection>
       ))}
@@ -3518,6 +3567,7 @@ function MenuTagItemsEditor({
   items: MenuTagItem[];
   onChange: (next: MenuTagItem[]) => void;
 }) {
+  const tr = useSiteText();
   const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } =
     useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, field: keyof MenuTagItem, value: string) => {
@@ -3534,15 +3584,15 @@ function MenuTagItemsEditor({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">品目</span>
+        <span className="text-xs font-medium text-slate-500">{tr("品目")}</span>
         <button type="button" onClick={addItem} className={addButtonClass}>
-          + 追加
+          {tr("+ 追加")}
         </button>
       </div>
       {items.map((item, i) => (
         <CollapsibleItemSection
           key={i}
-          label={item.name || `品目 ${i + 1}`}
+          label={item.name || tr("品目 {n}").replace("{n}", String(i + 1))}
           expanded={expandedIndex === i}
           onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
           index={i}
@@ -3555,26 +3605,26 @@ function MenuTagItemsEditor({
             afterRemove(i, items.length - 1);
           }}
         >
-          <Input label="名前" value={item.name ?? ""} onChange={(e) => updateItem(i, "name", e.target.value)} />
-          <Input label="価格" value={item.price ?? ""} onChange={(e) => updateItem(i, "price", e.target.value)} />
+          <Input label={tr("名前")} value={item.name ?? ""} onChange={(e) => updateItem(i, "name", e.target.value)} />
+          <Input label={tr("価格")} value={item.price ?? ""} onChange={(e) => updateItem(i, "price", e.target.value)} />
           <Input
-            label="説明（任意）"
+            label={tr("説明（任意）")}
             value={item.description ?? ""}
             onChange={(e) => updateItem(i, "description", e.target.value)}
-            placeholder="空欄にすると表示しません"
+            placeholder={tr("空欄にすると表示しません")}
           />
-          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
-          <Input label="タグ（任意）" value={item.tag ?? ""} onChange={(e) => updateItem(i, "tag", e.target.value)} placeholder="人気 / 新作" />
+          <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
+          <Input label={tr("タグ（任意）")} value={item.tag ?? ""} onChange={(e) => updateItem(i, "tag", e.target.value)} placeholder={tr("人気 / 新作")} />
           <ImageUpload
             previewUrl={item.imageSrc}
             onUploaded={(url) => updateItem(i, "imageSrc", url)}
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
           <Input
-            label="品目画像の代替テキスト"
+            label={tr("品目画像の代替テキスト")}
             value={item.imageAlt ?? ""}
             onChange={(e) => updateItem(i, "imageAlt", e.target.value)}
-            placeholder="任意"
+            placeholder={tr("任意")}
           />
         </CollapsibleItemSection>
       ))}
@@ -3589,6 +3639,7 @@ function MenuCategoriesGroupsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const categories = (Array.isArray(content.categories) ? content.categories : []) as MenuCategoryRow[];
   const setCategories = (next: MenuCategoryRow[]) => onUpdate("categories", next);
   const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(categories.length);
@@ -3624,15 +3675,15 @@ function MenuCategoriesGroupsEditor({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">カテゴリ</span>
+        <span className="text-xs font-medium text-slate-500">{tr("カテゴリ")}</span>
         <button type="button" onClick={addCategory} className={addButtonClass}>
-          + カテゴリ追加
+          {tr("+ カテゴリ追加")}
         </button>
       </div>
       {categories.map((cat, ci) => (
         <CollapsibleItemSection
             key={ci}
-            label={cat.title || `カテゴリ ${ci + 1}`}
+            label={cat.title || tr("カテゴリ {n}").replace("{n}", String(ci + 1))}
             expanded={expandedIndex === ci}
             onToggle={() => setExpandedIndex(expandedIndex === ci ? null : ci)}
             index={ci}
@@ -3647,22 +3698,22 @@ function MenuCategoriesGroupsEditor({
             removeLabel="カテゴリを削除"
           >
             <Input
-            label="カテゴリ名"
+            label={tr("カテゴリ名")}
             value={cat.title ?? ""}
             onChange={(e) => updateCatTitle(ci, e.target.value)}
-            placeholder="フード / ドリンク"
+            placeholder={tr("フード / ドリンク")}
           />
-          <p className="mt-3 text-[11px] font-medium text-slate-500">カテゴリ画像（任意・バナー）</p>
+          <p className="mt-3 text-[11px] font-medium text-slate-500">{tr("カテゴリ画像（任意・バナー）")}</p>
           <ImageUpload
             previewUrl={typeof categories[ci]?.imageSrc === "string" ? categories[ci]?.imageSrc : ""}
             onUploaded={(url) => updateCatField(ci, "imageSrc", url)}
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
           <Input
-            label="カテゴリ画像の代替テキスト"
+            label={tr("カテゴリ画像の代替テキスト")}
             value={cat.imageAlt ?? ""}
             onChange={(e) => updateCatField(ci, "imageAlt", e.target.value)}
-            placeholder="任意"
+            placeholder={tr("任意")}
           />
           <div className="mt-3">
             <MenuTagItemsEditor
@@ -3683,6 +3734,7 @@ function DrinkItemsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.items) ? content.items : []) as DrinkItem[];
   const setItems = (next: DrinkItem[]) => onUpdate("items", next);
   const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
@@ -3699,15 +3751,15 @@ function DrinkItemsEditor({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">ドリンク</span>
+        <span className="text-xs font-medium text-slate-500">{tr("ドリンク")}</span>
         <button type="button" onClick={addItem} className={addButtonClass}>
-          + 追加
+          {tr("+ 追加")}
         </button>
       </div>
       {items.map((item, i) => (
         <CollapsibleItemSection
             key={i}
-            label={item.name || `ドリンク ${i + 1}`}
+            label={item.name || tr("ドリンク {n}").replace("{n}", String(i + 1))}
             expanded={expandedIndex === i}
             onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
             index={i}
@@ -3720,15 +3772,15 @@ function DrinkItemsEditor({
               afterRemove(i, items.length - 1);
             }}
           >
-            <Input label="名称" value={item.name ?? ""} onChange={(e) => updateItem(i, "name", e.target.value)} />
-          <Input label="サイズ・価格" value={item.sizes ?? ""} onChange={(e) => updateItem(i, "sizes", e.target.value)} placeholder="S 350円 / L 450円" />
-          <Input label="備考" value={item.note ?? ""} onChange={(e) => updateItem(i, "note", e.target.value)} placeholder="ICE/HOT" />
+            <Input label={tr("名称")} value={item.name ?? ""} onChange={(e) => updateItem(i, "name", e.target.value)} />
+          <Input label={tr("サイズ・価格")} value={item.sizes ?? ""} onChange={(e) => updateItem(i, "sizes", e.target.value)} placeholder={tr("S 350円 / L 450円")} />
+          <Input label={tr("備考")} value={item.note ?? ""} onChange={(e) => updateItem(i, "note", e.target.value)} placeholder="ICE/HOT" />
           <ImageUpload
             previewUrl={item.imageSrc}
             onUploaded={(url) => updateItem(i, "imageSrc", url)}
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
-          <Input label="品目画像の代替テキスト" value={item.imageAlt ?? ""} onChange={(e) => updateItem(i, "imageAlt", e.target.value)} placeholder="任意" />
+          <Input label={tr("品目画像の代替テキスト")} value={item.imageAlt ?? ""} onChange={(e) => updateItem(i, "imageAlt", e.target.value)} placeholder={tr("任意")} />
           </CollapsibleItemSection>
       ))}
     </div>
@@ -3742,6 +3794,7 @@ function SalonItemsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.items) ? content.items : []) as SalonItem[];
   const setItems = (next: SalonItem[]) => onUpdate("items", next);
   const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
@@ -3758,15 +3811,15 @@ function SalonItemsEditor({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">施術</span>
+        <span className="text-xs font-medium text-slate-500">{tr("施術")}</span>
         <button type="button" onClick={addItem} className={addButtonClass}>
-          + 追加
+          {tr("+ 追加")}
         </button>
       </div>
       {items.map((item, i) => (
         <CollapsibleItemSection
             key={i}
-            label={item.name || `施術 ${i + 1}`}
+            label={item.name || tr("施術 {n}").replace("{n}", String(i + 1))}
             expanded={expandedIndex === i}
             onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
             index={i}
@@ -3779,22 +3832,22 @@ function SalonItemsEditor({
               afterRemove(i, items.length - 1);
             }}
           >
-            <Input label="施術名" value={item.name ?? ""} onChange={(e) => updateItem(i, "name", e.target.value)} />
-          <Input label="所要時間" value={item.duration ?? ""} onChange={(e) => updateItem(i, "duration", e.target.value)} placeholder="60分" />
-          <Input label="価格" value={item.price ?? ""} onChange={(e) => updateItem(i, "price", e.target.value)} />
+            <Input label={tr("施術名")} value={item.name ?? ""} onChange={(e) => updateItem(i, "name", e.target.value)} />
+          <Input label={tr("所要時間")} value={item.duration ?? ""} onChange={(e) => updateItem(i, "duration", e.target.value)} placeholder={tr("60分")} />
+          <Input label={tr("価格")} value={item.price ?? ""} onChange={(e) => updateItem(i, "price", e.target.value)} />
           <Input
-            label="説明（任意）"
+            label={tr("説明（任意）")}
             value={item.description ?? ""}
             onChange={(e) => updateItem(i, "description", e.target.value)}
-            placeholder="空欄にすると表示しません"
+            placeholder={tr("空欄にすると表示しません")}
           />
-          <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+          <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
           <ImageUpload
             previewUrl={item.imageSrc}
             onUploaded={(url) => updateItem(i, "imageSrc", url)}
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
-          <Input label="品目画像の代替テキスト" value={item.imageAlt ?? ""} onChange={(e) => updateItem(i, "imageAlt", e.target.value)} placeholder="任意" />
+          <Input label={tr("品目画像の代替テキスト")} value={item.imageAlt ?? ""} onChange={(e) => updateItem(i, "imageAlt", e.target.value)} placeholder={tr("任意")} />
           </CollapsibleItemSection>
       ))}
     </div>
@@ -3808,6 +3861,7 @@ function ComboItemsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.items) ? content.items : []) as ComboItem[];
   const setItems = (next: ComboItem[]) => onUpdate("items", next);
   const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(items.length);
@@ -3824,15 +3878,15 @@ function ComboItemsEditor({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">セット</span>
+        <span className="text-xs font-medium text-slate-500">{tr("セット")}</span>
         <button type="button" onClick={addItem} className={addButtonClass}>
-          + 追加
+          {tr("+ 追加")}
         </button>
       </div>
       {items.map((item, i) => (
         <CollapsibleItemSection
             key={i}
-            label={item.name || `セット ${i + 1}`}
+            label={item.name || tr("セット {n}").replace("{n}", String(i + 1))}
             expanded={expandedIndex === i}
             onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
             index={i}
@@ -3845,15 +3899,15 @@ function ComboItemsEditor({
               afterRemove(i, items.length - 1);
             }}
           >
-            <Input label="セット名" value={item.name ?? ""} onChange={(e) => updateItem(i, "name", e.target.value)} />
-          <Input label="内容" value={item.includes ?? ""} onChange={(e) => updateItem(i, "includes", e.target.value)} />
-          <Input label="価格" value={item.price ?? ""} onChange={(e) => updateItem(i, "price", e.target.value)} />
+            <Input label={tr("セット名")} value={item.name ?? ""} onChange={(e) => updateItem(i, "name", e.target.value)} />
+          <Input label={tr("内容")} value={item.includes ?? ""} onChange={(e) => updateItem(i, "includes", e.target.value)} />
+          <Input label={tr("価格")} value={item.price ?? ""} onChange={(e) => updateItem(i, "price", e.target.value)} />
           <ImageUpload
             previewUrl={item.imageSrc}
             onUploaded={(url) => updateItem(i, "imageSrc", url)}
             className="!items-start !rounded-lg !border !border-slate-200 !bg-white !p-3"
           />
-          <Input label="品目画像の代替テキスト" value={item.imageAlt ?? ""} onChange={(e) => updateItem(i, "imageAlt", e.target.value)} placeholder="任意" />
+          <Input label={tr("品目画像の代替テキスト")} value={item.imageAlt ?? ""} onChange={(e) => updateItem(i, "imageAlt", e.target.value)} placeholder={tr("任意")} />
           </CollapsibleItemSection>
       ))}
     </div>
@@ -3867,6 +3921,7 @@ function MenuTimeBandSlotsEditor({
   content: Record<string, unknown>;
   onUpdate: (key: string, value: unknown) => void;
 }) {
+  const tr = useSiteText();
   const slots = (Array.isArray(content.slots) ? content.slots : []) as TimeSlotRow[];
   const setSlots = (next: TimeSlotRow[]) => onUpdate("slots", next);
   const { expandedIndex, setExpandedIndex, expandLast, afterRemove, moveKeepingExpanded, reorderKeepingExpanded } = useCollapsibleItemIndex(slots.length);
@@ -3893,15 +3948,15 @@ function MenuTimeBandSlotsEditor({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">時間帯スロット</span>
+        <span className="text-xs font-medium text-slate-500">{tr("時間帯スロット")}</span>
         <button type="button" onClick={addSlot} className={addButtonClass}>
-          + 追加
+          {tr("+ 追加")}
         </button>
       </div>
       {slots.map((slot, si) => (
         <CollapsibleItemSection
             key={si}
-            label={slot.label || `スロット ${si + 1}`}
+            label={slot.label || tr("スロット {n}").replace("{n}", String(si + 1))}
             expanded={expandedIndex === si}
             onToggle={() => setExpandedIndex(expandedIndex === si ? null : si)}
             index={si}
@@ -3915,12 +3970,12 @@ function MenuTimeBandSlotsEditor({
             }}
             removeLabel="スロット削除"
           >
-            <Input label="表示名" value={slot.label ?? ""} onChange={(e) => updateSlot(si, { label: e.target.value })} />
+            <Input label={tr("表示名")} value={slot.label ?? ""} onChange={(e) => updateSlot(si, { label: e.target.value })} />
           <div className="mt-2 grid grid-cols-2 gap-2">
-            <Input label="開始 (HH:MM)" value={slot.start ?? ""} onChange={(e) => updateSlot(si, { start: e.target.value })} />
-            <Input label="終了 (HH:MM)" value={slot.end ?? ""} onChange={(e) => updateSlot(si, { end: e.target.value })} />
+            <Input label={tr("開始 (HH:MM)")} value={slot.start ?? ""} onChange={(e) => updateSlot(si, { start: e.target.value })} />
+            <Input label={tr("終了 (HH:MM)")} value={slot.end ?? ""} onChange={(e) => updateSlot(si, { end: e.target.value })} />
           </div>
-          <p className="mt-2 text-[11px] text-slate-500">同日の範囲のみ対応（終了は含まない）</p>
+          <p className="mt-2 text-[11px] text-slate-500">{tr("同日の範囲のみ対応（終了は含まない）")}</p>
           <div className="mt-3">
             <MenuTagItemsEditor
               items={Array.isArray(slot.items) ? slot.items : []}
@@ -3976,6 +4031,8 @@ export function CardSettings({
   canUseProBlocks = false,
   libraryAudience = "hotel",
 }: CardSettingsProps) {
+  const tr = useSiteText();
+  setEditorContentLocale(useSiteLanguage());
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activePalette, setActivePalette] = useState<SettingsPalette>("content");
   const { isNativeUi } = useClientShell();
@@ -3992,12 +4049,12 @@ export function CardSettings({
       <div className={"flex min-h-0 flex-1 flex-col overflow-hidden" + (isNativeUi ? " app-native-settings-root" : "")}>
         <div className={isNativeUi ? "app-native-settings-empty" : "border-b border-slate-200 bg-white px-4 py-3"}>
           <h2 className={isNativeUi ? "text-base font-extrabold text-[var(--app-text)]" : "text-sm font-semibold text-slate-800"}>
-            {isNativeUi ? "ブロックを選んで編集" : "ブロックを選択"}
+            {isNativeUi ? tr("ブロックを選んで編集") : tr("ブロックを選択")}
           </h2>
           <p className={isNativeUi ? "mt-2 text-sm leading-relaxed text-[var(--app-text-muted)]" : "mt-1 text-[11px] leading-snug text-slate-400"}>
             {isNativeUi
-              ? "ページ上のブロックをタップすると、内容や見た目をここで整えられます。"
-              : "キャンバスでブロックを選ぶと、ここで編集できます。"}
+              ? tr("ページ上のブロックをタップすると、内容や見た目をここで整えられます。")
+              : tr("キャンバスでブロックを選ぶと、ここで編集できます。")}
           </p>
         </div>
       </div>
@@ -4042,7 +4099,7 @@ export function CardSettings({
   };
   /** 多言語フィールドの表示値（日本語を優先） */
   const display = (key: string) =>
-    getLocalizedContent(content[key] as LocalizedString | undefined, "ja");
+    readEditorText(content[key], getEditorContentLocale());
 
   const isProOnlyCard = PRO_AND_ABOVE_CARD_TYPES.includes(card.type);
   const isBusinessOnlyCard = BUSINESS_ONLY_CARD_TYPES.includes(card.type);
@@ -4132,7 +4189,7 @@ export function CardSettings({
   /** 多言語フィールドの更新（変更した日本語だけを再翻訳の対象にする）。翻訳は公開・プレビュー時に一括実行。 */
   const updateLocalized = (key: string, value: string) => {
     const cur = content[key];
-    const next = writeEditorJapanese(cur, value);
+    const next = writeEditorSource(cur, value, getEditorContentLocale());
     update(key, next);
   };
 
@@ -4142,15 +4199,15 @@ export function CardSettings({
         <div className="shrink-0 border-b border-slate-200 bg-white px-4 pt-3 pb-2">
           <div className="flex items-center justify-between gap-2">
             <p className="min-w-0 truncate text-sm font-semibold text-slate-800">
-              {getCardTypeLabel(card.type, libraryAudience)}
+              {tr(getCardTypeLabel(card.type, libraryAudience))}
             </p>
             <div className="flex shrink-0 items-center gap-0.5">
               <button
                 type="button"
                 onClick={toggleDeleteProtection}
                 disabled
-                aria-label={isDeleteProtected ? "削除保護: ロック中" : "削除保護: ロック解除中"}
-                title={isDeleteProtected ? "削除保護: ロック中（このブロックは編集不可）" : "削除保護: ロック解除中（このブロックは編集不可）"}
+                aria-label={isDeleteProtected ? tr("削除保護: ロック中") : tr("削除保護: ロック解除中")}
+                title={isDeleteProtected ? tr("削除保護: ロック中（このブロックは編集不可）") : tr("削除保護: ロック解除中（このブロックは編集不可）")}
                 className={webToolBtnClass + (isDeleteProtected ? " text-emerald-700" : "")}
               >
                 {isDeleteProtected ? (
@@ -4171,7 +4228,7 @@ export function CardSettings({
                     type="button"
                     onClick={onMoveCardUp}
                     disabled={!canMoveCardUp}
-                    aria-label="ブロックを上へ移動"
+                    aria-label={tr("ブロックを上へ移動")}
                     className={webToolBtnClass}
                   >
                     ↑
@@ -4180,7 +4237,7 @@ export function CardSettings({
                     type="button"
                     onClick={onMoveCardDown}
                     disabled={!canMoveCardDown}
-                    aria-label="ブロックを下へ移動"
+                    aria-label={tr("ブロックを下へ移動")}
                     className={webToolBtnClass}
                   >
                     ↓
@@ -4193,8 +4250,8 @@ export function CardSettings({
                     type="button"
                     onClick={handleDuplicateCard}
                     disabled={!onDuplicateCard}
-                    aria-label="コピー"
-                    title="コピー"
+                    aria-label={tr("コピー")}
+                    title={tr("コピー")}
                     className={webToolBtnClass}
                   >
                     <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
@@ -4206,8 +4263,8 @@ export function CardSettings({
                     type="button"
                     onClick={handleRemoveCard}
                     disabled={!onRemoveCard}
-                    aria-label="削除"
-                    title="削除"
+                    aria-label={tr("削除")}
+                    title={tr("削除")}
                     className={webToolDangerBtnClass}
                   >
                     <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
@@ -4219,7 +4276,7 @@ export function CardSettings({
             </div>
           </div>
           <p className="mt-1 text-[11px] leading-snug text-slate-400">
-            {businessLocked ? "Businessプラン限定ブロック" : "Proプラン以上のブロック"}
+            {businessLocked ? tr("Businessプラン限定ブロック") : tr("Proプラン以上のブロック")}
           </p>
         </div>
         <div
@@ -4228,8 +4285,8 @@ export function CardSettings({
         >
           <section className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-3 text-sm text-amber-900">
             {businessLocked
-              ? "このブロックの編集はBusinessプランでご利用いただけます。公開ページでの表示は維持されます。"
-              : "このブロックの編集はProプラン以上でご利用いただけます。公開ページでの表示は維持されます。"}
+              ? tr("このブロックの編集はBusinessプランでご利用いただけます。公開ページでの表示は維持されます。")
+              : tr("このブロックの編集はProプラン以上でご利用いただけます。公開ページでの表示は維持されます。")}
           </section>
         </div>
       </div>
@@ -4264,7 +4321,7 @@ export function CardSettings({
                   d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"
                 />
               </svg>
-              {getCardTypeLabel(card.type, libraryAudience)}
+              {tr(getCardTypeLabel(card.type, libraryAudience))}
             </p>
             {canEditCard || canReorderCard ? (
               <div className="app-native-settings-toolbar">
@@ -4272,8 +4329,8 @@ export function CardSettings({
                   type="button"
                   onClick={toggleDeleteProtection}
                   aria-pressed={isDeleteProtected}
-                  aria-label={isDeleteProtected ? "削除保護を解除" : "削除保護を有効化"}
-                  title={isDeleteProtected ? "削除保護: ロック中" : "削除保護: ロック解除中"}
+                  aria-label={isDeleteProtected ? tr("削除保護を解除") : tr("削除保護を有効化")}
+                  title={isDeleteProtected ? tr("削除保護: ロック中") : tr("削除保護: ロック解除中")}
                   className="app-native-settings-icon-action"
                 >
                   {isDeleteProtected ? (
@@ -4294,7 +4351,7 @@ export function CardSettings({
                       type="button"
                       onClick={onMoveCardUp}
                       disabled={!canMoveCardUp}
-                      aria-label="ブロックを上へ移動"
+                      aria-label={tr("ブロックを上へ移動")}
                       className={`${reorderButtonClass} !min-h-[34px] !min-w-[34px] disabled:cursor-not-allowed disabled:opacity-40`}
                     >
                       ↑
@@ -4303,7 +4360,7 @@ export function CardSettings({
                       type="button"
                       onClick={onMoveCardDown}
                       disabled={!canMoveCardDown}
-                      aria-label="ブロックを下へ移動"
+                      aria-label={tr("ブロックを下へ移動")}
                       className={`${reorderButtonClass} !min-h-[34px] !min-w-[34px] disabled:cursor-not-allowed disabled:opacity-40`}
                     >
                       ↓
@@ -4316,7 +4373,7 @@ export function CardSettings({
                   disabled={!onDuplicateCard}
                   className="app-native-settings-action"
                 >
-                  コピー
+                  {tr("コピー")}
                 </button>
                 <button
                   type="button"
@@ -4324,19 +4381,19 @@ export function CardSettings({
                   disabled={!onRemoveCard || isDeleteProtected}
                   className="app-native-settings-action app-native-settings-action--danger"
                 >
-                  削除
+                  {tr("削除")}
                 </button>
               </div>
             ) : null}
           </div>
           {isBusinessPlan ? (
             <p className="app-native-settings-chrome__hint text-[var(--app-text-muted)]">
-              プレビュー・公開・公開更新時に自動翻訳されます
+              {tr("プレビュー・公開・公開更新時に自動翻訳されます")}
             </p>
           ) : null}
           <AppSegmentedControl
             variant="filled"
-            ariaLabel="設定タブ"
+            ariaLabel={tr("設定タブ")}
             value={activePalette}
             onChange={(id) => {
               if (id === "content") activatePalette("content", contentSectionId);
@@ -4354,15 +4411,15 @@ export function CardSettings({
         <div className="flex flex-col">
           <div className="flex items-center justify-between gap-2">
             <p className="min-w-0 truncate text-sm font-semibold text-slate-800">
-              {getCardTypeLabel(card.type, libraryAudience)}
+              {tr(getCardTypeLabel(card.type, libraryAudience))}
             </p>
             <div className="flex shrink-0 items-center gap-0.5">
               <button
                 type="button"
                 onClick={toggleDeleteProtection}
                 aria-pressed={isDeleteProtected}
-                aria-label={isDeleteProtected ? "削除保護を解除" : "削除保護を有効化"}
-                title={isDeleteProtected ? "削除保護: ロック中" : "削除保護: ロック解除中"}
+                aria-label={isDeleteProtected ? tr("削除保護を解除") : tr("削除保護を有効化")}
+                title={isDeleteProtected ? tr("削除保護: ロック中") : tr("削除保護: ロック解除中")}
                 className={webToolBtnClass + (isDeleteProtected ? " text-emerald-700" : "")}
               >
                 {isDeleteProtected ? (
@@ -4383,7 +4440,7 @@ export function CardSettings({
                     type="button"
                     onClick={onMoveCardUp}
                     disabled={!canMoveCardUp}
-                    aria-label="ブロックを上へ移動"
+                    aria-label={tr("ブロックを上へ移動")}
                     className={webToolBtnClass}
                   >
                     ↑
@@ -4392,7 +4449,7 @@ export function CardSettings({
                     type="button"
                     onClick={onMoveCardDown}
                     disabled={!canMoveCardDown}
-                    aria-label="ブロックを下へ移動"
+                    aria-label={tr("ブロックを下へ移動")}
                     className={webToolBtnClass}
                   >
                     ↓
@@ -4403,8 +4460,8 @@ export function CardSettings({
                 type="button"
                 onClick={handleDuplicateCard}
                 disabled={!onDuplicateCard}
-                aria-label="コピー"
-                title="コピー"
+                aria-label={tr("コピー")}
+                title={tr("コピー")}
                 className={webToolBtnClass}
               >
                 <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
@@ -4416,8 +4473,8 @@ export function CardSettings({
                 type="button"
                 onClick={handleRemoveCard}
                 disabled={!onRemoveCard || isDeleteProtected}
-                aria-label="削除"
-                title="削除"
+                aria-label={tr("削除")}
+                title={tr("削除")}
                 className={webToolDangerBtnClass}
               >
                 <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
@@ -4428,7 +4485,7 @@ export function CardSettings({
           </div>
           {isBusinessPlan ? (
             <p className="mt-1 text-[11px] leading-snug text-slate-400">
-              プレビュー・公開・公開更新時に自動翻訳されます
+              {tr("プレビュー・公開・公開更新時に自動翻訳されます")}
             </p>
           ) : null}
           <div className="mt-2 flex gap-4">
@@ -4437,21 +4494,21 @@ export function CardSettings({
               onClick={() => activatePalette("content", contentSectionId)}
               className={webTabClass(activePalette === "content")}
             >
-              コンテンツ
+              {tr("コンテンツ")}
             </button>
             <button
               type="button"
               onClick={() => activatePalette("appearance", appearanceSectionId)}
               className={webTabClass(activePalette === "appearance")}
             >
-              見た目
+              {tr("見た目")}
             </button>
             <button
               type="button"
               onClick={() => activatePalette("appearance-spacing", appearanceSpacingId)}
               className={webTabClass(activePalette === "appearance-spacing")}
             >
-              サイズ
+              {tr("サイズ")}
             </button>
           </div>
         </div>
@@ -4474,27 +4531,27 @@ export function CardSettings({
                 onUpdate={update}
               />
             ) : (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="ようこそ"
+                placeholder={tr("ようこそ")}
               />
               <div className="w-full">
-                <label className={labelClass}>メッセージ（任意）</label>
+                <label className={labelClass}>{tr("メッセージ（任意）")}</label>
                 <textarea
                   value={display("message")}
                   onChange={(e) => updateLocalized("message", e.target.value)}
-                  placeholder="空欄にすると表示しません"
+                  placeholder={tr("空欄にすると表示しません")}
                   rows={3}
                   className={inputClass}
                 />
-                <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+                <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
               </div>
               {readWelcomeLayout(content.layout) === "quote" ? (
               <div className="w-full">
-                <label className={labelClass}>アクセント色</label>
+                <label className={labelClass}>{tr("アクセント色")}</label>
                 <div className="flex items-center gap-2">
                   <input
                     type="color"
@@ -4515,7 +4572,7 @@ export function CardSettings({
                   />
                 </div>
                 <p className={hintClass}>
-                  左のアクセントラインに使われます。
+                  {tr("左のアクセントラインに使われます。")}
                 </p>
               </div>
               ) : null}
@@ -4532,26 +4589,26 @@ export function CardSettings({
                 onUpdate={update}
               >
                 <div className="w-full">
-                  <label className={labelClass}>幅</label>
+                  <label className={labelClass}>{tr("幅")}</label>
                   <select
                     value={readCardWidthMode(content, "full")}
                     onChange={(e) => update("widthMode", e.target.value)}
                     className={inputClass}
                   >
-                    <option value="inset">余白あり</option>
-                    <option value="full">画面いっぱい</option>
+                    <option value="inset">{tr("余白あり")}</option>
+                    <option value="full">{tr("画面いっぱい")}</option>
                   </select>
                   <p className={hintClass}>
-                    画面いっぱいだと、ページ左右の余白を超えて写真が端まで広がります。
+                    {tr("画面いっぱいだと、ページ左右の余白を超えて写真が端まで広がります。")}
                   </p>
                 </div>
                 <div className="w-full">
-                  <label className={labelClass}>画像</label>
+                  <label className={labelClass}>{tr("画像")}</label>
                   <ImageUpload previewUrl={typeof content.image === "string" ? content.image : ""} onUploaded={(url) => update("image", url)} className="mt-1.5" />
                 </div>
                 {typeof content.image === "string" && content.image.trim() ? (
                   <div className="w-full">
-                    <label className={labelClass}>表示位置・ズーム</label>
+                    <label className={labelClass}>{tr("表示位置・ズーム")}</label>
                     <ImageFramingControl
                       imageUrl={content.image}
                       content={content}
@@ -4563,41 +4620,41 @@ export function CardSettings({
                 <PageNavigationSettings content={content} update={update} />
               </HeroNativeSettings>
             ) : (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
                 placeholder="Infomii Hotel"
               />
               <Input
-                label="サブタイトル（任意）"
+                label={tr("サブタイトル（任意）")}
                 value={display("subtitle")}
                 onChange={(e) => updateLocalized("subtitle", e.target.value)}
-                placeholder="空欄にすると表示しません"
+                placeholder={tr("空欄にすると表示しません")}
               />
-              <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+              <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
               <div className="w-full">
-                <label className={labelClass}>幅</label>
+                <label className={labelClass}>{tr("幅")}</label>
                 <select
                   value={readCardWidthMode(content, "full")}
                   onChange={(e) => update("widthMode", e.target.value)}
                   className={inputClass}
                 >
-                  <option value="inset">余白あり</option>
-                  <option value="full">画面いっぱい</option>
+                  <option value="inset">{tr("余白あり")}</option>
+                  <option value="full">{tr("画面いっぱい")}</option>
                 </select>
                 <p className={hintClass}>
-                  画面いっぱいだと、ページ左右の余白を超えて写真が端まで広がります。
+                  {tr("画面いっぱいだと、ページ左右の余白を超えて写真が端まで広がります。")}
                 </p>
               </div>
               <div className="w-full">
-                <label className={labelClass}>画像</label>
+                <label className={labelClass}>{tr("画像")}</label>
                 <ImageUpload previewUrl={typeof content.image === "string" ? content.image : ""} onUploaded={(url) => update("image", url)} className="mt-1.5" />
               </div>
               {typeof content.image === "string" && content.image.trim() ? (
                 <div className="w-full">
-                  <label className={labelClass}>表示位置・ズーム</label>
+                  <label className={labelClass}>{tr("表示位置・ズーム")}</label>
                   <ImageFramingControl
                     imageUrl={content.image}
                     content={content}
@@ -4612,65 +4669,65 @@ export function CardSettings({
           )}
 
           {card.type === "hero_slider" && (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="おすすめ案内"
+                placeholder={tr("おすすめ案内")}
               />
               <HeroSliderItemsEditor content={content} onUpdate={update} libraryAudience={libraryAudience} />
               <div className="w-full">
-                <label className={labelClass}>幅</label>
+                <label className={labelClass}>{tr("幅")}</label>
                 <select
                   value={readCardWidthMode(content, "full")}
                   onChange={(e) => update("widthMode", e.target.value)}
                   className={inputClass}
                 >
-                  <option value="inset">余白あり</option>
-                  <option value="full">画面いっぱい</option>
+                  <option value="inset">{tr("余白あり")}</option>
+                  <option value="full">{tr("画面いっぱい")}</option>
                 </select>
               </div>
               <div className="w-full">
-                <label className={labelClass}>高さ</label>
+                <label className={labelClass}>{tr("高さ")}</label>
                 <select
                   value={(content.height as string) ?? "m"}
                   onChange={(e) => update("height", e.target.value)}
                   className={inputClass}
                 >
-                  <option value="s">小</option>
-                  <option value="m">標準</option>
-                  <option value="l">大</option>
+                  <option value="s">{tr("小")}</option>
+                  <option value="m">{tr("標準")}</option>
+                  <option value="l">{tr("大")}</option>
                 </select>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <label className={checkboxRowClass}>
                   <input type="checkbox" checked={content.autoplay !== false} onChange={(e) => update("autoplay", e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary" />
-                  自動再生
+                  {tr("自動再生")}
                 </label>
                 <label className={checkboxRowClass}>
                   <input type="checkbox" checked={content.showCaptions !== false} onChange={(e) => update("showCaptions", e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary" />
-                  キャプション表示
+                  {tr("キャプション表示")}
                 </label>
                 <label className={checkboxRowClass}>
                   <input type="checkbox" checked={content.transitionEnabled !== false} onChange={(e) => update("transitionEnabled", e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary" />
-                  トランジション
+                  {tr("トランジション")}
                 </label>
               </div>
               <div className="w-full">
-                <label className={labelClass}>トランジション種別</label>
+                <label className={labelClass}>{tr("トランジション種別")}</label>
                 <select
                   value={(content.transitionType as string) ?? "fade"}
                   onChange={(e) => update("transitionType", e.target.value)}
                   className={inputClass}
                 >
-                  <option value="fade">フワッと</option>
-                  <option value="slide">スクロール</option>
-                  <option value="zoom">ズーム</option>
+                  <option value="fade">{tr("フワッと")}</option>
+                  <option value="slide">{tr("スクロール")}</option>
+                  <option value="zoom">{tr("ズーム")}</option>
                 </select>
               </div>
               <Input
-                label="トランジション時間（ms）"
+                label={tr("トランジション時間（ms）")}
                 type="number"
                 min={250}
                 max={1200}
@@ -4693,7 +4750,7 @@ export function CardSettings({
                 placeholder="250-1200"
               />
               <Input
-                label="自動再生間隔（秒）"
+                label={tr("自動再生間隔（秒）")}
                 type="number"
                 min={2}
                 max={10}
@@ -4727,7 +4784,7 @@ export function CardSettings({
                 onTitleChange={(v) => updateLocalized("title", v)}
                 iconSelect={
                   <IconTokenSelect
-                    label="アイコン"
+                    label={tr("アイコン")}
                     value={(content.icon as string) ?? ""}
                     onChange={(next) => update("icon", next)}
                     allowEmpty
@@ -4737,15 +4794,15 @@ export function CardSettings({
                 }
               />
             ) : (
-              <SettingsSection title="コンテンツ">
+              <SettingsSection title={tr("コンテンツ")}>
                 <Input
-                  label="タイトル"
+                  label={tr("タイトル")}
                   value={display("title")}
                   onChange={(e) => updateLocalized("title", e.target.value)}
                   placeholder="Wi-Fi"
                 />
                 <IconTokenSelect
-                  label="アイコン"
+                  label={tr("アイコン")}
                   value={(content.icon as string) ?? ""}
                   onChange={(next) => update("icon", next)}
                   allowEmpty
@@ -4766,33 +4823,33 @@ export function CardSettings({
                 updateLocalized={updateLocalized}
               />
             ) : (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="重要なお知らせ"
+                placeholder={tr("重要なお知らせ")}
               />
               <div className="w-full">
-                <label className={labelClass}>本文</label>
+                <label className={labelClass}>{tr("本文")}</label>
                 <textarea
                   value={display("body")}
                   onChange={(e) => updateLocalized("body", e.target.value)}
-                  placeholder="強調したい内容"
+                  placeholder={tr("強調したい内容")}
                   rows={3}
                   className={inputClass}
                 />
               </div>
               <div className="w-full">
-                <label className={labelClass}>アクセント</label>
+                <label className={labelClass}>{tr("アクセント")}</label>
                 <select
                   value={(content.accent as string) ?? "amber"}
                   onChange={(e) => update("accent", e.target.value)}
                   className={inputClass}
                 >
-                  <option value="amber">アンバー</option>
-                  <option value="blue">ブルー</option>
-                  <option value="emerald">エメラルド</option>
+                  <option value="amber">{tr("アンバー")}</option>
+                  <option value="blue">{tr("ブルー")}</option>
+                  <option value="emerald">{tr("エメラルド")}</option>
                 </select>
               </div>
             </SettingsSection>
@@ -4800,18 +4857,18 @@ export function CardSettings({
           )}
 
           {card.type === "action" && (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="ラベル"
+                label={tr("ラベル")}
                 value={display("label")}
                 onChange={(e) => update("label", e.target.value)}
-                placeholder="詳しく見る"
+                placeholder={tr("詳しく見る")}
               />
               <Input
-                label="リンクURL"
+                label={tr("リンクURL")}
                 value={display("href")}
                 onChange={(e) => update("href", e.target.value)}
-                placeholder="https://... または #"
+                placeholder={tr("https://... または #")}
               />
             </SettingsSection>
           )}
@@ -4820,13 +4877,13 @@ export function CardSettings({
             isNativeUi ? (
               <TextNativeSettings display={display} updateLocalized={updateLocalized} />
             ) : (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
                 <div className="w-full">
-                  <label className={labelClass}>テキスト</label>
+                  <label className={labelClass}>{tr("テキスト")}</label>
                   <textarea
                     value={display("content")}
                     onChange={(e) => updateLocalized("content", e.target.value)}
-                    placeholder="見出しまたは本文"
+                    placeholder={tr("見出しまたは本文")}
                     rows={3}
                     className={inputClass}
                   />
@@ -4844,19 +4901,19 @@ export function CardSettings({
                 updateLocalized={updateLocalized}
               />
             ) : (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="見出しテキスト"
+                placeholder={tr("見出しテキスト")}
               />
               <div className="w-full">
-                <label className={labelClass}>本文</label>
+                <label className={labelClass}>{tr("本文")}</label>
                 <textarea
                   value={display("body")}
                   onChange={(e) => updateLocalized("body", e.target.value)}
-                  placeholder="本文テキスト"
+                  placeholder={tr("本文テキスト")}
                   rows={4}
                   className={inputClass}
                 />
@@ -4868,18 +4925,18 @@ export function CardSettings({
                   onChange={(e) => update("dividerEnabled", e.target.checked)}
                   className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary"
                 />
-                区切り線を表示
+                {tr("区切り線を表示")}
               </label>
               {content.dividerEnabled === true ? (
                 <div className="w-full">
-                  <label className={labelClass}>線種</label>
+                  <label className={labelClass}>{tr("線種")}</label>
                   <select
                     value={(content.dividerStyle as string) === "dashed" ? "dashed" : "solid"}
                     onChange={(e) => update("dividerStyle", e.target.value)}
                     className={inputClass}
                   >
-                    <option value="solid">実線</option>
-                    <option value="dashed">破線</option>
+                    <option value="solid">{tr("実線")}</option>
+                    <option value="dashed">{tr("破線")}</option>
                   </select>
                 </div>
               ) : null}
@@ -4891,7 +4948,7 @@ export function CardSettings({
             isNativeUi ? (
               <ImageNativeSettings display={display} updateLocalized={updateLocalized}>
                 <div className="w-full">
-                  <label className={labelClass}>画像</label>
+                  <label className={labelClass}>{tr("画像")}</label>
                   <ImageUpload
                     previewUrl={typeof content.src === "string" ? content.src : ""}
                     onUploaded={(url) => update("src", url)}
@@ -4900,7 +4957,7 @@ export function CardSettings({
                 </div>
                 {typeof content.src === "string" && content.src.trim() ? (
                   <div className="w-full">
-                    <label className={labelClass}>表示位置・ズーム</label>
+                    <label className={labelClass}>{tr("表示位置・ズーム")}</label>
                     <ImageFramingControl
                       imageUrl={content.src}
                       content={content}
@@ -4911,9 +4968,9 @@ export function CardSettings({
                 <PageNavigationSettings content={content} update={update} />
               </ImageNativeSettings>
             ) : (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
                 <div className="w-full">
-                  <label className={labelClass}>画像</label>
+                  <label className={labelClass}>{tr("画像")}</label>
                   <ImageUpload
                     previewUrl={typeof content.src === "string" ? content.src : ""}
                     onUploaded={(url) => update("src", url)}
@@ -4922,7 +4979,7 @@ export function CardSettings({
                 </div>
                 {typeof content.src === "string" && content.src.trim() ? (
                   <div className="w-full">
-                    <label className={labelClass}>表示位置・ズーム</label>
+                    <label className={labelClass}>{tr("表示位置・ズーム")}</label>
                     <ImageFramingControl
                       imageUrl={content.src}
                       content={content}
@@ -4932,40 +4989,40 @@ export function CardSettings({
                 ) : null}
                 <PageNavigationSettings content={content} update={update} />
                 <Input
-                  label="キャプション（任意）"
+                  label={tr("キャプション（任意）")}
                   value={display("alt")}
                   onChange={(e) => updateLocalized("alt", e.target.value)}
-                  placeholder="空欄にすると表示しません"
+                  placeholder={tr("空欄にすると表示しません")}
                 />
-                <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+                <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
             </SettingsSection>
             )
           )}
 
           {card.type === "video" && (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="館内のご案内"
+                placeholder={tr("館内のご案内")}
               />
               <div className="w-full">
-                <label className={labelClass}>動画ファイル</label>
+                <label className={labelClass}>{tr("動画ファイル")}</label>
                 <VideoUpload onUploaded={(url) => update("videoUrl", url)} className="mt-1.5" />
-                <p className={hintClass}>ヒーローと同じく Supabase に保存されます。アップロード後は下のURL欄に反映されます。</p>
+                <p className={hintClass}>{tr("ヒーローと同じく Supabase に保存されます。アップロード後は下のURL欄に反映されます。")}</p>
               </div>
               <div className="w-full">
-                <label className={labelClass}>動画のURL（アップロード・埋め込み）</label>
+                <label className={labelClass}>{tr("動画のURL（アップロード・埋め込み）")}</label>
                 <textarea
                   value={typeof content.videoUrl === "string" ? content.videoUrl : ""}
                   onChange={(e) => update("videoUrl", e.target.value)}
-                  placeholder="アップロードで自動入力されるか、YouTube / Vimeo / mp4 直リンクを貼り付け"
+                  placeholder={tr("アップロードで自動入力されるか、YouTube / Vimeo / mp4 直リンクを貼り付け")}
                   rows={2}
                   className={inputClass}
                 />
                 <p className="mt-1 text-[11px] leading-snug text-slate-400">
-                  アップロード済みの直リンクの確認・差し替え、または YouTube・Vimeo の埋め込みURLを指定できます。
+                  {tr("アップロード済みの直リンクの確認・差し替え、または YouTube・Vimeo の埋め込みURLを指定できます。")}
                 </p>
               </div>
               {typeof content.videoUrl === "string" && content.videoUrl.trim().length > 0 ? (
@@ -4974,46 +5031,46 @@ export function CardSettings({
                   onClick={() => update("videoUrl", "")}
                   className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
                 >
-                  動画をクリア
+                  {tr("動画をクリア")}
                 </button>
               ) : null}
               <Input
-                label="キャプション（任意）"
+                label={tr("キャプション（任意）")}
                 value={display("caption")}
                 onChange={(e) => updateLocalized("caption", e.target.value)}
-                placeholder="空欄にすると表示しません"
+                placeholder={tr("空欄にすると表示しません")}
               />
-              <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+              <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
             </SettingsSection>
           )}
 
           {card.type === "icon" && (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <IconTokenSelect
-                label="アイコン"
+                label={tr("アイコン")}
                 value={(content.icon as string) ?? ""}
                 onChange={(next) => update("icon", next)}
                 className={inputClass}
                 labelClassName={labelClass}
               />
               <Input
-                label="ラベル"
+                label={tr("ラベル")}
                 value={display("label")}
                 onChange={(e) => updateLocalized("label", e.target.value)}
-                placeholder="ラベル"
+                placeholder={tr("ラベル")}
               />
               <Input
-                label="補足（任意）"
+                label={tr("補足（任意）")}
                 value={display("description")}
                 onChange={(e) => updateLocalized("description", e.target.value)}
-                placeholder="空欄にすると表示しません"
+                placeholder={tr("空欄にすると表示しません")}
               />
-              <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+              <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
             </SettingsSection>
           )}
 
           {isFacilityInfoType(card.type) && (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <FacilityInfoSettingsFields
                 type={card.type}
                 content={content}
@@ -5039,12 +5096,12 @@ export function CardSettings({
                 patchContent={patchContent}
               />
             ) : (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="チェックアウト"
+                placeholder={tr("チェックアウト")}
               />
               <div className="space-y-2 rounded-lg border border-slate-100 bg-slate-50/40 px-2.5 py-2">
                 <label className={checkboxRowClass + " min-h-0 px-0"}>
@@ -5054,11 +5111,11 @@ export function CardSettings({
                     onChange={(e) => patchContent({ show_time: e.target.checked })}
                     className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary"
                   />
-                  <span>時刻を表示</span>
+                  <span>{tr("時刻を表示")}</span>
                 </label>
                 {content.show_time !== false ? (
                   <Input
-                    label="時間"
+                    label={tr("時間")}
                     value={display("time")}
                     onChange={(e) => updateLocalized("time", e.target.value)}
                     placeholder="11:00"
@@ -5073,28 +5130,28 @@ export function CardSettings({
                     onChange={(e) => patchContent({ show_note: e.target.checked })}
                     className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary"
                   />
-                  <span>補足を表示</span>
+                  <span>{tr("補足を表示")}</span>
                 </label>
                 {(content.show_note === true || (content.show_note !== false && Boolean(display("note")))) && (
                   <Input
-                    label="補足"
+                    label={tr("補足")}
                     value={display("note")}
                     onChange={(e) => updateLocalized("note", e.target.value)}
-                    placeholder="任意"
+                    placeholder={tr("任意")}
                   />
                 )}
               </div>
               <Input
-                label="リンクURL"
+                label={tr("リンクURL")}
                 value={display("linkUrl")}
                 onChange={(e) => update("linkUrl", e.target.value)}
                 placeholder="https://..."
               />
               <Input
-                label="リンクラベル"
+                label={tr("リンクラベル")}
                 value={display("linkLabel")}
                 onChange={(e) => updateLocalized("linkLabel", e.target.value)}
-                placeholder="詳細"
+                placeholder={tr("詳細")}
               />
             </SettingsSection>
             )
@@ -5109,12 +5166,12 @@ export function CardSettings({
                 onTitleChange={(v) => updateLocalized("title", v)}
               />
             ) : (
-              <SettingsSection title="コンテンツ">
+              <SettingsSection title={tr("コンテンツ")}>
                 <Input
-                  label="タイトル"
+                  label={tr("タイトル")}
                   value={display("title")}
                   onChange={(e) => updateLocalized("title", e.target.value)}
-                  placeholder="メニュー"
+                  placeholder={tr("メニュー")}
                 />
                 <PageLinksItemsEditor content={content} onUpdate={update} />
               </SettingsSection>
@@ -5122,16 +5179,16 @@ export function CardSettings({
           )}
 
           {card.type === "iconAccordion" && (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
                 <Input
-                  label="タイトル"
+                  label={tr("タイトル")}
                   value={display("title")}
                   onChange={(e) => updateLocalized("title", e.target.value)}
-                  placeholder="よく使うご案内"
+                  placeholder={tr("よく使うご案内")}
                 />
               {content.styleVariant !== "list" ? (
               <div className="w-full">
-                <label className={labelClass}>列数</label>
+                <label className={labelClass}>{tr("列数")}</label>
                 <select
                   value={String(
                     typeof content.columns === "number"
@@ -5141,14 +5198,14 @@ export function CardSettings({
                   onChange={(e) => update("columns", Number(e.target.value))}
                   className={inputClass}
                 >
-                  <option value="2">2列</option>
-                  <option value="3">3列</option>
-                  {content.styleVariant === "poster" ? null : <option value="4">4列</option>}
+                  <option value="2">{tr("2列")}</option>
+                  <option value="3">{tr("3列")}</option>
+                  {content.styleVariant === "poster" ? null : <option value="4">{tr("4列")}</option>}
                 </select>
               </div>
               ) : null}
               <div className="w-full">
-                <label className={labelClass}>アイコンサイズ</label>
+                <label className={labelClass}>{tr("アイコンサイズ")}</label>
                 <select
                   value={
                     content.iconSize === "sm" || content.iconSize === "lg"
@@ -5158,9 +5215,9 @@ export function CardSettings({
                   onChange={(e) => update("iconSize", e.target.value)}
                   className={inputClass}
                 >
-                  <option value="sm">小</option>
-                  <option value="md">中</option>
-                  <option value="lg">大</option>
+                  <option value="sm">{tr("小")}</option>
+                  <option value="md">{tr("中")}</option>
+                  <option value="lg">{tr("大")}</option>
                 </select>
               </div>
               {(() => {
@@ -5188,18 +5245,18 @@ export function CardSettings({
                   return (
                     <div className="w-full">
                       <label className={labelClass}>
-                        {styleVariant === "list" ? "アイコンの影" : "丸アイコンの影"}
+                        {styleVariant === "list" ? tr("アイコンの影") : tr("丸アイコンの影")}
                       </label>
                       <select
-                        aria-label="アイコンの影の強さ"
+                        aria-label={tr("アイコンの影の強さ")}
                         value={circleShadow}
                         onChange={(e) => update("circleIconShadowStrength", e.target.value)}
                         className={inputClass}
                       >
-                        <option value="none">なし</option>
-                        <option value="sm">弱い</option>
-                        <option value="md">標準</option>
-                        <option value="lg">強い</option>
+                        <option value="none">{tr("なし")}</option>
+                        <option value="sm">{tr("弱い")}</option>
+                        <option value="md">{tr("標準")}</option>
+                        <option value="lg">{tr("強い")}</option>
                       </select>
                     </div>
                   );
@@ -5207,18 +5264,18 @@ export function CardSettings({
                 return (
                   <div className="w-full">
                     <label className={labelClass}>
-                      {styleVariant === "poster" ? "ポスターの影" : "カードタイルの影"}
+                      {styleVariant === "poster" ? tr("ポスターの影") : tr("カードタイルの影")}
                     </label>
                     <select
-                      aria-label="カードの影の強さ"
+                      aria-label={tr("カードの影の強さ")}
                       value={tileShadow}
                       onChange={(e) => update("tileShadowStrength", e.target.value)}
                       className={inputClass}
                     >
-                      <option value="none">なし</option>
-                      <option value="sm">弱い</option>
-                      <option value="md">標準</option>
-                      <option value="lg">強い</option>
+                      <option value="none">{tr("なし")}</option>
+                      <option value="sm">{tr("弱い")}</option>
+                      <option value="md">{tr("標準")}</option>
+                      <option value="lg">{tr("強い")}</option>
                     </select>
                   </div>
                 );
@@ -5227,7 +5284,7 @@ export function CardSettings({
                 const raw = typeof content.styleVariant === "string" ? content.styleVariant : "";
                 return raw === "circle" ? null : (
               <div className="w-full">
-                <label className={labelClass}>アクセント色</label>
+                <label className={labelClass}>{tr("アクセント色")}</label>
                 <div className="flex items-center gap-2">
                   <input
                     type="color"
@@ -5255,60 +5312,60 @@ export function CardSettings({
           )}
 
           {card.type === "icon_shortcuts" && (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">
-                このブロックは廃止予定です。新規追加は「他ページへの入口」をご利用ください（既存ページの表示・編集は継続できます）。
+                {tr("このブロックは廃止予定です。新規追加は「他ページへの入口」をご利用ください（既存ページの表示・編集は継続できます）。")}
               </p>
               <Input
-                label="タイトル（任意）"
+                label={tr("タイトル（任意）")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="よく使う案内"
+                placeholder={tr("よく使う案内")}
               />
               <IconShortcutsItemsEditor content={content} onUpdate={update} />
             </SettingsSection>
           )}
 
           {card.type === "image_tiles" && (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="タイトル（任意）"
+                label={tr("タイトル（任意）")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="写真ギャラリー"
+                placeholder={tr("写真ギャラリー")}
               />
               <p className={hintMutedClass}>
-                写真をタップするとリンク先へ移動できます。各写真のリンクは下の項目で設定してください。
+                {tr("写真をタップするとリンク先へ移動できます。各写真のリンクは下の項目で設定してください。")}
               </p>
               <ImageTilesItemsEditor content={content} onUpdate={update} />
             </SettingsSection>
           )}
 
           {card.type === "storyBand" && (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="短い見出し（任意）"
+                label={tr("短い見出し（任意）")}
                 value={display("eyebrow")}
                 onChange={(e) => updateLocalized("eyebrow", e.target.value)}
-                placeholder="空欄にすると表示しません"
+                placeholder={tr("空欄にすると表示しません")}
               />
-              <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+              <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="静かな時間をお過ごしください"
+                placeholder={tr("静かな時間をお過ごしください")}
               />
               <div className="w-full">
-                <label className={labelClass}>キャプション（任意）</label>
+                <label className={labelClass}>{tr("キャプション（任意）")}</label>
                 <textarea
                   value={display("caption")}
                   onChange={(e) => updateLocalized("caption", e.target.value)}
                   rows={2}
                   className={inputClass}
-                  placeholder="空欄にすると表示しません"
+                  placeholder={tr("空欄にすると表示しません")}
                 />
-                <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+                <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
               </div>
               <ImageUpload previewUrl={typeof content.image === "string" ? content.image : ""} onUploaded={(url) => update("image", url)} className="mt-1.5" />
               <PageNavigationSettings content={content} update={update} />
@@ -5319,11 +5376,11 @@ export function CardSettings({
                   onChange={(e) => update("overlay", e.target.checked)}
                   className="h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-400"
                 />
-                写真の上に文字を重ねる
+                {tr("写真の上に文字を重ねる")}
               </label>
               {content.overlay === false ? (
               <div className="w-full">
-                <label className={labelClass}>アクセント色</label>
+                <label className={labelClass}>{tr("アクセント色")}</label>
                 <input
                   type="color"
                   value={
@@ -5334,20 +5391,20 @@ export function CardSettings({
                   onChange={(e) => update("accentColor", e.target.value)}
                   className="h-9 w-12 cursor-pointer rounded border border-slate-200"
                 />
-                <p className={hintClass}>写真の下に置いた見出しの色に使われます。</p>
+                <p className={hintClass}>{tr("写真の下に置いた見出しの色に使われます。")}</p>
               </div>
               ) : null}
             </SettingsSection>
           )}
 
           {card.type === "photoSplit" && (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <p className={hintMutedClass}>
-                各列は写真とテキストの2カラムです。左右の入れ替え・写真幅・文字位置は列ごとに変えられます。
+                {tr("各列は写真とテキストの2カラムです。左右の入れ替え・写真幅・文字位置・ページ遷移は列ごとに設定できます。")}
               </p>
-              {normalizePhotoSplitItems(content.items).some((item) => item.mark === "bar") ? (
+              {normalizePhotoSplitItems(content.items, content).some((item) => item.mark === "bar") ? (
               <div className="w-full">
-                <label className={labelClass}>アクセント色</label>
+                <label className={labelClass}>{tr("アクセント色")}</label>
                 <input
                   type="color"
                   value={
@@ -5358,33 +5415,32 @@ export function CardSettings({
                   onChange={(e) => update("accentColor", e.target.value)}
                   className="h-9 w-12 cursor-pointer rounded border border-slate-200"
                 />
-                <p className={hintClass}>「縦アクセントバー」を選んだ列の線色です。</p>
+                <p className={hintClass}>{tr("「縦アクセントバー」を選んだ列の線色です。")}</p>
               </div>
               ) : null}
-              <PageNavigationSettings content={content} update={update} />
               <PhotoSplitItemsEditor content={content} onUpdate={update} />
             </SettingsSection>
           )}
 
           {card.type === "editorialCover" && (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="短い見出し"
+                label={tr("短い見出し")}
                 value={display("kicker")}
                 onChange={(e) => updateLocalized("kicker", e.target.value)}
-                placeholder="場所やカテゴリ"
+                placeholder={tr("場所やカテゴリ")}
               />
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="カバーの見出し"
+                placeholder={tr("カバーの見出し")}
               />
               <Input
-                label="補足"
+                label={tr("補足")}
                 value={display("fact")}
                 onChange={(e) => updateLocalized("fact", e.target.value)}
-                placeholder="任意"
+                placeholder={tr("任意")}
               />
               <ImageUpload previewUrl={typeof content.image === "string" ? content.image : ""} onUploaded={(url) => update("image", url)} className="mt-1.5" />
               <PageNavigationSettings content={content} update={update} />
@@ -5392,15 +5448,15 @@ export function CardSettings({
           )}
 
           {card.type === "dayTimeline" && (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="滞在の一日"
+                placeholder={tr("滞在の一日")}
               />
               <div className="w-full">
-                <label className={labelClass}>アクセント色</label>
+                <label className={labelClass}>{tr("アクセント色")}</label>
                 <input
                   type="color"
                   value={
@@ -5417,35 +5473,35 @@ export function CardSettings({
           )}
 
           {card.type === "scrollCards" && (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">
-                このブロックは廃止予定です。新規追加は「写真ギャラリー」をご利用ください（既存ページの表示・編集は継続できます）。
+                {tr("このブロックは廃止予定です。新規追加は「写真ギャラリー」をご利用ください（既存ページの表示・編集は継続できます）。")}
               </p>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="おすすめのご案内"
+                placeholder={tr("おすすめのご案内")}
               />
               <ScrollCardsItemsEditor content={content} onUpdate={update} />
             </SettingsSection>
           )}
 
           {card.type === "sectionTitle" && (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="見出し"
+                label={tr("見出し")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="館内のご案内"
+                placeholder={tr("館内のご案内")}
               />
               <Input
-                label="補足（任意）"
+                label={tr("補足（任意）")}
                 value={display("subtitle")}
                 onChange={(e) => updateLocalized("subtitle", e.target.value)}
-                placeholder="空欄にすると表示しません"
+                placeholder={tr("空欄にすると表示しません")}
               />
-              <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+              <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
               <label className={checkboxInlineRowClass}>
                 <input
                   type="checkbox"
@@ -5453,11 +5509,11 @@ export function CardSettings({
                   onChange={(e) => update("showLine", e.target.checked)}
                   className="h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-400"
                 />
-                アクセントラインを表示
+                {tr("アクセントラインを表示")}
               </label>
               {content.showLine !== false ? (
               <div className="w-full">
-                <label className={labelClass}>アクセント色</label>
+                <label className={labelClass}>{tr("アクセント色")}</label>
                 <input
                   type="color"
                   value={
@@ -5474,46 +5530,46 @@ export function CardSettings({
           )}
 
           {card.type === "photoCompare" && (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">
-                このブロックは廃止予定です。新規追加は「写真ギャラリー」をご利用ください（既存ページの表示・編集は継続できます）。
+                {tr("このブロックは廃止予定です。新規追加は「写真ギャラリー」をご利用ください（既存ページの表示・編集は継続できます）。")}
               </p>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="客室タイプ"
+                placeholder={tr("客室タイプ")}
               />
               <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-                <p className="text-xs font-medium text-slate-500">左側</p>
+                <p className="text-xs font-medium text-slate-500">{tr("左側")}</p>
                 <ImageUpload previewUrl={typeof content.leftSrc === "string" ? content.leftSrc : ""} onUploaded={(url) => update("leftSrc", url)} />
                 <Input
-                  label="ラベル（任意）"
+                  label={tr("ラベル（任意）")}
                   value={display("leftLabel")}
                   onChange={(e) => updateLocalized("leftLabel", e.target.value)}
-                  placeholder="空欄にすると表示しません"
+                  placeholder={tr("空欄にすると表示しません")}
                 />
               </div>
               <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-                <p className="text-xs font-medium text-slate-500">右側</p>
+                <p className="text-xs font-medium text-slate-500">{tr("右側")}</p>
                 <ImageUpload previewUrl={typeof content.rightSrc === "string" ? content.rightSrc : ""} onUploaded={(url) => update("rightSrc", url)} />
                 <Input
-                  label="ラベル（任意）"
+                  label={tr("ラベル（任意）")}
                   value={display("rightLabel")}
                   onChange={(e) => updateLocalized("rightLabel", e.target.value)}
-                  placeholder="空欄にすると表示しません"
+                  placeholder={tr("空欄にすると表示しません")}
                 />
               </div>
               <div className="w-full">
-                <label className={labelClass}>キャプション（任意）</label>
+                <label className={labelClass}>{tr("キャプション（任意）")}</label>
                 <textarea
                   value={display("caption")}
                   onChange={(e) => updateLocalized("caption", e.target.value)}
                   rows={2}
                   className={inputClass}
-                  placeholder="空欄にすると表示しません"
+                  placeholder={tr("空欄にすると表示しません")}
                 />
-                <p className={hintClass}>空欄にするとページ上では非表示になります</p>
+                <p className={hintClass}>{tr("空欄にするとページ上では非表示になります")}</p>
               </div>
               <PageNavigationSettings content={content} update={update} />
             </SettingsSection>
@@ -5527,36 +5583,36 @@ export function CardSettings({
                 onUpdate={update}
               />
             ) : (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="緊急連絡先"
+                placeholder={tr("緊急連絡先")}
               />
               <Input
-                label="消防"
+                label={tr("消防")}
                 value={display("fire")}
                 onChange={(e) => update("fire", e.target.value)}
                 placeholder="119"
               />
               <Input
-                label="警察"
+                label={tr("警察")}
                 value={display("police")}
                 onChange={(e) => update("police", e.target.value)}
                 placeholder="110"
               />
               <Input
-                label="病院"
+                label={tr("病院")}
                 value={display("hospital")}
                 onChange={(e) => updateLocalized("hospital", e.target.value)}
-                placeholder="救急病院番号・住所"
+                placeholder={tr("救急病院番号・住所")}
               />
               <Input
-                label="補足"
+                label={tr("補足")}
                 value={display("note")}
                 onChange={(e) => updateLocalized("note", e.target.value)}
-                placeholder="任意"
+                placeholder={tr("任意")}
               />
             </SettingsSection>
             )
@@ -5571,38 +5627,38 @@ export function CardSettings({
                 onUpdate={update}
               />
             ) : (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
                 <Input
-                  label="タイトル"
+                  label={tr("タイトル")}
                   value={display("title")}
                   onChange={(e) => updateLocalized("title", e.target.value)}
-                  placeholder="例: 場所"
+                  placeholder={tr("例: 場所")}
                 />
                 <div className="w-full">
-                  <label className={labelClass}>住所</label>
+                  <label className={labelClass}>{tr("住所")}</label>
                   <textarea
                     value={display("address")}
                     onChange={(e) => updateLocalized("address", e.target.value)}
-                    placeholder="住所または場所名"
+                    placeholder={tr("住所または場所名")}
                     rows={2}
                     className={inputClass}
                   />
                 </div>
                 <div className="w-full">
-                  <label className={labelClass}>Googleマップ埋め込み</label>
+                  <label className={labelClass}>{tr("Googleマップ埋め込み")}</label>
                   <textarea
                     value={display("mapEmbedUrl")}
                     onChange={(e) => update("mapEmbedUrl", e.target.value)}
-                    placeholder="Googleマップの共有URL または iframe埋め込みコードを貼り付け"
+                    placeholder={tr("Googleマップの共有URL または iframe埋め込みコードを貼り付け")}
                     rows={3}
                     className={inputClass}
                   />
                   <p className="mt-1 text-[11px] leading-snug text-slate-400">
-                    共有URL・「地図を埋め込む」のiframeコードのどちらでもOKです。
+                    {tr("共有URL・「地図を埋め込む」のiframeコードのどちらでもOKです。")}
                   </p>
                 </div>
                 <div className="w-full">
-                  <label className={labelClass}>アクセント色</label>
+                  <label className={labelClass}>{tr("アクセント色")}</label>
                   <div className="flex items-center gap-2">
                     <input
                       type="color"
@@ -5637,12 +5693,12 @@ export function CardSettings({
                 onTitleChange={(v) => updateLocalized("title", v)}
               />
             ) : (
-              <SettingsSection title="コンテンツ">
+              <SettingsSection title={tr("コンテンツ")}>
                 <Input
-                  label="タイトル"
+                  label={tr("タイトル")}
                   value={display("title")}
                   onChange={(e) => updateLocalized("title", e.target.value)}
-                  placeholder="周辺案内"
+                  placeholder={tr("周辺案内")}
                 />
                 <NearbyItemsEditor content={content} onUpdate={update} />
               </SettingsSection>
@@ -5660,27 +5716,27 @@ export function CardSettings({
               />
             ) : (
             <>
-              <SettingsSection title="コンテンツ">
+              <SettingsSection title={tr("コンテンツ")}>
                 <Input
-                  label="タイトル"
+                  label={tr("タイトル")}
                   value={display("title")}
                   onChange={(e) => updateLocalized("title", e.target.value)}
-                  placeholder="お知らせ"
+                  placeholder={tr("お知らせ")}
                 />
                 <div className="w-full">
-                  <label className={labelClass}>本文</label>
+                  <label className={labelClass}>{tr("本文")}</label>
                   <textarea
                     value={display("body")}
                     onChange={(e) => updateLocalized("body", e.target.value)}
-                    placeholder="お知らせ内容"
+                    placeholder={tr("お知らせ内容")}
                     rows={3}
                     className={inputClass}
                   />
                 </div>
               </SettingsSection>
-              <SettingsSection title="表示オプション" sectionId={displaySectionId}>
+              <SettingsSection title={tr("表示オプション")} sectionId={displaySectionId}>
                 <div className="w-full">
-                  <label className={labelClass}>重要度スタイル</label>
+                  <label className={labelClass}>{tr("重要度スタイル")}</label>
                   <select
                     value={(content.variant as string) ?? "info"}
                     onChange={(e) => {
@@ -5696,7 +5752,7 @@ export function CardSettings({
                   >
                     {NOTICE_PRIORITY_PRESETS.map((p) => (
                       <option key={p.value} value={p.value}>
-                        {p.label}
+                        {tr(p.label)}
                       </option>
                     ))}
                   </select>
@@ -5714,15 +5770,15 @@ export function CardSettings({
                 onUpdate={update}
               />
             ) : (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="ラベル"
+                label={tr("ラベル")}
                 value={display("label")}
                 onChange={(e) => updateLocalized("label", e.target.value)}
-                placeholder="ボタンテキスト"
+                placeholder={tr("ボタンテキスト")}
               />
               <Input
-                label="リンク"
+                label={tr("リンク")}
                 value={display("href")}
                 onChange={(e) => update("href", e.target.value)}
                 placeholder="https://..."
@@ -5742,25 +5798,25 @@ export function CardSettings({
                 localInputToIso={localInputToIso}
               />
             ) : (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="キャンペーン名"
+                placeholder={tr("キャンペーン名")}
               />
               <div className="w-full">
-                <label className={labelClass}>説明</label>
+                <label className={labelClass}>{tr("説明")}</label>
                 <textarea
                   value={display("description")}
                   onChange={(e) => updateLocalized("description", e.target.value)}
-                  placeholder="任意"
+                  placeholder={tr("任意")}
                   rows={3}
                   className={inputClass}
                 />
               </div>
               <div className="w-full">
-                <label className={labelClass}>開始日時</label>
+                <label className={labelClass}>{tr("開始日時")}</label>
                 <input
                   type="datetime-local"
                   value={isoToLocalInput(content.startAt)}
@@ -5769,7 +5825,7 @@ export function CardSettings({
                 />
               </div>
               <div className="w-full">
-                <label className={labelClass}>終了日時</label>
+                <label className={labelClass}>{tr("終了日時")}</label>
                 <input
                   type="datetime-local"
                   value={isoToLocalInput(content.endAt)}
@@ -5780,33 +5836,33 @@ export function CardSettings({
               <div className="grid grid-cols-1 gap-2">
                 <label className={checkboxRowClass}>
                   <input type="checkbox" checked={content.hideBeforeStart === true} onChange={(e) => update("hideBeforeStart", e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary" />
-                  開始前は非表示
+                  {tr("開始前は非表示")}
                 </label>
                 <label className={checkboxRowClass}>
                   <input type="checkbox" checked={content.hideAfterEnd === true} onChange={(e) => update("hideAfterEnd", e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary" />
-                  終了後は非表示
+                  {tr("終了後は非表示")}
                 </label>
                 <label className={checkboxRowClass}>
                   <input type="checkbox" checked={content.showSeconds !== false} onChange={(e) => update("showSeconds", e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary" />
-                  秒を表示
+                  {tr("秒を表示")}
                 </label>
               </div>
-              <Input label="CTAラベル" value={display("ctaLabel")} onChange={(e) => update("ctaLabel", e.target.value)} placeholder="詳細を見る" />
+              <Input label={tr("CTAラベル")} value={display("ctaLabel")} onChange={(e) => update("ctaLabel", e.target.value)} placeholder={tr("詳細を見る")} />
               <Input label="CTA URL" value={display("ctaUrl")} onChange={(e) => update("ctaUrl", e.target.value)} placeholder="https://..." />
             </SettingsSection>
             )
           )}
 
           {card.type === "gallery" && (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">
-                このブロックは廃止予定です。新規追加は「写真ギャラリー」をご利用ください（ラベル表示切替・タップでリンクが可能です）。
+                {tr("このブロックは廃止予定です。新規追加は「写真ギャラリー」をご利用ください（ラベル表示切替・タップでリンクが可能です）。")}
               </p>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="任意のギャラリー名"
+                placeholder={tr("任意のギャラリー名")}
               />
               <GalleryItemsEditor content={content} onUpdate={update} />
               <PageNavigationSettings content={content} update={update} />
@@ -5814,20 +5870,20 @@ export function CardSettings({
           )}
 
           {card.type === "divider" && (
-            <SettingsSection title="表示オプション" sectionId={displaySectionId}>
+            <SettingsSection title={tr("表示オプション")} sectionId={displaySectionId}>
               <div className="w-full">
-                <label className={labelClass}>スタイル</label>
+                <label className={labelClass}>{tr("スタイル")}</label>
                 <select
                   value={(content.style as string) ?? "line"}
                   onChange={(e) => update("style", e.target.value)}
                   className={inputClass}
                 >
-                  <option value="line">実線</option>
-                  <option value="dotted">点線</option>
+                  <option value="line">{tr("実線")}</option>
+                  <option value="dotted">{tr("点線")}</option>
                 </select>
               </div>
               <div className="w-full">
-                <label className={labelClass}>太さ</label>
+                <label className={labelClass}>{tr("太さ")}</label>
                 <div className="grid grid-cols-4 gap-1">
                   {[
                     { value: 1, label: "細" },
@@ -5849,14 +5905,14 @@ export function CardSettings({
                             : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50")
                         }
                       >
-                        {option.label}
+                        {tr(option.label)}
                       </button>
                     );
                   })}
                 </div>
               </div>
               <ColorField
-                label="線の色"
+                label={tr("線の色")}
                 value={(content.color as string) ?? ""}
                 onChange={(next) => update("color", next)}
                 placeholder="#e2e8f0"
@@ -5880,11 +5936,11 @@ export function CardSettings({
                       }
                       className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary"
                     />
-                    <span>グラデーションにする</span>
+                    <span>{tr("グラデーションにする")}</span>
                   </label>
                   {typeof content.gradientTo === "string" && content.gradientTo.trim() ? (
                     <ColorField
-                      label="終わりの色"
+                      label={tr("終わりの色")}
                       value={content.gradientTo}
                       onChange={(next) => update("gradientTo", next || "#94a3b8")}
                       placeholder="#94a3b8"
@@ -5896,9 +5952,9 @@ export function CardSettings({
           )}
 
           {card.type === "space" && (
-            <SettingsSection title="コンテンツ" contentClassName={compactGridClass}>
+            <SettingsSection title={tr("コンテンツ")} contentClassName={compactGridClass}>
               <div className="w-full">
-                <label className={labelClass}>現在の余白 (px)</label>
+                <label className={labelClass}>{tr("現在の余白 (px)")}</label>
                 <input
                   type="number"
                   value={spaceHeight}
@@ -5907,7 +5963,7 @@ export function CardSettings({
                 />
               </div>
               <p className={hintMutedClass}>
-                青枠を上下にドラッグすると余白が変わり、ここに現在のpxが表示されます。
+                {tr("青枠を上下にドラッグすると余白が変わり、ここに現在のpxが表示されます。")}
               </p>
             </SettingsSection>
           )}
@@ -5921,12 +5977,12 @@ export function CardSettings({
                 onTitleChange={(v) => updateLocalized("title", v)}
               />
             ) : (
-              <SettingsSection title="コンテンツ">
+              <SettingsSection title={tr("コンテンツ")}>
                 <Input
-                  label="タイトル"
+                  label={tr("タイトル")}
                   value={display("title")}
                   onChange={(e) => updateLocalized("title", e.target.value)}
-                  placeholder="よくある質問"
+                  placeholder={tr("よくある質問")}
                 />
                 <FaqItemsEditor content={content} onUpdate={update} />
               </SettingsSection>
@@ -5937,7 +5993,7 @@ export function CardSettings({
             isNativeUi ? (
               <>
                 <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">
-                  このブロックは廃止予定です。新規追加は「よくある質問」をご利用ください（既存ページの表示・編集は継続できます）。ページを開き直すと「よくある質問」に統合されます。
+                  {tr("このブロックは廃止予定です。新規追加は「よくある質問」をご利用ください（既存ページの表示・編集は継続できます）。ページを開き直すと「よくある質問」に統合されます。")}
                 </p>
                 <FaqNativeSettings
                   content={content}
@@ -5947,15 +6003,15 @@ export function CardSettings({
                 />
               </>
             ) : (
-              <SettingsSection title="コンテンツ">
+              <SettingsSection title={tr("コンテンツ")}>
                 <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">
-                  このブロックは廃止予定です。新規追加は「よくある質問」をご利用ください（既存ページの表示・編集は継続できます）。ページを開き直すと「よくある質問」に統合されます。
+                  {tr("このブロックは廃止予定です。新規追加は「よくある質問」をご利用ください（既存ページの表示・編集は継続できます）。ページを開き直すと「よくある質問」に統合されます。")}
                 </p>
                 <Input
-                  label="タイトル"
+                  label={tr("タイトル")}
                   value={display("title")}
                   onChange={(e) => updateLocalized("title", e.target.value)}
-                  placeholder="よくあるご質問"
+                  placeholder={tr("よくあるご質問")}
                 />
                 <FaqItemsEditor content={content} onUpdate={update} />
               </SettingsSection>
@@ -5966,22 +6022,22 @@ export function CardSettings({
             isNativeUi ? (
               <QuoteNativeSettings display={display} updateLocalized={updateLocalized} />
             ) : (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <div className="w-full">
-                <label className={labelClass}>引用文</label>
+                <label className={labelClass}>{tr("引用文")}</label>
                 <textarea
                   value={display("quote")}
                   onChange={(e) => updateLocalized("quote", e.target.value)}
-                  placeholder="引用文"
+                  placeholder={tr("引用文")}
                   rows={3}
                   className={inputClass}
                 />
               </div>
               <Input
-                label="出典・著者"
+                label={tr("出典・著者")}
                 value={display("author")}
                 onChange={(e) => updateLocalized("author", e.target.value)}
-                placeholder="フロント / レビュー投稿者"
+                placeholder={tr("フロント / レビュー投稿者")}
               />
             </SettingsSection>
             )
@@ -5996,12 +6052,12 @@ export function CardSettings({
                 onTitleChange={(v) => updateLocalized("title", v)}
               />
             ) : (
-              <SettingsSection title="コンテンツ">
+              <SettingsSection title={tr("コンテンツ")}>
                 <Input
-                  label="タイトル"
+                  label={tr("タイトル")}
                   value={display("title")}
                   onChange={(e) => updateLocalized("title", e.target.value)}
-                  placeholder="チェックリスト"
+                  placeholder={tr("チェックリスト")}
                 />
                 <ChecklistItemsEditor content={content} onUpdate={update} />
               </SettingsSection>
@@ -6017,12 +6073,12 @@ export function CardSettings({
                 onTitleChange={(v) => updateLocalized("title", v)}
               />
             ) : (
-              <SettingsSection title="コンテンツ">
+              <SettingsSection title={tr("コンテンツ")}>
                 <Input
-                  label="タイトル"
+                  label={tr("タイトル")}
                   value={display("title")}
                   onChange={(e) => updateLocalized("title", e.target.value)}
-                  placeholder="ご利用ステップ"
+                  placeholder={tr("ご利用ステップ")}
                 />
                 <StepsItemsEditor content={content} onUpdate={update} />
               </SettingsSection>
@@ -6040,23 +6096,23 @@ export function CardSettings({
                 />
               </>
             ) : (
-              <SettingsSection title="コンテンツ">
+              <SettingsSection title={tr("コンテンツ")}>
                 <Input
-                  label="タイトル"
+                  label={tr("タイトル")}
                   value={display("title")}
                   onChange={(e) => updateLocalized("title", e.target.value)}
-                  placeholder="館内案内タブ"
+                  placeholder={tr("館内案内タブ")}
                 />
                 <div className="w-full">
                   <div className="mb-1.5 flex items-center gap-1.5">
-                    <label className="text-xs font-medium text-slate-500">初期表示タブ</label>
+                    <label className="text-xs font-medium text-slate-500">{tr("初期表示タブ")}</label>
                     <PageHelp
                       size="sm"
                       align="left"
                       title={FIELD_HELP.tabsDefaultIndex.title}
                       description={FIELD_HELP.tabsDefaultIndex.description}
                       items={[...FIELD_HELP.tabsDefaultIndex.items]}
-                      label="初期表示タブの説明"
+                      label={tr("初期表示タブの説明")}
                     />
                   </div>
                   <input
@@ -6069,7 +6125,7 @@ export function CardSettings({
                   />
                 </div>
                 <div className="w-full">
-                  <label className={labelClass}>アクセント色</label>
+                  <label className={labelClass}>{tr("アクセント色")}</label>
                   <div className="flex items-center gap-2">
                     <input
                       type="color"
@@ -6091,17 +6147,17 @@ export function CardSettings({
                   </div>
                 </div>
                 <div className="w-full">
-                  <label className={labelClass}>画像の幅</label>
+                  <label className={labelClass}>{tr("画像の幅")}</label>
                   <select
                     value={readTabsInfoImageWidthMode(content)}
                     onChange={(e) => update("imageWidthMode", e.target.value)}
                     className={inputClass}
                   >
-                    <option value="inset">余白あり</option>
-                    <option value="full">画面いっぱい</option>
+                    <option value="inset">{tr("余白あり")}</option>
+                    <option value="full">{tr("画面いっぱい")}</option>
                   </select>
                   <p className={hintClass}>
-                    すべてのタブ画像に共通です。画面いっぱいだと、ページ左右の余白を超えて写真が端まで広がります。
+                    {tr("すべてのタブ画像に共通です。画面いっぱいだと、ページ左右の余白を超えて写真が端まで広がります。")}
                   </p>
                 </div>
                 <TabsInfoItemsEditor content={content} onUpdate={update} />
@@ -6110,15 +6166,15 @@ export function CardSettings({
           )}
 
           {card.type === "compare" && (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="比較・料金"
+                placeholder={tr("比較・料金")}
               />
               <div className="w-full">
-                <label className={labelClass}>レイアウト</label>
+                <label className={labelClass}>{tr("レイアウト")}</label>
                 <select
                   value={content.layout === "pricing" ? "pricing" : "twoColumn"}
                   onChange={(e) => {
@@ -6148,8 +6204,8 @@ export function CardSettings({
                   }}
                   className={inputClass}
                 >
-                  <option value="twoColumn">2列で比較（シンプル）</option>
-                  <option value="pricing">料金表・比較表（複数列）</option>
+                  <option value="twoColumn">{tr("2列で比較（シンプル）")}</option>
+                  <option value="pricing">{tr("料金表・比較表（複数列）")}</option>
                 </select>
               </div>
               {content.layout === "pricing" ? (
@@ -6160,28 +6216,28 @@ export function CardSettings({
               ) : (
                 <div className={compactGridClass}>
                   <Input
-                    label="左タイトル"
+                    label={tr("左タイトル")}
                     value={display("leftTitle")}
                     onChange={(e) => updateLocalized("leftTitle", e.target.value)}
-                    placeholder="スタンダード"
+                    placeholder={tr("スタンダード")}
                   />
                   <Input
-                    label="右タイトル"
+                    label={tr("右タイトル")}
                     value={display("rightTitle")}
                     onChange={(e) => updateLocalized("rightTitle", e.target.value)}
-                    placeholder="プレミアム"
+                    placeholder={tr("プレミアム")}
                   />
                   <Input
-                    label="左説明"
+                    label={tr("左説明")}
                     value={display("leftBody")}
                     onChange={(e) => updateLocalized("leftBody", e.target.value)}
-                    placeholder="内容"
+                    placeholder={tr("内容")}
                   />
                   <Input
-                    label="右説明"
+                    label={tr("右説明")}
                     value={display("rightBody")}
                     onChange={(e) => updateLocalized("rightBody", e.target.value)}
-                    placeholder="内容"
+                    placeholder={tr("内容")}
                   />
                 </div>
               )}
@@ -6189,9 +6245,9 @@ export function CardSettings({
           )}
 
           {card.type === "kpi" && (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
                 placeholder="KPI"
@@ -6201,23 +6257,23 @@ export function CardSettings({
           )}
 
           {card.type === "notice_ticker" && (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="お知らせ"
+                placeholder={tr("お知らせ")}
               />
               <div className="w-full">
-                <label className={labelClass}>速度</label>
+                <label className={labelClass}>{tr("速度")}</label>
                 <select
                   value={(content.speed as string) ?? "normal"}
                   onChange={(e) => update("speed", e.target.value)}
                   className={inputClass}
                 >
-                  <option value="slow">ゆっくり</option>
-                  <option value="normal">標準</option>
-                  <option value="fast">はやい</option>
+                  <option value="slow">{tr("ゆっくり")}</option>
+                  <option value="normal">{tr("標準")}</option>
+                  <option value="fast">{tr("はやい")}</option>
                 </select>
               </div>
               <label className={checkboxInlineRowClass}>
@@ -6227,7 +6283,7 @@ export function CardSettings({
                   onChange={(e) => update("pauseOnHover", e.target.checked)}
                   className="h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-400"
                 />
-                ホバー時に停止
+                {tr("ホバー時に停止")}
               </label>
               <TickerItemsEditor content={content} onUpdate={update} />
             </SettingsSection>
@@ -6241,49 +6297,49 @@ export function CardSettings({
                 onUpdate={update}
               />
             ) : (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="ご宿泊者限定クーポン"
+                placeholder={tr("ご宿泊者限定クーポン")}
               />
               <Input
-                label="クーポンコード"
+                label={tr("クーポンコード")}
                 value={display("code")}
                 onChange={(e) => update("code", e.target.value)}
                 placeholder="WELCOME10"
               />
               <Input
-                label="有効期限"
+                label={tr("有効期限")}
                 value={display("expiryText")}
                 onChange={(e) => update("expiryText", e.target.value)}
-                placeholder="有効期限: 2026/12/31"
+                placeholder={tr("有効期限: 2026/12/31")}
               />
               <div className="w-full">
-                <label className={labelClass}>注意事項</label>
+                <label className={labelClass}>{tr("注意事項")}</label>
                 <textarea
                   value={display("notes")}
                   onChange={(e) => update("notes", e.target.value)}
-                  placeholder="利用条件や注意点"
+                  placeholder={tr("利用条件や注意点")}
                   rows={2}
                   className={inputClass}
                 />
               </div>
               <Input
-                label="CTAラベル（任意）"
+                label={tr("CTAラベル（任意）")}
                 value={display("ctaLabel")}
                 onChange={(e) => update("ctaLabel", e.target.value)}
-                placeholder="詳細を見る"
+                placeholder={tr("詳細を見る")}
               />
               <Input
-                label="CTAリンクURL（任意）"
+                label={tr("CTAリンクURL（任意）")}
                 value={display("ctaUrl")}
                 onChange={(e) => update("ctaUrl", e.target.value)}
                 placeholder="https://..."
               />
               <div className="w-full">
-                <label className={labelClass}>CTA背景色</label>
+                <label className={labelClass}>{tr("CTA背景色")}</label>
                 <div className="flex gap-2">
                   <input
                     type="color"
@@ -6305,7 +6361,7 @@ export function CardSettings({
                 </div>
               </div>
               <div className="w-full">
-                <label className={labelClass}>CTA文字色</label>
+                <label className={labelClass}>{tr("CTA文字色")}</label>
                 <div className="flex gap-2">
                   <input
                     type="color"
@@ -6331,13 +6387,13 @@ export function CardSettings({
           )}
 
           {card.type === "accordion_info" && (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="よくあるご案内"
-                error={display("title").trim() ? undefined : "必須項目です"}
+                placeholder={tr("よくあるご案内")}
+                error={display("title").trim() ? undefined : tr("必須項目です")}
               />
               <AccordionItemsEditor content={content} onUpdate={update} />
             </SettingsSection>
@@ -6352,37 +6408,37 @@ export function CardSettings({
                 updateLocalized={updateLocalized}
               />
             ) : (
-            <SettingsSection title="コンテンツ">
-              <Input label="タイトル" value={display("title")} onChange={(e) => updateLocalized("title", e.target.value)} placeholder="営業時間" />
+            <SettingsSection title={tr("コンテンツ")}>
+              <Input label={tr("タイトル")} value={display("title")} onChange={(e) => updateLocalized("title", e.target.value)} placeholder={tr("営業時間")} />
               <div className="w-full">
-                <label className={labelClass}>判定モード</label>
+                <label className={labelClass}>{tr("判定モード")}</label>
                 <select value={(content.mode as string) ?? "manual"} onChange={(e) => update("mode", e.target.value)} className={inputClass}>
-                  <option value="manual">手動</option>
-                  <option value="hours">時間帯で自動</option>
+                  <option value="manual">{tr("手動")}</option>
+                  <option value="hours">{tr("時間帯で自動")}</option>
                 </select>
               </div>
               {(content.mode as string) !== "hours" ? (
                 <label className={checkboxInlineRowClass}>
                   <input type="checkbox" checked={content.openNow !== false} onChange={(e) => update("openNow", e.target.checked)} className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary" />
-                  現在営業中
+                  {tr("現在営業中")}
                 </label>
               ) : (
                 <div className="grid grid-cols-2 gap-2">
-                  <Input label="開始時刻" value={String(content.startHour ?? 7)} onChange={(e) => update("startHour", Number(e.target.value) || 0)} placeholder="7" />
-                  <Input label="終了時刻" value={String(content.endHour ?? 23)} onChange={(e) => update("endHour", Number(e.target.value) || 24)} placeholder="23" />
+                  <Input label={tr("開始時刻")} value={String(content.startHour ?? 7)} onChange={(e) => update("startHour", Number(e.target.value) || 0)} placeholder="7" />
+                  <Input label={tr("終了時刻")} value={String(content.endHour ?? 23)} onChange={(e) => update("endHour", Number(e.target.value) || 24)} placeholder="23" />
                 </div>
               )}
-              <Input label="営業時間テキスト" value={display("hoursText")} onChange={(e) => updateLocalized("hoursText", e.target.value)} placeholder="7:00-23:00" />
-              <Input label="営業中ラベル" value={display("openLabel")} onChange={(e) => updateLocalized("openLabel", e.target.value)} placeholder="営業中" />
-              <Input label="営業時間外ラベル" value={display("closedLabel")} onChange={(e) => updateLocalized("closedLabel", e.target.value)} placeholder="営業時間外" />
+              <Input label={tr("営業時間テキスト")} value={display("hoursText")} onChange={(e) => updateLocalized("hoursText", e.target.value)} placeholder="7:00-23:00" />
+              <Input label={tr("営業中ラベル")} value={display("openLabel")} onChange={(e) => updateLocalized("openLabel", e.target.value)} placeholder={tr("営業中")} />
+              <Input label={tr("営業時間外ラベル")} value={display("closedLabel")} onChange={(e) => updateLocalized("closedLabel", e.target.value)} placeholder={tr("営業時間外")} />
             </SettingsSection>
             )
           )}
 
           {liveOpsKey && (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
                 placeholder={LIVE_OPS_DEFINITIONS[liveOpsKey].defaultTitle}
@@ -6406,8 +6462,8 @@ export function CardSettings({
                 onTitleChange={(v) => updateLocalized("title", v)}
               />
             ) : (
-              <SettingsSection title="コンテンツ">
-                <Input label="タイトル" value={display("title")} onChange={(e) => updateLocalized("title", e.target.value)} placeholder="公式SNS" />
+              <SettingsSection title={tr("コンテンツ")}>
+                <Input label={tr("タイトル")} value={display("title")} onChange={(e) => updateLocalized("title", e.target.value)} placeholder={tr("公式SNS")} />
                 <SocialLinksItemsEditor content={content} onUpdate={update} />
               </SettingsSection>
             )
@@ -6421,16 +6477,16 @@ export function CardSettings({
                 onUpdate={update}
               />
             ) : (
-            <SettingsSection title="コンテンツ">
-              <Input label="タイトル" value={display("title")} onChange={(e) => updateLocalized("title", e.target.value)} placeholder="お問い合わせ" />
+            <SettingsSection title={tr("コンテンツ")}>
+              <Input label={tr("タイトル")} value={display("title")} onChange={(e) => updateLocalized("title", e.target.value)} placeholder={tr("お問い合わせ")} />
               <div className={compactGridClass}>
-                <Input label="電話番号" value={display("phone")} onChange={(e) => update("phone", e.target.value)} placeholder="03-1234-5678" />
-                <Input label="メール" value={display("email")} onChange={(e) => update("email", e.target.value)} placeholder="front@example.com" />
+                <Input label={tr("電話番号")} value={display("phone")} onChange={(e) => update("phone", e.target.value)} placeholder="03-1234-5678" />
+                <Input label={tr("メール")} value={display("email")} onChange={(e) => update("email", e.target.value)} placeholder="front@example.com" />
                 <Input label="LINE URL" value={display("lineUrl")} onChange={(e) => update("lineUrl", e.target.value)} placeholder="https://..." />
-                <Input label="地図URL" value={display("mapUrl")} onChange={(e) => update("mapUrl", e.target.value)} placeholder="https://..." />
+                <Input label={tr("地図URL")} value={display("mapUrl")} onChange={(e) => update("mapUrl", e.target.value)} placeholder="https://..." />
               </div>
               <div className="w-full">
-                <label className={labelClass}>補足</label>
+                <label className={labelClass}>{tr("補足")}</label>
                 <textarea value={display("note")} onChange={(e) => updateLocalized("note", e.target.value)} rows={2} className={inputClass} />
               </div>
             </SettingsSection>
@@ -6438,57 +6494,57 @@ export function CardSettings({
           )}
 
           {card.type === "progress_steps" && (
-            <SettingsSection title="コンテンツ">
-              <Input label="タイトル" value={display("title")} onChange={(e) => updateLocalized("title", e.target.value)} placeholder="ご利用の流れ" />
-              <Input label="現在ステップ" value={String(content.currentStep ?? 1)} onChange={(e) => update("currentStep", Number(e.target.value) || 1)} placeholder="1" />
+            <SettingsSection title={tr("コンテンツ")}>
+              <Input label={tr("タイトル")} value={display("title")} onChange={(e) => updateLocalized("title", e.target.value)} placeholder={tr("ご利用の流れ")} />
+              <Input label={tr("現在ステップ")} value={String(content.currentStep ?? 1)} onChange={(e) => update("currentStep", Number(e.target.value) || 1)} placeholder="1" />
               <ProgressItemsEditor content={content} onUpdate={update} />
             </SettingsSection>
           )}
 
           {card.type === "emergency_banner" && (
-            <SettingsSection title="コンテンツ">
-              <Input label="タイトル" value={display("title")} onChange={(e) => {
+            <SettingsSection title={tr("コンテンツ")}>
+              <Input label={tr("タイトル")} value={display("title")} onChange={(e) => {
                 updateLocalized("title", e.target.value);
-              }} placeholder="緊急のお知らせ" />
+              }} placeholder={tr("緊急のお知らせ")} />
               <div className="w-full">
-                <label className={labelClass}>本文</label>
+                <label className={labelClass}>{tr("本文")}</label>
                 <textarea value={display("message")} onChange={(e) => {
                   updateLocalized("message", e.target.value);
                 }} rows={3} className={inputClass} />
               </div>
               <div className="w-full">
-                <label className={labelClass}>重要度</label>
+                <label className={labelClass}>{tr("重要度")}</label>
                 <select value={(content.level as string) ?? "high"} onChange={(e) => {
                   update("level", e.target.value);
                 }} className={inputClass}>
-                  <option value="high">高</option>
-                  <option value="medium">中</option>
-                  <option value="low">低</option>
+                  <option value="high">{tr("高")}</option>
+                  <option value="medium">{tr("中")}</option>
+                  <option value="low">{tr("低")}</option>
                 </select>
               </div>
             </SettingsSection>
           )}
 
           {card.type === "scheduled_banner" && (
-            <SettingsSection title="コンテンツ">
-              <Input label="タイトル" value={display("title")} onChange={(e) => {
+            <SettingsSection title={tr("コンテンツ")}>
+              <Input label={tr("タイトル")} value={display("title")} onChange={(e) => {
                 updateLocalized("title", e.target.value);
-              }} placeholder="期間限定のお知らせ" />
+              }} placeholder={tr("期間限定のお知らせ")} />
               <div className="w-full">
-                <label className={labelClass}>本文</label>
+                <label className={labelClass}>{tr("本文")}</label>
                 <textarea value={display("message")} onChange={(e) => {
                   updateLocalized("message", e.target.value);
                 }} rows={3} className={inputClass} />
               </div>
               <div className="w-full">
-                <label className={labelClass}>開始日時</label>
+                <label className={labelClass}>{tr("開始日時")}</label>
                 <input type="datetime-local" value={isoToLocalInput(content.startAt)} onChange={(e) => {
                   const next = localInputToIso(e.target.value);
                   update("startAt", next);
                 }} className={inputClass} />
               </div>
               <div className="w-full">
-                <label className={labelClass}>終了日時</label>
+                <label className={labelClass}>{tr("終了日時")}</label>
                 <input type="datetime-local" value={isoToLocalInput(content.endAt)} onChange={(e) => {
                   const next = localInputToIso(e.target.value);
                   update("endAt", next);
@@ -6507,12 +6563,12 @@ export function CardSettings({
                 isBusinessEnabled={isBusinessEnabled}
               />
             ) : (
-              <SettingsSection title="コンテンツ">
+              <SettingsSection title={tr("コンテンツ")}>
                 <Input
-                  label="タイトル"
+                  label={tr("タイトル")}
                   value={display("title")}
                   onChange={(e) => updateLocalized("title", e.target.value)}
-                  placeholder="予定・日程"
+                  placeholder={tr("予定・日程")}
                 />
                 <ScheduleItemsEditor content={content} onUpdate={update} isBusinessEnabled={isBusinessEnabled} />
               </SettingsSection>
@@ -6524,18 +6580,18 @@ export function CardSettings({
               <MenuShellNativeSettings
                 title={display("title")}
                 onTitleChange={(v) => updateLocalized("title", v)}
-                titlePlaceholder="メニュー"
+                titlePlaceholder={tr("メニュー")}
               >
                 <MenuHeroFields content={content} onUpdate={update} />
                 <MenuItemsNativeSettings content={content} onUpdate={update} />
               </MenuShellNativeSettings>
             ) : (
-              <SettingsSection title="コンテンツ">
+              <SettingsSection title={tr("コンテンツ")}>
                 <Input
-                  label="タイトル"
+                  label={tr("タイトル")}
                   value={display("title")}
                   onChange={(e) => updateLocalized("title", e.target.value)}
-                  placeholder="メニュー"
+                  placeholder={tr("メニュー")}
                 />
                 <MenuHeroFields content={content} onUpdate={update} />
                 <MenuItemsEditor content={content} onUpdate={update} />
@@ -6548,18 +6604,18 @@ export function CardSettings({
               <MenuShellNativeSettings
                 title={display("title")}
                 onTitleChange={(v) => updateLocalized("title", v)}
-                titlePlaceholder="メニュー"
+                titlePlaceholder={tr("メニュー")}
               >
                 <MenuHeroFields content={content} onUpdate={update} />
                 <MenuCategoriesNativeSettings content={content} onUpdate={update} />
               </MenuShellNativeSettings>
             ) : (
-              <SettingsSection title="コンテンツ">
+              <SettingsSection title={tr("コンテンツ")}>
                 <Input
-                  label="タイトル"
+                  label={tr("タイトル")}
                   value={display("title")}
                   onChange={(e) => updateLocalized("title", e.target.value)}
-                  placeholder="メニュー"
+                  placeholder={tr("メニュー")}
                 />
                 <MenuHeroFields content={content} onUpdate={update} />
                 <MenuCategoriesGroupsEditor content={content} onUpdate={update} />
@@ -6572,7 +6628,7 @@ export function CardSettings({
               <MenuShellNativeSettings
                 title={display("title")}
                 onTitleChange={(v) => updateLocalized("title", v)}
-                titlePlaceholder="本日のおすすめ"
+                titlePlaceholder={tr("本日のおすすめ")}
               >
                 <MenuHeroFields content={content} onUpdate={update} />
                 <label className="flex min-h-[var(--app-tap-min)] cursor-pointer items-center gap-3 rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-surface)] px-3 text-sm font-medium text-[var(--app-text)]">
@@ -6582,13 +6638,13 @@ export function CardSettings({
                     onChange={(e) => update("showDate", e.target.checked)}
                     className="h-4 w-4 rounded border-[var(--app-border)] text-[var(--app-accent)]"
                   />
-                  日付を表示（自動：今日の日付。下記で上書き可）
+                  {tr("日付を表示（自動：今日の日付。下記で上書き可）")}
                 </label>
                 <Input
-                  label="日付の上書き（任意）"
+                  label={tr("日付の上書き（任意）")}
                   value={typeof content.dateOverride === "string" ? content.dateOverride : ""}
                   onChange={(e) => update("dateOverride", e.target.value)}
-                  placeholder="例: 2026年4月12日（空なら自動）"
+                  placeholder={tr("例: 2026年4月12日（空なら自動）")}
                 />
                 <MenuTagItemsNativeSettings
                   items={(Array.isArray(content.items) ? content.items : []) as MenuTagItem[]}
@@ -6596,12 +6652,12 @@ export function CardSettings({
                 />
               </MenuShellNativeSettings>
             ) : (
-              <SettingsSection title="コンテンツ">
+              <SettingsSection title={tr("コンテンツ")}>
                 <Input
-                  label="タイトル"
+                  label={tr("タイトル")}
                   value={display("title")}
                   onChange={(e) => updateLocalized("title", e.target.value)}
-                  placeholder="本日のおすすめ"
+                  placeholder={tr("本日のおすすめ")}
                 />
                 <MenuHeroFields content={content} onUpdate={update} />
                 <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-700">
@@ -6611,13 +6667,13 @@ export function CardSettings({
                     onChange={(e) => update("showDate", e.target.checked)}
                     className="rounded border-slate-300"
                   />
-                  日付を表示（自動：今日の日付。下記で上書き可）
+                  {tr("日付を表示（自動：今日の日付。下記で上書き可）")}
                 </label>
                 <Input
-                  label="日付の上書き（任意）"
+                  label={tr("日付の上書き（任意）")}
                   value={typeof content.dateOverride === "string" ? content.dateOverride : ""}
                   onChange={(e) => update("dateOverride", e.target.value)}
-                  placeholder="例: 2026年4月12日（空なら自動）"
+                  placeholder={tr("例: 2026年4月12日（空なら自動）")}
                 />
                 <MenuTagItemsEditor
                   items={(Array.isArray(content.items) ? content.items : []) as MenuTagItem[]}
@@ -6632,18 +6688,18 @@ export function CardSettings({
               <MenuShellNativeSettings
                 title={display("title")}
                 onTitleChange={(v) => updateLocalized("title", v)}
-                titlePlaceholder="ドリンク"
+                titlePlaceholder={tr("ドリンク")}
               >
                 <MenuHeroFields content={content} onUpdate={update} />
                 <DrinkItemsNativeSettings content={content} onUpdate={update} />
               </MenuShellNativeSettings>
             ) : (
-              <SettingsSection title="コンテンツ">
+              <SettingsSection title={tr("コンテンツ")}>
                 <Input
-                  label="タイトル"
+                  label={tr("タイトル")}
                   value={display("title")}
                   onChange={(e) => updateLocalized("title", e.target.value)}
-                  placeholder="ドリンク"
+                  placeholder={tr("ドリンク")}
                 />
                 <MenuHeroFields content={content} onUpdate={update} />
                 <DrinkItemsEditor content={content} onUpdate={update} />
@@ -6652,15 +6708,15 @@ export function CardSettings({
           )}
 
           {card.type === "salon_service_menu" && (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">
-                このブロックは廃止予定です。新規追加はできません（既存ページの表示・編集は継続できます）。
+                {tr("このブロックは廃止予定です。新規追加はできません（既存ページの表示・編集は継続できます）。")}
               </p>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="施術メニュー"
+                placeholder={tr("施術メニュー")}
               />
               <MenuHeroFields content={content} onUpdate={update} />
               <SalonItemsEditor content={content} onUpdate={update} />
@@ -6672,18 +6728,18 @@ export function CardSettings({
               <MenuShellNativeSettings
                 title={display("title")}
                 onTitleChange={(v) => updateLocalized("title", v)}
-                titlePlaceholder="セット・コース"
+                titlePlaceholder={tr("セット・コース")}
               >
                 <MenuHeroFields content={content} onUpdate={update} />
                 <ComboItemsNativeSettings content={content} onUpdate={update} />
               </MenuShellNativeSettings>
             ) : (
-<SettingsSection title="コンテンツ">
+<SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="セット・コース"
+                placeholder={tr("セット・コース")}
               />
               <MenuHeroFields content={content} onUpdate={update} />
               <ComboItemsEditor content={content} onUpdate={update} />
@@ -6696,7 +6752,7 @@ export function CardSettings({
               <MenuShellNativeSettings
                 title={display("title")}
                 onTitleChange={(v) => updateLocalized("title", v)}
-                titlePlaceholder="メニュー表"
+                titlePlaceholder={tr("メニュー表")}
               >
                 <MenuGridNativeSettings
                   content={content}
@@ -6707,12 +6763,12 @@ export function CardSettings({
                 />
               </MenuShellNativeSettings>
             ) : (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="メニュー表"
+                placeholder={tr("メニュー表")}
               />
               {(() => {
                 const rawColumns = Number(content.columns ?? 3);
@@ -6754,26 +6810,26 @@ export function CardSettings({
                   <>
                     <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-medium text-slate-500">列数</span>
+                        <span className="text-xs font-medium text-slate-500">{tr("列数")}</span>
                         <div className="flex items-center gap-2">
                           <button
                             type="button"
                             onClick={() => setColumns(columns - 1)}
                             disabled={columns <= MENU_GRID_MIN_COLUMNS}
                             className={`${reorderButtonClass} disabled:opacity-40`}
-                            aria-label="列を減らす"
+                            aria-label={tr("列を減らす")}
                           >
-                            - 列
+                            {tr("- 列")}
                           </button>
-                          <span className="min-w-[3rem] text-center text-sm font-semibold text-slate-700">{columns}列</span>
+                          <span className="min-w-[3rem] text-center text-sm font-semibold text-slate-700">{columns}{tr("列")}</span>
                           <button
                             type="button"
                             onClick={() => setColumns(columns + 1)}
                             disabled={columns >= MENU_GRID_MAX_COLUMNS}
                             className={`${reorderButtonClass} disabled:opacity-40`}
-                            aria-label="列を増やす"
+                            aria-label={tr("列を増やす")}
                           >
-                            + 列
+                            {tr("+ 列")}
                           </button>
                         </div>
                       </div>
@@ -6785,7 +6841,7 @@ export function CardSettings({
                             onChange={(e) => update("hasHeader", e.target.checked)}
                             className="rounded border-slate-300"
                           />
-                          先頭行をヘッダーにする
+                          {tr("先頭行をヘッダーにする")}
                         </label>
                         <label className={checkboxInlineRowClass}>
                           <input
@@ -6794,36 +6850,36 @@ export function CardSettings({
                             onChange={(e) => update("showBorder", e.target.checked)}
                             className="rounded border-slate-300"
                           />
-                          罫線を表示
+                          {tr("罫線を表示")}
                         </label>
                       </div>
                       <div className="mt-2 w-full">
-                        <label className={labelClass}>セル余白</label>
+                        <label className={labelClass}>{tr("セル余白")}</label>
                         <select value={cellPadding} onChange={(e) => update("cellPadding", e.target.value)} className={inputClass}>
-                          <option value="sm">小</option>
-                          <option value="md">標準</option>
-                          <option value="lg">大</option>
+                          <option value="sm">{tr("小")}</option>
+                          <option value="md">{tr("標準")}</option>
+                          <option value="lg">{tr("大")}</option>
                         </select>
                       </div>
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-medium text-slate-500">行データ</span>
+                      <span className="text-xs font-medium text-slate-500">{tr("行データ")}</span>
                       <button type="button" onClick={addRow} className={addButtonClass}>
-                        + 行を追加
+                        {tr("+ 行を追加")}
                       </button>
                     </div>
                     {rows.map((row, rowIndex) => (
                       <div key={`menu-grid-row-${rowIndex}`} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/50 p-3">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-semibold text-slate-500">行 {rowIndex + 1}</span>
+                          <span className="text-xs font-semibold text-slate-500">{tr("行")} {rowIndex + 1}</span>
                           <div className="flex items-center gap-2">
                             <button
                               type="button"
                               onClick={() => moveRow(rowIndex, -1)}
                               disabled={rowIndex === 0}
                               className={`${reorderButtonClass} disabled:opacity-40`}
-                              aria-label="行を上へ移動"
+                              aria-label={tr("行を上へ移動")}
                             >
                               ↑
                             </button>
@@ -6832,7 +6888,7 @@ export function CardSettings({
                               onClick={() => moveRow(rowIndex, 1)}
                               disabled={rowIndex === rows.length - 1}
                               className={`${reorderButtonClass} disabled:opacity-40`}
-                              aria-label="行を下へ移動"
+                              aria-label={tr("行を下へ移動")}
                             >
                               ↓
                             </button>
@@ -6842,14 +6898,14 @@ export function CardSettings({
                               disabled={rows.length <= 1}
                               className={`${removeButtonClass} disabled:opacity-40`}
                             >
-                              削除
+                              {tr("削除")}
                             </button>
                           </div>
                         </div>
                         <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
                           {row.map((cell, colIndex) => (
                             <div key={`menu-grid-cell-${rowIndex}-${colIndex}`} className="w-full">
-                              <label className={labelClass}>列 {colIndex + 1}</label>
+                              <label className={labelClass}>{tr("列")} {colIndex + 1}</label>
                               <textarea
                                 value={cell}
                                 onChange={(e) => updateCell(rowIndex, colIndex, e.target.value)}
@@ -6869,24 +6925,24 @@ export function CardSettings({
           )}
 
           {card.type === "menu_sheet_sync" && (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="メニュー"
+                placeholder={tr("メニュー")}
               />
               <Input
-                label="CSVのURL（https・公開リンク）"
+                label={tr("CSVのURL（https・公開リンク）")}
                 value={typeof content.csvUrl === "string" ? content.csvUrl : ""}
                 onChange={(e) => update("csvUrl", e.target.value)}
                 placeholder="https://docs.google.com/spreadsheets/d/.../export?format=csv&gid=0"
               />
               <p className={hintMutedClass}>
-                公開CSVからメニュー一覧を自動表示します。URLは公開されたCSVリンクを指定してください。
+                {tr("公開CSVからメニュー一覧を自動表示します。URLは公開されたCSVリンクを指定してください。")}
               </p>
               <Input
-                label="区切り文字"
+                label={tr("区切り文字")}
                 value={typeof content.delimiter === "string" ? content.delimiter : ","}
                 onChange={(e) => update("delimiter", e.target.value.slice(0, 1) || ",")}
                 placeholder=","
@@ -6898,37 +6954,37 @@ export function CardSettings({
                   onChange={(e) => update("hasHeader", e.target.checked)}
                   className="rounded border-slate-300"
                 />
-                1行目をヘッダーとしてスキップ
+                {tr("1行目をヘッダーとしてスキップ")}
               </label>
               <div className="grid grid-cols-2 gap-2">
                 <Input
-                  label="名前列（0始まり）"
+                  label={tr("名前列（0始まり）")}
                   value={String(content.nameColumn ?? 0)}
                   onChange={(e) => update("nameColumn", parseInt(e.target.value, 10) || 0)}
                 />
                 <Input
-                  label="価格列"
+                  label={tr("価格列")}
                   value={String(content.priceColumn ?? 1)}
                   onChange={(e) => update("priceColumn", parseInt(e.target.value, 10) || 0)}
                 />
                 <Input
-                  label="説明列（-1で無効）"
+                  label={tr("説明列（-1で無効）")}
                   value={String(content.descriptionColumn ?? 2)}
                   onChange={(e) => update("descriptionColumn", parseInt(e.target.value, 10))}
                 />
                 <Input
-                  label="タグ列（-1で無効）"
+                  label={tr("タグ列（-1で無効）")}
                   value={String(content.tagColumn ?? -1)}
                   onChange={(e) => update("tagColumn", parseInt(e.target.value, 10))}
                 />
               </div>
               <Input
-                label="取得失敗時の文言"
+                label={tr("取得失敗時の文言")}
                 value={display("fallbackText")}
                 onChange={(e) => updateLocalized("fallbackText", e.target.value)}
               />
               <Input
-                label="クライアントキャッシュ（秒）"
+                label={tr("クライアントキャッシュ（秒）")}
                 value={String(content.cacheTtlSec ?? 120)}
                 onChange={(e) => update("cacheTtlSec", Math.min(600, Math.max(30, parseInt(e.target.value, 10) || 120)))}
               />
@@ -6940,7 +6996,7 @@ export function CardSettings({
               <MenuShellNativeSettings
                 title={display("title")}
                 onTitleChange={(v) => updateLocalized("title", v)}
-                titlePlaceholder="時間帯別メニュー"
+                titlePlaceholder={tr("時間帯別メニュー")}
               >
                 <MenuHeroFields content={content} onUpdate={update} />
                 <MenuTimeBandNativeSettings
@@ -6951,28 +7007,28 @@ export function CardSettings({
                 />
               </MenuShellNativeSettings>
             ) : (
-            <SettingsSection title="コンテンツ">
+            <SettingsSection title={tr("コンテンツ")}>
               <Input
-                label="タイトル"
+                label={tr("タイトル")}
                 value={display("title")}
                 onChange={(e) => updateLocalized("title", e.target.value)}
-                placeholder="時間帯別メニュー"
+                placeholder={tr("時間帯別メニュー")}
               />
               <MenuHeroFields content={content} onUpdate={update} />
               <Input
-                label="タイムゾーン（IANA）"
+                label={tr("タイムゾーン（IANA）")}
                 value={typeof content.timezone === "string" ? content.timezone : "Asia/Tokyo"}
                 onChange={(e) => update("timezone", e.target.value.trim() || "Asia/Tokyo")}
                 placeholder="Asia/Tokyo"
               />
               <Input
-                label="アクティブ帯の見出し"
+                label={tr("アクティブ帯の見出し")}
                 value={display("currentBandLabel")}
                 onChange={(e) => updateLocalized("currentBandLabel", e.target.value)}
-                placeholder="ただいまのメニュー"
+                placeholder={tr("ただいまのメニュー")}
               />
               <Input
-                label="該当なし時のメッセージ"
+                label={tr("該当なし時のメッセージ")}
                 value={display("outsideMessage")}
                 onChange={(e) => updateLocalized("outsideMessage", e.target.value)}
               />
@@ -6983,12 +7039,12 @@ export function CardSettings({
 
         </div>
         <div hidden={activePalette === "content"} className={isNativeUi ? "space-y-6" : "space-y-4"}>
-          <SettingsSection title="見た目の調整" sectionId={appearanceSectionId}>
+          <SettingsSection title={tr("見た目の調整")} sectionId={appearanceSectionId}>
             {activePalette === "appearance" ? (
             <>
             {card.type === "info" ? (
               <div className="mb-4 space-y-2 rounded-xl border border-slate-200 bg-slate-50/80 p-3">
-                <p className={labelClass}>並びの見え方</p>
+                <p className={labelClass}>{tr("並びの見え方")}</p>
                 <div className="grid grid-cols-3 gap-1.5">
                   {(
                     [
@@ -7013,27 +7069,27 @@ export function CardSettings({
                             : "border-slate-200 bg-white text-slate-700 hover:border-slate-300")
                         }
                       >
-                        <span className="block text-xs font-semibold">{opt.label}</span>
+                        <span className="block text-xs font-semibold">{tr(opt.label)}</span>
                         <span
                           className={
                             "mt-0.5 block text-[10px] leading-tight " +
                             (selected ? "text-white/75" : "text-slate-500")
                           }
                         >
-                          {opt.hint}
+                          {tr(opt.hint)}
                         </span>
                       </button>
                     );
                   })}
                 </div>
                 <p className={hintMutedClass}>
-                  左のキャンバスで、項目の並び方がすぐに切り替わります。
+                  {tr("左のキャンバスで、項目の並び方がすぐに切り替わります。")}
                 </p>
               </div>
             ) : null}
             {card.type === "welcome" ? (
               <div className="mb-4 space-y-2 rounded-xl border border-slate-200 bg-slate-50/80 p-3">
-                <p className={labelClass}>あいさつ文の見え方</p>
+                <p className={labelClass}>{tr("あいさつ文の見え方")}</p>
                 <div className="grid grid-cols-3 gap-1.5">
                   {(
                     [
@@ -7058,14 +7114,14 @@ export function CardSettings({
                             : "border-slate-200 bg-white text-slate-700 hover:border-slate-300")
                         }
                       >
-                        <span className="block text-xs font-semibold">{opt.label}</span>
+                        <span className="block text-xs font-semibold">{tr(opt.label)}</span>
                         <span
                           className={
                             "mt-0.5 block text-[10px] leading-tight " +
                             (selected ? "text-white/75" : "text-slate-500")
                           }
                         >
-                          {opt.hint}
+                          {tr(opt.hint)}
                         </span>
                       </button>
                     );
@@ -7073,7 +7129,7 @@ export function CardSettings({
                 </div>
                 {readWelcomeLayout(content.layout) === "quote" ? (
                   <div className="w-full">
-                    <label className={labelClass}>アクセント色</label>
+                    <label className={labelClass}>{tr("アクセント色")}</label>
                     <div className="flex items-center gap-2">
                       <input
                         type="color"
@@ -7093,7 +7149,7 @@ export function CardSettings({
                         className={inputClass + " flex-1"}
                       />
                     </div>
-                    <p className={hintClass}>左のアクセントラインの色です。</p>
+                    <p className={hintClass}>{tr("左のアクセントラインの色です。")}</p>
                   </div>
                 ) : null}
               </div>
@@ -7101,7 +7157,7 @@ export function CardSettings({
             {card.type === "pageLinks" || card.type === "iconAccordion" ? (
               <div className="mb-4 space-y-2 rounded-xl border border-slate-200 bg-slate-50/80 p-3">
                 <p className={labelClass}>
-                  {card.type === "iconAccordion" ? "案内の見え方" : "入口の見え方"}
+                  {card.type === "iconAccordion" ? tr("案内の見え方") : tr("入口の見え方")}
                 </p>
                 <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
                   {(
@@ -7128,14 +7184,14 @@ export function CardSettings({
                             : "border-slate-200 bg-white text-slate-700 hover:border-slate-300")
                         }
                       >
-                        <span className="block text-xs font-semibold">{opt.label}</span>
+                        <span className="block text-xs font-semibold">{tr(opt.label)}</span>
                         <span
                           className={
                             "mt-0.5 block text-[10px] leading-tight " +
                             (selected ? "text-white/75" : "text-slate-500")
                           }
                         >
-                          {opt.hint}
+                          {tr(opt.hint)}
                         </span>
                       </button>
                     );
@@ -7145,7 +7201,7 @@ export function CardSettings({
             ) : null}
             {card.type === "hero" ? (
               <div className="mb-4 space-y-2 rounded-xl border border-slate-200 bg-slate-50/80 p-3">
-                <p className={labelClass}>トップ写真の見え方</p>
+                <p className={labelClass}>{tr("トップ写真の見え方")}</p>
                 <div className="grid grid-cols-3 gap-1.5">
                   {(
                     [
@@ -7170,14 +7226,14 @@ export function CardSettings({
                             : "border-slate-200 bg-white text-slate-700 hover:border-slate-300")
                         }
                       >
-                        <span className="block text-xs font-semibold">{opt.label}</span>
+                        <span className="block text-xs font-semibold">{tr(opt.label)}</span>
                         <span
                           className={
                             "mt-0.5 block text-[10px] leading-tight " +
                             (selected ? "text-white/75" : "text-slate-500")
                           }
                         >
-                          {opt.hint}
+                          {tr(opt.hint)}
                         </span>
                       </button>
                     );
@@ -7185,7 +7241,7 @@ export function CardSettings({
                 </div>
                 {readHeroLayout(content.layout) === "split" ? (
                   <div className="w-full">
-                    <label className={labelClass}>帯の色</label>
+                    <label className={labelClass}>{tr("帯の色")}</label>
                     <div className="flex items-center gap-2">
                       <input
                         type="color"
@@ -7215,11 +7271,11 @@ export function CardSettings({
               <button
                 type="button"
                 onClick={() =>
-                  onLockedAction?.("デモモードでは詳細設定は利用できません。無料登録で解放されます。")
+                  onLockedAction?.(tr("デモモードでは詳細設定は利用できません。無料登録で解放されます。"))
                 }
                 className="w-full rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm font-medium text-amber-800 hover:bg-amber-100"
               >
-                デモではブロックスタイル詳細設定は利用できません
+                {tr("デモではブロックスタイル詳細設定は利用できません")}
               </button>
             ) : (
               <>
@@ -7228,7 +7284,7 @@ export function CardSettings({
             {supportsTextFormatting ? (
               <>
                 <div id={appearanceTypographyId} className="w-full">
-                  <label className={labelClass}>フォント</label>
+                  <label className={labelClass}>{tr("フォント")}</label>
                   <select
                     value={(style.fontFamily as string) ?? ""}
                     onChange={(e) => {
@@ -7243,14 +7299,14 @@ export function CardSettings({
                         value={opt.value}
                         style={opt.value ? { fontFamily: opt.value } : undefined}
                       >
-                        {opt.label}
+                        {tr(opt.label)}
                       </option>
                     ))}
                   </select>
                 </div>
                 {supportsTitleTypography ? (
                   <ColorField
-                    label={card.type === "quote" ? "引用元の色" : "タイトルの色"}
+                    label={card.type === "quote" ? tr("引用元の色") : tr("タイトルの色")}
                     value={(style.titleColor as string) ?? ""}
                     fallback={DEFAULT_TITLE_COLOR}
                     onChange={(next) => updateStyle("titleColor", next)}
@@ -7258,7 +7314,7 @@ export function CardSettings({
                 ) : null}
                 {supportsBodyTypography ? (
                   <ColorField
-                    label="本文の色"
+                    label={tr("本文の色")}
                     value={(style.textColor as string) ?? ""}
                     fallback={DEFAULT_BODY_COLOR}
                     onChange={(next) => updateStyle("textColor", next)}
@@ -7266,7 +7322,7 @@ export function CardSettings({
                 ) : null}
                 {supportsBoxColor ? (
                   <ColorField
-                    label="ブロックの色"
+                    label={tr("ブロックの色")}
                     value={typeof style.backgroundColor === "string" ? style.backgroundColor : ""}
                     fallback={DEFAULT_BOX_COLOR}
                     onChange={(next) => updateStyle("backgroundColor", next)}
@@ -7291,11 +7347,11 @@ export function CardSettings({
                         }
                         className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary"
                       />
-                      <span>グラデーションにする</span>
+                      <span>{tr("グラデーションにする")}</span>
                     </label>
                     {typeof style.titleGradientTo === "string" && style.titleGradientTo.trim() ? (
                       <ColorField
-                        label="終わりの色"
+                        label={tr("終わりの色")}
                         value={style.titleGradientTo}
                         onChange={(next) => updateStyle("titleGradientTo", next || "#059669")}
                         placeholder="#059669"
@@ -7305,28 +7361,28 @@ export function CardSettings({
                 ) : null}
                 {supportsBusinessTonePreset ? (
                   <div className="w-full">
-                    <label className={labelClass}>要素カラー（Businessプラン限定）</label>
+                    <label className={labelClass}>{tr("要素カラー（Businessプラン限定）")}</label>
                     <select
                       value={(style.innerTonePreset as string) ?? ""}
                       onChange={(e) => updateStyle("innerTonePreset", e.target.value || undefined)}
                       className={inputClass}
                     >
-                      <option value="">標準</option>
-                      <option value="slate">落ち着き（グレー）</option>
-                      <option value="blue">案内（ブルー）</option>
-                      <option value="emerald">完了/推奨（グリーン）</option>
-                      <option value="amber">注意（アンバー）</option>
-                      <option value="rose">重要（ローズ）</option>
-                      <option value="violet">特集（バイオレット）</option>
+                      <option value="">{tr("標準")}</option>
+                      <option value="slate">{tr("落ち着き（グレー）")}</option>
+                      <option value="blue">{tr("案内（ブルー）")}</option>
+                      <option value="emerald">{tr("完了/推奨（グリーン）")}</option>
+                      <option value="amber">{tr("注意（アンバー）")}</option>
+                      <option value="rose">{tr("重要（ローズ）")}</option>
+                      <option value="violet">{tr("特集（バイオレット）")}</option>
                     </select>
                     <p className="mt-1 text-[11px] leading-snug text-slate-400">
-                      重要度のようにプリセット色を選べます。標準で既定色に戻ります。
+                      {tr("重要度のようにプリセット色を選べます。標準で既定色に戻ります。")}
                     </p>
                   </div>
                 ) : null}
               </>
             ) : (
-              <p className={hintMutedClass}>このブロックは文字スタイル設定の対象外です。</p>
+              <p className={hintMutedClass}>{tr("このブロックは文字スタイル設定の対象外です。")}</p>
             )}
                 </div>
                 ) : null}
@@ -7336,9 +7392,9 @@ export function CardSettings({
                     <div className="space-y-3">
                       {supportsTitleTypography ? (
                         <div className="w-full">
-                          <label className={labelClass}>タイトル</label>
+                          <label className={labelClass}>{tr("タイトル")}</label>
                           <StyleStepSlider
-                            ariaLabel="タイトルサイズ"
+                            ariaLabel={tr("タイトルサイズ")}
                             options={FONT_SIZE_CHOICES}
                             value={normalizeFontSizeChoice(style.titleFontSize)}
                             onChange={(next) => updateStyle("titleFontSize", next)}
@@ -7347,9 +7403,9 @@ export function CardSettings({
                       ) : null}
                       {supportsBodyTypography ? (
                         <div className="w-full">
-                          <label className={labelClass}>サブテキスト</label>
+                          <label className={labelClass}>{tr("サブテキスト")}</label>
                           <StyleStepSlider
-                            ariaLabel="サブテキストサイズ"
+                            ariaLabel={tr("サブテキストサイズ")}
                             options={FONT_SIZE_BODY_CHOICES}
                             value={normalizeBodyFontSizeChoice(style.bodyFontSize)}
                             onChange={(next) => updateStyle("bodyFontSize", next)}
@@ -7362,9 +7418,9 @@ export function CardSettings({
                     <div className="space-y-3">
                       {supportsTitleFontWeight ? (
                         <div className="w-full">
-                          <label className={labelClass}>タイトル</label>
+                          <label className={labelClass}>{tr("タイトル")}</label>
                           <StyleStepSlider
-                            ariaLabel="タイトルウェイト"
+                            ariaLabel={tr("タイトルウェイト")}
                             options={FONT_WEIGHT_TITLE_CHOICES}
                             value={normalizeFontWeightChoice(style.titleFontWeight)}
                             onChange={(next) => updateStyle("titleFontWeight", next)}
@@ -7374,9 +7430,9 @@ export function CardSettings({
                       ) : null}
                       {supportsBodyFontWeight ? (
                         <div className="w-full">
-                          <label className={labelClass}>サブテキスト</label>
+                          <label className={labelClass}>{tr("サブテキスト")}</label>
                           <StyleStepSlider
-                            ariaLabel="サブテキストウェイト"
+                            ariaLabel={tr("サブテキストウェイト")}
                             options={FONT_WEIGHT_BODY_CHOICES}
                             value={normalizeBodyFontWeightChoice(style.bodyFontWeight)}
                             onChange={(next) => updateStyle("bodyFontWeight", next)}
@@ -7390,9 +7446,9 @@ export function CardSettings({
                     <div className="space-y-3">
                       {supportsTextAlign ? (
                         <div className="w-full">
-                          <label className={labelClass}>寄せ</label>
+                          <label className={labelClass}>{tr("寄せ")}</label>
                           <StyleChoiceBar
-                            ariaLabel="寄せ"
+                            ariaLabel={tr("寄せ")}
                             options={TEXT_ALIGN_CHOICES}
                             value={normalizeTextAlignChoice(
                               (style.textAlign as string) ||
@@ -7406,9 +7462,9 @@ export function CardSettings({
                       ) : null}
                       {supportsLineHeight ? (
                         <div className="w-full">
-                          <label className={labelClass}>行間</label>
+                          <label className={labelClass}>{tr("行間")}</label>
                           <StyleChoiceBar
-                            ariaLabel="行間"
+                            ariaLabel={tr("行間")}
                             options={LINE_HEIGHT_CHOICES}
                             value={normalizeLineHeightChoice(style.lineHeight)}
                             onChange={(next) => updateStyle("lineHeight", next || undefined)}

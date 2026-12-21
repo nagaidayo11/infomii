@@ -1,7 +1,19 @@
 import { NextResponse } from "next/server";
 import { canUseDevBusinessOverride } from "@/lib/dev-business-override";
+import { normalizeLocale, SUPPORTED_LOCALES, type SupportedLocale } from "@/lib/localized-content";
 import { planHasMultilingual } from "@/lib/plan-limits";
 import { getSupabaseAdminServerClient, getSupabaseAnonServerClient } from "@/lib/server/supabase-server";
+
+const SOURCE_LANGUAGE_NAME: Record<SupportedLocale, string> = {
+  ja: "日本語",
+  en: "英語",
+  zh: "中国語（簡体字）",
+  ko: "韓国語",
+};
+
+function sourceLocaleOf(value: unknown): SupportedLocale {
+  return typeof value === "string" ? normalizeLocale(value) ?? "ja" : "ja";
+}
 
 const OPENAI_API_URL = "https://api.openai.com/v1/chat/completions";
 const IS_DEV = process.env.NODE_ENV !== "production";
@@ -110,7 +122,7 @@ export async function POST(request: Request) {
     );
   }
 
-  let body: { text?: string; texts?: string[] };
+  let body: { text?: string; texts?: string[]; sourceLocale?: string; items?: Array<{ text?: string; source?: string }> };
   try {
     body = await request.json();
   } catch (e) {
@@ -125,10 +137,22 @@ export async function POST(request: Request) {
   }
 
   const text = typeof body.text === "string" ? body.text.trim() : "";
+  const itemSources = Array.isArray(body.items)
+    ? body.items
+        .map((item) => ({
+          text: typeof item?.text === "string" ? item.text.trim() : "",
+          source: sourceLocaleOf(item?.source),
+        }))
+        .filter((item) => item.text)
+    : [];
   const texts =
-    Array.isArray(body.texts)
-      ? body.texts.filter((t): t is string => typeof t === "string").map((t) => t.trim()).filter(Boolean)
-      : [];
+    itemSources.length > 0
+      ? itemSources.map((item) => item.text)
+      : Array.isArray(body.texts)
+        ? body.texts.filter((t): t is string => typeof t === "string").map((t) => t.trim()).filter(Boolean)
+        : [];
+  const batchSources = itemSources.length > 0 ? itemSources.map((item) => item.source) : texts.map(() => sourceLocaleOf(body.sourceLocale));
+  const singleSource = sourceLocaleOf(body.sourceLocale);
   if (!text && texts.length === 0) {
     logTranslateError("missing_text", { requestId });
     return NextResponse.json(
@@ -152,30 +176,31 @@ export async function POST(request: Request) {
     );
   }
 
-  const singlePrompt = `次の日本語のテキストを、英語・中国語（簡体字）・韓国語に翻訳してください。
-自然で読みやすい表現にしてください。JSONのみを返し、説明やマークダウンは含めないでください。
+  const singlePrompt = `次の${SOURCE_LANGUAGE_NAME[singleSource]}のテキストを、日本語・英語・中国語（簡体字）・韓国語に翻訳してください。
+原文の言語はそのまま残し、ほかの言語だけ自然で読みやすい表現にしてください。JSONのみを返し、説明やマークダウンは含めないでください。
 
-日本語:
+原文:
 ${text}
 
 出力形式（このJSONのみ、他は出力しない）:
 {
-  "en": "英語訳",
-  "zh": "中文翻译",
-  "ko": "한국어 번역"
+  "ja": "日本語",
+  "en": "English",
+  "zh": "中文",
+  "ko": "한국어"
 }`;
 
-  const batchPrompt = `次の日本語テキスト一覧を、英語・中国語（簡体字）・韓国語に翻訳してください。
-自然で読みやすい表現にしてください。必ずJSONのみを返し、説明やマークダウンは出力しないでください。
+  const batchPrompt = `次のテキスト一覧を、日本語・英語・中国語（簡体字）・韓国語に翻訳してください。
+各項目の source が原文の言語です。原文の言語はそのまま残し、ほかの言語だけ自然で読みやすい表現にしてください。必ずJSONのみを返し、説明やマークダウンは出力しないでください。
 入力のiをそのまま維持し、件数を減らしたり並びを変えたりしないでください。
 
 入力:
-${JSON.stringify(texts.map((t, i) => ({ i, ja: t })))}
+${JSON.stringify(texts.map((t, i) => ({ i, source: batchSources[i] ?? "ja", text: t })))}
 
 出力形式（このJSONのみ）:
 {
   "items": [
-    { "i": 0, "en": "English", "zh": "中文", "ko": "한국어" }
+    { "i": 0, "ja": "日本語", "en": "English", "zh": "中文", "ko": "한국어" }
   ]
 }`;
 
@@ -254,16 +279,23 @@ ${JSON.stringify(texts.map((t, i) => ({ i, ja: t })))}
 
     const raw = data.choices?.[0]?.message?.content?.trim() ?? "";
     if (texts.length > 0) {
-      const parsed = parseJsonBlock(raw) as { items?: Array<{ i?: number; en?: string; zh?: string; ko?: string }> } | null;
+      const parsed = parseJsonBlock(raw) as { items?: Array<{ i?: number; ja?: string; en?: string; zh?: string; ko?: string }> } | null;
       const items = Array.isArray(parsed?.items) ? parsed!.items : [];
       const normalized = items
-        .filter((it) => typeof it.i === "number" && typeof it.en === "string" && typeof it.zh === "string" && typeof it.ko === "string")
-        .map((it) => ({
-          i: Number(it.i),
-          en: String(it.en).trim(),
-          zh: String(it.zh).trim(),
-          ko: String(it.ko).trim(),
-        }));
+        .filter((it) => typeof it.i === "number" && SUPPORTED_LOCALES.every((locale) => typeof it[locale] === "string" || (batchSources[Number(it.i)] ?? "ja") === locale))
+        .map((it) => {
+          const source = batchSources[Number(it.i)] ?? "ja";
+          const bundle = {
+            i: Number(it.i),
+            ja: String(it.ja ?? "").trim(),
+            en: String(it.en ?? "").trim(),
+            zh: String(it.zh ?? "").trim(),
+            ko: String(it.ko ?? "").trim(),
+          };
+          bundle[source] = texts[Number(it.i)] ?? bundle[source];
+          return bundle;
+        })
+        .filter((it) => SUPPORTED_LOCALES.every((locale) => it[locale]));
       if (normalized.length !== texts.length) {
         logTranslateError("invalid_batch_translation_response", {
           requestId,
@@ -279,8 +311,8 @@ ${JSON.stringify(texts.map((t, i) => ({ i, ja: t })))}
       return NextResponse.json({ items: normalized });
     }
 
-    const parsed = parseJsonBlock(raw);
-    if (!parsed || typeof parsed.en !== "string" || typeof parsed.zh !== "string" || typeof parsed.ko !== "string") {
+    const parsed = parseJsonBlock(raw) as { ja?: string; en?: string; zh?: string; ko?: string } | null;
+    if (!parsed || SUPPORTED_LOCALES.some((locale) => locale !== singleSource && typeof parsed[locale] !== "string")) {
       logTranslateError("invalid_translation_response", {
         requestId,
         hasChoices: Array.isArray(data.choices),
@@ -293,9 +325,10 @@ ${JSON.stringify(texts.map((t, i) => ({ i, ja: t })))}
     }
 
     return NextResponse.json({
-      en: String(parsed.en).trim(),
-      zh: String(parsed.zh).trim(),
-      ko: String(parsed.ko).trim(),
+      ja: singleSource === "ja" ? text : String(parsed.ja).trim(),
+      en: singleSource === "en" ? text : String(parsed.en).trim(),
+      zh: singleSource === "zh" ? text : String(parsed.zh).trim(),
+      ko: singleSource === "ko" ? text : String(parsed.ko).trim(),
     });
   } catch (e) {
     logTranslateError("unexpected_exception", {
@@ -310,7 +343,7 @@ ${JSON.stringify(texts.map((t, i) => ({ i, ja: t })))}
   }
 }
 
-function parseJsonBlock(raw: string): { en?: string; zh?: string; ko?: string } | null {
+function parseJsonBlock(raw: string): { ja?: string; en?: string; zh?: string; ko?: string; items?: unknown } | null {
   const trimmed = raw.trim();
   const codeBlock = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/);
   const str = codeBlock ? codeBlock[1].trim() : trimmed;

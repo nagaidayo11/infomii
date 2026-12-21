@@ -1,3 +1,5 @@
+import { landingLanguage } from "@/lib/lp/language";
+import { siteText } from "@/lib/site/text";
 import s from "../../journal.module.css";
 import { Articles, Topics } from "../../Journal";
 import type { Metadata } from "next";
@@ -25,22 +27,24 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: BlogCategoryPageProps): Promise<Metadata> {
+  const lang = await landingLanguage();
+  const tr = siteText(lang);
   const { category: categoryId } = await params;
   const category = getCategory(categoryId);
   if (!category) {
     return {
-      title: "カテゴリが見つかりません",
+      title: tr("カテゴリが見つかりません"),
       robots: { index: false, follow: false },
     };
   }
-  const title = `${category.label}の記事`;
+  const title = tr(category.label);
   return {
     title,
-    description: category.description,
+    description: tr(category.description),
     alternates: { canonical: `/blog/category/${category.id}` },
     openGraph: {
-      title: `${title} | Infomiiブログ`,
-      description: category.description,
+      title: `${title} | Infomii Blog`,
+      description: tr(category.description),
       url: `${appUrl}/blog/category/${category.id}`,
       type: "website",
     },
@@ -50,11 +54,13 @@ export async function generateMetadata({
 export default async function BlogCategoryPage({
   params,
 }: BlogCategoryPageProps) {
+  const lang = await landingLanguage();
+  const tr = siteText(lang);
   const { category: categoryId } = await params;
   const category = getCategory(categoryId);
   if (!category) notFound();
 
-  const posts = getPostsByCategory(category.id);
+  const posts = getPostsByCategory(category.id, lang);
 
   return (
     <main className={s.wrap}>
@@ -63,12 +69,12 @@ export default async function BlogCategoryPage({
           organizationJsonLd(),
           websiteJsonLd(),
           breadcrumbJsonLd([
-            { name: "ホーム", path: "/lp/business" },
-            { name: "ブログ", path: "/blog" },
-            { name: category.label, path: `/blog/category/${category.id}` },
+            { name: tr("ホーム"), path: "/lp/business" },
+            { name: tr("ブログ"), path: "/blog" },
+            { name: tr(category.label), path: `/blog/category/${category.id}` },
           ]),
           itemListJsonLd(
-            `${category.label}の記事一覧`,
+            `${tr(category.label)}`,
             posts.map((post) => ({
               name: post.title,
               path: `/blog/${post.slug}`,
@@ -77,8 +83,8 @@ export default async function BlogCategoryPage({
         ]}
       />
       <section className={s.archive}>
-        <h1>{category.label}</h1>
-        <p>{category.description}</p>
+        <h1>{tr(category.label)}</h1>
+        <p>{tr(category.description)}</p>
         <Topics active={category.id} />
         <Articles posts={posts} searchable />
       </section>

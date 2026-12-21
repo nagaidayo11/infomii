@@ -1,6 +1,8 @@
 "use client";
 
-import { formatRelativeTimeJa } from "@/lib/format-relative-time";
+import { useSiteText } from "@/components/SiteLanguage";
+
+import { formatRelativeTime } from "@/lib/format-relative-time";
 import { AppShellLink } from "./AppShellLink";
 import { AppIconPages } from "./icons/AppIconSet";
 
@@ -13,6 +15,7 @@ type AppHomeContinueCardProps = {
 };
 
 export function AppHomeContinueCard({ pageId, title, status, updatedAt, onShare }: AppHomeContinueCardProps) {
+  const tr = useSiteText();
   const published = status === "published";
   const displayTitle = title.trim() || "（無題）";
 
@@ -26,16 +29,16 @@ export function AppHomeContinueCard({ pageId, title, status, updatedAt, onShare 
           </div>
           <div className="min-w-0 flex-1">
             <div className="app-home-continue__eyebrow">
-              <span>続きから</span>
+              <span>{tr("続きから")}</span>
               <span className={published ? "app-home-continue__pill is-published" : "app-home-continue__pill"}>
-                {published ? "公開中" : "下書き"}
+                {published ? tr("公開中") : tr("下書き")}
               </span>
             </div>
             <p className="app-home-continue__title">
               {displayTitle}
             </p>
             <p className="app-home-continue__meta">
-              {formatRelativeTimeJa(updatedAt)}
+              {formatRelativeTime(updatedAt)}
             </p>
           </div>
         </AppShellLink>
@@ -56,11 +59,11 @@ export function AppHomeContinueCard({ pageId, title, status, updatedAt, onShare 
               >
                 <path strokeLinecap="round" strokeLinejoin="round" d="M7.5 12h9m0 0-3.5-3.5M16.5 12 13 15.5" />
               </svg>
-              送る
+              {tr("送る")}
             </button>
           ) : null}
           <AppShellLink href={`/editor/${pageId}`} className="app-home-continue__cta no-underline">
-            開く
+            {tr("開く")}
             <svg
               className="h-4 w-4"
               fill="none"

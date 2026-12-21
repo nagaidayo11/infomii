@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
 import Link from "next/link";
 import { buildPublicQrUrl } from "@/lib/storage";
@@ -24,14 +26,15 @@ type DashboardPageTableProps = {
  * 列: ページ名 / 閲覧数 / QRコード / 編集
  */
 export function DashboardPageTable({ rows, loading }: DashboardPageTableProps) {
+  const tr = useSiteText();
   return (
     <div className="overflow-hidden rounded-xl border border-ds-border bg-ds-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_4px_12px_rgba(0,0,0,0.04)]">
       <div className="border-b border-ds-border px-5 py-4">
         <h2 className="text-[15px] font-semibold tracking-tight text-slate-900">
-          ページ一覧
+          {tr("ページ一覧")}
         </h2>
         <p className="mt-0.5 text-sm text-slate-500">
-          案内ページの閲覧状況とQR・編集へ
+          {tr("案内ページの閲覧状況とQR・編集へ")}
         </p>
       </div>
       <div className="space-y-3 p-3 sm:hidden">
@@ -41,7 +44,7 @@ export function DashboardPageTable({ rows, loading }: DashboardPageTableProps) {
           </div>
         ) : rows.length === 0 ? (
           <div className="rounded-lg border border-slate-200 bg-white px-4 py-8 text-center text-sm text-slate-500">
-            ページがありません。「ページ作成」から追加できます。
+            {tr("ページがありません。「ページ作成」から追加できます。")}
           </div>
         ) : (
           rows.map((row) => (
@@ -56,12 +59,12 @@ export function DashboardPageTable({ rows, loading }: DashboardPageTableProps) {
                       : "bg-amber-50 text-amber-800")
                   }
                 >
-                  {row.status === "published" ? "公開" : "下書き"}
+                  {row.status === "published" ? tr("公開") : tr("下書き")}
                 </span>
               </div>
               <p className="mt-2 text-sm text-slate-600">
-                閲覧数 <span className="tabular-nums font-semibold text-slate-900">{row.views7d}</span>
-                <span className="ml-1 text-xs text-slate-400">（7日）</span>
+                {tr("閲覧数")} <span className="tabular-nums font-semibold text-slate-900">{row.views7d}</span>
+                <span className="ml-1 text-xs text-slate-400">{tr("（7日）")}</span>
               </p>
               <div className="mt-3 grid grid-cols-1 gap-2">
                 <a
@@ -70,13 +73,13 @@ export function DashboardPageTable({ rows, loading }: DashboardPageTableProps) {
                   rel="noreferrer"
                   className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-ds-border bg-white px-3 py-2.5 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50"
                 >
-                  QRコード生成
+                  {tr("QRコード生成")}
                 </a>
                 <Link
                   href="/dashboard/pages"
                   className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-slate-900 px-3 py-2.5 text-sm font-semibold !text-white hover:bg-slate-800"
                 >
-                  ページ一覧
+                  {tr("ページ一覧")}
                 </Link>
               </div>
             </article>
@@ -88,16 +91,16 @@ export function DashboardPageTable({ rows, loading }: DashboardPageTableProps) {
           <thead>
             <tr className="border-b border-ds-border bg-slate-50/80">
               <th className="px-5 py-3 text-xs font-semibold text-slate-600">
-                ページ名
+                {tr("ページ名")}
               </th>
               <th className="px-4 py-3 text-xs font-semibold text-slate-600">
-                閲覧数
+                {tr("閲覧数")}
               </th>
               <th className="px-4 py-3 text-xs font-semibold text-slate-600">
-                QRコード
+                {tr("QRコード")}
               </th>
               <th className="px-5 py-3 text-right text-xs font-semibold text-slate-600">
-                編集
+                {tr("編集")}
               </th>
             </tr>
           </thead>
@@ -118,7 +121,7 @@ export function DashboardPageTable({ rows, loading }: DashboardPageTableProps) {
                   colSpan={4}
                   className="px-5 py-12 text-center text-sm text-slate-500"
                 >
-                  ページがありません。「ページ作成」から追加できます。
+                  {tr("ページがありません。「ページ作成」から追加できます。")}
                 </td>
               </tr>
             )}
@@ -140,12 +143,12 @@ export function DashboardPageTable({ rows, loading }: DashboardPageTableProps) {
                           : "bg-amber-50 text-amber-800")
                       }
                     >
-                      {row.status === "published" ? "公開" : "下書き"}
+                      {row.status === "published" ? tr("公開") : tr("下書き")}
                     </span>
                   </td>
                   <td className="px-4 py-3 tabular-nums text-slate-700">
                     {row.views7d}
-                    <span className="ml-1 text-xs text-slate-400">（7日）</span>
+                    <span className="ml-1 text-xs text-slate-400">{tr("（7日）")}</span>
                   </td>
                   <td className="px-4 py-3">
                     <a
@@ -154,7 +157,7 @@ export function DashboardPageTable({ rows, loading }: DashboardPageTableProps) {
                       rel="noreferrer"
                     className="inline-flex min-h-[44px] items-center rounded-lg border border-ds-border bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50"
                     >
-                      QRコード生成
+                      {tr("QRコード生成")}
                     </a>
                   </td>
                   <td className="px-5 py-3 text-right">
@@ -162,7 +165,7 @@ export function DashboardPageTable({ rows, loading }: DashboardPageTableProps) {
                       href="/dashboard/pages"
                       className="inline-flex min-h-[44px] items-center rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold !text-white hover:bg-slate-800"
                     >
-                      ページ一覧
+                      {tr("ページ一覧")}
                     </Link>
                   </td>
                 </tr>

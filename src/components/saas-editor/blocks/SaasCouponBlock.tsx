@@ -1,9 +1,12 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import type { SaasBlock } from "../types";
 import { CopyButton } from "./CopyButton";
 
 export function SaasCouponBlock({ block }: { block: SaasBlock }) {
+  const tr = useSiteText();
   const title = (block.content.title as string) ?? "クーポン";
   const code = (block.content.code as string) ?? "";
   const description = (block.content.description as string) ?? "";
@@ -30,7 +33,7 @@ export function SaasCouponBlock({ block }: { block: SaasBlock }) {
           </div>
           <CopyButton
             text={code}
-            label="コードをコピー"
+            label={tr("コードをコピー")}
             className="shrink-0 rounded-[12px] border border-amber-200 bg-amber-50 px-3 py-2 text-amber-800 hover:bg-amber-100"
           />
         </div>
@@ -39,7 +42,7 @@ export function SaasCouponBlock({ block }: { block: SaasBlock }) {
         <p className="mt-4 text-sm leading-relaxed text-amber-800/90">{description}</p>
       )}
       {validUntil && (
-        <div className="mt-auto pt-4 text-xs font-medium text-amber-700">有効期限: {validUntil}</div>
+        <div className="mt-auto pt-4 text-xs font-medium text-amber-700">{tr("有効期限:")} {validUntil}</div>
       )}
     </div>
   );

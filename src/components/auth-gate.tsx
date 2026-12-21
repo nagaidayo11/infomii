@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
@@ -37,6 +39,7 @@ function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
 }
 
 export function AuthGate({ children }: { children: React.ReactNode }) {
+  const tr = useSiteText();
   const router = useRouter();
   const pathname = usePathname();
   const { isAppShell } = useClientShell();
@@ -111,9 +114,9 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
   if (!enabled) {
     return (
       <main className="mx-auto min-h-screen w-full max-w-xl px-4 py-10 sm:px-6">
-        <h1 className="mb-3 text-xl font-semibold">Supabaseの接続設定が必要です</h1>
+        <h1 className="mb-3 text-xl font-semibold">{tr("Supabaseの接続設定が必要です")}</h1>
         <p className="text-sm leading-7 text-slate-700">
-          認証機能を使うには `.env.local` に Supabase の URL と anon key を設定してください。
+          {tr("認証機能を使うには `.env.local` に Supabase の URL と anon key を設定してください。")}
         </p>
       </main>
     );
@@ -135,14 +138,14 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
     }
     return (
       <main className="flex min-h-[100dvh] flex-col items-center justify-center px-4">
-        <InfomiiLoader label="認証状態を確認しています" />
+        <InfomiiLoader label={tr("認証状態を確認しています")} />
         {showRecovery ? (
           <button
             type="button"
             className="mt-4 text-sm font-medium text-emerald-700 underline underline-offset-2"
             onClick={() => window.location.reload()}
           >
-            進まないときは再読み込み
+            {tr("進まないときは再読み込み")}
           </button>
         ) : null}
       </main>

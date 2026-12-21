@@ -1,11 +1,14 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import Image from "next/image";
 import type { SaasBlock } from "../types";
 
 type GalleryItem = { id?: string; src?: string; alt?: string; caption?: string };
 
 export function SaasGalleryBlock({ block }: { block: SaasBlock }) {
+  const tr = useSiteText();
   const title = (block.content.title as string) ?? "";
   const items = (block.content.items as GalleryItem[]) ?? [];
   const style = block.style || {};
@@ -31,7 +34,7 @@ export function SaasGalleryBlock({ block }: { block: SaasBlock }) {
             style={{ margin: 4 }}
           >
             <span className="text-3xl">🖼️</span>
-            <span className="text-sm font-medium">画像を追加</span>
+            <span className="text-sm font-medium">{tr("画像を追加")}</span>
           </div>
         ) : (
           validItems.slice(0, 6).map((item, i) => (

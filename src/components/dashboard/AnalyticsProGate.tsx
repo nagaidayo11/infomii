@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import Link from "next/link";
 import { purchaseAppleSubscription } from "@/lib/apple-iap-client";
 import { shouldUseAppleIapBilling } from "@/lib/app-store-compliance";
@@ -46,10 +48,11 @@ function AppAnalyticsUpgradePrompt({
   message: string | null;
   onUpgrade: () => void;
 }) {
+  const tr = useSiteText();
   return (
     <AppTabPage
-      title="分析"
-      description="閲覧数や人気ページの分析は Pro プラン以上で使えます。"
+      title={tr("分析")}
+      description={tr("閲覧数や人気ページの分析は Pro プラン以上で使えます。")}
       className="pb-8"
       contentClassName="app-analytics-page-content"
     >
@@ -58,13 +61,13 @@ function AppAnalyticsUpgradePrompt({
           <div className="mx-auto inline-flex rounded-2xl bg-[var(--app-surface-muted)] p-3">
             <AppFeatureIconAnalytics size={48} />
           </div>
-          <h2 className="mt-4 text-lg font-bold text-[var(--app-text)]">Pro で分析が使えます</h2>
+          <h2 className="mt-4 text-lg font-bold text-[var(--app-text)]">{tr("Pro で分析が使えます")}</h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--app-text-muted)]">
-            総閲覧数・日別推移・国別・言語別・人気ページを確認できます。
+            {tr("総閲覧数・日別推移・国別・言語別・人気ページを確認できます。")}
           </p>
           <div className="mt-5 flex flex-col gap-2.5">
             <AppShellLink href={APP_BILLING_PATH} className="app-plan-cta-secondary app-pressable ui-pop-tap">
-              プランを見る
+              {tr("プランを見る")}
             </AppShellLink>
             <button
               type="button"
@@ -72,15 +75,15 @@ function AppAnalyticsUpgradePrompt({
               onClick={onUpgrade}
               disabled={loading || !canManageBilling}
             >
-              {loading ? "処理中…" : useAppStore ? "Pro を申し込む" : "Pro にアップグレード"}
+              {loading ? tr("処理中…") : useAppStore ? tr("Pro を申し込む") : tr("Pro にアップグレード")}
             </button>
           </div>
           {!canManageBilling ? (
             <p className="mt-3 text-xs text-[var(--app-text-muted)]">
-              課金操作はオーナーのみ可能です。オーナーに依頼してください。
+              {tr("課金操作はオーナーのみ可能です。オーナーに依頼してください。")}
             </p>
           ) : null}
-          {message ? <p className="mt-2 text-xs text-rose-600">{message}</p> : null}
+          {message ? <p className="mt-2 text-xs text-rose-600">{tr(message)}</p> : null}
         </div>
       </div>
     </AppTabPage>
@@ -88,6 +91,7 @@ function AppAnalyticsUpgradePrompt({
 }
 
 function AnalyticsUpgradePrompt() {
+  const tr = useSiteText();
   const { isAppShell } = useClientShell();
   const useAppStore = isAppShell || (shouldUseAppleIapBilling() && isNativeIapAvailable());
   const [loading, setLoading] = useState(false);
@@ -155,9 +159,9 @@ function AnalyticsUpgradePrompt() {
   return (
     <div className="mx-auto max-w-4xl space-y-8">
       <header>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">分析ダッシュボード</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">{tr("分析ダッシュボード")}</h1>
         <p className="mt-1 text-sm text-slate-500">
-          閲覧数・流入元・人気ページの分析は Pro プラン以上でご利用いただけます
+          {tr("閲覧数・流入元・人気ページの分析は Pro プラン以上でご利用いただけます")}
         </p>
       </header>
 
@@ -179,9 +183,9 @@ function AnalyticsUpgradePrompt() {
               />
             </svg>
           </div>
-          <h2 className="text-lg font-semibold text-slate-900">分析機能は Pro プラン以上で利用可能</h2>
+          <h2 className="text-lg font-semibold text-slate-900">{tr("分析機能は Pro プラン以上で利用可能")}</h2>
           <p className="text-sm text-slate-600">
-            総閲覧数・日別推移・国別・言語別・人気ページの詳細分析をご利用いただけます。
+            {tr("総閲覧数・日別推移・国別・言語別・人気ページの詳細分析をご利用いただけます。")}
           </p>
           <div className="flex flex-col items-stretch justify-center gap-3 pt-4 sm:flex-row sm:flex-wrap sm:items-center">
             {useAppStore ? (
@@ -189,14 +193,14 @@ function AnalyticsUpgradePrompt() {
                 href={APP_BILLING_PATH}
                 className="app-button-native inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-900 shadow-sm transition hover:bg-slate-50 sm:min-h-0"
               >
-                プランを見る
+                {tr("プランを見る")}
               </Link>
             ) : (
               <Link
                 href="/lp/business#pricing-plans"
                 className="app-button-native inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-900 shadow-sm transition hover:bg-slate-50 sm:min-h-0"
               >
-                料金を見る
+                {tr("料金を見る")}
               </Link>
             )}
             <Button
@@ -207,16 +211,16 @@ function AnalyticsUpgradePrompt() {
               onClick={handleUpgrade}
               disabled={loading || !canManageBilling}
             >
-              {loading ? "処理中…" : useAppStore ? "Proを申し込む" : "プランをアップグレードする"}
+              {loading ? tr("処理中…") : useAppStore ? tr("Proを申し込む") : tr("プランをアップグレードする")}
             </Button>
           </div>
           {!canManageBilling ? (
-            <p className="text-xs text-slate-500">課金操作はオーナーのみ可能です。オーナーに依頼してください。</p>
+            <p className="text-xs text-slate-500">{tr("課金操作はオーナーのみ可能です。オーナーに依頼してください。")}</p>
           ) : null}
-          {message ? <p className="text-xs text-rose-600">{message}</p> : null}
+          {message ? <p className="text-xs text-rose-600">{tr(message)}</p> : null}
           <p className="pt-2 text-xs text-slate-500">
             <Link href="/dashboard" className="font-medium text-slate-600 hover:text-slate-900">
-              ← ダッシュボードに戻る
+              {tr("← ダッシュボードに戻る")}
             </Link>
           </p>
         </div>

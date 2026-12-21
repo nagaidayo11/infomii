@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { AppSettingsCard } from "@/components/app-shell/AppSettingsCard";
 import { AppSettingsIconProfile } from "@/components/app-shell/icons/AppSettingsIcons";
@@ -10,6 +12,7 @@ import { useAuth } from "@/components/auth-provider";
 import { dispatchProfileDisplayNameUpdated } from "@/lib/use-profile-display-name";
 
 export function ProfileDisplayNameSection() {
+  const tr = useSiteText();
   const { isAppShell } = useClientShell();
   const { user } = useAuth();
   const userId = user?.id;
@@ -79,15 +82,15 @@ export function ProfileDisplayNameSection() {
     return (
       <AppSettingsCard className="app-settings-profile-card">
         {loading ? (
-          <div className="app-shell-skeleton h-11 rounded-xl" aria-label="読み込み中" />
+          <div className="app-shell-skeleton h-11 rounded-xl" aria-label={tr("読み込み中")} />
         ) : (
           <form onSubmit={(ev) => void handleSubmit(ev)} className="app-settings-profile-form">
             <span className="app-settings-row-icon">
               <AppSettingsIconProfile size={26} />
             </span>
             <label htmlFor="display-name" className="app-settings-profile-label app-settings-profile-copy">
-              <span>あなたの表示名</span>
-              <small>共有・編集メンバーに表示されます</small>
+              <span>{tr("あなたの表示名")}</span>
+              <small>{tr("共有・編集メンバーに表示されます")}</small>
             </label>
             <input
               id="display-name"
@@ -98,14 +101,14 @@ export function ProfileDisplayNameSection() {
               maxLength={80}
               autoComplete="nickname"
               className="app-settings-profile-input"
-              placeholder="例: Infomii"
+              placeholder={tr("例: Infomii")}
             />
             <button
               type="submit"
               disabled={saving || !hasSupabaseEnv}
               className="app-settings-profile-save app-pressable ui-pop-tap"
             >
-              {saving ? "保存中…" : "保存"}
+              {saving ? tr("保存中…") : tr("保存")}
             </button>
           </form>
         )}
@@ -113,7 +116,7 @@ export function ProfileDisplayNameSection() {
           <p
             className={`app-settings-profile-message ${messageTone === "success" ? "is-success" : "is-error"}`}
           >
-            {message}
+            {tr(message)}
           </p>
         ) : null}
       </AppSettingsCard>
@@ -122,12 +125,12 @@ export function ProfileDisplayNameSection() {
 
   return (
     <AppSettingsCard>
-      <h2 className="text-base font-semibold text-slate-900">表示名</h2>
+      <h2 className="text-base font-semibold text-slate-900">{tr("表示名")}</h2>
       <p className="mt-1 text-sm text-slate-500">
-        ダッシュボードの挨拶と、右上アカウントメニューに表示されます。
+        {tr("ダッシュボードの挨拶と、右上アカウントメニューに表示されます。")}
       </p>
       {loading ? (
-        <div className="app-settings-loading mt-3 app-shell-skeleton h-12 rounded-xl" aria-label="読み込み中" />
+        <div className="app-settings-loading mt-3 app-shell-skeleton h-12 rounded-xl" aria-label={tr("読み込み中")} />
       ) : (
         <form onSubmit={(ev) => void handleSubmit(ev)} className="mt-4 space-y-3">
           <div>
@@ -139,9 +142,9 @@ export function ProfileDisplayNameSection() {
               onChange={(ev) => setValue(ev.target.value)}
               maxLength={80}
               autoComplete="nickname"
-              aria-label="表示名"
+              aria-label={tr("表示名")}
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-              placeholder="例: 施設 花子"
+              placeholder={tr("例: 施設 花子")}
             />
           </div>
           <button
@@ -149,13 +152,13 @@ export function ProfileDisplayNameSection() {
             disabled={saving || !hasSupabaseEnv}
             className="app-button-native inline-flex min-h-[44px] items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold !text-white shadow-sm transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {saving ? "保存中…" : "保存"}
+            {saving ? tr("保存中…") : tr("保存")}
           </button>
         </form>
       )}
       {message ? (
         <p className={`mt-3 text-sm ${messageTone === "success" ? "text-emerald-600" : "text-rose-600"}`}>
-          {message}
+          {tr(message)}
         </p>
       ) : null}
     </AppSettingsCard>

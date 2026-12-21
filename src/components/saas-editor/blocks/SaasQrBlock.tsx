@@ -1,9 +1,12 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import Image from "next/image";
 import type { SaasBlock } from "../types";
 
 export function SaasQrBlock({ block }: { block: SaasBlock }) {
+  const tr = useSiteText();
   const url = (block.content.url as string) ?? "";
   const alt = (block.content.alt as string) ?? "QRコード";
   const style = block.style || {};
@@ -35,7 +38,7 @@ export function SaasQrBlock({ block }: { block: SaasBlock }) {
       ) : (
         <div className="flex h-full w-full flex-col items-center justify-center gap-3 rounded-[16px] border-2 border-dashed border-slate-200 bg-slate-50 text-center text-sm text-slate-500" style={{ margin: 8 }}>
           <span className="text-3xl">▣</span>
-          <span>URLを入力してQRを表示</span>
+          <span>{tr("URLを入力してQRを表示")}</span>
         </div>
       )}
     </div>

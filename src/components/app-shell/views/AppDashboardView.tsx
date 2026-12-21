@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
 import { GeneratePageFromDescription } from "@/components/ai/GeneratePageFromDescription";
 import { PublishModal } from "@/components/editor/PublishModal";
@@ -13,7 +15,7 @@ import {
   type PageRow,
 } from "@/lib/storage";
 import { formatDisplayNameWithSan } from "@/lib/user-label";
-import { formatRelativeTimeJa } from "@/lib/format-relative-time";
+import { formatRelativeTime } from "@/lib/format-relative-time";
 import { useProfileDisplayName } from "@/lib/use-profile-display-name";
 import { isNativeAppWebView, useNotifyNativeAppShellWhenReady } from "@/lib/native-app-bridge";
 import {
@@ -84,6 +86,7 @@ function sortPagesByRecent(
 }
 
 export function AppDashboardView() {
+  const tr = useSiteText();
   const initialCache = getDashboardViewCache();
   const [bootstrap, setBootstrap] = useState<DashboardBootstrapData | null>(
     initialCache?.bootstrap ?? null,
@@ -183,7 +186,7 @@ export function AppDashboardView() {
   return (
     <AppTabPage
       title={greetingName ?? "Infomii"}
-      description={pageCount > 0 ? "続きから、すぐ編集。" : "好きな案内を、1ページに。"}
+      description={pageCount > 0 ? tr("続きから、すぐ編集。") : tr("好きな案内を、1ページに。")}
       className="pb-4"
       contentClassName="space-y-4"
     >
@@ -203,8 +206,8 @@ export function AppDashboardView() {
                 href="/dashboard/team"
                 className="block rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950"
               >
-                <span className="font-semibold">公開の承認待ちが {teamPendingApprovals} 件</span>
-                <span className="mt-0.5 block text-xs text-amber-800/90">チーム画面で確認できます</span>
+                <span className="font-semibold">{tr("公開の承認待ちが")} {teamPendingApprovals} {tr("件")}</span>
+                <span className="mt-0.5 block text-xs text-amber-800/90">{tr("チーム画面で確認できます")}</span>
               </AppShellLink>
             </AppSection>
           ) : null}
@@ -222,11 +225,11 @@ export function AppDashboardView() {
               <div className="app-home-starter-panel">
                 <div className="app-home-starter-head">
                   <div>
-                    <p className="app-home-starter-kicker">テンプレから始める</p>
-                    <h2 className="app-home-starter-title">近い用途を選ぶ</h2>
+                    <p className="app-home-starter-kicker">{tr("テンプレから始める")}</p>
+                    <h2 className="app-home-starter-title">{tr("近い用途を選ぶ")}</h2>
                   </div>
                   <AppShellLink href="/templates" className="app-home-starter-more app-pressable">
-                    すべて
+                    {tr("すべて")}
                   </AppShellLink>
                 </div>
                 <div className="app-home-starter-grid">
@@ -237,9 +240,9 @@ export function AppDashboardView() {
                       className="app-home-starter-card app-pressable ui-pop-tap no-underline"
                       style={{ "--starter-image": `url(${item.image})` } as CSSProperties}
                     >
-                      <span className="app-home-starter-badge">{item.kicker}</span>
-                      <span className="app-home-starter-card-title">{item.title}</span>
-                      <span className="app-home-starter-card-body">{item.body}</span>
+                      <span className="app-home-starter-badge">{tr(item.kicker)}</span>
+                      <span className="app-home-starter-card-title">{tr(item.title)}</span>
+                      <span className="app-home-starter-card-body">{tr(item.body)}</span>
                     </AppShellLink>
                   ))}
                 </div>
@@ -273,14 +276,14 @@ export function AppDashboardView() {
             <AppSection revealDelay={60}>
               <AppEmptyState
                 icon={<AppIconEmptyPages />}
-                title="まだページがありません"
-                description="AIでつくるか、テンプレートから始めてみましょう。"
+                title={tr("まだページがありません")}
+                description={tr("AIでつくるか、テンプレートから始めてみましょう。")}
                 action={
                   <AppShellLink
                     href="/templates"
                     className="app-touch-btn app-touch-btn-primary app-pressable flex items-center justify-center bg-[var(--app-accent)] font-semibold !text-white"
                   >
-                    テンプレートを選ぶ
+                    {tr("テンプレートを選ぶ")}
                   </AppShellLink>
                 }
               />
@@ -301,12 +304,12 @@ export function AppDashboardView() {
             <AppSection revealDelay={130}>
               <div className="app-shell-card overflow-hidden">
                 <div className="flex items-center justify-between gap-2 border-b border-[var(--app-border)] px-4 py-3">
-                  <h2 className="text-sm font-bold text-[var(--app-text)]">ほかのページ</h2>
+                  <h2 className="text-sm font-bold text-[var(--app-text)]">{tr("ほかのページ")}</h2>
                   <AppShellLink
                     href="/dashboard/pages"
                     className="app-pressable min-h-0 rounded-lg px-2 py-1 text-xs font-semibold text-[var(--app-accent)]"
                   >
-                    すべて
+                    {tr("すべて")}
                   </AppShellLink>
                 </div>
                 {otherRecent.map((item) => {
@@ -316,8 +319,8 @@ export function AppDashboardView() {
                     <AppListRow
                       key={item.id}
                       href={`/editor/${item.id}`}
-                      title={item.title.trim() || "（無題）"}
-                      subtitle={`${published ? "公開中" : "下書き"} · ${formatRelativeTimeJa(info?.updatedAt ?? new Date().toISOString())}`}
+                      title={item.title.trim() || tr("（無題）")}
+                      subtitle={`${published ? tr("公開中") : tr("下書き")} · ${formatRelativeTime(info?.updatedAt ?? new Date().toISOString())}`}
                       leading={<AppIconPages size={22} />}
                     />
                   );
@@ -330,8 +333,8 @@ export function AppDashboardView() {
             <div className="app-shell-card overflow-hidden">
               <AppListRow
                 href="/contact"
-                title="ご意見・ご相談"
-                subtitle="使いづらさや、欲しいブロックなど"
+                title={tr("ご意見・ご相談")}
+                subtitle={tr("使いづらさや、欲しいブロックなど")}
               />
             </div>
           </AppSection>

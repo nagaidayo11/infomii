@@ -1,36 +1,39 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
   guestShellLabelNeedsTranslation,
-  getGuestShellLabelJa,
+  guestShellLabelSource,
   withGuestShellLabelTranslation,
   type GuestShellConfig,
   type GuestShellTab,
 } from "@/lib/guest-shell";
+import type { SupportedLocale } from "@/lib/localized-content";
 import { getConnectionRootPageIdForPage } from "@/lib/page-guest-shell";
 
 const OPENAI_API_URL = "https://api.openai.com/v1/chat/completions";
 const MODEL_CANDIDATES = ["gpt-4o-mini", "gpt-4.1-mini", "gpt-4.1-nano"] as const;
 
-type Translation = { en: string; zh: string; ko: string };
+type Translation = { ja: string; en: string; zh: string; ko: string };
 
 function tabsNeedingTranslation(config: GuestShellConfig): GuestShellTab[] {
   return config.tabs.filter((tab) => guestShellLabelNeedsTranslation(tab.label, tab.labelTranslatedFrom));
 }
 
-async function translateFooterLabels(texts: string[]): Promise<Map<string, Translation> | null> {
+async function translateFooterLabels(
+  texts: Array<{ text: string; source: SupportedLocale }>,
+): Promise<Map<string, Translation> | null> {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey || texts.length === 0) return null;
-  const prompt = `次の日本語テキスト一覧を、英語・中国語（簡体字）・韓国語に翻訳してください。
-フッターの短いメニュー名です。自然で短い表現にしてください。必ずJSONのみを返し、説明やマークダウンは出力しないでください。
+  const prompt = `次のフッター用の短いメニュー名を、日本語・英語・中国語（簡体字）・韓国語に翻訳してください。
+各項目の source が原文の言語です。原文はそのまま残し、ほかの言語だけ自然で短い表現にしてください。必ずJSONのみを返し、説明やマークダウンは出力しないでください。
 入力のiをそのまま維持し、件数を減らしたり並びを変えたりしないでください。
 
 入力:
-${JSON.stringify(texts.map((t, i) => ({ i, ja: t })))}
+${JSON.stringify(texts.map((item, i) => ({ i, source: item.source, text: item.text })))}
 
 出力形式（このJSONのみ）:
 {
   "items": [
-    { "i": 0, "en": "English", "zh": "中文", "ko": "한국어" }
+    { "i": 0, "ja": "日本語", "en": "English", "zh": "中文", "ko": "한국어" }
   ]
 }`;
 
@@ -55,17 +58,19 @@ ${JSON.stringify(texts.map((t, i) => ({ i, ja: t })))}
       const trimmed = raw.trim();
       const codeBlock = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/);
       const parsed = JSON.parse(codeBlock ? codeBlock[1].trim() : trimmed) as {
-        items?: Array<{ i?: number; en?: string; zh?: string; ko?: string }>;
+        items?: Array<{ i?: number; ja?: string; en?: string; zh?: string; ko?: string }>;
       };
       const items = Array.isArray(parsed.items) ? parsed.items : [];
       const map = new Map<string, Translation>();
       for (const item of items) {
         if (typeof item.i !== "number") continue;
         const source = texts[item.i];
-        if (!source || typeof item.en !== "string" || typeof item.zh !== "string" || typeof item.ko !== "string") {
+        if (!source || typeof item.ja !== "string" || typeof item.en !== "string" || typeof item.zh !== "string" || typeof item.ko !== "string") {
           continue;
         }
-        map.set(source, { en: item.en.trim(), zh: item.zh.trim(), ko: item.ko.trim() });
+        const bundle = { ja: item.ja.trim(), en: item.en.trim(), zh: item.zh.trim(), ko: item.ko.trim() };
+        bundle[source.source] = source.text;
+        map.set(`${source.source}\n${source.text}`, bundle);
       }
       if (map.size === texts.length) return map;
     } catch {
@@ -114,11 +119,12 @@ export async function healStoredGuestShellLabels(
   const pending = tabsNeedingTranslation(config);
   if (pending.length === 0) return config;
   const texts = Array.from(
-    new Set(
+    new Map(
       pending
-        .map((tab) => getGuestShellLabelJa(tab.label).trim())
-        .filter((ja) => ja.length >= 2),
-    ),
+        .map((tab) => guestShellLabelSource(tab.label))
+        .filter((item) => item.text.length >= 2)
+        .map((item) => [`${item.source}\n${item.text}`, item]),
+    ).values(),
   );
   const translated = await translateFooterLabels(texts);
   if (!translated) return config;
@@ -126,8 +132,8 @@ export async function healStoredGuestShellLabels(
     ...config,
     tabs: config.tabs.map((tab) => {
       if (!guestShellLabelNeedsTranslation(tab.label, tab.labelTranslatedFrom)) return tab;
-      const ja = getGuestShellLabelJa(tab.label).trim();
-      const result = translated.get(ja);
+      const source = guestShellLabelSource(tab.label);
+      const result = translated.get(`${source.source}\n${source.text}`);
       if (!result) return tab;
       return withGuestShellLabelTranslation(tab, result);
     }),

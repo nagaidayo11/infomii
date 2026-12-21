@@ -1,3 +1,5 @@
+import { landingLanguage } from "@/lib/lp/language";
+import { siteText } from "@/lib/site/text";
 import { ArticleSearch } from "./ArticleSearch";
 import { exampleFor } from "./examples";
 import Image from "next/image";
@@ -39,11 +41,13 @@ export function Cover({
   );
 }
 
-export function Topics({ active }: { active?: string }) {
+export async function Topics({ active }: { active?: string }) {
+  const lang = await landingLanguage();
+  const tr = siteText(lang);
   return (
-    <nav aria-label="記事のカテゴリー" className={s.topics}>
+    <nav aria-label={tr("記事のカテゴリー")} className={s.topics}>
       <Link aria-current={!active ? "page" : undefined} href="/blog">
-        すべて
+        {tr("すべて")}
       </Link>
       {BLOG_CATEGORIES.map((c) => (
         <Link
@@ -51,14 +55,14 @@ export function Topics({ active }: { active?: string }) {
           aria-current={active === c.id ? "page" : undefined}
           href={`/blog/category/${c.id}`}
         >
-          {c.label}
+          {tr(c.label)}
         </Link>
       ))}
     </nav>
   );
 }
 
-export function Articles({
+export async function Articles({
   posts,
   searchable,
   featured,
@@ -67,12 +71,14 @@ export function Articles({
   searchable?: boolean;
   featured?: boolean;
 }) {
+  const lang = await landingLanguage();
+  const tr = siteText(lang);
   const cards = posts.map((post) => (
     <li key={post.slug}>
       <Link href={`/blog/${post.slug}`}>
         <Cover post={post} />
         <span className={s.meta}>
-          {getPostCategories(post.slug)[0]?.label ?? "館内案内"}
+          {tr(getPostCategories(post.slug)[0]?.label ?? "館内案内")}
           <time>{post.updated ?? post.date}</time>
         </span>
         <strong>{post.title}</strong>
@@ -205,12 +211,14 @@ const shortcuts = new Set([
   "multilingual-qr-placement", "business-hotel-guide-minimum",
 ]);
 
-export function Example({ slug }: { slug: string }) {
+export async function Example({ slug }: { slug: string }) {
+  const lang = await landingLanguage();
+  const tr = siteText(lang);
   const topic = topicFor(slug);
   const example = exampleFor(slug, topic);
   if (!example) return null;
   const { layout, tip } = topic;
-  const title = example.title.ja;
+  const title = example.title[lang];
   const rows = example.rows;
   const quick = slug === "qr-content-landing-design";
   const hero = section("hero", "トップ写真", home, "home", {
@@ -242,14 +250,14 @@ export function Example({ slug }: { slug: string }) {
   return (
     <figure className={s.example} id="example">
       <figcaption>
-        <div className={s.kicker}>Infomii のブロック構成例</div>
+        <div className={s.kicker}>{tr("Infomii のブロック構成例")}</div>
         <h2>{title}</h2>
-        <p>{tip}</p>
-        <p>{cards.length}ブロック　{blocks.map(block => block.name).join(" ＋ ")}</p>
-        <p>{hamburger ? "右上のメニュー" : "フッターメニュー"}から各項目に移動できます。</p>
-        <Link href="/demo/editor">登録なしでデモを見る →</Link>
+        <p>{tr(tip)}</p>
+        <p>{cards.length}{tr("ブロック")}　{blocks.map(block => tr(block.name)).join(" ＋ ")}</p>
+        <p>{hamburger ? tr("右上のメニュー") : tr("フッターメニュー")}{tr("から各項目に移動できます。")}</p>
+        <Link href="/demo/editor">{tr("登録なしでデモを見る →")}</Link>
       </figcaption>
-      <ExampleScreen title={title} cards={cards} shell={shell} />
+      <ExampleScreen lang={lang} title={title} cards={cards} shell={shell} />
     </figure>
   );
 }

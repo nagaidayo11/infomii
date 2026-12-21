@@ -1,9 +1,12 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { useSiteText } from "@/components/SiteLanguage";
+
+import { Suspense, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { formatAuthCallbackError } from "@/lib/auth-oauth-errors";
 import { buildAuthConfirmedUrl, buildLoginConfirmedUrl, hardReplaceAppPath } from "@/lib/auth-redirect";
+import { hasSupabaseEnv } from "@/lib/supabase-config";
 import { getBrowserSupabaseClient } from "@/lib/supabase-browser";
 import { ensureUserHotelScope, trackOnboardingAuthEvent } from "@/lib/storage";
 import {
@@ -51,14 +54,12 @@ function redirectToLoginWithAuthError(
 function AuthCallbackInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [message, setMessage] = useState("認証を処理しています…");
+  const tr = useSiteText();
+  const message = hasSupabaseEnv ? "認証を処理しています…" : "Supabase の設定が未完了です。";
 
   useEffect(() => {
     const client = getBrowserSupabaseClient();
-    if (!client) {
-      setMessage("Supabase の設定が未完了です。");
-      return;
-    }
+    if (!client) return;
 
     const authError = formatAuthCallbackError(
       searchParams.get("error"),
@@ -199,18 +200,19 @@ function AuthCallbackInner() {
   return (
     <main className="mx-auto flex min-h-[100dvh] max-w-md items-center justify-center px-4">
       <p className="text-sm text-slate-600" role="status" aria-live="polite">
-        {message}
+        {tr(message)}
       </p>
     </main>
   );
 }
 
 export default function AuthCallbackPage() {
+  const tr = useSiteText();
   return (
     <Suspense
       fallback={
         <main className="mx-auto flex min-h-[100dvh] max-w-md items-center justify-center px-4">
-          <p className="text-sm text-slate-600">認証を処理しています…</p>
+          <p className="text-sm text-slate-600">{tr("認証を処理しています…")}</p>
         </main>
       }
     >

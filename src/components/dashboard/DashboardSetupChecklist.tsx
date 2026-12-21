@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -19,6 +21,7 @@ type DashboardSetupChecklistProps = {
 };
 
 function StepRow({ step, isNext }: { step: SetupStep; isNext: boolean }) {
+  const tr = useSiteText();
   return (
     <li
       className={
@@ -52,7 +55,7 @@ function StepRow({ step, isNext }: { step: SetupStep; isNext: boolean }) {
           href={step.href}
           className="app-button-native shrink-0 rounded-md bg-slate-900 px-2.5 py-1.5 text-xs font-medium !text-white transition hover:bg-slate-800 hover:!text-white"
         >
-          進む
+          {tr("進む")}
         </Link>
       ) : null}
     </li>
@@ -66,6 +69,7 @@ export function DashboardSetupChecklist({
   qrViews7d,
   canEdit,
 }: DashboardSetupChecklistProps) {
+  const tr = useSiteText();
   const [dismissed, setDismissed] = useState(true);
 
   useEffect(() => {
@@ -104,15 +108,15 @@ export function DashboardSetupChecklist({
     <section className="saas-card overflow-hidden">
       <div className="flex flex-col gap-3 border-b border-[#e6e8eb] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
         <div className="min-w-0">
-          <h2 className="text-sm font-semibold text-slate-900">はじめのセットアップ</h2>
+          <h2 className="text-sm font-semibold text-slate-900">{tr("はじめのセットアップ")}</h2>
           <p className="mt-0.5 text-xs text-slate-500">
-            {nextStep ? `次は「${nextStep.label}」` : "あと少しで完了です"}
+            {nextStep ? `次は「${nextStep.label}」` : tr("あと少しで完了です")}
           </p>
         </div>
         <div className="flex items-center gap-3">
           <div className="min-w-[120px] flex-1 sm:min-w-[140px]">
             <div className="flex items-center justify-between text-[11px] font-medium text-slate-500">
-              <span>{done}/{total} 完了</span>
+              <span>{done}/{total} {tr("完了")}</span>
               <span>{pct}%</span>
             </div>
             <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-100">
@@ -130,7 +134,7 @@ export function DashboardSetupChecklist({
             }}
             className="shrink-0 text-xs font-medium text-slate-500 hover:text-slate-800"
           >
-            非表示
+            {tr("非表示")}
           </button>
         </div>
       </div>

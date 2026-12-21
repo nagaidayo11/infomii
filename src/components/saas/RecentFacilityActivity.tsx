@@ -1,23 +1,16 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+import { formatRelativeTime } from "@/lib/format-relative-time";
+
 import Link from "next/link";
 
 export type FacilityActivityItem = {
   id: string;
   message: string;
+  pageTitle?: string;
   createdAt: string;
 };
-
-function formatRelativeJa(iso: string, nowMs = Date.now()): string {
-  const t = new Date(iso).getTime();
-  if (Number.isNaN(t)) return "";
-  const diffSec = Math.round((nowMs - t) / 1000);
-  if (diffSec < 60) return "たった今";
-  if (diffSec < 3600) return `${Math.floor(diffSec / 60)}分前`;
-  if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}時間前`;
-  if (diffSec < 86400 * 7) return `${Math.floor(diffSec / 86400)}日前`;
-  return new Date(iso).toLocaleDateString("ja-JP", { month: "short", day: "numeric" });
-}
 
 /** Page-edit fallback when audit logs are unavailable. */
 export function buildPageUpdateActivity(
@@ -29,7 +22,8 @@ export function buildPageUpdateActivity(
     .slice(0, limit)
     .map((p) => ({
       id: `page-${p.id}`,
-      message: `ページ「${p.title?.trim() || "無題"}」を更新`,
+      message: "",
+      pageTitle: p.title.trim(),
       createdAt: p.updatedAt,
     }));
 }
@@ -52,10 +46,11 @@ export function RecentFacilityActivity({
   moreLabel = "詳細を見る",
   emptyHint = "まだ施設内の活動はありません",
 }: RecentFacilityActivityProps) {
+  const tr = useSiteText();
   return (
     <section>
       <div className="flex items-center justify-between gap-2">
-        <h2 className="app-section-title">最近の活動</h2>
+        <h2 className="app-section-title">{tr("最近の活動")}</h2>
         {moreHref ? (
           <Link href={moreHref} className="text-xs font-medium text-slate-500 hover:text-slate-800">
             {moreLabel}
@@ -76,13 +71,13 @@ export function RecentFacilityActivity({
         <ul className="app-panel mt-3 divide-y divide-[#e6e8eb]">
           {items.map((item) => (
             <li key={item.id} className="flex items-baseline justify-between gap-3 px-4 py-2.5">
-              <p className="min-w-0 flex-1 text-sm leading-snug text-slate-800">{item.message}</p>
+              <p className="min-w-0 flex-1 text-sm leading-snug text-slate-800">{item.pageTitle === undefined ? item.message : `${tr("ページ更新")} · ${item.pageTitle || tr("無題")}`}</p>
               <time
                 dateTime={item.createdAt}
                 className="shrink-0 text-xs tabular-nums text-slate-400"
-                title={new Date(item.createdAt).toLocaleString("ja-JP")}
+                title={new Date(item.createdAt).toLocaleString(undefined)}
               >
-                {formatRelativeJa(item.createdAt)}
+                {formatRelativeTime(item.createdAt)}
               </time>
             </li>
           ))}

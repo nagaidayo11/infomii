@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { LayoutGroup, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { APP_TAB_ICON_COMPONENTS } from "./icons/AppIconSet";
@@ -7,12 +9,13 @@ import { APP_TAB_CONFIGS, type AppTabId } from "./app-tab-config";
 import { AppShellLink } from "./AppShellLink";
 
 export function AppTabBar() {
+  const tr = useSiteText();
   const pathname = usePathname() ?? "";
 
   return (
     <nav
       className="app-tab-bar-nav fixed inset-x-0 bottom-0 z-50 border-t border-[var(--app-border)] bg-[var(--app-surface)]/95 backdrop-blur-md"
-      aria-label="アプリメニュー"
+      aria-label={tr("アプリメニュー")}
     >
       <LayoutGroup id="app-tab-bar">
         <div className="relative mx-auto flex max-w-lg items-stretch justify-around px-1 pt-1">
@@ -43,7 +46,7 @@ export function AppTabBar() {
                 <span className={active ? "opacity-100" : "opacity-72"}>
                   <Icon size={24} />
                 </span>
-                <span>{tab.label}</span>
+                <span>{tr(tab.label)}</span>
               </AppShellLink>
             );
           })}

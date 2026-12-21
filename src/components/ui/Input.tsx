@@ -1,7 +1,8 @@
 "use client";
 
 import type { InputHTMLAttributes } from "react";
-import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
+import { useSiteLanguage } from "@/components/SiteLanguage";
+import { readEditorText } from "@/lib/localized-content";
 
 type InputProps = InputHTMLAttributes<HTMLInputElement> & {
   label?: string;
@@ -15,6 +16,7 @@ const baseClass =
  * Modern SaaS input. rounded-xl, soft focus ring.
  */
 export function Input({ label, error, className = "", id, ...rest }: InputProps) {
+  const lang = useSiteLanguage();
   const inputId = id ?? label?.replace(/\s/g, "-").toLowerCase();
   const { value, ...inputRest } = rest;
   const normalizedValue = (() => {
@@ -22,7 +24,7 @@ export function Input({ label, error, className = "", id, ...rest }: InputProps)
     if (typeof value === "string" || typeof value === "number") return value;
     if (Array.isArray(value)) return value.map((entry) => String(entry));
     if (typeof value === "object") {
-      return getLocalizedContent(value as LocalizedString | undefined, "ja");
+      return readEditorText(value, lang);
     }
     return String(value);
   })();

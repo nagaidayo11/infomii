@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { CARD_TYPE_LABELS } from "./types";
 import type { CardType } from "./types";
 
@@ -30,6 +32,7 @@ export function BlockToolbar({
   canMoveDown = false,
   verticalPosition = "above",
 }: BlockToolbarProps) {
+  const tr = useSiteText();
   return (
     <div
       className={
@@ -37,7 +40,7 @@ export function BlockToolbar({
         (verticalPosition === "below" ? "-bottom-10" : "top-1")
       }
       role="toolbar"
-      aria-label="ブロック操作"
+      aria-label={tr("ブロック操作")}
     >
       <span className="px-2 py-1 text-xs font-medium text-slate-500">
         {CARD_TYPE_LABELS[cardType] ?? cardType}
@@ -52,7 +55,7 @@ export function BlockToolbar({
           }}
           disabled={!canMoveUp}
           className="rounded p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed"
-          aria-label="上へ移動"
+          aria-label={tr("上へ移動")}
         >
           <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
@@ -68,7 +71,7 @@ export function BlockToolbar({
           }}
           disabled={!canMoveDown}
           className="rounded p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed"
-          aria-label="下へ移動"
+          aria-label={tr("下へ移動")}
         >
           <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
@@ -83,7 +86,7 @@ export function BlockToolbar({
           onDuplicate();
         }}
         className="rounded p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
-        aria-label="複製"
+        aria-label={tr("複製")}
       >
         <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <rect x="9" y="9" width="13" height="13" rx="2" strokeWidth={2} />
@@ -97,7 +100,7 @@ export function BlockToolbar({
           onDelete();
         }}
         className="rounded p-1.5 text-slate-500 transition hover:bg-red-50 hover:text-red-600"
-        aria-label="削除"
+        aria-label={tr("削除")}
       >
         <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path

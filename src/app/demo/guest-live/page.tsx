@@ -18,8 +18,13 @@ import {
   wifi,
 } from "@/lib/marketplace-seed-blocks";
 import Link from "next/link";
-
-const DEMO_STORAGE_KEY = "editor2:demo-state:v2";
+import { useSiteLanguage } from "@/components/SiteLanguage";
+import {
+  demoStorageKey,
+  localizeDemoCards,
+  localizeDemoText,
+  readDemoStorage,
+} from "@/lib/demo/localize-demo";
 
 const LP_HOTEL_DEMO_ACCENT_STYLE: CSSProperties = {
   ["--app-accent" as string]: BRAND_ACCENT,
@@ -760,6 +765,7 @@ function normalizeBackground(value: unknown): PageBackgroundStyle | null {
 }
 
 export default function DemoGuestLivePage() {
+  const lang = useSiteLanguage();
   const searchParams = useSearchParams();
   const isEmbed = searchParams.get("embed") === "1";
   const embedFit = searchParams.get("fit") === "device" ? "device" : "card";
@@ -770,13 +776,14 @@ export default function DemoGuestLivePage() {
   // Keep first render identical between server/client to avoid hydration mismatch.
   const [liveCards, setLiveCards] = useState<EditorCard[]>(FALLBACK_CARDS);
   const [livePageBackground, setLivePageBackground] = useState<PageBackgroundStyle>(FALLBACK_BG);
-  const cards = variantPreset?.cards ?? liveCards;
+  const cards = localizeDemoCards(variantPreset?.cards ?? liveCards, lang);
   const pageBackground = variantPreset?.bg ?? livePageBackground;
+  const pageTitle = localizeDemoText(variantPreset?.title ?? "ご案内", lang);
 
   const syncFromDemoStorage = useCallback(() => {
     if (typeof window === "undefined") return;
     try {
-      const raw = window.localStorage.getItem(DEMO_STORAGE_KEY);
+      const raw = readDemoStorage(lang);
       if (!raw) return;
       const parsed = JSON.parse(raw) as {
         cards?: unknown;
@@ -790,14 +797,16 @@ export default function DemoGuestLivePage() {
     } catch {
       // ignore malformed demo data
     }
-  }, []);
+  }, [lang]);
 
   useEffect(() => {
     if (variantPreset) return;
     const initialSyncId = window.setTimeout(syncFromDemoStorage, 0);
     const onFocus = () => syncFromDemoStorage();
     const onStorage = (event: StorageEvent) => {
-      if (event.key == null || event.key === DEMO_STORAGE_KEY) syncFromDemoStorage();
+      if (event.key == null || event.key === demoStorageKey(lang) || event.key === "editor2:demo-state:v2") {
+        syncFromDemoStorage();
+      }
     };
     window.addEventListener("focus", onFocus);
     window.addEventListener("storage", onStorage);
@@ -825,9 +834,9 @@ export default function DemoGuestLivePage() {
       style={wrapStyle}
     >
       <GuestCardPageView
-        title={variantPreset?.title ?? "ご案内"}
+        title={pageTitle}
         cards={cards}
-        initialLocale="ja"
+        initialLocale={lang}
         localeLocked
         isEmbed={isEmbed}
         embedFit={embedFit}
@@ -848,7 +857,7 @@ export default function DemoGuestLivePage() {
               href={akariHomeHref}
               className="guest-page-link inline-flex min-h-[32px] items-center rounded-md border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-700 shadow-sm"
             >
-              ← ホテル灯
+              ← {localizeDemoText("ホテル灯", lang)}
             </Link>
           ) : undefined
         }

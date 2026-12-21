@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import Link from "next/link";
 import { resolvePlanTierFromSubscription, type PlanLimitTier } from "@/lib/plan-limits";
 
@@ -17,6 +19,7 @@ type PlanUsageStripProps = {
 
 /** Compact plan + publish quota for dashboard header area. */
 export function PlanUsageStrip({ plan, publishedCount, maxPublishedPages }: PlanUsageStripProps) {
+  const tr = useSiteText();
   const tier = resolvePlanTierFromSubscription(plan);
   const label = PLAN_LABELS[tier];
   const unlimited = tier === "business";
@@ -29,22 +32,22 @@ export function PlanUsageStrip({ plan, publishedCount, maxPublishedPages }: Plan
     <div className="saas-card flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
       <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
         <span className="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">
-          {label} プラン
+          {label} {tr("プラン")}
         </span>
         <span className="text-sm text-slate-600">
-          公開 <span className="font-semibold tabular-nums text-slate-900">{used}</span>
+          {tr("公開中")} <span className="font-semibold tabular-nums text-slate-900">{used}</span>
           {unlimited ? (
-            <span className="text-slate-500"> / 無制限</span>
+            <span className="text-slate-500"> {tr("/ 無制限")}</span>
           ) : (
             <>
               <span className="text-slate-400"> / </span>
               <span className="font-semibold tabular-nums text-slate-900">{cap}</span>
-              <span className="text-slate-500"> ページ</span>
+              <span className="text-slate-500"> {tr("ページ")}</span>
             </>
           )}
         </span>
         {nearLimit && !unlimited ? (
-          <span className="text-xs font-medium text-amber-700">上限に近づいています</span>
+          <span className="text-xs font-medium text-amber-700">{tr("上限に近づいています")}</span>
         ) : null}
       </div>
       {!unlimited && cap ? (
@@ -63,7 +66,7 @@ export function PlanUsageStrip({ plan, publishedCount, maxPublishedPages }: Plan
         href="/settings/billing"
         className="shrink-0 text-xs font-medium text-slate-500 hover:text-slate-900"
       >
-        プランと請求 →
+        {tr("プランと請求 →")}
       </Link>
     </div>
   );

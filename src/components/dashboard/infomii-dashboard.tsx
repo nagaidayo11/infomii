@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AuthGate } from "@/components/auth-gate";
@@ -18,6 +20,7 @@ import { DashboardPageTable } from "./dashboard-page-table";
  * 日本語UIのみ。統計3枚 + ページ一覧テーブル。
  */
 export function InfomiiDashboard() {
+  const tr = useSiteText();
   const [items, setItems] = useState<Information[]>([]);
   const [metrics, setMetrics] = useState<HotelViewMetrics | null>(null);
   const [loading, setLoading] = useState(true);
@@ -57,10 +60,10 @@ export function InfomiiDashboard() {
           <header className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-                ダッシュボード
+                {tr("ダッシュボード")}
               </h1>
               <p className="mt-1 text-sm text-slate-500">
-                インフォミー — 館内案内ページの状況
+                {tr("インフォミー — 館内案内ページの状況")}
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -68,26 +71,26 @@ export function InfomiiDashboard() {
                 href="/dashboard"
                 className="rounded-lg border border-ds-border bg-ds-card px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
               >
-                詳細ダッシュボード
+                {tr("詳細ダッシュボード")}
               </Link>
               <Link
                 href="/dashboard/qr"
                 className="rounded-lg border border-ds-border bg-ds-card px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
               >
-                QR管理
+                {tr("QR管理")}
               </Link>
               <Link
                 href="/dashboard/qr-generator"
                 className="rounded-lg border border-ds-border bg-ds-card px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
               >
-                QR作成・印刷
+                {tr("QR作成・印刷")}
               </Link>
             </div>
           </header>
 
           {error && (
             <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
-              {error}
+              {tr(error)}
             </div>
           )}
 

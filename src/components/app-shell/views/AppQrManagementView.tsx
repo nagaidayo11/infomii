@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import type { HotelViewMetrics, QrScanDayBucket, SubscriptionPlan } from "@/lib/storage";
 import type { Information } from "@/types/information";
 import { QrCharts } from "@/components/qr-management/QrCharts";
@@ -29,6 +31,7 @@ export function AppQrManagementView({
   loading,
   error,
 }: AppQrManagementViewProps) {
+  const tr = useSiteText();
   const pageStatsMap = new Map((metrics?.pageStats ?? []).map((p) => [p.informationId, p]));
   const topQrPage = (metrics?.pageStats ?? [])
     .filter((p) => p.qrViews > 0)
@@ -37,7 +40,7 @@ export function AppQrManagementView({
   return (
     <AppTabPage
       title="QR"
-      description="ゲストページ用 QR の発行とスキャン分析"
+      description={tr("ゲストページ用 QR の発行とスキャン分析")}
       className="pb-8"
       contentClassName="app-qr-page-content space-y-4"
       headerAction={
@@ -45,28 +48,28 @@ export function AppQrManagementView({
           href="/dashboard/qr-generator"
           className="app-pressable rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-2 text-xs font-semibold text-[var(--app-accent)]"
         >
-          作成・印刷
+          {tr("作成・印刷")}
         </AppShellLink>
       }
     >
       {error ? (
         <div className="app-shell-card border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
-          {error}
+          {tr(error)}
         </div>
       ) : null}
 
       {!loading ? (
-        <AppScreenSection title="概要" icon={<AppFeatureIconQr size={22} />} card={false}>
+        <AppScreenSection title={tr("概要")} icon={<AppFeatureIconQr size={22} />} card={false}>
           <div className="app-metric-grid">
             <AppMetricTile
               icon={<AppFeatureIconQr size={28} />}
-              label="QRスキャン"
+              label={tr("QRスキャン")}
               value={(metrics?.qrViews7d ?? 0).toLocaleString("ja-JP")}
-              sub="直近7日"
+              sub={tr("直近7日")}
             />
             <AppMetricTile
               icon={<AppFeatureIconTopPages size={28} />}
-              label="最多ページ"
+              label={tr("最多ページ")}
               value={topQrPage?.qrViews ?? 0}
               sub={topQrPage?.title?.trim() || "—"}
             />
@@ -81,7 +84,7 @@ export function AppQrManagementView({
         </div>
       ) : (
         <>
-          <AppScreenSection title="スキャン推移" icon={<AppFeatureIconQr size={22} />} subtitle="直近7日">
+          <AppScreenSection title={tr("スキャン推移")} icon={<AppFeatureIconQr size={22} />} subtitle={tr("直近7日")}>
             <div className="app-analytics-section-inner">
               <QrCharts
                 daily={daily}
@@ -94,18 +97,18 @@ export function AppQrManagementView({
           </AppScreenSection>
 
           <AppScreenSection
-            title="ページ別 QR"
+            title={tr("ページ別 QR")}
             icon={<AppFeatureIconTopPages size={22} />}
-            subtitle="表示 · PNG保存 · 印刷 · URLコピー"
+            subtitle={tr("表示 · PNG保存 · 印刷 · URLコピー")}
           >
             {informations.length === 0 ? (
               <AppEmptyState
                 icon={<AppIconEmptyPages />}
-                title="ページがありません"
-                description="ホームやテンプレートから案内ページを作成してください。"
+                title={tr("ページがありません")}
+                description={tr("ホームやテンプレートから案内ページを作成してください。")}
                 action={
                   <AppShellLink href="/dashboard" className="app-touch-btn-primary app-pressable font-semibold !text-white">
-                    ホームへ
+                    {tr("ホームへ")}
                   </AppShellLink>
                 }
               />

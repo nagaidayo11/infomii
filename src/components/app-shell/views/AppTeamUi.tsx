@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import type { ReactNode } from "react";
 import { AppShellLink } from "../AppShellLink";
 import { AppFeatureIconApproval, AppFeatureIconBusinessLock, AppFeatureIconInvite, AppFeatureIconMembers, AppFeatureIconTeam } from "../icons/AppFeatureIcons";
@@ -12,18 +14,19 @@ type AppTeamUpgradeCardProps = {
 };
 
 export function AppTeamUpgradeCard({ upgradeHref }: AppTeamUpgradeCardProps) {
+  const tr = useSiteText();
   return (
     <AppScreenSection
-      title="Businessプラン限定"
+      title={tr("Businessプラン限定")}
       icon={<AppFeatureIconBusinessLock size={22} />}
-      subtitle="チーム招待と公開申請の承認フロー"
+      subtitle={tr("チーム招待と公開申請の承認フロー")}
     >
       <div className="app-team-upgrade-body">
         <p className="text-sm leading-relaxed text-[var(--app-text-muted)]">
-          チーム招待・公開申請の承認フローは Business プランでご利用いただけます。現在のプランではこの画面の操作はできません。
+          {tr("チーム招待・公開申請の承認フローは Business プランでご利用いただけます。現在のプランではこの画面の操作はできません。")}
         </p>
         <AppShellLink href={upgradeHref} className="app-plan-cta-primary app-pressable ui-pop-tap mt-4 inline-flex w-full items-center justify-center">
-          Business プランを申し込む
+          {tr("Business プランを申し込む")}
         </AppShellLink>
       </div>
     </AppScreenSection>
@@ -43,34 +46,35 @@ export function AppTeamSummaryStrip({
   pendingApprovals,
   activeInvites,
 }: AppTeamSummaryStripProps) {
+  const tr = useSiteText();
   return (
-    <AppScreenSection title="概要" icon={<AppFeatureIconTeam size={22} />} card={false}>
+    <AppScreenSection title={tr("概要")} icon={<AppFeatureIconTeam size={22} />} card={false}>
       <div className="app-metric-grid app-metric-grid--3">
         <AppMetricTile
           icon={<AppFeatureIconMembers size={28} />}
-          label="メンバー"
+          label={tr("メンバー")}
           value={`${memberCount}/${memberMax}`}
-          sub="オーナー含む"
+          sub={tr("オーナー含む")}
           href="#team-members"
         />
         <AppMetricTile
           icon={<AppFeatureIconApproval size={28} />}
-          label="承認待ち"
+          label={tr("承認待ち")}
           value={pendingApprovals}
-          sub={pendingApprovals > 0 ? "要対応" : "なし"}
+          sub={pendingApprovals > 0 ? tr("要対応") : tr("なし")}
           href="#team-approvals"
         />
         <AppMetricTile
           icon={<AppFeatureIconInvite size={28} />}
-          label="有効な招待"
+          label={tr("有効な招待")}
           value={activeInvites}
-          sub="未使用コード"
+          sub={tr("未使用コード")}
           href="#team-invite-issue"
         />
       </div>
       <div className="app-team-member-meter mt-3">
         <div className="flex items-center justify-between gap-2 text-xs text-[var(--app-text-muted)]">
-          <span>メンバー枠</span>
+          <span>{tr("メンバー枠")}</span>
           <span className="tabular-nums">
             {memberCount}/{memberMax}
           </span>
@@ -81,7 +85,7 @@ export function AppTeamSummaryStrip({
           aria-valuenow={memberCount}
           aria-valuemin={0}
           aria-valuemax={memberMax}
-          aria-label="メンバー枠の使用状況"
+          aria-label={tr("メンバー枠の使用状況")}
         >
           <div
             className="app-team-member-meter-fill"

@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useState, useRef, useEffect } from "react";
 import { OverflowMarquee } from "@/components/guest/OverflowMarquee";
 
@@ -35,6 +37,7 @@ export function InlineEditable({
   required = false,
   scrollOverflow = false,
 }: InlineEditableProps) {
+  const tr = useSiteText();
   const [editing, setEditing] = useState(false);
   const [local, setLocal] = useState(value);
   const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement>(null);
@@ -92,7 +95,7 @@ export function InlineEditable({
   };
 
   const requiredHint = (
-    <span className="mt-0.5 block text-[11px] font-medium text-rose-600">必須項目です</span>
+    <span className="mt-0.5 block text-[11px] font-medium text-rose-600">{tr("必須項目です")}</span>
   );
   const isEmpty = !value.trim();
 

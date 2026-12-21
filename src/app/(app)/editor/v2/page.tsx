@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useSearchParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
@@ -8,6 +10,7 @@ import { useEffect } from "react";
  * 正規URL: /editor/[id]
  */
 export default function EditorV2Redirect() {
+  const tr = useSiteText();
   const searchParams = useSearchParams();
   const router = useRouter();
   const pageId = searchParams.get("pageId");
@@ -22,7 +25,7 @@ export default function EditorV2Redirect() {
 
   return (
     <div className="flex h-screen items-center justify-center bg-slate-100">
-      <p className="text-sm text-slate-600">リダイレクト中…</p>
+      <p className="text-sm text-slate-600">{tr("リダイレクト中…")}</p>
     </div>
   );
 }

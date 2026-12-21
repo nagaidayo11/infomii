@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -25,6 +27,7 @@ import { FullScreenLoadingOverlay } from "@/components/ui/FullScreenLoadingOverl
  * UIは日本語のみ
  */
 export function PageManagementPanel() {
+  const tr = useSiteText();
   const router = useRouter();
   const [cardPages, setCardPages] = useState<PageRow[]>([]);
   const [statusBySlug, setStatusBySlug] = useState<Record<string, "draft" | "published">>({});
@@ -134,10 +137,10 @@ export function PageManagementPanel() {
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
             <div>
               <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-                ページ管理
+                {tr("ページ管理")}
               </h1>
               <p className="mt-1 text-sm text-slate-500">
-                ゲスト向け案内ページの一覧と操作
+                {tr("ゲスト向け案内ページの一覧と操作")}
               </p>
             </div>
             <button
@@ -147,13 +150,13 @@ export function PageManagementPanel() {
               className="app-button-native inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold !text-white shadow-sm hover:bg-slate-800 disabled:opacity-60"
             >
               <span className="text-lg leading-none">+</span>
-              ページを追加
+              {tr("ページを追加")}
             </button>
           </div>
 
           {error && (
             <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
-              {error}
+              {tr(error)}
             </div>
           )}
 
@@ -162,8 +165,8 @@ export function PageManagementPanel() {
           </div>
           <div className="mb-10">
             <TemplateGallery
-              title="テンプレートギャラリー"
-              description="テンプレートを選ぶと、館内案内・WiFi・朝食・チェックアウト・アクセスなどの複数ページが自動作成されます。"
+              title={tr("テンプレートギャラリー")}
+              description={tr("テンプレートを選ぶと、館内案内・WiFi・朝食・チェックアウト・アクセスなどの複数ページが自動作成されます。")}
               onCreated={() => void load()}
             />
           </div>
@@ -172,10 +175,10 @@ export function PageManagementPanel() {
           <div className="overflow-hidden rounded-xl border border-ds-border bg-ds-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_4px_12px_rgba(0,0,0,0.04)]">
             <div className="border-b border-ds-border px-4 py-4 sm:px-5">
               <h2 className="text-[15px] font-semibold text-slate-900">
-                ページ一覧
+                {tr("ページ一覧")}
               </h2>
               <p className="mt-0.5 text-sm text-slate-500">
-                作成・編集・公開・削除を1ページ単位で管理します
+                {tr("作成・編集・公開・削除を1ページ単位で管理します")}
               </p>
             </div>
 
@@ -186,10 +189,10 @@ export function PageManagementPanel() {
             ) : cardPages.length === 0 ? (
               <div className="px-5 py-14 text-center">
                 <p className="text-sm text-slate-600">
-                  まだページがありません
+                  {tr("まだページがありません")}
                 </p>
                 <p className="mt-2 text-xs text-slate-400">
-                  右上の「+ ページを追加」から作成できます
+                  {tr("右上の「+ ページを追加」から作成できます")}
                 </p>
               </div>
             ) : (
@@ -209,7 +212,7 @@ export function PageManagementPanel() {
                               : "bg-amber-50 text-amber-800")
                           }
                         >
-                          {statusBySlug[page.slug] === "published" ? "公開中" : "下書き"}
+                          {statusBySlug[page.slug] === "published" ? tr("公開中") : tr("下書き")}
                         </span>
                       </div>
                       <div className="mt-3 grid grid-cols-1 gap-2">
@@ -217,7 +220,7 @@ export function PageManagementPanel() {
                           href={`/editor/${page.id}`}
                           className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-ds-border bg-white px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-50"
                         >
-                          編集する
+                          {tr("編集する")}
                         </Link>
                         <a
                           href={buildPublicQrUrl(page.slug)}
@@ -225,7 +228,7 @@ export function PageManagementPanel() {
                           rel="noreferrer"
                           className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-ds-border bg-white px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
                         >
-                          QRコードを開く
+                          {tr("QRコードを開く")}
                         </a>
                         <button
                           type="button"
@@ -233,7 +236,7 @@ export function PageManagementPanel() {
                           onClick={() => void onDeleteCardPage(page)}
                           className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-red-200 bg-white px-3 py-2.5 text-sm font-medium text-red-700 hover:bg-red-50 disabled:opacity-50"
                         >
-                          {deletingCardPageId === page.id ? "削除中…" : "削除"}
+                          {deletingCardPageId === page.id ? tr("削除中…") : tr("削除")}
                         </button>
                       </div>
                     </article>
@@ -244,19 +247,19 @@ export function PageManagementPanel() {
                   <thead>
                     <tr className="border-b border-ds-border bg-slate-50/80">
                       <th className="px-5 py-3 text-xs font-semibold text-slate-600">
-                        ページ名
+                        {tr("ページ名")}
                       </th>
                       <th className="px-4 py-3 text-xs font-semibold text-slate-600">
-                        公開状態
+                        {tr("公開状態")}
                       </th>
                       <th className="px-4 py-3 text-xs font-semibold text-slate-600">
-                        QRコード
+                        {tr("QRコード")}
                       </th>
                       <th className="px-4 py-3 text-center text-xs font-semibold text-slate-600">
-                        編集
+                        {tr("編集")}
                       </th>
                       <th className="px-5 py-3 text-right text-xs font-semibold text-slate-600">
-                        削除
+                        {tr("削除")}
                       </th>
                     </tr>
                   </thead>
@@ -281,8 +284,8 @@ export function PageManagementPanel() {
                             }
                           >
                             {statusBySlug[page.slug] === "published"
-                              ? "公開中"
-                              : "下書き"}
+                              ? tr("公開中")
+                              : tr("下書き")}
                           </span>
                         </td>
                         <td className="px-4 py-3">
@@ -292,7 +295,7 @@ export function PageManagementPanel() {
                             rel="noreferrer"
                             className="inline-flex min-h-[44px] items-center rounded-lg border border-ds-border bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
                           >
-                            QRコード
+                            {tr("QRコード")}
                           </a>
                         </td>
                         <td className="px-4 py-3 text-center">
@@ -300,7 +303,7 @@ export function PageManagementPanel() {
                             href={`/editor/${page.id}`}
                             className="inline-flex min-h-[44px] items-center rounded-lg border border-ds-border bg-white px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50"
                           >
-                            編集
+                            {tr("編集")}
                           </Link>
                         </td>
                         <td className="px-5 py-3 text-right">
@@ -310,7 +313,7 @@ export function PageManagementPanel() {
                             onClick={() => void onDeleteCardPage(page)}
                             className="inline-flex min-h-[44px] items-center rounded-lg border border-red-200 bg-white px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-50 disabled:opacity-50"
                           >
-                            {deletingCardPageId === page.id ? "削除中…" : "削除"}
+                            {deletingCardPageId === page.id ? tr("削除中…") : tr("削除")}
                           </button>
                         </td>
                       </tr>
@@ -324,7 +327,7 @@ export function PageManagementPanel() {
 
           <p className="mt-6 text-center text-xs text-slate-400">
             <Link href="/dashboard" className="hover:text-slate-600">
-              ← ダッシュボードに戻る
+              {tr("← ダッシュボードに戻る")}
             </Link>
           </p>
         </div>
@@ -338,8 +341,8 @@ export function PageManagementPanel() {
         creating &&
         createPortal(
           <FullScreenLoadingOverlay
-            title="作成中…"
-            subtitle="新しい案内ページを用意しています"
+            title={tr("作成中…")}
+            subtitle={tr("新しい案内ページを用意しています")}
             classNameZ="z-[90]"
           />,
           document.body

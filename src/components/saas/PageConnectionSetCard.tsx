@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useMemo, useState } from "react";
 import { PublishModal } from "@/components/editor/PublishModal";
 import {
@@ -21,6 +23,7 @@ function modeBadgeClass(mode: PageConnectionSet["mode"]): string {
 }
 
 function PagePublishBadge({ page }: { page: PageRow }) {
+  const tr = useSiteText();
   const published = page.publishStatus === "published";
   return (
     <span
@@ -31,7 +34,7 @@ function PagePublishBadge({ page }: { page: PageRow }) {
           : "bg-slate-100 text-slate-600 ring-1 ring-slate-200/80")
       }
     >
-      {published ? "公開中" : "非公開"}
+      {published ? tr("公開中") : tr("非公開")}
     </span>
   );
 }
@@ -91,6 +94,7 @@ export function PageConnectionSetCard({
   onDelete,
   onTogglePublish,
 }: PageConnectionSetCardProps) {
+  const tr = useSiteText();
   const [showTree, setShowTree] = useState(false);
   const [sharePage, setSharePage] = useState<PageRow | null>(null);
   const flatRows = useMemo(() => flattenPageConnectionTree(set), [set]);
@@ -131,7 +135,7 @@ export function PageConnectionSetCard({
         <div className="min-w-0">
           <h2 className="truncate text-sm font-semibold text-slate-900">{set.name}</h2>
           <p className="mt-0.5 text-xs text-slate-500">
-            {set.pageCount}ページ · 公開中 {publishedInSet}/{set.pageCount}
+            {set.pageCount === 1 ? tr("1ページ · 公開中") : `${set.pageCount} ${tr("ページ · 公開中")}`} {publishedInSet}/{set.pageCount}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -142,18 +146,18 @@ export function PageConnectionSetCard({
               className="rounded-md border border-[#e6e8eb] bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
               aria-expanded={showTree}
             >
-              {showTree ? "つながり図を閉じる" : "つながり図"}
+              {showTree ? tr("つながり図を閉じる") : tr("つながり図")}
             </button>
           ) : null}
           <span className={"rounded-md px-2 py-0.5 text-xs font-medium " + modeBadgeClass(set.mode)}>
-            {modeLabel(set.mode)}
+            {tr(modeLabel(set.mode))}
           </span>
         </div>
       </div>
 
       {showTree && treeLayout ? (
         <div className="border-b border-slate-100 bg-slate-50/60 px-4 py-3">
-          <p className="mb-2 text-xs text-slate-500">ルートからリンク先へ、1本ずつ繋がる構造です。</p>
+          <p className="mb-2 text-xs text-slate-500">{tr("ルートからリンク先へ、1本ずつ繋がる構造です。")}</p>
           <div className="-mx-1 overflow-x-auto px-1">
             <div className="relative" style={{ width: `${treeLayout.width}px`, height: `${treeLayout.height}px` }}>
               <svg className="absolute inset-0 h-full w-full" aria-hidden>
@@ -178,11 +182,11 @@ export function PageConnectionSetCard({
                   style={{ left: `${node.x}px`, top: `${node.y}px` }}
                 >
                   <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
-                    {node.depth === 0 ? "ルート" : `階層 ${node.depth}`}
+                    {node.depth === 0 ? tr("ルート") : `${tr("階層")} ${node.depth}`}
                   </div>
                   <div className="mt-1 flex flex-wrap items-center gap-1">
                     <div className="line-clamp-1 min-w-0 flex-1 text-xs font-medium text-slate-900">
-                      {node.page.title || "(無題)"}
+                      {node.page.title || tr("(無題)")}
                     </div>
                     <PagePublishBadge page={node.page} />
                   </div>
@@ -193,7 +197,7 @@ export function PageConnectionSetCard({
         </div>
       ) : null}
 
-      <ul className="divide-y divide-slate-100" aria-label={`${set.name}の階層`}>
+      <ul className="divide-y divide-slate-100" aria-label={`${set.name}${tr("の階層")}`}>
         {flatRows.map((row) => (
           <li key={row.page.id} className="px-3 py-2.5 sm:px-4">
             <div
@@ -213,17 +217,17 @@ export function PageConnectionSetCard({
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="truncate text-sm font-medium text-slate-900">
-                      {row.page.title || "(無題)"}
+                      {row.page.title || tr("(無題)")}
                     </span>
                     <PagePublishBadge page={row.page} />
                     {row.isRoot ? (
                       <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600">
-                        ルート
+                        {tr("ルート")}
                       </span>
                     ) : null}
                   </div>
                   {row.hasChildren ? (
-                    <p className="mt-0.5 text-xs text-slate-400">下層ページあり</p>
+                    <p className="mt-0.5 text-xs text-slate-400">{tr("下層ページあり")}</p>
                   ) : null}
                 </div>
               </div>
@@ -235,7 +239,7 @@ export function PageConnectionSetCard({
                     rel="noopener noreferrer"
                     className="rounded-md px-2 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100"
                   >
-                    公開ページ <span aria-hidden="true">↗</span>
+                    {tr("公開ページ")} <span aria-hidden="true">↗</span>
                   </a>
                 )}
                 <button
@@ -243,7 +247,7 @@ export function PageConnectionSetCard({
                   onClick={() => onEdit(row.page)}
                   className="rounded-md bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-900 hover:bg-slate-200"
                 >
-                  編集
+                  {tr("編集")}
                 </button>
                 {row.page.publishStatus === "published" && (
                   <button
@@ -269,7 +273,7 @@ export function PageConnectionSetCard({
                   <summary
                     className="flex size-8 cursor-pointer list-none items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 [&::-webkit-details-marker]:hidden"
                     aria-label={`${row.page.title || "無題のページ"}のその他の操作`}
-                    title="その他の操作"
+                    title={tr("その他の操作")}
                   >
                     <span aria-hidden="true">•••</span>
                   </summary>
@@ -285,7 +289,7 @@ export function PageConnectionSetCard({
                       onClick={() => onRename(row.page)}
                       className="block w-full rounded-md px-3 py-2 text-left text-xs text-slate-700 hover:bg-slate-100"
                     >
-                      名前変更
+                      {tr("名前変更")}
                     </button>
                     {onTogglePublish && (
                       <button
@@ -297,8 +301,8 @@ export function PageConnectionSetCard({
                         className="block w-full rounded-md px-3 py-2 text-left text-xs text-slate-700 hover:bg-slate-100 disabled:opacity-50"
                       >
                         {togglingPageId === row.page.id
-                          ? "切替中…"
-                          : row.page.publishStatus === "published" ? "非公開にする" : "公開する"}
+                          ? tr("切替中…")
+                          : row.page.publishStatus === "published" ? tr("非公開にする") : tr("公開する")}
                       </button>
                     )}
                     <div className="my-1 border-t border-slate-100" />
@@ -308,7 +312,7 @@ export function PageConnectionSetCard({
                       onClick={() => onDelete(row.page)}
                       className="block w-full rounded-md px-3 py-2 text-left text-xs text-red-700 hover:bg-red-50 disabled:opacity-50"
                     >
-                      {deletingPageId === row.page.id ? "削除中…" : "削除"}
+                      {deletingPageId === row.page.id ? tr("削除中…") : tr("削除")}
                     </button>
                   </div>
                 </details>
@@ -320,7 +324,7 @@ export function PageConnectionSetCard({
       {sharePage && (
         <PublishModal
           publicUrl={buildPagePublicUrl(sharePage.slug, sharePage.kind)}
-          pageTitle={sharePage.title || "無題のページ"}
+          pageTitle={sharePage.title || tr("無題のページ")}
           slug={sharePage.slug}
           variant="share"
           onClose={() => setSharePage(null)}

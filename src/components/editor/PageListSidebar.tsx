@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { listPagesForHotel, type PageRow } from "@/lib/storage";
@@ -14,6 +16,7 @@ type PageListSidebarProps = {
  * 施設内のページ一覧。スマホ枠の左右余白に表示し、クリックでそのページの編集に遷移。
  */
 export function PageListSidebar({ currentPageId, position }: PageListSidebarProps) {
+  const tr = useSiteText();
   const [pages, setPages] = useState<PageRow[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -29,9 +32,9 @@ export function PageListSidebar({ currentPageId, position }: PageListSidebarProp
   return (
     <aside
       className="flex w-[140px] shrink-0 flex-col"
-      aria-label={position === "left" ? "他のページ（左）" : "他のページ（右）"}
+      aria-label={position === "left" ? tr("他のページ（左）") : tr("他のページ（右）")}
     >
-      <div className="mb-2 px-1 text-xs font-medium text-slate-500">他のページ</div>
+      <div className="mb-2 px-1 text-xs font-medium text-slate-500">{tr("他のページ")}</div>
       <div className="flex flex-col gap-2 overflow-y-auto">
         {others.map((page) => (
           <Link

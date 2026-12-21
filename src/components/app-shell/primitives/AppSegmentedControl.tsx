@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 export type AppSegmentOption = {
   id: string;
   label: string;
@@ -28,6 +30,7 @@ export function AppSegmentedControl({
   className = "",
 }: AppSegmentedControlProps) {
   const filled = variant === "filled";
+  const tr = useSiteText();
 
   return (
     <div
@@ -38,7 +41,7 @@ export function AppSegmentedControl({
         className
       }
       role="tablist"
-      aria-label={ariaLabel}
+      aria-label={tr(ariaLabel)}
     >
       <div
         className={
@@ -62,7 +65,7 @@ export function AppSegmentedControl({
                 (active ? "app-segmented-item--active" : "")
               }
             >
-              {opt.label}
+              {tr(opt.label)}
             </button>
           );
         })}

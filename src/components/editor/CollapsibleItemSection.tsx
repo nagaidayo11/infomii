@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useId, useState, type ReactNode } from "react";
 import { moveListItem } from "@/lib/editor/move-list-item";
 
@@ -92,6 +94,7 @@ export function CollapsibleItemSection({
   removeLabel = "削除",
   children,
 }: CollapsibleItemSectionProps) {
+  const tr = useSiteText();
   const panelId = useId();
   return (
     <div data-settings-item="" className="rounded-xl border border-slate-200 bg-slate-50/50">
@@ -99,7 +102,7 @@ export function CollapsibleItemSection({
         <button
           type="button"
           className="grid h-9 w-7 shrink-0 cursor-grab place-items-center rounded-md text-slate-400 hover:bg-white hover:text-slate-600 active:cursor-grabbing"
-          aria-label="並べ替え"
+          aria-label={tr("並べ替え")}
           onKeyDown={(event) => {
             if (event.key === "ArrowUp") {
               event.preventDefault();
@@ -184,7 +187,7 @@ export function CollapsibleItemSection({
           className="flex min-w-0 flex-1 items-center gap-2 rounded-md px-1 py-1.5 text-left transition hover:bg-white/80"
         >
           <span className="min-w-0 flex-1 truncate text-sm font-medium text-slate-800">
-            {label.trim() || "項目"}
+            {label.trim() ? tr(label.trim()) : tr("項目")}
           </span>
           <svg
             className={
@@ -211,7 +214,7 @@ export function CollapsibleItemSection({
             {children}
             <div className="flex justify-end pt-1">
               <button type="button" onClick={onRemove} className={removeButtonClass}>
-                {removeLabel}
+                {tr(removeLabel)}
               </button>
             </div>
           </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { LineIcon, normalizeIconToken } from "@/components/cards/LineIcon";
 import type { SaasBlock } from "../types";
 import { CopyButton } from "./CopyButton";
@@ -7,6 +9,7 @@ import { CopyButton } from "./CopyButton";
 type InfoRow = { id?: string; label?: string; value?: string };
 
 export function SaasInfoBlock({ block }: { block: SaasBlock }) {
+  const tr = useSiteText();
   const iconName = normalizeIconToken(block.content.icon ?? "wifi", "wifi");
   const title = (block.content.title as string) ?? "情報";
   const rows = (block.content.rows as InfoRow[]) ?? [];
@@ -33,7 +36,7 @@ export function SaasInfoBlock({ block }: { block: SaasBlock }) {
       <div className="min-h-0 flex-1 space-y-0 overflow-auto">
         {validRows.length === 0 ? (
           <div className="flex flex-1 items-center justify-center px-6 py-8 text-center text-sm text-slate-400">
-            ラベルと値を追加
+            {tr("ラベルと値を追加")}
           </div>
         ) : (
           validRows.map((row, i) => (
@@ -52,7 +55,7 @@ export function SaasInfoBlock({ block }: { block: SaasBlock }) {
               {row.value && (
                 <CopyButton
                   text={row.value}
-                  label="値をコピー"
+                  label={tr("値をコピー")}
                   className="shrink-0 rounded-[12px] border border-slate-200 bg-white px-3 py-1.5 text-slate-600 hover:bg-slate-50"
                 />
               )}

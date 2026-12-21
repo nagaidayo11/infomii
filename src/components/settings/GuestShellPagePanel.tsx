@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   clampGuestShellConfigForPlan,
@@ -31,6 +33,7 @@ function PageShellCue({
   onSeparate: () => void;
   onReturn: () => void;
 }) {
+  const tr = useSiteText();
   const linked = mode !== "separate";
   const caption =
     mode === "root"
@@ -49,7 +52,7 @@ function PageShellCue({
             <CueArrow linked={linked} />
           </>
         )}
-        <CuePhone label="今のページ" />
+        <CuePhone label={tr("今のページ")} />
       </div>
       <p className="mt-2 text-center text-[11px] leading-snug text-slate-600">{caption}</p>
       {actionLabel ? (
@@ -111,6 +114,7 @@ export function GuestShellPagePanel({
   onConfigChange,
   onShellMeta,
 }: GuestShellPagePanelProps) {
+  const tr = useSiteText();
   const resolvedPlan: PlanLimitTier =
     planTier ?? (isBusinessPlan ? "business" : "free");
   const [state, setState] = useState<PageGuestShellEditorState | null>(null);
@@ -218,7 +222,7 @@ export function GuestShellPagePanel({
   const inheritBanner = state ? (
     <PageShellCue
       mode={state.isRootPage ? "root" : state.mode === "inherited" ? "inherited" : "separate"}
-      rootTitle={state.rootPageTitle || "ルート"}
+      rootTitle={state.rootPageTitle || tr("ルート")}
       saving={saving}
       onSeparate={handleStartOverride}
       onReturn={() => void handleClearOverride()}
@@ -229,8 +233,8 @@ export function GuestShellPagePanel({
     return (
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
         <div className="border-b border-slate-200 bg-white px-4 py-3">
-          <h2 className="text-sm font-semibold text-slate-800">ページ設定</h2>
-          <div className="mt-3 h-24 animate-pulse rounded-lg bg-slate-100" aria-label="読み込み中" />
+          <h2 className="text-sm font-semibold text-slate-800">{tr("ページ設定")}</h2>
+          <div className="mt-3 h-24 animate-pulse rounded-lg bg-slate-100" aria-label={tr("読み込み中")} />
         </div>
       </div>
     );
@@ -239,7 +243,7 @@ export function GuestShellPagePanel({
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
       <div className="border-b border-slate-200 bg-white px-4 pt-3 pb-2">
-        <h2 className="text-sm font-semibold text-slate-800">ページ設定</h2>
+        <h2 className="text-sm font-semibold text-slate-800">{tr("ページ設定")}</h2>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
         <GuestShellEditorForm
@@ -260,7 +264,7 @@ export function GuestShellPagePanel({
               onClick={() => setConfig(createDefaultGuestShellConfig())}
               className="inline-flex min-h-[36px] items-center justify-center rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-800"
             >
-              初期値に戻す
+              {tr("初期値に戻す")}
             </button>
           }
         />
@@ -270,7 +274,7 @@ export function GuestShellPagePanel({
               "mt-3 text-sm " + (messageTone === "success" ? "text-emerald-700" : "text-red-600")
             }
           >
-            {message}
+            {tr(message)}
           </p>
         ) : null}
       </div>

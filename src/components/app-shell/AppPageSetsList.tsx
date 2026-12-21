@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { flattenPageConnectionTree, type PageConnectionSet, type PageRow } from "@/lib/storage";
 import { AppWorksList, AppWorksListItemMotion } from "./AppWorksList";
 import { AppWorksListItem } from "./AppWorksListItem";
@@ -52,6 +54,7 @@ export function AppPageSetsList({
   motionStartIndex = 0,
   ...itemProps
 }: AppPageSetsListProps) {
+  const tr = useSiteText();
   const getMotionOffset = (setIndex: number) =>
     motionStartIndex +
     sets.slice(0, setIndex).reduce((acc, set) => {
@@ -69,7 +72,7 @@ export function AppPageSetsList({
             <div key={set.id} className="app-page-set app-page-set--linked app-reveal">
               <div className="app-page-set-header">
                 <p className="app-page-set-title">{set.name}</p>
-                <span className="app-page-set-badge">連携ページ</span>
+                <span className="app-page-set-badge">{tr("連携ページ")}</span>
               </div>
               <AppWorksList variant="grouped">
                 {rows.map((row, rowIndex) =>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -25,6 +27,7 @@ const QR_DISPLAY_SIZE = 400;
  * ゲストページ用QRの表示・ダウンロード・印刷・リンクコピー（日本語UI）
  */
 export function QrGeneratorPanel() {
+  const tr = useSiteText();
   const [items, setItems] = useState<Information[]>([]);
   const [selectedId, setSelectedId] = useState<string>("");
   const [loading, setLoading] = useState(true);
@@ -113,36 +116,35 @@ export function QrGeneratorPanel() {
         <div className="mx-auto max-w-lg">
           <header className="mb-8 text-center">
             <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-              QRコード生成
+              {tr("QRコード生成")}
             </h1>
             <p className="mt-2 text-sm text-slate-500">
-              ゲストページ用のQRを表示・保存・印刷できます
+              {tr("ゲストページ用のQRを表示・保存・印刷できます")}
             </p>
           </header>
 
           {error && (
             <div className="mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-center text-sm text-red-800">
-              {error}
+              {tr(error)}
             </div>
           )}
 
           {/* ページ選択 */}
           <div className="mb-6 rounded-lg border border-[#e6e8eb] bg-white p-4">
             <label className="block text-xs font-medium text-slate-500">
-              ページを選択
+              {tr("ページを選択")}
             </label>
             {loading ? (
-              <p className="mt-2 text-sm text-slate-500">読み込み中…</p>
+              <p className="mt-2 text-sm text-slate-500">{tr("読み込み中…")}</p>
             ) : items.length === 0 ? (
               <p className="mt-2 text-sm text-slate-600">
-                ページがありません。
+                {tr("ページがありません。")}{" "}
                 <Link
                   href="/dashboard/pages"
                   className="ml-1 font-medium text-blue-600 hover:underline"
                 >
-                  ページ管理
+                  {tr("ページ管理")}
                 </Link>
-                から作成してください。
               </p>
             ) : (
               <select
@@ -168,7 +170,7 @@ export function QrGeneratorPanel() {
                 <div className="rounded-lg border border-[#e6e8eb] bg-white p-4">
                   <Image
                     src={qrImageSrc}
-                    alt="QRコード"
+                    alt={tr("QRコード")}
                     width={QR_DISPLAY_SIZE}
                     height={QR_DISPLAY_SIZE}
                     className="h-auto w-full max-w-[320px] sm:max-w-none"
@@ -178,7 +180,7 @@ export function QrGeneratorPanel() {
                 </div>
               </div>
               <p className="mt-4 text-center text-xs text-slate-500">
-                スマホで読み取るとゲスト向けページが開きます
+                {tr("スマホで読み取るとゲスト向けページが開きます")}
               </p>
 
               {/* アクション */}
@@ -188,14 +190,14 @@ export function QrGeneratorPanel() {
                   onClick={() => void handleDownload()}
                   className="inline-flex justify-center rounded-md border border-[#e6e8eb] bg-white px-4 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-50"
                 >
-                  ダウンロード
+                  {tr("ダウンロード")}
                 </button>
                 <button
                   type="button"
                   onClick={() => void handleCopyLink()}
                   className="inline-flex justify-center rounded-md border border-[#e6e8eb] bg-white px-4 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-50"
                 >
-                  {copied ? "コピーしました" : "URLをコピー"}
+                  {copied ? tr("コピーしました") : tr("URLをコピー")}
                 </button>
                 <a
                   href={printHref}
@@ -203,7 +205,7 @@ export function QrGeneratorPanel() {
                   rel="noreferrer"
                   className="app-button-native inline-flex justify-center rounded-md bg-slate-900 px-4 py-2.5 text-sm font-medium !text-white transition hover:bg-slate-800 sm:ml-auto"
                 >
-                  印刷設定
+                  {tr("印刷設定")}
                 </a>
                 <a
                   href={qrImageSrc}
@@ -211,18 +213,18 @@ export function QrGeneratorPanel() {
                   rel="noreferrer"
                   className="app-button-native inline-flex justify-center rounded-md bg-slate-900 px-4 py-2.5 text-sm font-medium !text-white hover:bg-slate-800"
                 >
-                  QRコード生成
+                  {tr("QRコード生成")}
                 </a>
               </div>
               {!canUseTemplate ? (
                 <p className="mt-2 text-xs text-slate-500">
-                  印刷テンプレートはProプラン以上で利用できます（印刷設定画面で選択）。
+                  {tr("印刷テンプレートはProプラン以上で利用できます（印刷設定画面で選択）。")}
                 </p>
               ) : null}
 
               <div className="mt-6 rounded-lg border border-slate-100 bg-slate-50 px-3 py-2">
                 <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
-                  QRリンク（ゲストが開くURL）
+                  {tr("QRリンク（ゲストが開くURL）")}
                 </p>
                 <p className="mt-1 break-all text-xs text-slate-700">{qrLink}</p>
               </div>
@@ -231,11 +233,11 @@ export function QrGeneratorPanel() {
 
           <p className="mt-8 text-center text-xs text-slate-400">
             <Link href="/dashboard/qr" className="hover:text-slate-600">
-              QR管理（スキャン分析）
+              {tr("QR管理（スキャン分析）")}
             </Link>
             {" · "}
             <Link href="/dashboard" className="hover:text-slate-600">
-              ダッシュボード
+              {tr("ダッシュボード")}
             </Link>
           </p>
         </div>

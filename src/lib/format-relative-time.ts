@@ -1,14 +1,12 @@
-/** Relative time label for ja-JP UI (作品一覧など). */
-export function formatRelativeTimeJa(dateStr: string): string {
-  const d = new Date(dateStr);
-  const now = new Date();
-  const diffMs = now.getTime() - d.getTime();
-  const diffMins = Math.floor(diffMs / 60000);
-  const diffHours = Math.floor(diffMs / 3600000);
-  const diffDays = Math.floor(diffMs / 86400000);
-  if (diffMins < 1) return "たった今";
-  if (diffMins < 60) return `${diffMins}分前`;
-  if (diffHours < 24) return `${diffHours}時間前`;
-  if (diffDays < 7) return `${diffDays}日前`;
-  return new Intl.DateTimeFormat("ja-JP", { month: "short", day: "numeric" }).format(d);
+/** Format client-side timestamps in the browser's language. */
+export function formatRelativeTime(value: string | number, showSeconds = false): string {
+  const date = new Date(value);
+  const seconds = Math.floor((Date.now() - date.getTime()) / 1000);
+  if (!Number.isFinite(seconds)) return "";
+  const relative = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
+  if (seconds < 60) return relative.format(showSeconds && seconds >= 10 ? -seconds : 0, "second");
+  if (seconds < 3600) return relative.format(-Math.floor(seconds / 60), "minute");
+  if (seconds < 86400) return relative.format(-Math.floor(seconds / 3600), "hour");
+  if (seconds < 604800) return relative.format(-Math.floor(seconds / 86400), "day");
+  return date.toLocaleDateString(undefined, { month: "short", day: "numeric" });
 }

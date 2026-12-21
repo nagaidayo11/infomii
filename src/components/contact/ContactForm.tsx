@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/components/auth-provider";
 import { useClientShell } from "@/components/app-shell/useClientShell";
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 import { Button, Input } from "@/components/ui";
 import { openUrlViaNativeApp } from "@/lib/native-app-bridge";
 import {
@@ -38,6 +39,8 @@ export function ContactForm() {
   const searchParams = useSearchParams();
   const { user } = useAuth();
   const { isAppShell } = useClientShell();
+  const lang = useSiteLanguage();
+  const tr = useSiteText();
   const topicFromUrl = searchParams.get("topic");
 
   const [topic, setTopic] = useState<ContactTopicId>(
@@ -62,7 +65,7 @@ export function ContactForm() {
     () => validateContactPayload({ topic, message, email, name }),
     [topic, message, email, name],
   );
-  const mailtoHref = parsed.ok ? buildContactMailto(parsed.value) : buildBlankContactMailto();
+  const mailtoHref = parsed.ok ? buildContactMailto(parsed.value, lang) : buildBlankContactMailto();
 
   const textareaClass = isAppShell
     ? "w-full min-h-[160px] rounded-xl border border-[var(--app-border)] bg-[var(--app-card)] px-3 py-2.5 text-sm text-[var(--app-text)] outline-none placeholder:text-[var(--app-text-muted)] focus:border-[var(--app-accent)]"
@@ -86,14 +89,14 @@ export function ContactForm() {
       setError(parsed.error);
       return;
     }
-    launchMail(buildContactMailto(parsed.value));
+    launchMail(buildContactMailto(parsed.value, lang));
   }
 
   return (
     <form onSubmit={onSubmit} className="space-y-5" noValidate>
       <fieldset>
         <legend className={isAppShell ? "mb-2 text-sm font-medium text-[var(--app-text)]" : "mb-2 text-sm font-medium text-slate-800"}>
-          内容の種類
+          {tr("内容の種類")}
         </legend>
         <div className="grid gap-x-4 sm:grid-cols-2">
           {CONTACT_TOPICS.map((item) => (
@@ -106,7 +109,7 @@ export function ContactForm() {
                 onChange={() => setTopic(item.id)}
                 className="size-4 shrink-0 accent-emerald-700"
               />
-              {item.label}
+              {tr(item.label)}
             </label>
           ))}
         </div>
@@ -117,7 +120,7 @@ export function ContactForm() {
           htmlFor="contact-message"
           className={isAppShell ? "mb-1.5 block text-sm font-medium text-[var(--app-text)]" : "mb-1.5 block text-xs font-medium text-ds-muted"}
         >
-          本文
+          {tr("本文")}
         </label>
         <textarea
           id="contact-message"
@@ -129,20 +132,20 @@ export function ContactForm() {
           className={textareaClass}
           placeholder={
             topic === "feature"
-              ? "こういうブロックが欲しい、など。ざっくりで大丈夫です。"
+              ? tr("こういうブロックが欲しい、など。ざっくりで大丈夫です。")
               : topic === "usability"
-                ? "どこでつまずいたか、わかればページ名もあると助かります。"
-                : "導入の相談、使い方、なんでもどうぞ。"
+                ? tr("どこでつまずいたか、わかればページ名もあると助かります。")
+                : tr("導入の相談、使い方、なんでもどうぞ。")
           }
         />
         <p className={isAppShell ? "mt-1 text-xs text-[var(--app-text-muted)]" : "mt-1 text-xs text-slate-500"}>
-          残り {remaining} 文字
+          {tr("残り")} {remaining} {tr("文字")}
         </p>
       </div>
 
       <Input
         id="contact-email"
-        label="返信先メール"
+        label={tr("返信先メール")}
         type="email"
         autoComplete="email"
         required
@@ -152,27 +155,27 @@ export function ContactForm() {
       />
       <Input
         id="contact-name"
-        label="お名前（任意）"
+        label={tr("お名前（任意）")}
         type="text"
         autoComplete="name"
         value={name}
         onChange={(event) => setName(event.target.value)}
-        placeholder="施設名でも構いません"
+        placeholder={tr("施設名でも構いません")}
       />
 
       {error ? (
         <p className="text-sm text-red-600" role="alert">
-          {error}
+          {tr(error)}
         </p>
       ) : null}
 
       {opened ? (
         <p className={isAppShell ? "text-sm text-[var(--app-text-muted)]" : "text-sm text-slate-600"} role="status">
-          メールアプリを開きました。本文を確認して送信してください。開かない場合は下のリンクからどうぞ。
+          {tr("メールアプリを開きました。本文を確認して送信してください。開かない場合は下のリンクからどうぞ。")}
         </p>
       ) : (
         <p className={isAppShell ? "text-sm text-[var(--app-text-muted)]" : "text-sm text-slate-500"}>
-          ボタンを押すとメールアプリが開き、宛先・件名・本文が入った状態になります。
+          {tr("ボタンを押すとメールアプリが開き、宛先・件名・本文が入った状態になります。")}
         </p>
       )}
 
@@ -187,15 +190,17 @@ export function ContactForm() {
               setOpened(true);
             }}
           >
-            メールアプリで送る
+            {tr("メールアプリで送る")}
           </Button>
         ) : (
           <Button type="submit" className="min-h-[44px]">
-            メールアプリで送る
+            {tr("メールアプリで送る")}
           </Button>
         )}
         <a href={buildBlankContactMailto()} className={quietLinkClass}>
-          {SUPPORT_EMAIL} へ空のメールを開く
+          {lang === "en" || lang === "zh"
+            ? `${tr("へ空のメールを開く")} ${SUPPORT_EMAIL}`
+            : `${SUPPORT_EMAIL} ${tr("へ空のメールを開く")}`}
         </a>
       </div>
     </form>

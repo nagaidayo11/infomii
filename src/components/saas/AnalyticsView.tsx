@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import Link from "next/link";
 import { triggerAnalyticsCsvDownload } from "@/lib/analytics-csv-export";
 import { AnalyticsProGate } from "@/components/dashboard/AnalyticsProGate";
@@ -56,6 +58,7 @@ function SimpleBarRow({
  * Simple charts, clear labels, guest engagement at a glance.
  */
 export function AnalyticsView() {
+  const tr = useSiteText();
   const { isAppShell } = useClientShell();
   const dashboard = useAnalyticsDashboard();
 
@@ -90,14 +93,14 @@ export function AnalyticsView() {
     return (
       <div className="app-main-container space-y-6">
         <header className="app-page-header">
-          <h1 className="app-page-title">分析ダッシュボード</h1>
+          <h1 className="app-page-title">{tr("分析ダッシュボード")}</h1>
         </header>
         <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
-          {error}
+          {tr(error)}
         </div>
         <p className="text-sm text-slate-600">
           <Link href="/dashboard" className="font-medium text-slate-800 hover:text-slate-900">
-            ← ダッシュボードに戻る
+            {tr("← ダッシュボードに戻る")}
           </Link>
         </p>
       </div>
@@ -108,8 +111,8 @@ export function AnalyticsView() {
     return (
       <div className="app-main-container space-y-6">
         <header className="app-page-header">
-          <h1 className="app-page-title">分析ダッシュボード</h1>
-          <p className="app-page-subtitle">データを読み込んでいます</p>
+          <h1 className="app-page-title">{tr("分析ダッシュボード")}</h1>
+          <p className="app-page-subtitle">{tr("データを読み込んでいます")}</p>
         </header>
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {[1, 2, 3, 4].map((i) => (
@@ -130,9 +133,9 @@ export function AnalyticsView() {
     <div className="app-main-container space-y-6">
       <header className="app-page-header flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="app-page-title">分析ダッシュボード</h1>
+          <h1 className="app-page-title">{tr("分析ダッシュボード")}</h1>
           <p className="app-page-subtitle">
-            お客様の閲覧状況を確認し、ゲストエンゲージメントを把握できます
+            {tr("お客様の閲覧状況を確認し、ゲストエンゲージメントを把握できます")}
           </p>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
@@ -142,7 +145,7 @@ export function AnalyticsView() {
               onClick={() => triggerAnalyticsCsvDownload(metrics, pageViews)}
               className="app-button-native inline-flex min-h-[44px] items-center justify-center rounded-md border border-[#e6e8eb] bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 sm:min-h-0"
             >
-              CSVをダウンロード（Business）
+              {tr("CSVをダウンロード（Business）")}
             </button>
           ) : null}
           <PageHelp
@@ -155,33 +158,33 @@ export function AnalyticsView() {
 
       {error && (
         <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
-          {error}
+          {tr(error)}
         </div>
       )}
 
       {/* Primary metrics: Total page views, Views today, 7d, QR */}
       <section>
-        <h2 className="app-section-title">主要指標</h2>
+        <h2 className="app-section-title">{tr("主要指標")}</h2>
         <div className="mt-3 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           <AnalyticsSummaryCard
-            label="総ページビュー"
+            label={tr("総ページビュー")}
             value={loading ? "—" : totalViews}
-            sub="直近30日"
+            sub={tr("直近30日")}
           />
           <AnalyticsSummaryCard
-            label="本日の閲覧"
+            label={tr("本日の閲覧")}
             value={loading ? "—" : todayViews}
-            sub="今日"
+            sub={tr("今日")}
           />
           <AnalyticsSummaryCard
-            label="7日間の閲覧"
+            label={tr("7日間の閲覧")}
             value={loading ? "—" : (metrics?.totalViews7d ?? 0)}
-            sub="直近7日"
+            sub={tr("直近7日")}
           />
           <AnalyticsSummaryCard
-            label="QR経由（7日）"
+            label={tr("QR経由（7日）")}
             value={loading ? "—" : (metrics?.qrViews7d ?? 0)}
-            sub="QRコード経由"
+            sub={tr("QRコード経由")}
           />
         </div>
       </section>
@@ -190,8 +193,8 @@ export function AnalyticsView() {
       <section>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="app-section-title">日別ビュー</h2>
-            <p className="mt-1 text-sm text-slate-500">直近{dayRange}日間の日別閲覧数</p>
+            <h2 className="app-section-title">{tr("日別ビュー")}</h2>
+            <p className="mt-1 text-sm text-slate-500">{tr("直近")}{dayRange}{tr("日間の日別閲覧数")}</p>
           </div>
           <div className="inline-flex rounded-lg border border-slate-200 bg-white p-1">
             {ANALYTICS_DAY_RANGE_OPTIONS.map((days) => (
@@ -206,7 +209,7 @@ export function AnalyticsView() {
                 }`}
                 aria-pressed={dayRange === days}
               >
-                {days}日
+                {days}{tr("日")}
               </button>
             ))}
           </div>
@@ -252,7 +255,7 @@ export function AnalyticsView() {
           </div>
         ) : (
           <p className="mt-3 rounded-lg border border-dashed border-[#e6e8eb] bg-slate-50/50 py-8 text-center text-sm text-slate-500">
-            まだデータがありません
+            {tr("まだデータがありません")}
           </p>
         )}
       </section>
@@ -260,8 +263,8 @@ export function AnalyticsView() {
       {/* Views by country & language — simple horizontal bar charts */}
       <div className="grid gap-6 lg:grid-cols-2">
         <section>
-          <h2 className="app-section-title">国別ビュー</h2>
-          <p className="mt-1 text-sm text-slate-500">アクセス元の国・地域</p>
+          <h2 className="app-section-title">{tr("国別ビュー")}</h2>
+          <p className="mt-1 text-sm text-slate-500">{tr("アクセス元の国・地域")}</p>
           {loading ? (
             <div className="mt-3 h-48 animate-pulse rounded-lg bg-slate-100" />
           ) : byCountry.length > 0 ? (
@@ -269,7 +272,7 @@ export function AnalyticsView() {
               {byCountry.slice(0, 10).map(({ country, count }) => (
                 <SimpleBarRow
                   key={country}
-                  label={country || "不明"}
+                  label={country || tr("不明")}
                   count={count}
                   maxCount={maxCountry}
                 />
@@ -277,14 +280,14 @@ export function AnalyticsView() {
             </div>
           ) : (
             <p className="mt-3 rounded-lg border border-dashed border-[#e6e8eb] bg-slate-50/50 py-8 text-center text-sm text-slate-500">
-              データがありません
+              {tr("データがありません")}
             </p>
           )}
         </section>
 
         <section>
-          <h2 className="app-section-title">言語別ビュー</h2>
-          <p className="mt-1 text-sm text-slate-500">ブラウザの言語設定</p>
+          <h2 className="app-section-title">{tr("言語別ビュー")}</h2>
+          <p className="mt-1 text-sm text-slate-500">{tr("ブラウザの言語設定")}</p>
           {loading ? (
             <div className="mt-3 h-48 animate-pulse rounded-lg bg-slate-100" />
           ) : byLanguage.length > 0 ? (
@@ -292,7 +295,7 @@ export function AnalyticsView() {
               {byLanguage.slice(0, 10).map(({ language, count }) => (
                 <SimpleBarRow
                   key={language}
-                  label={language || "不明"}
+                  label={language || tr("不明")}
                   count={count}
                   maxCount={maxLanguage}
                 />
@@ -300,7 +303,7 @@ export function AnalyticsView() {
             </div>
           ) : (
             <p className="mt-3 rounded-lg border border-dashed border-[#e6e8eb] bg-slate-50/50 py-8 text-center text-sm text-slate-500">
-              データがありません
+              {tr("データがありません")}
             </p>
           )}
         </section>
@@ -308,8 +311,8 @@ export function AnalyticsView() {
 
       {/* Top pages */}
       <section>
-        <h2 className="app-section-title">人気ページ</h2>
-        <p className="mt-1 text-sm text-slate-500">閲覧数が多いページ（直近7日）</p>
+        <h2 className="app-section-title">{tr("人気ページ")}</h2>
+        <p className="mt-1 text-sm text-slate-500">{tr("閲覧数が多いページ（直近7日）")}</p>
         {loading ? (
           <div className="mt-3 space-y-2">
             {[1, 2, 3, 4, 5].map((i) => (
@@ -331,12 +334,12 @@ export function AnalyticsView() {
                     <span className="truncate font-medium text-slate-900">{page.title}</span>
                   </div>
                   <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 text-sm tabular-nums text-slate-600 sm:justify-end sm:gap-3">
-                    <span>{page.views} 回</span>
+                    <span>{page.views} {tr("回")}</span>
                     <Link
                       href="/dashboard/pages"
                       className="inline-flex min-h-[40px] items-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 sm:min-h-0 sm:px-2.5 sm:py-1.5"
                     >
-                      ページ一覧
+                      {tr("ページ一覧")}
                     </Link>
                   </div>
                 </li>
@@ -345,7 +348,7 @@ export function AnalyticsView() {
           </div>
         ) : (
           <p className="mt-3 rounded-lg border border-dashed border-[#e6e8eb] bg-slate-50/50 py-8 text-center text-sm text-slate-500">
-            まだデータがありません
+            {tr("まだデータがありません")}
           </p>
         )}
       </section>

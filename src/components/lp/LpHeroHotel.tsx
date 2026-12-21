@@ -8,11 +8,14 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui";
 import { LP_HOTEL_CTA_LG_CLASS } from "@/lib/lp/hotel-accent";
 import { LP_ASSET_VERSION } from "@/lib/lp/data";
+import { lpText } from "@/lib/lp/lp-text";
+import type { SupportedLocale } from "@/lib/localized-content";
 import styles from "./LpHeroHotel.module.css";
 
 const GUEST_PREVIEW_SRC = `/demo/guest-live?embed=1&fit=device&variant=infomii-hotel&lpv=${LP_ASSET_VERSION}&mock=2`;
 
 type LpHeroHotelProps = {
+  lang?: SupportedLocale;
   tour?: boolean;
   ctaHref: string;
   samplePageHref?: string;
@@ -55,9 +58,10 @@ function animateScroll(el: HTMLElement, top: number, isCancelled: () => boolean)
   });
 }
 
-function GuestPhoneMock({ src, reduceMotion }: { src: string; reduceMotion: boolean }) {
+function GuestPhoneMock({ src, reduceMotion, lang }: { src: string; reduceMotion: boolean; lang: SupportedLocale }) {
+  const tr = lpText(lang);
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  const [caption, setCaption] = useState("ゲストが案内を開く");
+  const [caption, setCaption] = useState(tr("ゲストが案内を開く"));
   const [tap, setTap] = useState<TapPoint | null>(null);
 
   useEffect(() => {
@@ -110,25 +114,25 @@ function GuestPhoneMock({ src, reduceMotion }: { src: string; reduceMotion: bool
           continue;
         }
         const max = Math.max(0, el.scrollHeight - el.clientHeight);
-        setCaption("ゲストが案内を開く");
+        setCaption(tr("ゲストが案内を開く"));
         setTap(null);
         await animateScroll(el, 0, isCancelled);
         await wait(1500, isCancelled);
         if (isCancelled()) break;
 
-        setCaption("朝食の案内を確認する");
+        setCaption(tr("朝食の案内を確認する"));
         await animateScroll(el, max * 0.32, isCancelled);
-        showTap("朝食");
+        showTap(tr("朝食"));
         await wait(1600, isCancelled);
         setTap(null);
         if (isCancelled()) break;
 
-        setCaption("Wi-Fiとチェックアウトへ進む");
+        setCaption(tr("Wi-Fiとチェックアウトへ進む"));
         await animateScroll(el, max * 0.82, isCancelled);
         await wait(1700, isCancelled);
         if (isCancelled()) break;
 
-        setCaption("先頭の案内に戻る");
+        setCaption(tr("先頭の案内に戻る"));
         await animateScroll(el, 0, isCancelled);
         await wait(1400, isCancelled);
       }
@@ -143,7 +147,7 @@ function GuestPhoneMock({ src, reduceMotion }: { src: string; reduceMotion: bool
       cancelled = true;
       iframe.removeEventListener("load", onLoad);
     };
-  }, [reduceMotion, src]);
+  }, [lang, reduceMotion, src]);
 
   return (
     <div className={styles.mock}>
@@ -155,7 +159,7 @@ function GuestPhoneMock({ src, reduceMotion }: { src: string; reduceMotion: bool
             <iframe
               ref={iframeRef}
               src={src}
-              title="Infomii ゲスト画面プレビュー"
+              title={tr("Infomii ゲスト画面プレビュー")}
               className={styles.preview}
               loading="eager"
             />
@@ -170,7 +174,7 @@ function GuestPhoneMock({ src, reduceMotion }: { src: string; reduceMotion: bool
           </div>
         </div>
       </div>
-      <p className={styles.caption}>{reduceMotion ? "ゲスト向けの案内画面" : caption}</p>
+      <p className={styles.caption}>{reduceMotion ? tr("ゲスト向けの案内画面") : caption}</p>
     </div>
   );
 }
@@ -213,6 +217,69 @@ function buildTypingFrames() {
   return frames;
 }
 const typingFrames = buildTypingFrames();
+
+function TypewriterHeadline({
+  line1,
+  line2,
+  onFinish,
+}: {
+  line1: string;
+  line2: string;
+  onFinish: (result: "typed" | "skipped") => void;
+}) {
+  const glyphs = Array.from(`${line1}\n${line2}`);
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    let timer = 0;
+    let index = 0;
+    const start = window.setTimeout(() => {
+      const tick = () => {
+        index += 1;
+        setShown(index);
+        if (index >= glyphs.length) {
+          onFinish("typed");
+          return;
+        }
+        timer = window.setTimeout(tick, glyphs[index] === "\n" ? 180 : 52);
+      };
+      tick();
+    }, 3430);
+    return () => {
+      window.clearTimeout(start);
+      window.clearTimeout(timer);
+    };
+  }, [glyphs.length, line1, line2, onFinish]);
+
+  const visible = glyphs.slice(0, shown);
+  const breakAt = visible.indexOf("\n");
+  const first = (breakAt === -1 ? visible : visible.slice(0, breakAt)).join("");
+  const second = breakAt === -1 ? "" : visible.slice(breakAt + 1).join("");
+  const done = shown >= glyphs.length;
+  const typingSecond = breakAt !== -1;
+
+  return (
+    <span className={styles.typing} data-done={done}>
+      <span>
+        <span className={styles.lineBox}>
+          <span className={styles.finished}>{line1}</span>
+          <span className={styles.draft}>
+            {first}
+            {!typingSecond && !done ? <span className={styles.composing} /> : null}
+          </span>
+        </span>
+      </span>
+      <span className={styles.headlineAccent}>
+        <span className={styles.lineBox}>
+          <span className={styles.finished}>{line2}</span>
+          <span className={styles.draft}>
+            {second}
+            {typingSecond && !done ? <span className={styles.composing} /> : null}
+          </span>
+        </span>
+      </span>
+    </span>
+  );
+}
 
 function TypingHeadline({ onFinish }: { onFinish: (result: "typed" | "skipped") => void }) {
   const root = useRef<HTMLSpanElement>(null);
@@ -262,6 +329,7 @@ function TypingHeadline({ onFinish }: { onFinish: (result: "typed" | "skipped") 
  * Hotel LP hero: white field, mint type, and a phone whose guest page plays itself.
  */
 export function LpHeroHotel({
+  lang = "ja",
   tour = false,
   ctaHref,
   demoEditorHref = "/demo/editor",
@@ -272,20 +340,24 @@ export function LpHeroHotel({
   subline = "テンプレで数分公開。QR・多言語・チーム更新まで。",
   previewSrc = GUEST_PREVIEW_SRC,
 }: LpHeroHotelProps) {
+  const tr = lpText(lang);
   const reduceMotion = useReducedMotion();
 
   const [typingResult, setTypingResult] = useState<"typed" | "skipped" | null>(null);
   const ime = tour && headlineLine1 === "ホテル案内を、" && headlineLine2 === "現場が自分で回す。";
+  const animateHeadline = tour && !reduceMotion;
 
   return (
     <section className={styles.hero} data-tour={tour}>
       <div className={styles.glow} aria-hidden />
       <div className={styles.container}>
         <div className={styles.grid}>
-          <div className={styles.copy}>
+          <div className={styles.copy} data-typing={animateHeadline && typingResult === null}>
             <p className={styles.eyebrow}>{eyebrow}</p>
             <div className={styles.headline} aria-hidden={tour}>
-              {ime && !reduceMotion ? <TypingHeadline onFinish={setTypingResult} /> : (
+              {animateHeadline && ime ? <TypingHeadline onFinish={setTypingResult} /> : animateHeadline ? (
+                <TypewriterHeadline line1={headlineLine1} line2={headlineLine2} onFinish={setTypingResult} />
+              ) : (
                 <>
                   <span className="block">{headlineLine1}</span>
                   <span className={`block ${styles.headlineAccent}`}>{headlineLine2}</span>
@@ -296,22 +368,22 @@ export function LpHeroHotel({
             <p className={styles.subline}>{subline}</p>
             <div className={styles.actions}>
               <Button href={ctaHref} size="lg" className={`${LP_HOTEL_CTA_LG_CLASS} w-full sm:w-auto`}>
-                無料で公開する
+                {tr("無料で公開する")}
               </Button>
               <Link
                 href={demoEditorHref}
                 className="inline-flex min-h-[44px] items-center justify-center px-2 text-sm font-semibold text-emerald-800 underline-offset-4 hover:underline"
               >
-                30秒デモを見る
+                {tr("30秒デモを見る")}
               </Link>
             </div>
-            <p className={styles.ctaNote}>クレジットカード不要 · 登録だけで2ページまで公開</p>
+            <p className={styles.ctaNote}>{tr("クレジットカード不要 · 登録だけで2ページまで公開")}</p>
           </div>
 
           {tour ? (
-            <HotelTour reduced={reduceMotion} typingResult={ime ? typingResult : "skipped"} />
+            <HotelTour lang={lang} reduced={reduceMotion} typingResult={animateHeadline ? typingResult : "skipped"} />
           ) : (
-            <GuestPhoneMock src={previewSrc} reduceMotion={reduceMotion} />
+            <GuestPhoneMock src={previewSrc} reduceMotion={reduceMotion} lang={lang} />
           )}
         </div>
       </div>

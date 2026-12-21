@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useCallback } from "react";
 import { IconTokenSelect } from "@/components/editor/IconTokenSelect";
 import { ImageUpload } from "@/components/editor/ImageUpload";
@@ -10,6 +12,7 @@ import type { SaasBlockType } from "./types";
 type GalleryItem = { id: string; src: string; alt?: string; caption?: string };
 
 export function StylePanel() {
+  const tr = useSiteText();
   const blocks = useSaasEditorStore((s) => s.blocks);
   const selectedBlockId = useSaasEditorStore((s) => s.selectedBlockId);
   const updateBlock = useSaasEditorStore((s) => s.updateBlock);
@@ -19,14 +22,14 @@ export function StylePanel() {
     return (
       <div className="flex h-full flex-col overflow-hidden bg-white">
         <div className="shrink-0 border-b border-slate-200/60 bg-slate-50/50 px-6 py-5">
-          <h2 className="text-base font-semibold tracking-tight text-slate-800">プロパティ</h2>
+          <h2 className="text-base font-semibold tracking-tight text-slate-800">{tr("プロパティ")}</h2>
         </div>
         <div className="flex flex-1 flex-col items-center justify-center gap-6 px-6 py-12 text-center">
           <div className="flex h-16 w-16 items-center justify-center rounded-[16px] bg-slate-100 text-3xl" style={{ boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
             ✏️
           </div>
           <p className="max-w-[200px] text-sm font-medium text-slate-600">
-            キャンバスでブロックを選択すると、ここで内容とスタイルを編集できます
+            {tr("キャンバスでブロックを選択すると、ここで内容とスタイルを編集できます")}
           </p>
         </div>
       </div>
@@ -56,7 +59,7 @@ export function StylePanel() {
   return (
     <div className="flex h-full flex-col overflow-hidden bg-white">
       <div className="shrink-0 border-b border-slate-200/60 bg-slate-50/50 px-6 py-5">
-        <h2 className="text-base font-semibold tracking-tight text-slate-800">プロパティ</h2>
+        <h2 className="text-base font-semibold tracking-tight text-slate-800">{tr("プロパティ")}</h2>
         <p className="mt-1 text-sm font-medium text-slate-600">
           {BLOCK_TYPE_LABELS[selected.type as SaasBlockType]}
         </p>
@@ -65,30 +68,30 @@ export function StylePanel() {
         {selected.type === "hero" && (
           <>
             <div>
-              <label className={labelClass}>画像</label>
+              <label className={labelClass}>{tr("画像")}</label>
               <ImageUpload
                 onUploaded={(url) => updateContent({ imageSrc: url })}
                 className="!items-start !rounded-[16px] !border !border-slate-200 !bg-white !p-3"
               />
             </div>
             <div>
-              <label className={labelClass}>タイトル</label>
+              <label className={labelClass}>{tr("タイトル")}</label>
               <input
                 type="text"
                 value={(content.title as string) ?? ""}
                 onChange={(e) => updateContent({ title: e.target.value })}
                 className={inputClass}
-                placeholder="タイトル"
+                placeholder={tr("タイトル")}
               />
             </div>
             <div>
-              <label className={labelClass}>サブタイトル</label>
+              <label className={labelClass}>{tr("サブタイトル")}</label>
               <input
                 type="text"
                 value={(content.subtitle as string) ?? ""}
                 onChange={(e) => updateContent({ subtitle: e.target.value })}
                 className={inputClass}
-                placeholder="任意"
+                placeholder={tr("任意")}
               />
             </div>
             <div className="flex items-center gap-2">
@@ -99,51 +102,51 @@ export function StylePanel() {
                 onChange={(e) => updateContent({ overlay: e.target.checked })}
                 className="rounded border-slate-300"
               />
-              <label htmlFor="hero-overlay" className="text-sm text-slate-600">画像上にグラデーションオーバーレイ</label>
+              <label htmlFor="hero-overlay" className="text-sm text-slate-600">{tr("画像上にグラデーションオーバーレイ")}</label>
             </div>
           </>
         )}
         {selected.type === "highlight" && (
           <>
             <IconTokenSelect
-              label="アイコン"
+              label={tr("アイコン")}
               value={(content.icon as string) ?? ""}
               onChange={(next) => updateContent({ icon: next })}
               className={inputClass}
               labelClassName={labelClass}
             />
             <div>
-              <label className={labelClass}>タイトル</label>
+              <label className={labelClass}>{tr("タイトル")}</label>
               <input
                 type="text"
                 value={(content.title as string) ?? ""}
                 onChange={(e) => updateContent({ title: e.target.value })}
                 className={inputClass}
-                placeholder="重要なお知らせ"
+                placeholder={tr("重要なお知らせ")}
               />
             </div>
             <div>
-              <label className={labelClass}>本文</label>
+              <label className={labelClass}>{tr("本文")}</label>
               <textarea
                 value={(content.body as string) ?? ""}
                 onChange={(e) => updateContent({ body: e.target.value })}
                 className={inputClass}
                 rows={3}
-                placeholder="強調したい内容"
+                placeholder={tr("強調したい内容")}
               />
             </div>
             <div>
-              <label className={labelClass}>アクセント色</label>
+              <label className={labelClass}>{tr("アクセント色")}</label>
               <select
                 value={(content.accent as string) ?? "amber"}
                 onChange={(e) => updateContent({ accent: e.target.value })}
                 className={inputClass}
               >
-                <option value="amber">アンバー</option>
-                <option value="blue">ブルー</option>
-                <option value="emerald">エメラルド</option>
-                <option value="rose">ローズ</option>
-                <option value="violet">バイオレット</option>
+                <option value="amber">{tr("アンバー")}</option>
+                <option value="blue">{tr("ブルー")}</option>
+                <option value="emerald">{tr("エメラルド")}</option>
+                <option value="rose">{tr("ローズ")}</option>
+                <option value="violet">{tr("バイオレット")}</option>
               </select>
             </div>
           </>
@@ -151,24 +154,24 @@ export function StylePanel() {
         {selected.type === "info" && (
           <>
             <IconTokenSelect
-              label="アイコン"
+              label={tr("アイコン")}
               value={(content.icon as string) ?? ""}
               onChange={(next) => updateContent({ icon: next })}
               className={inputClass}
               labelClassName={labelClass}
             />
             <div>
-              <label className={labelClass}>タイトル（例: Wi-Fi）</label>
+              <label className={labelClass}>{tr("タイトル（例: Wi-Fi）")}</label>
               <input
                 type="text"
                 value={(content.title as string) ?? ""}
                 onChange={(e) => updateContent({ title: e.target.value })}
                 className={inputClass}
-                placeholder="情報"
+                placeholder={tr("情報")}
               />
             </div>
             <div>
-              <label className={labelClass}>行1 ラベル</label>
+              <label className={labelClass}>{tr("行1 ラベル")}</label>
               <input
                 type="text"
                 value={((content.rows as { label?: string; value?: string }[])?.[0]?.label as string) ?? ""}
@@ -179,11 +182,11 @@ export function StylePanel() {
                   updateContent({ rows: next });
                 }}
                 className={inputClass}
-                placeholder="ネットワーク名"
+                placeholder={tr("ネットワーク名")}
               />
             </div>
             <div>
-              <label className={labelClass}>行1 値</label>
+              <label className={labelClass}>{tr("行1 値")}</label>
               <input
                 type="text"
                 value={((content.rows as { label?: string; value?: string }[])?.[0]?.value as string) ?? ""}
@@ -198,7 +201,7 @@ export function StylePanel() {
               />
             </div>
             <div>
-              <label className={labelClass}>行2 ラベル</label>
+              <label className={labelClass}>{tr("行2 ラベル")}</label>
               <input
                 type="text"
                 value={((content.rows as { label?: string; value?: string }[])?.[1]?.label as string) ?? ""}
@@ -209,11 +212,11 @@ export function StylePanel() {
                   updateContent({ rows: next });
                 }}
                 className={inputClass}
-                placeholder="パスワード"
+                placeholder={tr("パスワード")}
               />
             </div>
             <div>
-              <label className={labelClass}>行2 値</label>
+              <label className={labelClass}>{tr("行2 値")}</label>
               <input
                 type="text"
                 value={((content.rows as { label?: string; value?: string }[])?.[1]?.value as string) ?? ""}
@@ -232,24 +235,24 @@ export function StylePanel() {
         {selected.type === "text" && (
           <>
             <div>
-              <label className={labelClass}>テキスト</label>
+              <label className={labelClass}>{tr("テキスト")}</label>
               <textarea
                 value={(content.content as string) ?? ""}
                 onChange={(e) => updateContent({ content: e.target.value })}
                 className={inputClass}
                 rows={3}
-                placeholder="ここに入力..."
+                placeholder={tr("ここに入力...")}
               />
             </div>
             <div>
-              <label className={labelClass}>表示</label>
+              <label className={labelClass}>{tr("表示")}</label>
               <select
                 value={(content.variant as string) ?? "body"}
                 onChange={(e) => updateContent({ variant: e.target.value })}
                 className={inputClass}
               >
-                <option value="body">本文</option>
-                <option value="heading">見出し</option>
+                <option value="body">{tr("本文")}</option>
+                <option value="heading">{tr("見出し")}</option>
               </select>
             </div>
           </>
@@ -257,30 +260,30 @@ export function StylePanel() {
         {selected.type === "image" && (
           <>
             <div>
-              <label className={labelClass}>画像</label>
+              <label className={labelClass}>{tr("画像")}</label>
               <ImageUpload
                 onUploaded={(url) => updateContent({ src: url })}
                 className="!items-start !rounded-[16px] !border !border-slate-200 !bg-white !p-3"
               />
             </div>
             <div>
-              <label className={labelClass}>代替テキスト</label>
+              <label className={labelClass}>{tr("代替テキスト")}</label>
               <input
                 type="text"
                 value={(content.alt as string) ?? ""}
                 onChange={(e) => updateContent({ alt: e.target.value })}
                 className={inputClass}
-                placeholder="説明"
+                placeholder={tr("説明")}
               />
             </div>
             <div>
-              <label className={labelClass}>キャプション</label>
+              <label className={labelClass}>{tr("キャプション")}</label>
               <input
                 type="text"
                 value={(content.caption as string) ?? ""}
                 onChange={(e) => updateContent({ caption: e.target.value })}
                 className={inputClass}
-                placeholder="任意"
+                placeholder={tr("任意")}
               />
             </div>
           </>
@@ -288,7 +291,7 @@ export function StylePanel() {
         {selected.type === "button" && (
           <>
             <div>
-              <label className={labelClass}>ラベル</label>
+              <label className={labelClass}>{tr("ラベル")}</label>
               <input
                 type="text"
                 value={(content.label as string) ?? ""}
@@ -297,7 +300,7 @@ export function StylePanel() {
               />
             </div>
             <div>
-              <label className={labelClass}>リンクURL</label>
+              <label className={labelClass}>{tr("リンクURL")}</label>
               <input
                 type="url"
                 value={(content.href as string) ?? ""}
@@ -311,17 +314,17 @@ export function StylePanel() {
         {selected.type === "map" && (
           <>
             <div>
-              <label className={labelClass}>住所</label>
+              <label className={labelClass}>{tr("住所")}</label>
               <input
                 type="text"
                 value={(content.address as string) ?? ""}
                 onChange={(e) => updateContent({ address: e.target.value })}
                 className={inputClass}
-                placeholder="住所を入力"
+                placeholder={tr("住所を入力")}
               />
             </div>
             <div>
-              <label className={labelClass}>埋め込みURL（任意）</label>
+              <label className={labelClass}>{tr("埋め込みURL（任意）")}</label>
               <input
                 type="url"
                 value={(content.embedUrl as string) ?? ""}
@@ -331,13 +334,13 @@ export function StylePanel() {
               />
             </div>
             <div>
-              <label className={labelClass}>ボタンラベル</label>
+              <label className={labelClass}>{tr("ボタンラベル")}</label>
               <input
                 type="text"
                 value={(content.buttonLabel as string) ?? "地図を開く"}
                 onChange={(e) => updateContent({ buttonLabel: e.target.value })}
                 className={inputClass}
-                placeholder="地図を開く"
+                placeholder={tr("地図を開く")}
               />
             </div>
           </>
@@ -345,17 +348,17 @@ export function StylePanel() {
         {selected.type === "gallery" && (
           <>
             <div>
-              <label className={labelClass}>タイトル</label>
+              <label className={labelClass}>{tr("タイトル")}</label>
               <input
                 type="text"
                 value={(content.title as string) ?? ""}
                 onChange={(e) => updateContent({ title: e.target.value })}
                 className={inputClass}
-                placeholder="ギャラリー"
+                placeholder={tr("ギャラリー")}
               />
             </div>
             <div>
-              <label className={labelClass}>画像（1枚目）</label>
+              <label className={labelClass}>{tr("画像（1枚目）")}</label>
               <ImageUpload
                 onUploaded={(url) => {
                   const items = (content.items as GalleryItem[]) ?? [{ id: "1", src: "", alt: "", caption: "" }];
@@ -367,7 +370,7 @@ export function StylePanel() {
               />
             </div>
             <div>
-              <label className={labelClass}>1枚目キャプション</label>
+              <label className={labelClass}>{tr("1枚目キャプション")}</label>
               <input
                 type="text"
                 value={((content.items as GalleryItem[])?.[0]?.caption as string) ?? ""}
@@ -378,7 +381,7 @@ export function StylePanel() {
                   updateContent({ items: next });
                 }}
                 className={inputClass}
-                placeholder="任意"
+                placeholder={tr("任意")}
               />
             </div>
           </>
@@ -386,34 +389,34 @@ export function StylePanel() {
         {selected.type === "notice" && (
           <>
             <div>
-              <label className={labelClass}>タイトル</label>
+              <label className={labelClass}>{tr("タイトル")}</label>
               <input
                 type="text"
                 value={(content.title as string) ?? ""}
                 onChange={(e) => updateContent({ title: e.target.value })}
                 className={inputClass}
-                placeholder="お知らせ"
+                placeholder={tr("お知らせ")}
               />
             </div>
             <div>
-              <label className={labelClass}>本文</label>
+              <label className={labelClass}>{tr("本文")}</label>
               <textarea
                 value={(content.body as string) ?? ""}
                 onChange={(e) => updateContent({ body: e.target.value })}
                 className={inputClass}
                 rows={3}
-                placeholder="内容を入力"
+                placeholder={tr("内容を入力")}
               />
             </div>
             <div>
-              <label className={labelClass}>種類</label>
+              <label className={labelClass}>{tr("種類")}</label>
               <select
                 value={(content.variant as string) ?? "info"}
                 onChange={(e) => updateContent({ variant: e.target.value })}
                 className={inputClass}
               >
-                <option value="info">お知らせ（青）</option>
-                <option value="warning">注意（黄）</option>
+                <option value="info">{tr("お知らせ（青）")}</option>
+                <option value="warning">{tr("注意（黄）")}</option>
               </select>
             </div>
           </>
@@ -421,17 +424,17 @@ export function StylePanel() {
         {selected.type === "coupon" && (
           <>
             <div>
-              <label className={labelClass}>タイトル</label>
+              <label className={labelClass}>{tr("タイトル")}</label>
               <input
                 type="text"
                 value={(content.title as string) ?? ""}
                 onChange={(e) => updateContent({ title: e.target.value })}
                 className={inputClass}
-                placeholder="クーポン"
+                placeholder={tr("クーポン")}
               />
             </div>
             <div>
-              <label className={labelClass}>クーポンコード</label>
+              <label className={labelClass}>{tr("クーポンコード")}</label>
               <input
                 type="text"
                 value={(content.code as string) ?? ""}
@@ -441,23 +444,23 @@ export function StylePanel() {
               />
             </div>
             <div>
-              <label className={labelClass}>説明</label>
+              <label className={labelClass}>{tr("説明")}</label>
               <input
                 type="text"
                 value={(content.description as string) ?? ""}
                 onChange={(e) => updateContent({ description: e.target.value })}
                 className={inputClass}
-                placeholder="利用条件など"
+                placeholder={tr("利用条件など")}
               />
             </div>
             <div>
-              <label className={labelClass}>有効期限</label>
+              <label className={labelClass}>{tr("有効期限")}</label>
               <input
                 type="text"
                 value={(content.validUntil as string) ?? ""}
                 onChange={(e) => updateContent({ validUntil: e.target.value })}
                 className={inputClass}
-                placeholder="2025/12/31まで"
+                placeholder={tr("2025/12/31まで")}
               />
             </div>
           </>
@@ -465,7 +468,7 @@ export function StylePanel() {
         {selected.type === "qr" && (
           <>
             <div>
-              <label className={labelClass}>QRコードのURL</label>
+              <label className={labelClass}>{tr("QRコードのURL")}</label>
               <input
                 type="url"
                 value={(content.url as string) ?? ""}
@@ -475,33 +478,33 @@ export function StylePanel() {
               />
             </div>
             <div>
-              <label className={labelClass}>代替テキスト</label>
+              <label className={labelClass}>{tr("代替テキスト")}</label>
               <input
                 type="text"
                 value={(content.alt as string) ?? ""}
                 onChange={(e) => updateContent({ alt: e.target.value })}
                 className={inputClass}
-                placeholder="QRコード"
+                placeholder={tr("QRコード")}
               />
             </div>
           </>
         )}
 
         <div className="rounded-[16px] border border-slate-200/80 bg-slate-50/30 p-6" style={{ boxShadow: "0 1px 4px rgba(0,0,0,0.04)" }}>
-          <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-500">共通スタイル</h3>
+          <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-500">{tr("共通スタイル")}</h3>
           <div className="space-y-3">
             <div>
-              <label className={labelClass}>背景色</label>
+              <label className={labelClass}>{tr("背景色")}</label>
             <input
               type="text"
               value={style.backgroundColor ?? ""}
               onChange={(e) => updateStyle({ backgroundColor: e.target.value || undefined })}
               className={inputClass}
-              placeholder="#fff または空"
+              placeholder={tr("#fff または空")}
             />
           </div>
           <div>
-            <label className={labelClass}>文字色</label>
+            <label className={labelClass}>{tr("文字色")}</label>
             <input
               type="text"
               value={style.color ?? ""}
@@ -511,7 +514,7 @@ export function StylePanel() {
             />
           </div>
           <div>
-            <label className={labelClass}>角丸（px）</label>
+            <label className={labelClass}>{tr("角丸（px）")}</label>
             <input
               type="number"
               min={0}
@@ -526,7 +529,7 @@ export function StylePanel() {
             />
           </div>
           <div>
-            <label className={labelClass}>フォントサイズ（px）</label>
+            <label className={labelClass}>{tr("フォントサイズ（px）")}</label>
             <input
               type="number"
               min={8}

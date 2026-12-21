@@ -6,8 +6,11 @@ import type { EditorCard } from "@/components/editor/types";
 import { GUEST_CARD_STACK_CLASS } from "@/lib/editor/card-width-mode";
 import { PageHeader } from "@/components/public-page/PublicPageShell";
 import { GuestBottomTabBar } from "@/components/guest/GuestBottomTabBar";
+import { LocaleProvider } from "@/components/locale-context";
 import type { GuestShellTab } from "@/lib/guest-shell";
-import { useEffect, useRef, useState } from "react";
+import { localizeLp, lpText } from "@/lib/lp/lp-text";
+import type { SupportedLocale } from "@/lib/localized-content";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useInView } from "framer-motion";
 import s from "./HotelTour.module.css";
 
@@ -38,22 +41,22 @@ const layouts = [
   { name: "写真＋テキスト", target: "breakfast", hero: "stack" },
   { name: "表形式の館内案内", target: "breakfast", hero: "split" },
 ] as const;
-const wifi = { title: "Wi-Fi案内", ssid: "Aoba-Guest", password: "welcome2026", description: "客室・ロビーでご利用いただけます。" };
-const checkout = {
-  title: "チェックアウト", time: "11:00まで", note: "1階フロントにカードキーをお返しください。",
-};
-const breakfast = {
-  title: "朝食ビュッフェ", time: "6:30〜9:30（最終入場 9:15）", location: "2階 レストラン",
-};
-const front = { title: "フロント", time: "24時間", location: "1階 ロビー" };
-const photos = [breakfast, front].map((info, i) => ({
-  title: info.title,
-  mark: "bar",
-  body: info.location + "\n" + info.time,
-  image: i === 0 ? "/block-defaults/breakfast.webp" : "/block-defaults/check-in.webp",
-}));
-
-function guideCards(index: number): EditorCard[] {
+function guideCards(index: number, lang: SupportedLocale): EditorCard[] {
+  const tr = lpText(lang);
+  const wifi = { title: tr("Wi-Fi案内"), ssid: "Aoba-Guest", password: "welcome2026", description: tr("客室・ロビーでご利用いただけます。") };
+  const checkout = {
+    title: tr("チェックアウト"), time: tr("11:00まで"), note: tr("1階フロントにカードキーをお返しください。"),
+  };
+  const breakfast = {
+    title: tr("朝食ビュッフェ"), time: tr("6:30〜9:30（最終入場 9:15）"), location: tr("2階 レストラン"),
+  };
+  const front = { title: tr("フロント"), time: tr("24時間"), location: tr("1階 ロビー") };
+  const photos = [breakfast, front].map((info, i) => ({
+    title: info.title,
+    mark: "bar",
+    body: info.location + "\n" + info.time,
+    image: i === 0 ? "/block-defaults/breakfast.webp" : "/block-defaults/check-in.webp",
+  }));
   const table = index === 2;
   const story = index === 1;
   const titleColor = ["#085e51", "#694829", "#163756"][index];
@@ -77,26 +80,26 @@ function guideCards(index: number): EditorCard[] {
   add("hero", "hero", {
     layout: layouts[index].hero, widthMode: "full", accentColor: titleColor,
     image: "/block-defaults/guest-room.webp",
-    title: "ようこそ、ホテル青葉へ", subtitle: "ご滞在中のご案内",
+    title: tr("ようこそ、ホテル青葉へ"), subtitle: tr("ご滞在中のご案内"),
   });
   if (index === 0) gallery();
   if (table) {
-    info("wifi", wifi.title, "sky", [["SSID", wifi.ssid], ["パスワード", wifi.password], ["利用場所", wifi.description]]);
+    info("wifi", wifi.title, "sky", [["SSID", wifi.ssid], [tr("パスワード"), wifi.password], [tr("利用場所"), wifi.description]]);
     gallery();
     add("breakfast", "schedule", {
-      title: "館内の営業時間", dynamicEnabled: false,
+      title: tr("館内の営業時間"), dynamicEnabled: false,
       items: [breakfast, front].map(item => ({
         day: item.title, time: item.time, label: item.location,
       })),
     });
-    info("checkout", checkout.title, "slate", [["時刻", checkout.time], ["鍵の返却", checkout.note]]);
+    info("checkout", checkout.title, "slate", [[tr("時刻"), checkout.time], [tr("鍵の返却"), checkout.note]]);
   } else if (story) {
     add("wifi", "steps", {
-      title: "Wi-Fiの接続手順",
+      title: tr("Wi-Fiの接続手順"),
       items: [
-        { title: "ネットワークを選択", description: wifi.ssid },
-        { title: "パスワードを入力", description: wifi.password },
-        { title: "接続を確認", description: wifi.description },
+        { title: tr("ネットワークを選択"), description: wifi.ssid },
+        { title: tr("パスワードを入力"), description: wifi.password },
+        { title: tr("接続を確認"), description: wifi.description },
       ],
     });
     add("breakfast", "photoSplit", { accentColor: "#ae7038", items: [photos[0]] });
@@ -104,11 +107,11 @@ function guideCards(index: number): EditorCard[] {
     add("checkout", "checkout", checkout);
   } else {
     add("wifi", "wifi", wifi);
-    info("front", front.title, "emerald", [["場所", front.location], ["受付", front.time]]);
+    info("front", front.title, "emerald", [[tr("場所"), front.location], [tr("受付"), front.time]]);
     add("breakfast", "dayTimeline", {
-      title: "ご出発の朝", accentColor: titleColor,
+      title: tr("ご出発の朝"), accentColor: titleColor,
       items: [
-        { time: "6:30", title: breakfast.title, description: breakfast.location + "・" + breakfast.time },
+        { time: "6:30", title: breakfast.title, description: breakfast.location + (lang === "ja" ? "・" : " · ") + breakfast.time },
         { time: checkout.time, title: checkout.title, description: checkout.note },
       ],
     });
@@ -116,12 +119,14 @@ function guideCards(index: number): EditorCard[] {
   return cards;
 }
 
-const guides = layouts.map((_, index) => guideCards(index));
-
-export function HotelTour({ reduced, typingResult }: {
+export function HotelTour({ lang, reduced, typingResult }: {
+  lang: SupportedLocale;
   reduced: boolean;
   typingResult: "typed" | "skipped" | null;
 }) {
+  const tr = lpText(lang);
+  const guides = useMemo(() => layouts.map((_, index) => guideCards(index, lang)), [lang]);
+  const shownTabs = useMemo(() => localizeLp(tabs, lang), [lang]);
   const firstRun = useRef(true);
   const root = useRef<HTMLDivElement>(null);
   const visible = useInView(root, { amount: 0.35 });
@@ -194,25 +199,27 @@ export function HotelTour({ reduced, typingResult }: {
   }, [playing, target, index, typingResult]);
 
   return (
-    <div className={s.tour} ref={root} role="group" aria-label="ゲスト向け案内の操作デモ">
+    <div className={s.tour} ref={root} role="group" aria-label={tr("ゲスト向け案内の操作デモ")}>
       <div className={s.device}>
-        <PageHeader title="ホテル青葉" />
-        <div key={index} ref={page} className={`${s.details} guest-page guest-content-gutter guest-page-main`} data-layout={index} data-leaving={pending !== null} tabIndex={0} aria-label="ホテル青葉の館内案内"
+        <PageHeader title={tr("ホテル青葉")} />
+        <div key={index} ref={page} className={`${s.details} guest-page guest-content-gutter guest-page-main`} data-layout={index} data-leaving={pending !== null} tabIndex={0} aria-label={tr("ホテル青葉の館内案内")}
           onPointerDown={stop} onWheel={stop} onFocus={stop}>
           <div className={GUEST_CARD_STACK_CLASS}>
-            <CardRenderer cards={guides[index]} appearAnimation={false} />
+            <LocaleProvider value={lang}>
+              <CardRenderer cards={guides[index]} appearAnimation={false} />
+            </LocaleProvider>
           </div>
         </div>
         <div inert className="shrink-0">
-          <GuestBottomTabBar tabs={tabs} currentSlug="home" locale="ja" previewMode />
+          <GuestBottomTabBar tabs={shownTabs} currentSlug="home" locale={lang} previewMode />
         </div>
       </div>
       <div className={s.controls}>
         {layouts.map((item, i) => (
-          <button key={item.name} type="button" className={s.dot} aria-label={item.name}
+          <button key={item.name} type="button" className={s.dot} aria-label={tr(item.name)}
             aria-pressed={index === i} onClick={() => changeLayout(i)} />
         ))}
-        {!reduced && <button type="button" aria-label={paused ? "自動再生を再開" : "自動再生を一時停止"}
+        {!reduced && <button type="button" aria-label={paused ? tr("自動再生を再開") : tr("自動再生を一時停止")}
           onClick={() => {
             if (paused) {
               if (page.current) page.current.scrollTop = 0;

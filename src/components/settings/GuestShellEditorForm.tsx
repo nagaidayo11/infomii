@@ -1,17 +1,19 @@
 "use client";
 
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
+
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   createDefaultGuestShellConfig,
   DEFAULT_GUEST_SHELL_PHONE,
-  getGuestShellLabelJa,
+  getGuestShellLabelForEditor,
   getGuestShellNavStyle,
   GUEST_SHELL_MIGRATION_SQL,
   GUEST_SHELL_TAB_ICON_CHOICES,
   resolveGuestShellTabIcon,
   withGuestShellNavStyle,
-  writeGuestShellLabelJa,
+  writeGuestShellLabel,
   type GuestShellConfig,
   type GuestShellNavStyle,
   type GuestShellTab,
@@ -124,6 +126,8 @@ export function GuestShellEditorForm({
   showTranslationHint = false,
   compact = false,
 }: GuestShellEditorFormProps) {
+  const tr = useSiteText();
+  const lang = useSiteLanguage();
   const [pages, setPages] = useState<PageRow[]>([]);
   const [openedTabId, setOpenedTabId] = useState<string | null>(null);
   const resolvedPlan: PlanLimitTier =
@@ -155,8 +159,8 @@ export function GuestShellEditorForm({
   }
 
   function handleLabelChange(tab: GuestShellTab, value: string) {
-    const nextLabel = writeGuestShellLabelJa(tab.label, value);
-    const jaChanged = getGuestShellLabelJa(nextLabel) !== getGuestShellLabelJa(tab.label);
+    const nextLabel = writeGuestShellLabel(tab.label, value, lang);
+    const jaChanged = getGuestShellLabelForEditor(nextLabel, lang) !== getGuestShellLabelForEditor(tab.label, lang);
     updateTab(tab.id, {
       label: nextLabel,
       ...(jaChanged ? { labelTranslatedFrom: null } : {}),
@@ -199,7 +203,7 @@ export function GuestShellEditorForm({
   const navActive = navStyle !== "off";
 
   const planHint = !isBusinessPlan && navActive
-    ? `表示リンクは最大${maxEnabledTabs}件。言語切替はBusinessプランです。`
+    ? tr("表示リンクは最大{count}件。言語切替はBusinessプランです。").replace("{count}", String(maxEnabledTabs))
     : null;
 
   return (
@@ -208,11 +212,10 @@ export function GuestShellEditorForm({
 
       {!columnReady && migrationScope ? (
         <section className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-3 text-sm text-amber-950">
-          <p className="font-medium">データベースの準備が必要です</p>
+          <p className="font-medium">{tr("データベースの準備が必要です")}</p>
           <p className="mt-1 leading-relaxed">
-            Supabase の <code className="rounded bg-amber-100 px-1">{migrationTable}</code> テーブルに{" "}
-            <code className="rounded bg-amber-100 px-1">guest_shell</code> 列がまだありません。
-            SQL Editor で次を1回実行してから、保存をお試しください。
+            {tr("Supabase の")} <code className="rounded bg-amber-100 px-1">{migrationTable}</code> {tr("テーブルに")}{" "}
+            <code className="rounded bg-amber-100 px-1">guest_shell</code> {tr("列がまだありません。\n            SQL Editor で次を1回実行してから、保存をお試しください。")}
           </p>
           <pre className="mt-2 overflow-x-auto rounded-md border border-amber-200 bg-white p-2 text-xs text-slate-800">
             {migrationSql}
@@ -222,11 +225,11 @@ export function GuestShellEditorForm({
 
       <fieldset className="app-guest-shell-nav-style space-y-2">
         <legend className={compact ? "text-[11px] font-medium text-slate-400" : "text-sm font-medium text-slate-800"}>
-          {compact ? "表示形式" : "表示形式（いずれか1つ）"}
+          {compact ? tr("表示形式") : tr("表示形式（いずれか1つ）")}
         </legend>
         {compact ? null : (
           <p className="text-xs text-slate-500">
-            下タブとハンバーガーは同時に使えません。リンク設定は共通です。
+            {tr("下タブとハンバーガーは同時に使えません。リンク設定は共通です。")}
           </p>
         )}
         <div className={compact ? "grid grid-cols-3 gap-1.5" : "flex flex-col gap-2"}>
@@ -258,10 +261,10 @@ export function GuestShellEditorForm({
                 <NavStyleSketch kind={option.value} selected={compact && selected} />
                 <span className="min-w-0">
                   <span className={"block font-medium " + (compact ? "text-xs" : "text-sm text-slate-900")}>
-                    {option.label}
+                    {tr(option.label)}
                   </span>
                   {compact ? null : (
-                    <span className="mt-0.5 block text-[11px] leading-snug text-slate-500">{option.hint}</span>
+                    <span className="mt-0.5 block text-[11px] leading-snug text-slate-500">{tr(option.hint)}</span>
                   )}
                 </span>
               </label>
@@ -273,7 +276,7 @@ export function GuestShellEditorForm({
       {compact ? (
         isBusinessPlan && showTranslationHint ? (
           <p className="text-[11px] leading-snug text-slate-400">
-            ナビのラベルはプレビュー・公開・公開更新時に自動翻訳されます。
+            {tr("ナビのラベルはプレビュー・公開・公開更新時に自動翻訳されます。")}
           </p>
         ) : planHint ? (
           <p className="text-[11px] leading-snug text-slate-400">{planHint}</p>
@@ -282,21 +285,21 @@ export function GuestShellEditorForm({
         <>
           {isBusinessPlan && showTranslationHint ? (
             <p className="text-xs text-slate-500">
-              ラベルはページのプレビュー・公開・公開更新時に英語・中国語・韓国語へ自動翻訳されます。
+              {tr("ラベルはページのプレビュー・公開・公開更新時に、編集中の言語からほかの言語へ自動翻訳されます。")}
             </p>
           ) : null}
 
           {planHint ? (
             <p className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs leading-relaxed text-slate-600">
               {resolvedPlan === "pro"
-                ? `ゲストナビは最大${maxEnabledTabs}件まで表示できます。言語切替はBusinessプランの機能です（ヘッダーの Language）。`
-                : `Freeではゲストナビの表示リンクは最大${maxEnabledTabs}件です。言語切替・多言語はBusinessプランで利用できます（ヘッダーの Language）。`}
+                ? tr("ゲストナビは最大{count}件まで表示できます。言語切替はBusinessプランの機能です（ヘッダーの Language）。").replace("{count}", String(maxEnabledTabs))
+                : tr("Freeではゲストナビの表示リンクは最大{count}件です。言語切替・多言語はBusinessプランで利用できます（ヘッダーの Language）。").replace("{count}", String(maxEnabledTabs))}
             </p>
           ) : null}
 
           {isBusinessPlan ? (
             <p className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs leading-relaxed text-slate-600">
-              言語切替はゲストページ右上の「Language」からシートで行います。ナビ（下タブ / ハンバーガー）には言語項目を置きません。
+              {tr("言語切替はゲストページ右上の「Language」からシートで行います。ナビ（下タブ / ハンバーガー）には言語項目を置きません。")}
             </p>
           ) : null}
         </>
@@ -305,12 +308,12 @@ export function GuestShellEditorForm({
       <div className={"space-y-2 " + (navActive ? "" : "pointer-events-none opacity-50")}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className={compact ? "text-[11px] font-medium text-slate-400" : "text-xs font-medium text-slate-600"}>
-            {compact ? "リンク" : "リンク（共通）"}
+            {compact ? tr("リンク") : tr("リンク（共通）")}
             {navActive ? (
               <span className="ml-2 font-normal text-slate-400">
-                表示中 {enabledCount}/{maxEnabledTabs}
+                {tr("表示中")} {enabledCount}/{maxEnabledTabs}
                 {" · "}
-                設定 {editableTabs.length}/{HARD_MAX_TABS}
+                {tr("設定")} {editableTabs.length}/{HARD_MAX_TABS}
               </span>
             ) : null}
           </p>
@@ -320,13 +323,13 @@ export function GuestShellEditorForm({
               onClick={addLink}
               className="inline-flex min-h-[32px] items-center justify-center rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
             >
-              + リンクを追加
+              {tr("+ リンクを追加")}
             </button>
           ) : null}
         </div>
         {editableTabs.map((tab) => {
-          const enabledHint = tab.enabled ? "表示中" : "非表示";
-          const typeLabel = TYPE_LABEL[tab.type as Exclude<GuestShellTabType, "locale">] ?? tab.type;
+          const enabledHint = tab.enabled ? tr("表示中") : tr("非表示");
+          const typeLabel = tr(TYPE_LABEL[tab.type as Exclude<GuestShellTabType, "locale">] ?? tab.type);
           const selectedIcon = resolveGuestShellTabIcon(tab);
           return (
             <details
@@ -354,7 +357,7 @@ export function GuestShellEditorForm({
                       </span>
                     )}
                     <span className={"block truncate font-medium text-slate-800 " + (compact ? "text-sm" : "mt-0.5 text-sm")}>
-                      {getGuestShellLabelJa(tab.label) || typeLabel}
+                      {getGuestShellLabelForEditor(tab.label, lang) || typeLabel}
                       <span className="ml-2 text-xs font-normal text-slate-400">{enabledHint}</span>
                     </span>
                   </span>
@@ -371,7 +374,7 @@ export function GuestShellEditorForm({
                 <div className="app-guest-shell-tab-header flex flex-wrap items-center justify-between gap-2">
                   <div className="min-w-0 flex-1 space-y-2">
                     <label className="block text-xs text-slate-500">
-                      種類
+                      {tr("種類")}
                       <select
                         value={tab.type}
                         onChange={(e) => {
@@ -388,18 +391,18 @@ export function GuestShellEditorForm({
                         }}
                         className="mt-1 w-full rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-sm text-slate-800"
                       >
-                        <option value="home">ホーム</option>
-                        <option value="phone">電話</option>
-                        <option value="page">ページ</option>
+                        <option value="home">{tr("ホーム")}</option>
+                        <option value="phone">{tr("電話")}</option>
+                        <option value="page">{tr("ページ")}</option>
                       </select>
                     </label>
 
                     <div className="block text-xs text-slate-500">
-                      <span className="block">アイコン</span>
+                      <span className="block">{tr("アイコン")}</span>
                       <div
                         className="mt-1.5 grid grid-cols-5 gap-1.5 sm:grid-cols-9"
                         role="listbox"
-                        aria-label="アイコン"
+                        aria-label={tr("アイコン")}
                       >
                         {GUEST_SHELL_TAB_ICON_CHOICES.map((choice) => {
                           const selected = selectedIcon === choice.value;
@@ -409,8 +412,8 @@ export function GuestShellEditorForm({
                               type="button"
                               role="option"
                               aria-selected={selected}
-                              title={choice.label}
-                              aria-label={choice.label}
+                              title={tr(choice.label)}
+                              aria-label={tr(choice.label)}
                               onClick={() => updateTab(tab.id, { icon: choice.value })}
                               className={
                                 "inline-flex h-9 w-full items-center justify-center rounded-md border transition " +
@@ -427,15 +430,15 @@ export function GuestShellEditorForm({
                     </div>
 
                     <label className="block text-xs text-slate-500">
-                      ラベル
+                      {tr("ラベル")}
                       <input
                         type="text"
-                        value={getGuestShellLabelJa(tab.label)}
+                        value={getGuestShellLabelForEditor(tab.label, lang)}
                         onChange={(e) => handleLabelChange(tab, e.target.value)}
                         className="app-guest-shell-label-input mt-1 w-full min-w-[8rem] rounded-md border border-slate-200 px-2.5 py-1.5 text-sm text-slate-900"
                         maxLength={20}
-                        aria-label={`${typeLabel}のラベル`}
-                        placeholder="例: アクセス・地図"
+                        aria-label={tr("{type}のラベル").replace("{type}", typeLabel)}
+                        placeholder={tr("例: アクセス・地図")}
                       />
                     </label>
                   </div>
@@ -447,13 +450,13 @@ export function GuestShellEditorForm({
                       onChange={(e) => updateTab(tab.id, { enabled: e.target.checked })}
                       className="app-guest-shell-checkbox"
                     />
-                    <span>表示</span>
+                    <span>{tr("表示")}</span>
                   </label>
                 </div>
 
                 {tab.type === "home" || tab.type === "page" ? (
                   <label className="app-guest-shell-field block text-xs text-slate-500">
-                    遷移先ページ
+                    {tr("遷移先ページ")}
                     <select
                       value={tab.pageSlug ?? ""}
                       onChange={(e) =>
@@ -462,11 +465,11 @@ export function GuestShellEditorForm({
                       className="mt-1 w-full rounded-md border border-slate-200 bg-white px-2.5 py-2 text-sm text-slate-800"
                     >
                       <option value="">
-                        {tab.type === "home" ? "現在のページ（ページトップ）" : "未設定"}
+                        {tab.type === "home" ? tr("現在のページ（ページトップ）") : tr("未設定")}
                       </option>
                       {pages.map((page) => (
                         <option key={page.id} value={page.slug}>
-                          {page.title || "(無題)"}
+                          {page.title || tr("(無題)")}
                         </option>
                       ))}
                     </select>
@@ -487,12 +490,12 @@ export function GuestShellEditorForm({
 
                 {tab.type === "phone" ? (
                   <label className="app-guest-shell-field block text-xs text-slate-500">
-                    フロント電話番号
+                    {tr("フロント電話番号")}
                     <input
                       type="tel"
                       value={tab.phone ?? ""}
                       onChange={(e) => updateTab(tab.id, { phone: e.target.value || null })}
-                      placeholder="例: 03-1234-5678"
+                      placeholder={tr("例: 03-1234-5678")}
                       className="mt-1 w-full rounded-md border border-slate-200 px-2.5 py-2 text-sm text-slate-800"
                     />
                   </label>
@@ -504,7 +507,7 @@ export function GuestShellEditorForm({
                     onClick={() => removeTab(tab.id)}
                     className="inline-flex min-h-[32px] items-center justify-center rounded-md border border-red-200 bg-white px-2.5 py-1 text-xs font-medium text-red-700 hover:bg-red-50"
                   >
-                    このリンクを削除
+                    {tr("このリンクを削除")}
                   </button>
                 ) : null}
               </div>
@@ -513,7 +516,7 @@ export function GuestShellEditorForm({
         })}
         {navActive && !canAddTab ? (
           <p className="text-[11px] leading-relaxed text-slate-500">
-            リンクは最大{HARD_MAX_TABS}件までです。不要なリンクを削除すると追加できます。
+            {tr("リンクは最大")}{HARD_MAX_TABS}{tr("件までです。不要なリンクを削除すると追加できます。")}
           </p>
         ) : null}
       </div>
@@ -529,7 +532,7 @@ export function GuestShellEditorForm({
               : "inline-flex min-h-[40px] items-center justify-center rounded-md bg-emerald-700 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-800 disabled:opacity-60"
           }
         >
-          {saving ? "保存中…" : saveLabel}
+          {saving ? tr("保存中…") : tr(saveLabel)}
         </button>
         {secondaryActions}
       </div>
@@ -565,8 +568,10 @@ function DestinationPageSection({
   onPagesLoaded: (pages: PageRow[]) => void;
   disabled?: boolean;
 }) {
+  const tr = useSiteText();
+  const lang = useSiteLanguage();
   const router = useRouter();
-  const label = getGuestShellLabelJa(tab.label);
+  const label = getGuestShellLabelForEditor(tab.label, lang);
   const [draftTitle, setDraftTitle] = useState(label);
   const [titleTouched, setTitleTouched] = useState(false);
   const [busy, setBusy] = useState<"edit" | "create" | null>(null);
@@ -590,14 +595,14 @@ function DestinationPageSection({
     try {
       await openEditor(selected.id, config);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "ページを開けませんでした");
+      setError(e instanceof Error ? e.message : tr("ページを開けませんでした"));
       setBusy(null);
     }
   }
 
   async function createDestination() {
     if (disabled || busy) return;
-    const title = draftTitle.trim() || label.trim() || "新しいページ";
+    const title = draftTitle.trim() || label.trim() || tr("新しいページ");
     setBusy("create");
     setError("");
     try {
@@ -605,7 +610,7 @@ function DestinationPageSection({
       const nextPages = await listPagesForHotel();
       onPagesLoaded(nextPages);
       const created = nextPages.find((page) => page.id === pageId);
-      if (!created?.slug) throw new Error("作成したページのURLを取得できませんでした");
+      if (!created?.slug) throw new Error(tr("作成したページのURLを取得できませんでした"));
       const nextConfig = withTabPatch(config, tab.id, {
         type: "page",
         pageSlug: created.slug,
@@ -613,7 +618,7 @@ function DestinationPageSection({
       });
       await openEditor(pageId, nextConfig);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "ページを作成できませんでした");
+      setError(e instanceof Error ? e.message : tr("ページを作成できませんでした"));
       setBusy(null);
     }
   }
@@ -626,17 +631,17 @@ function DestinationPageSection({
         disabled={disabled || !selected || busy !== null}
         className="inline-flex min-h-[32px] w-full items-center justify-center rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
       >
-        {busy === "edit" ? "保存して開いています…" : "このページを編集"}
+        {busy === "edit" ? tr("保存して開いています…") : tr("このページを編集")}
       </button>
       <label className="block text-xs text-slate-500">
-        新しいページ名
+        {tr("新しいページ名")}
         <input
           value={draftTitle}
           onChange={(e) => {
             setTitleTouched(true);
             setDraftTitle(e.target.value);
           }}
-          placeholder="ページ名"
+          placeholder={tr("ページ名")}
           disabled={disabled || busy !== null}
           className="mt-1 w-full rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-sm text-slate-800"
         />
@@ -647,9 +652,9 @@ function DestinationPageSection({
         disabled={disabled || busy !== null}
         className="inline-flex min-h-[32px] w-full items-center justify-center rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
       >
-        {busy === "create" ? "作成しています…" : "作って遷移先にする"}
+        {busy === "create" ? tr("作成しています…") : tr("作って遷移先にする")}
       </button>
-      {error ? <p className="text-xs text-red-600">{error}</p> : null}
+      {error ? <p className="text-xs text-red-600">{tr(error)}</p> : null}
     </div>
   );
 }

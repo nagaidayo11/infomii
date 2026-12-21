@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useState } from "react";
 import { useEditor2Store } from "./store";
 import { getBrowserSupabaseClient } from "@/lib/supabase-browser";
@@ -16,6 +18,7 @@ export type AIGenerateFromUrlProps = {
  * 日本語UIのまま。
  */
 export function AIGenerateFromUrl({ onClose, className = "" }: AIGenerateFromUrlProps) {
+  const tr = useSiteText();
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -81,15 +84,14 @@ export function AIGenerateFromUrl({ onClose, className = "" }: AIGenerateFromUrl
 
   return (
     <div className={className}>
-      <h3 className="text-sm font-semibold text-slate-800">URLから自動作成</h3>
+      <h3 className="text-sm font-semibold text-slate-800">{tr("URLから自動作成")}</h3>
       <p className="mt-1 text-xs text-slate-500">
-        ホテル公式サイトのURLから、内容に合う構成とブロックをAIが設計します。
-        写真・ロゴは著作権保護のため取り込みません。
+        {tr("ホテル公式サイトのURLから、内容に合う構成とブロックをAIが設計します。\n        写真・ロゴは著作権保護のため取り込みません。")}
       </p>
       <form onSubmit={handleSubmit} className="mt-3 space-y-3">
         {error && (
           <div className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-800">
-            {error}
+            {tr(error)}
           </div>
         )}
         <input
@@ -106,7 +108,7 @@ export function AIGenerateFromUrl({ onClose, className = "" }: AIGenerateFromUrl
             disabled={loading}
             className="flex-1 rounded-xl bg-ds-primary px-3 py-2 text-sm font-medium text-white shadow-[var(--shadow-ds-sm)] transition hover:bg-ds-primary-hover disabled:opacity-60"
           >
-            {loading ? "生成中…" : "生成してキャンバスに追加"}
+            {loading ? tr("生成中…") : tr("生成してキャンバスに追加")}
           </button>
           {onClose && (
             <button
@@ -114,7 +116,7 @@ export function AIGenerateFromUrl({ onClose, className = "" }: AIGenerateFromUrl
               onClick={onClose}
               className="rounded-xl border border-ds-border bg-ds-card px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
             >
-              キャンセル
+              {tr("キャンセル")}
             </button>
           )}
         </div>

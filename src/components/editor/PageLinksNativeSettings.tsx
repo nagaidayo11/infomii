@@ -1,8 +1,12 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { BRAND_ACCENT } from "@/lib/brand-accent";
 import { useCallback, useEffect, useState } from "react";
-import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
+import { readEditorText, writeEditorSource, type LocalizedString } from "@/lib/localized-content";
+import { editorDefaultLabel } from "@/lib/editor/localize-card-defaults";
+import { getEditorContentLocale } from "@/components/editor/editor-content-locale";
 import { listPagesForHotel, type PageRow } from "@/lib/storage";
 import { IconTokenSelect } from "@/components/editor/IconTokenSelect";
 import {
@@ -16,8 +20,8 @@ import { NativeCollapsibleItemSection } from "@/components/editor/NativeCollapsi
 import { moveListItem } from "@/lib/editor/move-list-item";
 
 type PageLinksItem = {
-  label?: string;
-  description?: string;
+  label?: string | LocalizedString;
+  description?: string | LocalizedString;
   icon?: string;
   linkType?: "page" | "url";
   pageSlug?: string;
@@ -25,7 +29,7 @@ type PageLinksItem = {
 };
 
 function readJaText(value: unknown): string {
-  return getLocalizedContent(value as LocalizedString | undefined, "ja");
+  return readEditorText(value, getEditorContentLocale());
 }
 
 function resolvePageRef(pages: PageRow[], value: unknown, fallbackSlug?: string): PageRow | null {
@@ -67,6 +71,7 @@ export function PageLinksNativeSettings({
   title,
   onTitleChange,
 }: PageLinksNativeSettingsProps) {
+  const tr = useSiteText();
   const [pages, setPages] = useState<PageRow[]>([]);
   const [expandedIndex, setExpandedIndex] = useState<number | null>(0);
 
@@ -91,13 +96,16 @@ export function PageLinksNativeSettings({
   const setItems = useCallback((next: PageLinksItem[]) => onUpdate("items", next), [onUpdate]);
   const updateItem = (index: number, field: keyof PageLinksItem, value: string) => {
     const next = [...items];
-    next[index] = { ...(next[index] ?? {}), [field]: value };
+    const localized = field === "label" || field === "description"
+      ? writeEditorSource((next[index] as Record<string, unknown> | undefined)?.[field], value, getEditorContentLocale())
+      : value;
+    next[index] = { ...(next[index] ?? {}), [field]: localized };
     setItems(next);
   };
   const addItem = () => {
     const next = [
       ...items,
-      { label: "新規", icon: "info", linkType: "page" as const, pageSlug: defaultPageSlug, link: "" },
+      { label: editorDefaultLabel(getEditorContentLocale(), "新規"), icon: "info", linkType: "page" as const, pageSlug: defaultPageSlug, link: "" },
     ];
     setItems(next);
     setExpandedIndex(next.length - 1);
@@ -152,32 +160,32 @@ export function PageLinksNativeSettings({
   return (
     <div className="app-native-settings space-y-5">
       <div>
-        <AppFieldLabel htmlFor="native-page-links-title">タイトル</AppFieldLabel>
+        <AppFieldLabel htmlFor="native-page-links-title">{tr("タイトル")}</AppFieldLabel>
         <AppFieldInput
           id="native-page-links-title"
           value={title}
           onChange={(e) => onTitleChange(e.target.value)}
-          placeholder="リンク"
+          placeholder={tr("リンク")}
         />
       </div>
 
       <div>
-        <AppFieldLabel>表示スタイル</AppFieldLabel>
+        <AppFieldLabel>{tr("表示スタイル")}</AppFieldLabel>
         <select
           value={styleVariant}
           onChange={(e) => onUpdate("styleVariant", e.target.value)}
           className="app-field-input"
         >
-          <option value="tile">カードグリッド</option>
-          <option value="circle">サークル</option>
-          <option value="list">リスト</option>
-          <option value="poster">ポスター</option>
+          <option value="tile">{tr("カードグリッド")}</option>
+          <option value="circle">{tr("サークル")}</option>
+          <option value="list">{tr("リスト")}</option>
+          <option value="poster">{tr("ポスター")}</option>
         </select>
       </div>
 
       {styleVariant !== "circle" ? (
         <div>
-          <AppFieldLabel htmlFor="native-page-links-accent">アクセント色</AppFieldLabel>
+          <AppFieldLabel htmlFor="native-page-links-accent">{tr("アクセント色")}</AppFieldLabel>
           <div className="flex items-center gap-2">
             <input
               id="native-page-links-accent"
@@ -197,16 +205,16 @@ export function PageLinksNativeSettings({
 
       {styleVariant !== "list" ? (
         <div>
-          <AppFieldLabel>列数</AppFieldLabel>
-          <AppOptionCardRow aria-label="列数">
+          <AppFieldLabel>{tr("列数")}</AppFieldLabel>
+          <AppOptionCardRow aria-label={tr("列数")}>
             <AppOptionCard
-              label="2列"
+              label={tr("2列")}
               selected={columns === 2}
               preview={<ColumnsPreview cols={2} />}
               onClick={() => onUpdate("columns", 2)}
             />
             <AppOptionCard
-              label="3列"
+              label={tr("3列")}
               selected={columns === 3 || columns === 4}
               preview={<ColumnsPreview cols={3} />}
               onClick={() => onUpdate("columns", 3)}
@@ -217,21 +225,21 @@ export function PageLinksNativeSettings({
 
       <div>
         <AppSectionHeader
-          title="リンク項目"
+          title={tr("リンク項目")}
           trailing={
             <button
               type="button"
               onClick={addItem}
               className="app-native-add-btn ui-pop-tap"
             >
-              + 追加
+              {tr("+ 追加")}
             </button>
           }
         />
 
         <div className="mt-2 overflow-hidden rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-surface)]">
           {items.length === 0 ? (
-            <p className="px-4 py-4 text-sm text-[var(--app-text-muted)]">リンクを追加してください</p>
+            <p className="px-4 py-4 text-sm text-[var(--app-text-muted)]">{tr("リンクを追加してください")}</p>
           ) : (
             items.map((item, i) => {
               const label = readJaText(item.label) || "項目";
@@ -250,32 +258,32 @@ export function PageLinksNativeSettings({
                   onRemove={() => removeItem(i)}
                 >
                   <div>
-                    <AppFieldLabel>ラベル</AppFieldLabel>
+                    <AppFieldLabel>{tr("ラベル")}</AppFieldLabel>
                     <AppFieldInput
                       value={readJaText(item.label)}
                       onChange={(e) => updateItem(i, "label", e.target.value)}
-                      placeholder="航空券"
+                      placeholder={tr("航空券")}
                     />
                   </div>
                   {styleVariant !== "circle" ? (
                     <div>
-                      <AppFieldLabel>説明（任意）</AppFieldLabel>
+                      <AppFieldLabel>{tr("説明（任意）")}</AppFieldLabel>
                       <AppFieldInput
                         value={readJaText(item.description)}
                         onChange={(e) => updateItem(i, "description", e.target.value)}
-                        placeholder="15:00〜 / 客室・ロビー"
+                        placeholder={tr("15:00〜 / 客室・ロビー")}
                       />
                     </div>
                   ) : null}
                   <IconTokenSelect
-                    label="アイコン"
+                    label={tr("アイコン")}
                     value={item.icon}
                     onChange={(next) => updateItem(i, "icon", next)}
                     className="w-full rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-white px-3 py-2 text-sm"
                     labelClassName="mb-1.5 block text-xs font-semibold text-[var(--app-text-muted)]"
                   />
                   <div>
-                    <AppFieldLabel>リンク先</AppFieldLabel>
+                    <AppFieldLabel>{tr("リンク先")}</AppFieldLabel>
                     <select
                       value={item.linkType ?? "page"}
                       onChange={(e) => {
@@ -295,20 +303,20 @@ export function PageLinksNativeSettings({
                       }}
                       className="app-field-input"
                     >
-                      <option value="page">Infomii内のページ</option>
-                      <option value="url">外部URL</option>
+                      <option value="page">{tr("Infomii内のページ")}</option>
+                      <option value="url">{tr("外部URL")}</option>
                     </select>
                   </div>
                   {(item.linkType ?? "page") === "page" ? (
                     <div>
-                      <AppFieldLabel>ページを選択</AppFieldLabel>
+                      <AppFieldLabel>{tr("ページを選択")}</AppFieldLabel>
                       <select
                         value={resolvedPage?.slug ?? ""}
                         onChange={(e) => updateItem(i, "pageSlug", e.target.value)}
                         className="app-field-input"
                       >
-                        {pages.length === 0 ? <option value="">ページがありません</option> : null}
-                        {pages.length > 0 ? <option value="">ページを選択</option> : null}
+                        {pages.length === 0 ? <option value="">{tr("ページがありません")}</option> : null}
+                        {pages.length > 0 ? <option value="">{tr("ページを選択")}</option> : null}
                         {pages.map((p) => (
                           <option key={p.id} value={p.slug}>
                             {p.title || p.slug || ""}
@@ -321,7 +329,7 @@ export function PageLinksNativeSettings({
                         disabled={!resolvedPage?.id}
                         className="mt-2 min-h-[44px] w-full rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-white px-3 py-2 text-sm font-medium text-[var(--app-text)] disabled:opacity-50"
                       >
-                        リンク先ページを編集する
+                        {tr("リンク先ページを編集する")}
                       </button>
                     </div>
                   ) : (

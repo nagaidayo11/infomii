@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useCallback, type ReactNode } from "react";
 import {
   DndContext,
@@ -152,6 +154,7 @@ function SortableBlockItem({
   onSelect: () => void;
   onDelete: () => void;
 }) {
+  const tr = useSiteText();
   const {
     attributes,
     listeners,
@@ -180,7 +183,7 @@ function SortableBlockItem({
       <button
         type="button"
         className="cursor-grab touch-none rounded-[12px] p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
-        aria-label="並べ替え"
+        aria-label={tr("並べ替え")}
         {...attributes}
         {...listeners}
       >
@@ -202,7 +205,7 @@ function SortableBlockItem({
           onDelete();
         }}
         className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
-        aria-label="ブロックを削除"
+        aria-label={tr("ブロックを削除")}
       >
         <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -213,6 +216,7 @@ function SortableBlockItem({
 }
 
 export function BlockListSidebar() {
+  const tr = useSiteText();
   const blocks = useSaasEditorStore((s) => s.blocks);
   const selectedBlockId = useSaasEditorStore((s) => s.selectedBlockId);
   const addBlock = useSaasEditorStore((s) => s.addBlock);
@@ -249,10 +253,10 @@ export function BlockListSidebar() {
     <div className="flex h-full flex-col overflow-hidden bg-white">
       <div className="shrink-0 border-b border-slate-200/60 bg-slate-50/50 px-6 py-5">
         <h2 className="text-base font-semibold tracking-tight text-slate-800">
-          ブロックを追加
+          {tr("ブロックを追加")}
         </h2>
         <p className="mt-1 text-sm text-slate-500">
-          クリックでキャンバスに追加
+          {tr("クリックでキャンバスに追加")}
         </p>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
@@ -281,7 +285,7 @@ export function BlockListSidebar() {
       </div>
       <div className="shrink-0 border-t border-slate-200/60 bg-slate-50/50 px-6 py-5">
         <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
-          キャンバス上
+          {tr("キャンバス上")}
         </h3>
         <DndContext
           sensors={sensors}
@@ -303,9 +307,9 @@ export function BlockListSidebar() {
             >
               {sortedBlocks.length === 0 ? (
                 <li className="rounded-[16px] border-2 border-dashed border-slate-200 bg-slate-50/80 px-6 py-8 text-center text-sm text-slate-500">
-                  ブロックがありません
+                  {tr("ブロックがありません")}
                   <br />
-                  <span className="text-xs">上から追加してください</span>
+                  <span className="text-xs">{tr("上から追加してください")}</span>
                 </li>
               ) : (
                 sortedBlocks.map((block) => (

@@ -1,3 +1,6 @@
+"use client";
+
+import { useSiteText } from "@/components/SiteLanguage";
 import s from "./InfomiiLoader.module.css";
 
 // Each continuous pen stroke has its own normalized path length.
@@ -28,11 +31,12 @@ export function InfomiiDrawing({ loop = false }: { loop?: boolean }) {
   );
 }
 
-export function InfomiiLoader({ label = "読み込み中" }: { label?: string }) {
+export function InfomiiLoader({ label }: { label?: string }) {
+  const tr = useSiteText();
   return (
     <div role="status" className={s.loader}>
       <InfomiiDrawing loop />
-      <span className="sr-only">{label}</span>
+      <span className="sr-only">{label ?? tr("読み込み中")}</span>
     </div>
   );
 }

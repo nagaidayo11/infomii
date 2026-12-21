@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { EDITOR_FONT_OPTIONS } from "@/lib/editor-font-options";
 import { useEditor2Store } from "./store";
 import { StyleStepSlider, type StyleChoiceOption } from "./StyleChoiceBar";
@@ -19,6 +21,7 @@ const inputClass =
 
 /** Page header title (the name above the blocks) — font and size, saved with the page. */
 export function HeaderTitleSettings() {
+  const tr = useSiteText();
   const fontFamily = useEditor2Store((s) => s.headerTitleFontFamily);
   const fontSize = useEditor2Store((s) => s.headerTitleFontSize);
   const setHeaderTitleStyle = useEditor2Store((s) => s.setHeaderTitleStyle);
@@ -27,7 +30,7 @@ export function HeaderTitleSettings() {
     <div className="space-y-2.5">
       <div>
         <label className={labelClass} htmlFor="header-title-font">
-          フォント
+          {tr("フォント")}
         </label>
         <select
           id="header-title-font"
@@ -44,9 +47,9 @@ export function HeaderTitleSettings() {
         </select>
       </div>
       <div>
-        <span className={labelClass}>フォントサイズ</span>
+        <span className={labelClass}>{tr("フォントサイズ")}</span>
         <StyleStepSlider
-          ariaLabel="ヘッダータイトルのフォントサイズ"
+          ariaLabel={tr("ヘッダータイトルのフォントサイズ")}
           options={HEADER_SIZE_CHOICES}
           value={fontSize}
           onChange={(next) => setHeaderTitleStyle({ fontSize: next })}

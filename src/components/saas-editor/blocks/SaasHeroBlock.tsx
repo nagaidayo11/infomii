@@ -1,9 +1,12 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import Image from "next/image";
 import type { SaasBlock } from "../types";
 
 export function SaasHeroBlock({ block }: { block: SaasBlock }) {
+  const tr = useSiteText();
   const imageSrc = (block.content.imageSrc as string) ?? "";
   const title = (block.content.title as string) ?? "タイトル";
   const subtitle = (block.content.subtitle as string) ?? "";
@@ -33,7 +36,7 @@ export function SaasHeroBlock({ block }: { block: SaasBlock }) {
             className="flex h-full w-full items-center justify-center rounded-[16px] border-2 border-dashed border-slate-300 bg-slate-100 text-slate-500"
             style={{ margin: 8 }}
           >
-            <span className="text-sm font-medium">右パネルから画像をアップロード</span>
+            <span className="text-sm font-medium">{tr("右パネルから画像をアップロード")}</span>
           </div>
         )}
         {imageSrc && overlay && (

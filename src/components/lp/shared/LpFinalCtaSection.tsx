@@ -5,8 +5,11 @@ import Link from "next/link";
 import { Button, Container } from "@/components/ui";
 import { ScrollReveal } from "@/components/motion";
 import { LP_HOTEL_CTA_LG_CLASS } from "@/lib/lp/hotel-accent";
+import { lpText } from "@/lib/lp/lp-text";
+import type { SupportedLocale } from "@/lib/localized-content";
 
 type LpFinalCtaSectionProps = {
+  lang?: SupportedLocale;
   ctaHref: string;
   loginHref: string;
   demoEditorHref: string;
@@ -17,6 +20,7 @@ type LpFinalCtaSectionProps = {
 };
 
 export function LpFinalCtaSection({
+  lang = "ja",
   ctaHref,
   loginHref,
   demoEditorHref,
@@ -25,6 +29,7 @@ export function LpFinalCtaSection({
   trustPoints,
   revealIntensity = "subtle",
 }: LpFinalCtaSectionProps) {
+  const tr = lpText(lang);
   return (
     <section
       id="final-cta"
@@ -45,10 +50,10 @@ export function LpFinalCtaSection({
       />
       <ScrollReveal intensity={revealIntensity}>
         <Container size="sm" className="relative text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-200/90">はじめ方</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-200/90">{tr("はじめ方")}</p>
           <h2 className="mt-3 text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.5rem]">{title}</h2>
-          <p className="mt-4 text-lg leading-relaxed text-emerald-50/85">{description}</p>
-          <ul className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-emerald-50">
+          <p data-after-typing="" className="mt-4 text-lg leading-relaxed text-emerald-50/85">{description}</p>
+          <ul data-after-typing="" className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-emerald-50">
             {trustPoints.map((point) => (
               <li key={point} className="flex items-center gap-1.5">
                 <span aria-hidden className="text-emerald-300">✓</span>
@@ -56,13 +61,13 @@ export function LpFinalCtaSection({
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+          <div data-after-typing="" className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
             <Button
               href={ctaHref}
               size="lg"
               className={`${LP_HOTEL_CTA_LG_CLASS} lp-cta-attention`}
             >
-              無料ではじめる
+              {tr("無料ではじめる")}
             </Button>
             <Button
               href={demoEditorHref}
@@ -70,17 +75,19 @@ export function LpFinalCtaSection({
               size="lg"
               className="min-h-[52px] border-white/25 bg-white/10 !text-base !text-white hover:bg-white/20"
             >
-              登録なしで触る（30秒デモ）
+              {tr("登録なしで触る（30秒デモ）")}
             </Button>
           </div>
-          <p className="mt-4 text-sm text-emerald-100/70">
-            すでにアカウントをお持ちの方は{" "}
+          <p data-after-typing="" className="mt-4 text-sm text-emerald-100/70">
+            {tr("すでにアカウントをお持ちの方は")}{" "}
             <Link href={loginHref} className="font-medium text-emerald-200 underline hover:no-underline">
-              ログイン
+              {tr("ログイン")}
             </Link>
-            。導入や使い方の相談は{" "}
+            {tr("。")}
+            {lang === "zh" ? null : " "}
+            {tr("導入や使い方の相談は")}{" "}
             <Link href="/contact?topic=consult" className="font-medium text-emerald-200 underline hover:no-underline">
-              気軽にどうぞ
+              {tr("気軽にどうぞ")}
             </Link>
           </p>
         </Container>

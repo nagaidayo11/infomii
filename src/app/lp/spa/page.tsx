@@ -1,3 +1,5 @@
+import { landingLanguage } from "@/lib/lp/language";
+import { localizeLp, lpText } from "@/lib/lp/lp-text";
 import type { Metadata } from "next";
 import LpHotelSaaSPage from "@/components/lp/LpHotelSaaSPage";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -12,7 +14,7 @@ import {
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://infomii.com";
 
-export const metadata: Metadata = {
+const japaneseMetadata: Metadata = {
   title: {
     absolute: "温浴・スパ向けインフォメーション｜スマホ案内を無料ではじめる | Infomii",
   },
@@ -36,7 +38,30 @@ export const metadata: Metadata = {
 };
 
 /** Vertical keyword LP: spa-specific copy + shared product/pricing. */
-export default function LpSpaPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await landingLanguage();
+  if (lang === "ja") return japaneseMetadata;
+  const tr = lpText(lang);
+  const title = tr("温浴・スパ向けインフォメーション｜スマホ案内を無料ではじめる | Infomii");
+  const description = tr("温浴・スパの利用ルールや営業時間を、ゲストのスマホで見せる。紙の差し替え不要。無料で1ページから公開。");
+  return {
+    title: { absolute: title }, description, alternates: japaneseMetadata.alternates,
+    openGraph: {
+      ...japaneseMetadata.openGraph,
+      title: tr("温浴・スパ向けインフォメーション | Infomii"),
+      description: tr("混雑時の案内やハウスルールをQRで統一。スマホからその場で更新。"),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: tr("温浴・スパ向けインフォメーション | Infomii"),
+      description: tr("紙の案内をスマホへ。無料ではじめられます。"),
+    },
+  };
+}
+
+export default async function LpSpaPage() {
+  const lang = await landingLanguage();
+  const tr = lpText(lang);
   return (
     <>
       <JsonLd
@@ -45,13 +70,13 @@ export default function LpSpaPage() {
           websiteJsonLd(),
           softwareApplicationJsonLd(),
           breadcrumbJsonLd([
-            { name: "ホーム", path: "/lp/business" },
-            { name: "温浴・スパ向け", path: "/lp/spa" },
+            { name: tr("ホーム"), path: "/lp/business" },
+            { name: tr("温浴・スパ向け"), path: "/lp/spa" },
           ]),
-          faqJsonLd(SPA_LP_CONTENT.faq),
+          faqJsonLd(localizeLp(SPA_LP_CONTENT.faq, lang)),
         ]}
       />
-      <LpHotelSaaSPage content={SPA_LP_CONTENT} />
+      <LpHotelSaaSPage lang={lang} content={SPA_LP_CONTENT} />
     </>
   );
 }

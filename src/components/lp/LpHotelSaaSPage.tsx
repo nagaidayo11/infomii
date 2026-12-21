@@ -1,3 +1,5 @@
+import type { SupportedLocale } from "@/lib/localized-content";
+import { LandingDocumentLanguage } from "./LandingDocumentLanguage";
 import { SectionTyping } from "./SectionTyping";
 import { HotelStory } from "./HotelStory";
 import { HotelIntro } from "./HotelTour";
@@ -17,6 +19,7 @@ import { LpDemoSection } from "@/components/lp/shared/LpDemoSection";
 import { LpFaqSection } from "@/components/lp/shared/LpFaqSection";
 import { LpFinalCtaSection } from "@/components/lp/shared/LpFinalCtaSection";
 import { LpPricing } from "@/components/lp/shared/LpPricing";
+import { localizeLp, lpText } from "@/lib/lp/lp-text";
 import { BUSINESS_LP_CONTENT, type HotelLpContent } from "@/lib/lp/vertical-data";
 import { LP_PAGE_TYPOGRAPHY_CLASS } from "@/lib/lp/typography";
 
@@ -24,118 +27,128 @@ const DEMO_EDITOR_HREF = "/demo/editor";
 
 type LpHotelSaaSPageProps = {
   content?: HotelLpContent;
+  lang: SupportedLocale;
 };
 
-export default function LpHotelSaaSPage({ content = BUSINESS_LP_CONTENT }: LpHotelSaaSPageProps) {
+export default function LpHotelSaaSPage({ lang, content = BUSINESS_LP_CONTENT }: LpHotelSaaSPageProps) {
+  const tr = lpText(lang);
+  const shown = localizeLp(content, lang);
+  const isBusiness = content.loginRef === "lp-business";
   const loginHref = `/login?ref=${content.loginRef}`;
   const ctaHref = `/login?ref=${content.loginRef}&next=%2Fdashboard%3Ftab%3Dcreate`;
   const hasProAnnual = !!process.env.STRIPE_PRO_ANNUAL_PRICE_ID;
   const hasBusinessAnnual = !!process.env.STRIPE_BUSINESS_ANNUAL_PRICE_ID;
   const samplePageFullHref = content.hero.previewSrc.replace("embed=1&fit=device&", "");
 
-  const heading = (text: string) => content === BUSINESS_LP_CONTENT ? <SectionTyping text={text} /> : text;
+  const heading = (text: string) => isBusiness ? <SectionTyping text={text} /> : text;
   return (
     <main
+      lang={lang === "zh" ? "zh-Hans" : lang}
       className={
         "lp-page lp-hotel-surface min-h-screen w-full max-w-full min-w-0 overflow-x-clip bg-[#f4faf7] text-slate-900 antialiased " +
         "font-['M_PLUS_Rounded_1c','Noto_Sans_JP',system-ui,sans-serif] " +
         LP_PAGE_TYPOGRAPHY_CLASS
       }
     >
-      {content === BUSINESS_LP_CONTENT && <HotelIntro />}
-      <LpSaasHeader loginHref={loginHref} ctaHref={ctaHref} />
+      <LandingDocumentLanguage lang={lang} />
+      {isBusiness && <HotelIntro />}
+      <LpSaasHeader lang={lang} loginHref={loginHref} ctaHref={ctaHref} />
 
       <LpHeroHotel
-        tour={content === BUSINESS_LP_CONTENT}
+        lang={lang}
+        tour={isBusiness}
         ctaHref={ctaHref}
         demoEditorHref={DEMO_EDITOR_HREF}
-        eyebrow={content.hero.eyebrow}
-        headlineLine1={content.hero.headlineLine1}
-        headlineLine2={content.hero.headlineLine2}
-        h1={content.hero.h1}
-        subline={content.hero.subline}
+        eyebrow={shown.hero.eyebrow}
+        headlineLine1={shown.hero.headlineLine1}
+        headlineLine2={shown.hero.headlineLine2}
+        h1={shown.hero.h1}
+        subline={shown.hero.subline}
         previewSrc={content.hero.previewSrc}
       />
 
-      <LpHotelTrustMarquee points={content.trustPoints} />
+      <LpHotelTrustMarquee points={shown.trustPoints} />
 
-      {content === BUSINESS_LP_CONTENT ? (
-        <HotelStory items={content.valuePoints} steps={content.workflowSteps} />
+      {isBusiness ? (
+        <HotelStory lang={lang} items={shown.valuePoints} steps={shown.workflowSteps} />
       ) : (
         <>
           <LpHotelValueMotion
-            items={content.valuePoints}
-            kicker={content.sections.value.kicker}
-            title={heading(content.sections.value.title)}
-            description={content.sections.value.description}
+            items={shown.valuePoints}
+            kicker={shown.sections.value.kicker}
+            title={heading(shown.sections.value.title)}
+            description={shown.sections.value.description}
           />
 
           <LpHotelWorkflowMotion
-            steps={content.workflowSteps}
-            kicker={content.sections.workflow.kicker}
-            title={heading(content.sections.workflow.title)}
-            description={content.sections.workflow.description}
+            steps={shown.workflowSteps}
+            kicker={shown.sections.workflow.kicker}
+            title={heading(shown.sections.workflow.title)}
+            description={shown.sections.workflow.description}
           />
         </>
       )}
 
       <LpDemoSection
+        lang={lang}
         ctaHref={ctaHref}
         demoEditorHref={DEMO_EDITOR_HREF}
         samplePageHref={samplePageFullHref}
-        title={heading(content.sections.demo.title)}
-        description={content.sections.demo.description}
+        title={heading(shown.sections.demo.title)}
+        description={shown.sections.demo.description}
       />
 
       <LpHotelScenesMarquee
-        scenes={content.propertyTypes}
-        bullets={content.sceneBullets}
-        kicker={content.sections.scenes.kicker}
-        title={heading(content.sections.scenes.title)}
-        description={content.sections.scenes.description}
+        scenes={shown.propertyTypes}
+        bullets={shown.sceneBullets}
+        kicker={shown.sections.scenes.kicker}
+        title={heading(shown.sections.scenes.title)}
+        description={shown.sections.scenes.description}
       />
 
       <LpHotelBeforeAfterMotion
-        rows={content.beforeAfter}
-        kicker={content.sections.beforeAfter.kicker}
-        title={heading(content.sections.beforeAfter.title)}
-        description={content.sections.beforeAfter.description}
+        rows={shown.beforeAfter}
+        kicker={shown.sections.beforeAfter.kicker}
+        title={heading(shown.sections.beforeAfter.title)}
+        description={shown.sections.beforeAfter.description}
       />
 
       <div className="bg-slate-50/90 py-6 text-center text-sm text-slate-600">
         <Container>
-          置き換えの手順や想定導入事例は
+          {tr("置き換えの手順や想定導入事例は")}
           <Link
             href={content.hubBlogHref}
             className="mx-1 font-semibold text-emerald-800 underline decoration-emerald-300/80 underline-offset-2 hover:text-emerald-950"
           >
-            {content.hubBlogAnchorLabel}
+            {shown.hubBlogAnchorLabel}
           </Link>
-          にもまとめています。
+          {tr("にもまとめています。")}
         </Container>
       </div>
 
       <LpPricing
-        title={heading("安心して、無料から始められます")}
-        plans={content.plans}
+        lang={lang}
+        title={heading(tr("安心して、無料から始められます"))}
+        plans={shown.plans}
         freeSignupHref={ctaHref}
         hasProAnnual={hasProAnnual}
         hasBusinessAnnual={hasBusinessAnnual}
       />
 
-      <LpFaqSection title={heading("よくある質問")} items={content.faq} variant="white" />
+      <LpFaqSection title={heading(tr("よくある質問"))} items={shown.faq} variant="white" />
 
       <LpFinalCtaSection
+        lang={lang}
         ctaHref={ctaHref}
         loginHref={loginHref}
         demoEditorHref={DEMO_EDITOR_HREF}
-        title={heading(content.sections.finalCta.title)}
+        title={heading(shown.sections.finalCta.title)}
         description={
           <>
-            {content.sections.finalCta.description}
+            {shown.sections.finalCta.description}
           </>
         }
-        trustPoints={content.trustPoints}
+        trustPoints={shown.trustPoints}
         revealIntensity="strong"
       />
 
@@ -149,43 +162,43 @@ export default function LpHotelSaaSPage({ content = BUSINESS_LP_CONTENT }: LpHot
               href="/blog"
               className="text-slate-600 underline decoration-transparent underline-offset-4 transition hover:text-emerald-700 hover:decoration-emerald-400/80"
             >
-              ブログ
+              {tr("ブログ")}
             </Link>
             <Link
               href="/blog/how-to-create-hotel-guide"
               className="text-slate-600 underline decoration-transparent underline-offset-4 transition hover:text-emerald-700 hover:decoration-emerald-400/80"
             >
-              館内案内の作り方
+              {tr("館内案内の作り方")}
             </Link>
             <Link
               href="/blog/hotel-dx-getting-started"
               className="text-slate-600 underline decoration-transparent underline-offset-4 transition hover:text-emerald-700 hover:decoration-emerald-400/80"
             >
-              ホテルDX
+              {tr("ホテルDX")}
             </Link>
             <Link
               href="/contact"
               className="text-slate-600 underline decoration-transparent underline-offset-4 transition hover:text-emerald-700 hover:decoration-emerald-400/80"
             >
-              ご意見・ご相談
+              {tr("ご意見・ご相談")}
             </Link>
             <Link
               href="/terms"
               className="text-slate-600 underline decoration-transparent underline-offset-4 transition hover:text-emerald-700 hover:decoration-emerald-400/80"
             >
-              利用規約
+              {tr("利用規約")}
             </Link>
             <Link
               href="/privacy"
               className="text-slate-600 underline decoration-transparent underline-offset-4 transition hover:text-emerald-700 hover:decoration-emerald-400/80"
             >
-              プライバシーポリシー
+              {tr("プライバシーポリシー")}
             </Link>
             <Link
               href={loginHref}
               className="text-slate-600 underline decoration-transparent underline-offset-4 transition hover:text-emerald-700 hover:decoration-emerald-400/80"
             >
-              ログイン
+              {tr("ログイン")}
             </Link>
           </div>
         </Container>

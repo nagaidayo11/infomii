@@ -256,9 +256,13 @@
     animation-duration: 1.4s;
     animation-timing-function: ease-in-out;
   }
-  .hero[data-tour=true] .copy .subline { animation-delay: 7.15s; }
-  .hero[data-tour=true] .copy .actions { animation-delay: 7.4s; }
-  .hero[data-tour=true] .copy .ctaNote { animation-delay: 7.65s; }
+  /* Start the stagger on the final keystroke, regardless of headline length. */
+  .hero[data-tour=true] .copy[data-typing=true] :is(.subline, .actions, .ctaNote) {
+    animation-play-state: paused;
+  }
+  .hero[data-tour=true] .copy .subline { animation-delay: 0s; }
+  .hero[data-tour=true] .copy .actions { animation-delay: .25s; }
+  .hero[data-tour=true] .copy .ctaNote { animation-delay: .5s; }
   .typing[data-done=false] {
     display: block;
     animation: inputClock 7.5s steps(1) forwards;
@@ -288,11 +292,19 @@
 }
 .typing > span { display: block; }
 .lineBox { display: inline-block; position: relative; white-space: nowrap; }
+@media (max-width: 63.99rem) {
+  .hero[data-tour=true] .lineBox { white-space: normal; }
+}
 .draft { display: none; }
 /* Restore the full heading even if hydration is delayed. */
 @keyframes inputClock {
   from { --final-text: hidden; --draft-text: visible; }
   to { --final-text: visible; --draft-text: hidden; }
+}
+
+@media (scripting: none) {
+  .hero[data-tour=true] .copy > *,
+  .hero[data-tour=true] .typing[data-done=false] { animation: none; }
 }
 
 /* Make the CTA immediately available when visitors skip the opening. */

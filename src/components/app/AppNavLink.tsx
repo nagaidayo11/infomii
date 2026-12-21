@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -16,6 +18,7 @@ type AppNavLinkProps = {
 };
 
 export function AppNavLink({ item, onClick, compact = false }: AppNavLinkProps) {
+  const tr = useSiteText();
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const teamPendingApprovals = usePendingPublishApprovalCount();
@@ -32,20 +35,20 @@ export function AppNavLink({ item, onClick, compact = false }: AppNavLinkProps) 
       aria-current={isActive ? "page" : undefined}
       aria-label={
         teamPendingApprovals > 0
-          ? `${item.label}（承認待ちの公開申請があります）`
+          ? `${tr(item.label)} · ${tr("承認待ちの公開申請があります")}`
           : showTeamPendingDot
-            ? `${item.label}（赤丸の表示確認）`
+            ? `${tr(item.label)} · ${tr("確認用（承認待ちはありません）")}`
             : undefined
       }
       title={
         teamPendingApprovals > 0
-          ? "承認待ちの公開申請があります"
+          ? tr("承認待ちの公開申請があります")
           : showTeamPendingDot
-            ? "確認用（承認待ちはありません）"
+            ? tr("確認用（承認待ちはありません）")
             : undefined
       }
       className={
-        "group relative flex items-center gap-2.5 rounded-lg px-2 text-[13px] font-medium tracking-tight transition-colors duration-200 " +
+        "app-nav-item group relative flex items-center gap-2.5 rounded-lg px-2 text-[13px] font-medium tracking-tight transition-colors duration-200 " +
         (compact ? "min-h-[40px] py-1.5" : "min-h-[44px] py-2") +
         " " +
         (isActive ? "text-slate-900" : "text-slate-600 hover:bg-white/55 hover:text-slate-900")
@@ -67,7 +70,7 @@ export function AppNavLink({ item, onClick, compact = false }: AppNavLinkProps) 
       ) : null}
       <span
         className={
-          "relative z-[1] flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors duration-200 " +
+          "app-nav-icon relative z-[1] flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors duration-200 " +
           (isActive
             ? "bg-emerald-50 text-emerald-700"
             : "bg-slate-200/50 text-slate-500 group-hover:bg-white/80 group-hover:text-slate-700")
@@ -81,7 +84,7 @@ export function AppNavLink({ item, onClick, compact = false }: AppNavLinkProps) 
           />
         ) : null}
       </span>
-      <span className="relative z-[1]">{item.label}</span>
+      <span className="relative z-[1]">{tr(item.label)}</span>
     </Link>
   );
 }

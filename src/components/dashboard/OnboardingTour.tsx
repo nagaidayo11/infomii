@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
@@ -23,6 +25,7 @@ const STEPS = [
 ];
 
 export function OnboardingTour() {
+  const tr = useSiteText();
   const [visible, setVisible] = useState(() => {
     if (typeof window === "undefined") return false;
     return !localStorage.getItem(STORAGE_KEY);
@@ -98,7 +101,7 @@ export function OnboardingTour() {
           type="button"
           onClick={handleSkip}
           className="ui-focus-ring absolute right-3 top-3 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
-          aria-label="スキップ"
+          aria-label={tr("スキップ")}
         >
           <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -137,7 +140,7 @@ export function OnboardingTour() {
                 className="onboarding-cta-primary ui-focus-ring px-5 py-2.5 text-sm font-semibold"
                 onClick={handleComplete}
               >
-                テンプレートで始める
+                {tr("テンプレートで始める")}
               </Link>
             ) : (
               <button
@@ -145,7 +148,7 @@ export function OnboardingTour() {
                 onClick={handleNext}
                 className="onboarding-cta-primary ui-focus-ring px-5 py-2.5 text-sm font-semibold"
               >
-                次へ
+                {tr("次へ")}
               </button>
             )}
           </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { triggerAnalyticsCsvDownload } from "@/lib/analytics-csv-export";
 import { AnalyticsProGate } from "@/components/dashboard/AnalyticsProGate";
 import {
@@ -73,6 +75,7 @@ export function AppAnalyticsView({
   maxCountry,
   maxLanguage,
 }: AppAnalyticsViewProps) {
+  const tr = useSiteText();
 
   const headerAction =
     plan === "business" && !loading ? (
@@ -88,68 +91,68 @@ export function AppAnalyticsView({
   return (
     <AnalyticsProGate plan={plan ?? "free"}>
       <AppTabPage
-        title="分析"
-        description="ゲストの閲覧の様子を、ざっくり把握できます。"
+        title={tr("分析")}
+        description={tr("ゲストの閲覧の様子を、ざっくり把握できます。")}
         className="pb-8"
         contentClassName="app-analytics-page-content space-y-4"
         headerAction={headerAction}
       >
         {error ? (
           <div className="app-shell-card border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
-            {error}
+            {tr(error)}
           </div>
         ) : null}
 
         <AppScreenSection
-          title="概要"
+          title={tr("概要")}
           icon={<AppFeatureIconAnalytics size={22} />}
-          subtitle="直近の閲覧数"
+          subtitle={tr("直近の閲覧数")}
           card={false}
           revealDelay={0}
         >
           <div className="app-metric-grid">
             <AppMetricTile
               icon={<AppFeatureIconViewsTotal size={28} />}
-              label="総ビュー"
+              label={tr("総ビュー")}
               value={loading ? "—" : totalViews.toLocaleString("ja-JP")}
-              sub="直近30日"
+              sub={tr("直近30日")}
             />
             <AppMetricTile
               icon={<AppFeatureIconViewsToday size={28} />}
-              label="本日"
+              label={tr("本日")}
               value={loading ? "—" : todayViews.toLocaleString("ja-JP")}
-              sub="今日"
+              sub={tr("今日")}
             />
             <AppMetricTile
               icon={<AppFeatureIconViewsWeek size={28} />}
-              label="7日間"
+              label={tr("7日間")}
               value={loading ? "—" : (metrics?.totalViews7d ?? 0).toLocaleString("ja-JP")}
-              sub="直近7日"
+              sub={tr("直近7日")}
             />
             <AppMetricTile
               icon={<AppFeatureIconQr size={28} />}
-              label="QR経由"
+              label={tr("QR経由")}
               value={loading ? "—" : (metrics?.qrViews7d ?? 0).toLocaleString("ja-JP")}
-              sub="7日間"
+              sub={tr("7日間")}
             />
           </div>
         </AppScreenSection>
 
         <AppScreenSection
-          title="日別ビュー"
+          title={tr("日別ビュー")}
           icon={<AppFeatureIconDailyChart size={22} />}
-          subtitle={`直近${dayRange}日`}
+          subtitle={`${dayRange}${tr("日")}`}
           revealDelay={40}
         >
           <div className="app-analytics-section-inner">
             <AppSegmentedControl
               options={ANALYTICS_DAY_RANGE_OPTIONS.map((days) => ({
                 id: String(days),
-                label: `${days}日`,
+                label: `${days}${tr("日")}`,
               }))}
               value={String(dayRange)}
               onChange={(id) => setDayRange(Number(id) as AnalyticsDayRange)}
-              ariaLabel="表示期間"
+              ariaLabel={tr("表示期間")}
               className="mb-3"
             />
             {loading ? (
@@ -176,15 +179,15 @@ export function AppAnalyticsView({
                 })}
               </div>
             ) : (
-              <p className="app-analytics-empty">まだデータがありません</p>
+              <p className="app-analytics-empty">{tr("まだデータがありません")}</p>
             )}
           </div>
         </AppScreenSection>
 
         <AppScreenSection
-          title="国別"
+          title={tr("国別")}
           icon={<AppFeatureIconCountry size={22} />}
-          subtitle="アクセス元の国・地域"
+          subtitle={tr("アクセス元の国・地域")}
           revealDelay={80}
         >
           <div className="app-analytics-section-inner">
@@ -192,18 +195,18 @@ export function AppAnalyticsView({
               <div className="app-shell-skeleton h-32 rounded-xl" aria-hidden />
             ) : byCountry.length > 0 ? (
               byCountry.slice(0, 10).map(({ country, count }) => (
-                <AppAnalyticsBarRow key={country} label={country || "不明"} count={count} maxCount={maxCountry} />
+                <AppAnalyticsBarRow key={country} label={country || tr("不明")} count={count} maxCount={maxCountry} />
               ))
             ) : (
-              <p className="app-analytics-empty">データがありません</p>
+              <p className="app-analytics-empty">{tr("データがありません")}</p>
             )}
           </div>
         </AppScreenSection>
 
         <AppScreenSection
-          title="言語別"
+          title={tr("言語別")}
           icon={<AppFeatureIconLanguage size={22} />}
-          subtitle="ブラウザの言語設定"
+          subtitle={tr("ブラウザの言語設定")}
           revealDelay={120}
         >
           <div className="app-analytics-section-inner">
@@ -213,21 +216,21 @@ export function AppAnalyticsView({
               byLanguage.slice(0, 10).map(({ language, count }) => (
                 <AppAnalyticsBarRow
                   key={language}
-                  label={language || "不明"}
+                  label={language || tr("不明")}
                   count={count}
                   maxCount={maxLanguage}
                 />
               ))
             ) : (
-              <p className="app-analytics-empty">データがありません</p>
+              <p className="app-analytics-empty">{tr("データがありません")}</p>
             )}
           </div>
         </AppScreenSection>
 
         <AppScreenSection
-          title="人気ページ"
+          title={tr("人気ページ")}
           icon={<AppFeatureIconTopPages size={22} />}
-          subtitle="閲覧数が多いページ（直近7日）"
+          subtitle={tr("閲覧数が多いページ（直近7日）")}
           revealDelay={160}
         >
           {loading ? (
@@ -250,13 +253,13 @@ export function AppAnalyticsView({
                   href="/dashboard/pages"
                   className="app-pressable text-sm font-semibold text-[var(--app-accent)]"
                 >
-                  ページ一覧を見る
+                  {tr("ページ一覧を見る")}
                 </AppShellLink>
               </div>
             </div>
           ) : (
             <div className="app-analytics-section-inner">
-              <p className="app-analytics-empty">まだデータがありません</p>
+              <p className="app-analytics-empty">{tr("まだデータがありません")}</p>
             </div>
           )}
         </AppScreenSection>

@@ -1,4 +1,5 @@
 "use client";
+import { useSiteText } from "@/components/SiteLanguage";
 
 /**
  * ダッシュボード上部の統計カード（3枚）
@@ -17,6 +18,7 @@ export function DashboardStatsCards({
   viewsToday,
   loading,
 }: DashboardStatsCardsProps) {
+  const tr = useSiteText();
   const cards = [
     {
       label: "今週QRスキャン",
@@ -42,7 +44,7 @@ export function DashboardStatsCards({
           key={card.label}
           className="rounded-xl border border-ds-border bg-ds-card px-5 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_4px_12px_rgba(0,0,0,0.04)]"
         >
-          <p className="text-xs font-medium text-slate-500">{card.label}</p>
+          <p className="text-xs font-medium text-slate-500">{tr(card.label)}</p>
           {loading ? (
             <div className="mt-2 h-9 w-16 animate-pulse rounded-md bg-slate-100" />
           ) : (
@@ -50,7 +52,7 @@ export function DashboardStatsCards({
               {card.value}
             </p>
           )}
-          <p className="mt-1 text-[11px] text-slate-400">{card.sub}</p>
+          <p className="mt-1 text-[11px] text-slate-400">{tr(card.sub)}</p>
         </div>
       ))}
     </div>

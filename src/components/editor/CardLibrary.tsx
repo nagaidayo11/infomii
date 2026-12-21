@@ -1,5 +1,9 @@
 "use client";
 
+import { LocaleProvider } from "@/components/locale-context";
+import { localizeDemoCards } from "@/lib/demo/localize-demo";
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
+
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { CardRenderer } from "@/components/cards/CardRenderer";
@@ -149,8 +153,10 @@ const PREVIEW_SPEC_BY_TYPE: Record<CardType, PreviewSpec> = (Object.keys(CARD_TY
   {} as Record<CardType, PreviewSpec>
 );
 
-function LiveCardPreview({ card, expandInner = false }: { card: EditorCard; expandInner?: boolean }) {
+function LiveCardPreview({ card: source, expandInner = false }: { card: EditorCard; expandInner?: boolean }) {
   const clientShell = useClientShell();
+  const lang = useSiteLanguage();
+  const card = useMemo(() => localizeDemoCards([source], lang)[0], [source, lang]);
   const scaledRef = useRef<HTMLDivElement | null>(null);
   /**
    * Avoid a tall placeholder height (previously 480px): it inflated the tooltip on first layout,
@@ -202,7 +208,9 @@ function LiveCardPreview({ card, expandInner = false }: { card: EditorCard; expa
         <div className="library-preview-frame box-border w-full rounded-xl border border-slate-200 bg-white px-2 py-1.5 shadow-sm">
           <div className="library-preview-inner w-full min-w-0 overflow-hidden">
             <ClientShellContext.Provider value={{ ...clientShell, isNativeUi: false }}>
-              <CardRenderer card={card} />
+              <LocaleProvider value={lang}>
+                <CardRenderer card={card} />
+              </LocaleProvider>
             </ClientShellContext.Provider>
           </div>
         </div>
@@ -230,7 +238,9 @@ function LiveCardPreview({ card, expandInner = false }: { card: EditorCard; expa
         >
           <div className="rounded-xl border border-slate-200 bg-white px-2 py-1.5 shadow-sm">
             <ClientShellContext.Provider value={{ ...clientShell, isNativeUi: false }}>
-              <CardRenderer card={card} />
+              <LocaleProvider value={lang}>
+                <CardRenderer card={card} />
+              </LocaleProvider>
             </ClientShellContext.Provider>
           </div>
         </div>
@@ -239,12 +249,12 @@ function LiveCardPreview({ card, expandInner = false }: { card: EditorCard; expa
   );
 }
 
-function renderPreviewVisual(item: LibraryItem, spec: PreviewSpec, expandInner: boolean) {
+function renderPreviewVisual(spec: PreviewSpec, expandInner: boolean, tr: (key: string) => string) {
   const previewCard = spec.previewData?.card;
   if (!previewCard) {
     return (
       <div className="flex aspect-[16/9] w-full items-center justify-center rounded-lg border border-dashed border-slate-200 bg-white text-slate-500">
-        <span className="text-xs">プレビューを読み込めません</span>
+        <span className="text-xs">{tr("プレビューを読み込めません")}</span>
       </div>
     );
   }
@@ -270,6 +280,7 @@ function LibraryTooltipPortal({
   anchorRef: React.RefObject<HTMLElement | null>;
   expandInner: boolean;
 }) {
+  const tr = useSiteText();
   const tooltipRef = useRef<HTMLDivElement | null>(null);
   const exitTimerRef = useRef<number | null>(null);
   const wasPlacedRef = useRef(false);
@@ -406,11 +417,11 @@ function LibraryTooltipPortal({
     >
       <div className="pointer-events-auto max-h-[calc(100vh-40px)] min-h-0 overflow-y-auto overflow-x-hidden">
         <div className={expandInner ? "w-full overflow-hidden" : "flex justify-center overflow-hidden"}>
-          {renderPreviewVisual(item, spec, expandInner)}
+          {renderPreviewVisual(spec, expandInner, tr)}
         </div>
-        <p className="mt-1.5 text-xs font-semibold text-slate-900">{spec.title}</p>
+        <p className="mt-1.5 text-xs font-semibold text-slate-900">{tr(spec.title)}</p>
         <p className={"mt-1 text-[11px] leading-[1.45] " + (isGatedType ? (planGate === "business" ? "text-violet-600" : "text-sky-600") : "text-slate-500")}>
-          {item.description}
+          {tr(item.description)}
         </p>
       </div>
     </div>,
@@ -435,6 +446,7 @@ function DescriptionWithTooltip({
   onMobilePreviewOpenChange: (open: boolean) => void;
   onCloseMobilePreview: () => void;
 }) {
+  const tr = useSiteText();
   const planGate = getMinimumPlanForCardType(item.type);
   const isGatedType = planGate !== "free";
   const previewCard = useMemo(
@@ -471,7 +483,7 @@ function DescriptionWithTooltip({
       <button
         type="button"
         data-mobile-tooltip-trigger="true"
-        aria-label="説明文を表示"
+        aria-label={tr("説明文を表示")}
         className="inline-flex h-8 w-8 touch-manipulation items-center justify-center rounded-full border border-slate-300 bg-white text-xs font-semibold leading-none text-slate-500 lg:hidden"
         onPointerDown={(e) => e.stopPropagation()}
         onClick={toggleMobileTooltip}
@@ -495,7 +507,7 @@ function DescriptionWithTooltip({
             className={MOBILE_BLOCK_PREVIEW_OVERLAY_CLASS}
             role="dialog"
             aria-modal="true"
-            aria-label={`${item.label}のプレビュー`}
+            aria-label={`${tr(item.label)}${tr("のプレビュー")}`}
             onPointerDownCapture={(e) => {
               if (e.target !== e.currentTarget) return;
               e.preventDefault();
@@ -514,16 +526,16 @@ function DescriptionWithTooltip({
               onPointerDown={(e) => e.stopPropagation()}
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="w-full overflow-hidden">{renderPreviewVisual(item, spec, previewExpandInner)}</div>
+              <div className="w-full overflow-hidden">{renderPreviewVisual(spec, previewExpandInner, tr)}</div>
               <div>
-                <p className="mt-1.5 text-xs font-semibold text-slate-900">{spec.title}</p>
+                <p className="mt-1.5 text-xs font-semibold text-slate-900">{tr(spec.title)}</p>
                 <p
                   className={
                     "mt-1 text-[11px] leading-[1.45] " +
                     (isGatedType ? (planGate === "business" ? "text-violet-600" : "text-sky-600") : "text-slate-500")
                   }
                 >
-                  {item.description}
+                  {tr(item.description)}
                 </p>
               </div>
             </div>
@@ -966,6 +978,7 @@ function LibraryItemButton({
   pickerOpen?: boolean;
   appVariant?: boolean;
 }) {
+  const tr = useSiteText();
   const rowRef = useRef<HTMLDivElement | null>(null);
   const closeTimerRef = useRef<number | null>(null);
   const openTimerRef = useRef<number | null>(null);
@@ -1165,11 +1178,11 @@ function LibraryItemButton({
           : "cursor-not-allowed opacity-55") +
         (pickerOpen ? " bg-slate-50 ring-1 ring-slate-200" : "")
       }
-      aria-label={onActivate ? `${item.label}の用途を選ぶ` : `${item.label}を追加`}
+      aria-label={onActivate ? `${tr(item.label)}${tr("の用途を選ぶ")}` : `${tr(item.label)}${tr("を追加")}`}
       aria-expanded={onActivate ? pickerOpen : undefined}
       aria-haspopup={onActivate ? "menu" : undefined}
       aria-disabled={disabled || undefined}
-      title={disabled ? "Businessプラン限定ブロックです" : undefined}
+      title={disabled ? tr("Businessプラン限定ブロックです") : undefined}
     >
       <span
         className={
@@ -1194,7 +1207,7 @@ function LibraryItemButton({
             (isGatedType ? (planGate === "business" ? "text-violet-700" : "text-sky-700") : "text-slate-800")
           }
         >
-          <span className="truncate">{item.label}</span>
+          <span className="truncate">{tr(item.label)}</span>
           {isGatedType ? <PlanGateBadge plan={planGate === "business" ? "business" : "pro"} /> : null}
         </span>
         {!usesPurposePicker && !appVariant ? (
@@ -1226,23 +1239,23 @@ function LibraryItemButton({
             className={"pointer-events-none " + MOBILE_BLOCK_PREVIEW_OVERLAY_CLASS}
             role="dialog"
             aria-modal="true"
-            aria-label={`${item.label}のプレビュー`}
+            aria-label={`${tr(item.label)}${tr("のプレビュー")}`}
           >
             <div
               data-mobile-tooltip-panel="true"
               className={MOBILE_BLOCK_PREVIEW_CARD_CLASS}
             >
               <div className="w-full overflow-hidden">
-                {renderPreviewVisual(item, pressPreviewSpec, previewExpandInner)}
+                {renderPreviewVisual(pressPreviewSpec, previewExpandInner, tr)}
               </div>
-              <p className="mt-1.5 text-xs font-semibold text-slate-900">{pressPreviewSpec.title}</p>
+              <p className="mt-1.5 text-xs font-semibold text-slate-900">{tr(pressPreviewSpec.title)}</p>
               <p
                 className={
                   "mt-1 text-[11px] leading-[1.45] " +
                   (isGatedType ? (planGate === "business" ? "text-violet-600" : "text-sky-600") : "text-slate-500")
                 }
               >
-                {item.description}
+                {tr(item.description)}
               </p>
             </div>
           </div>,
@@ -1277,6 +1290,7 @@ function LabelRowPresetPopover({
   onPickPreset: (preset: LabelRowLibraryPreset) => void;
   onPickBlank: () => void;
 }) {
+  const tr = useSiteText();
   const popoverRef = useRef<HTMLDivElement | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
   const openTimerRef = useRef<number | null>(null);
@@ -1455,7 +1469,7 @@ function LabelRowPresetPopover({
       <div
         ref={menuRef}
         role="menu"
-        aria-label="項目リストの用途"
+        aria-label={tr("項目リストの用途")}
         className="relative w-[176px] rounded-xl border border-slate-200 bg-white py-1.5 shadow-[0_10px_28px_rgba(15,23,42,0.18)]"
       >
         {LABEL_ROW_LIBRARY_PRESETS.map((preset) => (
@@ -1472,7 +1486,7 @@ function LabelRowPresetPopover({
                 : "text-slate-800 hover:bg-slate-50")
             }
           >
-            {preset.label}
+            {tr(preset.label)}
           </button>
         ))}
         <div className="my-1 border-t border-slate-100" />
@@ -1486,7 +1500,7 @@ function LabelRowPresetPopover({
             (hoverKey === "blank" ? "bg-slate-100 text-slate-800" : "text-slate-600 hover:bg-slate-50")
           }
         >
-          空の項目リスト
+          {tr("空の項目リスト")}
         </button>
         {previewCard ? (
           <div
@@ -1506,8 +1520,8 @@ function LabelRowPresetPopover({
             />
             <p className="mt-1.5 text-xs font-semibold text-slate-900">
               {hoverKey === "blank"
-                ? "空の項目リスト"
-                : LABEL_ROW_LIBRARY_PRESETS.find((p) => p.id === hoverKey)?.label ?? "プレビュー"}
+                ? tr("空の項目リスト")
+                : tr(LABEL_ROW_LIBRARY_PRESETS.find((p) => p.id === hoverKey)?.label ?? "プレビュー")}
             </p>
           </div>
         ) : null}
@@ -1536,6 +1550,7 @@ function QuickPresetRow({
   const rowRef = useRef<HTMLButtonElement | null>(null);
   const openTimerRef = useRef<number | null>(null);
   const closeTimerRef = useRef<number | null>(null);
+  const tr = useSiteText();
   const [hoverOpen, setHoverOpen] = useState(false);
   const hoverPreviewEnabled = useEditorHoverPreviewEnabled();
   const expandInner = useLibraryPreviewExpandInner();
@@ -1600,9 +1615,9 @@ function QuickPresetRow({
               ? "border-violet-300 bg-violet-50/70"
               : "border-sky-300 bg-sky-50/70")
         }
-        aria-label={`${preset.label}を追加`}
+        aria-label={`${tr(preset.label)}${tr("を追加")}`}
         title={
-          locked ? `${planGate === "business" ? "Business" : "Pro"}プランで利用できます` : undefined
+          locked ? tr("{plan}プランで利用できます").replace("{plan}", planGate === "business" ? "Business" : "Pro") : undefined
         }
       >
         <span className="flex w-full min-w-0 items-center gap-1.5">
@@ -1619,15 +1634,15 @@ function QuickPresetRow({
           >
             <LineIcon name={preset.icon} className="h-3.5 w-3.5" />
           </span>
-          <span className="min-w-0 flex-1 truncate text-[12px] font-semibold text-slate-800">{preset.label}</span>
+          <span className="min-w-0 flex-1 truncate text-[12px] font-semibold text-slate-800">{tr(preset.label)}</span>
           {planGate !== "free" ? <PlanGateBadge plan={planGate === "business" ? "business" : "pro"} /> : null}
         </span>
-        <span className="line-clamp-2 text-[10px] leading-snug text-slate-500">{preset.purpose}</span>
+        <span className="line-clamp-2 text-[10px] leading-snug text-slate-500">{tr(preset.purpose)}</span>
       </button>
       <QuickPresetPreviewPortal
         open={hoverPreviewEnabled && hoverOpen && !locked}
         anchorRef={rowRef}
-        title={preset.label}
+        title={tr(preset.label)}
         cards={previewCards}
         expandInner={expandInner}
       />
@@ -1648,6 +1663,7 @@ function QuickPresetPreviewPortal({
   cards: EditorCard[];
   expandInner: boolean;
 }) {
+  const tr = useSiteText();
   const tooltipRef = useRef<HTMLDivElement | null>(null);
   const [mounted, setMounted] = useState(false);
   const [placed, setPlaced] = useState(false);
@@ -1773,7 +1789,7 @@ function QuickPresetPreviewPortal({
         ))}
       </div>
       <p className="mt-1.5 text-xs font-semibold text-slate-900">{title}</p>
-      <p className="mt-0.5 text-[11px] text-slate-500">{cards.length}ブロックのセット</p>
+      <p className="mt-0.5 text-[11px] text-slate-500">{tr("{count}ブロックのセット").replace("{count}", String(cards.length))}</p>
     </div>,
     document.body,
   );
@@ -1952,6 +1968,7 @@ export function CardLibrary({
   onLibraryAudienceChange,
   showAudienceSwitch = true,
 }: CardLibraryProps) {
+  const tr = useSiteText();
   const { isAppShell } = useClientShell();
   const appVariant = isAppShell;
   const librarySections = getLibrarySections(libraryAudience);
@@ -2123,19 +2140,19 @@ export function CardLibrary({
     <div className={"flex h-full flex-col overflow-visible " + (appVariant ? "app-card-library" : "")}>
       <div className={"shrink-0 border-b border-slate-200/80 px-3 py-3 " + (appVariant ? "app-card-library-header" : "")}>
         {!appVariant ? (
-          <h2 className="text-sm font-semibold text-slate-700">ブロックライブラリ</h2>
+          <h2 className="text-sm font-semibold text-slate-700">{tr("ブロックライブラリ")}</h2>
         ) : (
-          <h2 className="app-card-library-title">素材を追加</h2>
+          <h2 className="app-card-library-title">{tr("素材を追加")}</h2>
         )}
         <p className={"text-xs text-slate-500 " + (appVariant ? "font-medium text-teal-800/80" : "mt-1")}>
-          {appVariant ? "長押しでブロック内容を確認できます" : "クリックでキャンバスに追加"}
+          {appVariant ? tr("長押しでブロック内容を確認できます") : tr("クリックでキャンバスに追加")}
         </p>
         {showAudienceSwitch ? (
           appVariant ? (
             <div className="mt-2.5">
               <AppSegmentedControl
                 variant="filled"
-                ariaLabel="ブロックの用途"
+                ariaLabel={tr("ブロックの用途")}
                 options={[
                   { id: "personal", label: "個人・友達" },
                   { id: "hotel", label: "宿泊施設" },
@@ -2148,7 +2165,7 @@ export function CardLibrary({
           <div
             className="mt-2.5 inline-flex w-full rounded-lg border border-slate-200 bg-slate-50/80 p-0.5"
             role="tablist"
-            aria-label="ブロックライブラリの用途"
+            aria-label={tr("ブロックライブラリの用途")}
           >
             {(
               [
@@ -2171,7 +2188,7 @@ export function CardLibrary({
                       : "text-slate-500 lg:hover:text-slate-700")
                   }
                 >
-                  {tab.label}
+                  {tr(tab.label)}
                 </button>
               );
             })}
@@ -2182,7 +2199,7 @@ export function CardLibrary({
       <div ref={libraryScrollRef} className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
         <div className="space-y-3">
           {onAddPreset ? (
-            <section aria-label="おすすめセット">
+            <section aria-label={tr("おすすめセット")}>
               <button
                 type="button"
                 onClick={() => setPresetsOpen((open) => !open)}
@@ -2191,12 +2208,12 @@ export function CardLibrary({
               >
                 <span className="min-w-0">
                   <span className={"block font-semibold text-slate-800 " + (appVariant ? "text-[10px]" : "text-xs")}>
-                    {appVariant ? "よく使うセット" : "おすすめセット"}
+                    {appVariant ? tr("よく使うセット") : tr("おすすめセット")}
                   </span>
-                  <span className="mt-0.5 block text-[10px] leading-snug text-slate-500">用途からまとめて追加</span>
+                  <span className="mt-0.5 block text-[10px] leading-snug text-slate-500">{tr("用途からまとめて追加")}</span>
                 </span>
                 <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium text-slate-500">
-                  {presetsOpen ? "閉じる" : `${quickPresets.length}件`}
+                  {presetsOpen ? tr("閉じる") : `${quickPresets.length}${tr("件")}`}
                   <svg
                     className={
                       "h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] " +
@@ -2243,9 +2260,9 @@ export function CardLibrary({
           ) : null}
           <div className="space-y-1.5">
             <h3 className={"px-0.5 font-semibold text-slate-800 " + (appVariant ? "text-[10px]" : "text-xs")}>
-              分類から追加
+              {tr("分類から追加")}
             </h3>
-            <div className="grid grid-cols-2 gap-1.5" role="tablist" aria-label="ブロックの分類">
+            <div className="grid grid-cols-2 gap-1.5" role="tablist" aria-label={tr("ブロックの分類")}>
               {librarySections.map((section) => {
                 const selected = section.id === activeSectionId;
                 return (
@@ -2266,7 +2283,7 @@ export function CardLibrary({
                     }
                   >
                     <LibraryCategorySketch sectionId={section.id} selected={selected} />
-                    <span className="text-[11px] font-medium leading-tight">{section.title}</span>
+                    <span className="text-[11px] font-medium leading-tight">{tr(section.title)}</span>
                   </button>
                 );
               })}
@@ -2276,11 +2293,11 @@ export function CardLibrary({
             <section
               key={section.id}
               ref={sectionBlockRef}
-              aria-label={section.title}
+              aria-label={tr(section.title)}
               className="relative isolate space-y-1"
             >
               <h3 className={"mb-1.5 font-semibold text-slate-800 " + (appVariant ? "text-[10px]" : "text-xs")}>
-                {section.title}
+                {tr(section.title)}
               </h3>
               <div className="relative space-y-1">
                 {section.items.map((item) => {

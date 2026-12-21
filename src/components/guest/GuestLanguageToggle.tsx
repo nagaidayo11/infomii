@@ -48,16 +48,28 @@ function menuCopy(locale: SupportedLocale) {
   return { list: "言語", close: "閉じる" };
 }
 
-const EDITOR_HINT_COPY =
-  "編集中は日本語で表示します。プレビュー・公開・公開更新時に自動翻訳されます。翻訳結果はプレビューまたは公開ページの「Language」で確認できます。";
+function editorHintCopy(locale: SupportedLocale) {
+  if (locale === "ko") {
+    return "편집 중에는 선택한 언어로 표시합니다. 미리보기, 공개, 공개 업데이트 때 다른 언어로 자동 번역됩니다. 번역 결과는 미리보기 또는 공개 페이지의 「Language」에서 확인할 수 있습니다.";
+  }
+  if (locale === "zh") {
+    return "编辑时按所选语言显示。预览、发布和更新已发布页面时会自动翻译。翻译结果可在预览或公开页面的「Language」中确认。";
+  }
+  if (locale === "en") {
+    return "While editing, content is shown in the language you chose. Preview, publish, and published updates translate it automatically. Check the result with Language on the preview or published page.";
+  }
+  return "編集中は選んだ言語で表示します。プレビュー・公開・公開更新時にほかの言語へ自動翻訳されます。翻訳結果はプレビューまたは公開ページの「Language」で確認できます。";
+}
 
 /** Editor-only note. Sits in the gray space to the right of the phone, outside the clipped screen. */
 function EditorLanguageHint({
   open,
   anchorRef,
+  locale,
 }: {
   open: boolean;
   anchorRef: RefObject<HTMLDivElement | null>;
+  locale: SupportedLocale;
 }) {
   const [box, setBox] = useState<{ top: number; left: number; width: number } | null>(null);
 
@@ -102,7 +114,7 @@ function EditorLanguageHint({
       className="fixed z-[80] rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-left text-[13px] font-medium leading-relaxed text-slate-700 shadow-[0_12px_32px_rgba(15,23,42,0.16)]"
       style={{ top: box.top, left: box.left, width: box.width }}
     >
-      {EDITOR_HINT_COPY}
+      {editorHintCopy(locale)}
     </div>,
     document.body,
   );
@@ -190,7 +202,7 @@ export function GuestLanguageToggle({
         <span>Language</span>
       </button>
 
-      {editorHint ? <EditorLanguageHint open={mounted} anchorRef={rootRef} /> : null}
+      {editorHint ? <EditorLanguageHint open={mounted} anchorRef={rootRef} locale={locale} /> : null}
 
       {mounted && !editorHint ? (
         <div

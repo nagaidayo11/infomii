@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useCallback, useState } from "react";
 import { restoreAppleSubscriptions } from "@/lib/apple-iap-client";
 import { openWebBillingManagement } from "@/lib/app-billing-nav";
@@ -13,6 +15,7 @@ import { useAppToast } from "@/components/app-shell/AppToastProvider";
 import { AppSettingsIconRestore } from "./icons/AppSettingsIcons";
 
 export function AppSettingsRestorePurchasesSection() {
+  const tr = useSiteText();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const { showToast } = useAppToast();
@@ -58,9 +61,9 @@ export function AppSettingsRestorePurchasesSection() {
         className="app-settings-restore-btn app-pressable flex w-full items-center justify-center gap-2.5 px-4 py-3.5 text-center text-base font-semibold text-[var(--app-text)] disabled:opacity-60"
       >
         <AppSettingsIconRestore size={22} />
-        <span>{busy ? "同期中…" : "購入を復元"}</span>
+        <span>{busy ? tr("同期中…") : tr("購入を復元")}</span>
       </button>
-      {message ? <p className="px-4 pb-3 text-sm text-[var(--app-text-muted)]">{message}</p> : null}
+      {message ? <p className="px-4 pb-3 text-sm text-[var(--app-text-muted)]">{tr(message)}</p> : null}
     </AppSettingsCard>
   );
 }

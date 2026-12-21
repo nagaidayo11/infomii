@@ -1,4 +1,6 @@
 "use client";
+
+import { useSiteText } from "@/components/SiteLanguage";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
   buildOptimisticAppleIapResult,
@@ -78,6 +80,7 @@ export function BusinessPlanSection({
   cancelPath = "/settings",
   layout = "default",
 }: BusinessPlanSectionProps = {}) {
+  const tr = useSiteText();
   const isAppLayout = layout === "app";
   const { confirm: appConfirm, alert: appAlert } = useAppDialog();
   const [subscription, setSubscription] = useState<HotelSubscription | null | undefined>(undefined);
@@ -212,27 +215,27 @@ export function BusinessPlanSection({
   const confirmExternalPayment = useCallback((): Promise<boolean> => {
     if (isAppLayout) {
       return appConfirm({
-        title: "決済ページへ移動",
-        message: EXTERNAL_PAYMENT_CONFIRM,
-        confirmLabel: "続行",
+        title: tr("決済ページへ移動"),
+        message: tr(EXTERNAL_PAYMENT_CONFIRM),
+        confirmLabel: tr("続行"),
       });
     }
-    return Promise.resolve(typeof window !== "undefined" ? window.confirm(EXTERNAL_PAYMENT_CONFIRM) : false);
-  }, [isAppLayout, appConfirm]);
+    return Promise.resolve(typeof window !== "undefined" ? window.confirm(tr(EXTERNAL_PAYMENT_CONFIRM)) : false);
+  }, [isAppLayout, appConfirm, tr]);
 
   const openApplePurchase = useCallback(
     async (targetPlan: "pro" | "business", intervalOverride?: AppleIapInterval) => {
       if (!canManageBilling) {
-        setMessage("課金操作はオーナーのみ可能です。オーナーに依頼してください。");
+        setMessage(tr("課金操作はオーナーのみ可能です。オーナーに依頼してください。"));
         return;
       }
       if (hasActiveWebBilling) {
         const alertMessage =
           plan === "pro" && targetPlan === "business"
-            ? WEB_BILLING_PRO_UPGRADE_ALERT
-            : WEB_BILLING_CHANGE_ALERT;
+            ? tr(WEB_BILLING_PRO_UPGRADE_ALERT)
+            : tr(WEB_BILLING_CHANGE_ALERT);
         if (isAppLayout) {
-          void appAlert({ title: "お知らせ", message: alertMessage });
+          void appAlert({ title: tr("お知らせ"), message: alertMessage });
         } else {
           window.alert(alertMessage);
         }
@@ -255,8 +258,12 @@ export function BusinessPlanSection({
 
         const planLabel =
           optimisticPlan === "business" ? "Business" : optimisticPlan === "pro" ? "Pro" : "Free";
-        const intervalLabel = interval === "yearly" ? "年払い" : "月払い";
-        setMessage(`App Store でのお申し込みが完了しました。（${planLabel}プラン・${intervalLabel}）`);
+        const intervalLabel = interval === "yearly" ? tr("年払い") : tr("月払い");
+        setMessage(
+          tr("App Store でのお申し込みが完了しました。（{plan}・{interval}）")
+            .replace("{plan}", planLabel)
+            .replace("{interval}", intervalLabel),
+        );
 
         void (async () => {
           try {
@@ -273,18 +280,18 @@ export function BusinessPlanSection({
       } catch (error) {
         const msg = error instanceof Error ? error.message : String(error);
         if (!msg.includes("キャンセル")) {
-          setMessage(msg || "App Store 課金に失敗しました。");
+          setMessage(msg || tr("App Store 課金に失敗しました。"));
         }
       } finally {
         setBusyAction(null);
       }
     },
-    [appStoreOnly, billingInterval, canManageBilling, hasActiveWebBilling, load, plan],
+    [appAlert, appStoreOnly, billingInterval, canManageBilling, hasActiveWebBilling, isAppLayout, load, plan, tr],
   );
 
   const openCheckout = useCallback(async (targetPlan: "pro" | "business") => {
     if (!canManageBilling) {
-      setMessage("課金操作はオーナーのみ可能です。オーナーに依頼してください。");
+      setMessage(tr("課金操作はオーナーのみ可能です。オーナーに依頼してください。"));
       return;
     }
     if (useIosIap) {
@@ -308,14 +315,14 @@ export function BusinessPlanSection({
         window.location.href = `/login?next=${encodeURIComponent(cancelPath)}`;
         return;
       }
-      setMessage(msg || "決済ページの起動に失敗しました。");
+      setMessage(msg || tr("決済ページの起動に失敗しました。"));
       setBusyAction(null);
     }
-  }, [billingInterval, canManageBilling, cancelPath, confirmExternalPayment, openApplePurchase, successPath, useIosIap]);
+  }, [billingInterval, canManageBilling, cancelPath, confirmExternalPayment, openApplePurchase, successPath, tr, useIosIap]);
 
   const openPortal = useCallback(async () => {
     if (!canManageBilling) {
-      setMessage("課金操作はオーナーのみ可能です。オーナーに依頼してください。");
+      setMessage(tr("課金操作はオーナーのみ可能です。オーナーに依頼してください。"));
       return;
     }
     if (appStoreOnly && hasActiveWebBilling) {
@@ -339,18 +346,18 @@ export function BusinessPlanSection({
         return;
       }
       if (msg.includes("Stripe顧客情報")) {
-        setMessage("契約情報の同期中です。しばらくしてから再度お試しください。");
+        setMessage(tr("契約情報の同期中です。しばらくしてから再度お試しください。"));
       } else {
-        setMessage(msg || "サブスクリプション管理ページの起動に失敗しました。");
+        setMessage(msg || tr("サブスクリプション管理ページの起動に失敗しました。"));
       }
       setBusyAction(null);
     }
-  }, [appStoreOnly, canManageBilling, confirmExternalPayment, hasActiveWebBilling, isAppleBilling, useIosIap]);
+  }, [appStoreOnly, canManageBilling, confirmExternalPayment, hasActiveWebBilling, isAppleBilling, tr, useIosIap]);
 
   const openSwitchToAnnual = useCallback(async () => {
     if (plan !== "pro" && plan !== "business") return;
     if (!canManageBilling) {
-      setMessage("課金操作はオーナーのみ可能です。オーナーに依頼してください。");
+      setMessage(tr("課金操作はオーナーのみ可能です。オーナーに依頼してください。"));
       return;
     }
     if (activeBillingInterval === "yearly") return;
@@ -372,13 +379,13 @@ export function BusinessPlanSection({
         const url = await createStripePortalSession();
         window.location.href = url;
       } catch (error) {
-        setMessage(error instanceof Error ? error.message : "請求ポータルの起動に失敗しました。");
+        setMessage(error instanceof Error ? error.message : tr("請求ポータルの起動に失敗しました。"));
         setBusyAction(null);
       }
       return;
     }
 
-    setMessage("お支払い周期の変更は、ご契約中の決済方法から行ってください。");
+    setMessage(tr("お支払い周期の変更は、ご契約中の決済方法から行ってください。"));
   }, [
     activeBillingInterval,
     appStoreOnly,
@@ -388,6 +395,7 @@ export function BusinessPlanSection({
     hasActiveWebBilling,
     openApplePurchase,
     plan,
+    tr,
     useIosIap,
   ]);
 
@@ -406,10 +414,10 @@ export function BusinessPlanSection({
             : null;
   const periodLabel = (() => {
     if (status === "canceled" && currentPeriodEndLabel && hasFuturePeriodEnd) {
-      return `${currentPeriodEndLabel}まで有効`;
+      return currentPeriodEndLabel;
     }
     if (scheduledCancel && (cancelAtLabel || currentPeriodEndLabel)) {
-      return `${cancelAtLabel ?? currentPeriodEndLabel}まで有効`;
+      return cancelAtLabel ?? currentPeriodEndLabel;
     }
     return currentPeriodEndLabel;
   })();
@@ -473,12 +481,12 @@ export function BusinessPlanSection({
     useIosIap ? (
       <AppSegmentedControl
         options={[
-          { id: "monthly", label: "月払い" },
-          { id: "yearly", label: `年払い（${PLAN_ANNUAL_SAVINGS_LABEL}）` },
+          { id: "monthly", label: tr("月払い") },
+          { id: "yearly", label: `${tr("年払い")} (${tr(PLAN_ANNUAL_SAVINGS_LABEL)})` },
         ]}
         value={billingInterval}
         onChange={(id) => setBillingInterval(id as AppleIapInterval)}
-        ariaLabel="お支払い周期"
+        ariaLabel={tr("お支払い周期")}
         className={isAppLayout ? "mb-3" : "mt-3"}
       />
     ) : null;
@@ -489,11 +497,11 @@ export function BusinessPlanSection({
       ? "¥0"
       : activeBillingInterval === "yearly"
         ? plan === "pro"
-          ? `${PLAN_PRICE_DISPLAY.pro.annual}/年`
-          : `${PLAN_PRICE_DISPLAY.business.annual}/年`
+          ? `${PLAN_PRICE_DISPLAY.pro.annual}${tr("/年")}`
+          : `${PLAN_PRICE_DISPLAY.business.annual}${tr("/年")}`
         : plan === "pro"
-          ? PLAN_PRICE_DISPLAY.pro.monthlyPerMonth
-          : PLAN_PRICE_DISPLAY.business.monthlyPerMonth;
+          ? `${PLAN_PRICE_DISPLAY.pro.monthly}${tr("/月")}`
+          : `${PLAN_PRICE_DISPLAY.business.monthly}${tr("/月")}`;
 
   if (isAppLayout) {
     return (
@@ -501,7 +509,7 @@ export function BusinessPlanSection({
         <div className="app-plan-hero">
           <div className="app-plan-hero-top">
             <div className="app-plan-hero-copy">
-              <p className="app-plan-hero-kicker">現在のプラン</p>
+              <p className="app-plan-hero-kicker">{tr("現在のプラン")}</p>
               <div className="app-plan-hero-main">
                 <p className="app-plan-hero-name">{currentPlanLabel}</p>
                 <p className="app-plan-hero-price">{currentPlanPrice}</p>
@@ -513,16 +521,16 @@ export function BusinessPlanSection({
           </div>
           {(statusLabel || showNextRenewal || showValidUntil || activeBillingInterval || planSyncing) && (
             <div className="app-plan-hero-meta">
-              {planSyncing && !isStripeBilling ? <span>App Store と同期中…</span> : null}
-              {(!planSyncing || isStripeBilling) && statusLabel ? <span>{statusLabel}</span> : null}
+              {planSyncing && !isStripeBilling ? <span>{tr("App Store と同期中…")}</span> : null}
+              {(!planSyncing || isStripeBilling) && statusLabel ? <span>{tr(statusLabel)}</span> : null}
               {(!planSyncing || isStripeBilling) && activeBillingInterval ? (
-                <span>{billingIntervalLabel(activeBillingInterval)}</span>
+                <span>{tr(billingIntervalLabel(activeBillingInterval))}</span>
               ) : null}
               {(!planSyncing || isStripeBilling) && showNextRenewal ? (
-                <span>次回更新 {currentPeriodEndLabel}</span>
+                <span>{tr("次回更新")} {currentPeriodEndLabel}</span>
               ) : null}
               {(!planSyncing || isStripeBilling) && showValidUntil && !showNextRenewal ? (
-                <span>有効期限 {periodLabel}</span>
+                <span>{tr("有効期限")} {periodLabel}</span>
               ) : null}
             </div>
           )}
@@ -543,9 +551,9 @@ export function BusinessPlanSection({
           onUpgradeBusiness={() => {
             if (hasActiveWebBilling && plan === "pro") {
               if (isAppLayout) {
-                void appAlert({ title: "お知らせ", message: WEB_BILLING_PRO_UPGRADE_ALERT });
+                void appAlert({ title: tr("お知らせ"), message: tr(WEB_BILLING_PRO_UPGRADE_ALERT) });
               } else {
-                window.alert(WEB_BILLING_PRO_UPGRADE_ALERT);
+                window.alert(tr(WEB_BILLING_PRO_UPGRADE_ALERT));
               }
               openWebBillingManagement();
               return;
@@ -569,21 +577,21 @@ export function BusinessPlanSection({
     <AppSettingsCard className={isAppLayout ? "app-plan-section" : ""}>
       <div className={isAppLayout ? "" : "flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between"}>
         <div className="min-w-0">
-          <h2 className="text-base font-semibold text-slate-900">{isAppLayout ? "プラン" : "プランと請求"}</h2>
+          <h2 className="text-base font-semibold text-slate-900">{isAppLayout ? tr("プラン") : tr("プランと請求")}</h2>
           {isAppLayout ? null : (
             <p className="app-settings-card-desc mt-1 text-sm leading-relaxed text-slate-600">
-              多言語翻訳の自動補助、分析の CSV ダウンロード、公開ページ数の拡張など、運用が大きくなった施設向けのプランです。
+              {tr("多言語翻訳の自動補助、分析の CSV ダウンロード、公開ページ数の拡張など、運用が大きくなった施設向けのプランです。")}
             </p>
           )}
         </div>
       </div>
       {appStoreOnly ? (
         <p className="mt-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-muted)] px-3 py-2.5 text-sm leading-relaxed text-[var(--app-text-muted)]">
-          お申し込みは App Store 経由です。同じ Infomii アカウントでログインすれば、プランは端末を問わず共有されます。
+          {tr("お申し込みは App Store 経由です。同じ Infomii アカウントでログインすれば、プランは端末を問わず共有されます。")}
         </p>
       ) : useIosIap ? (
         <p className="mt-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-muted)] px-3 py-2.5 text-sm leading-relaxed text-[var(--app-text-muted)]">
-          iOS アプリからのお申し込みは App Store 経由で行います。
+          {tr("iOS アプリからのお申し込みは App Store 経由で行います。")}
         </p>
       ) : null}
       {hasActiveWebBilling && !appStoreOnly ? (
@@ -594,7 +602,7 @@ export function BusinessPlanSection({
               : "mt-3 text-sm leading-relaxed text-slate-600"
           }
         >
-          Web でお申し込みのご契約です。変更・解約はこの画面から行えます。
+          {tr("Web でお申し込みのご契約です。変更・解約はこの画面から行えます。")}
         </p>
       ) : null}
       <div
@@ -607,7 +615,7 @@ export function BusinessPlanSection({
         {plan === "free" ? billingIntervalToggle : null}
         {isPaid && activeBillingInterval ? (
           <p className="text-sm text-slate-600">
-            現在のお支払い周期: <span className="font-medium">{billingIntervalLabel(activeBillingInterval)}</span>
+            {tr("現在のお支払い周期:")} <span className="font-medium">{tr(billingIntervalLabel(activeBillingInterval))}</span>
           </p>
         ) : null}
         {isPaid && activeBillingInterval !== "yearly" ? (
@@ -618,14 +626,14 @@ export function BusinessPlanSection({
             className="app-button-native app-plan-cta-secondary ui-pop-tap inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-70"
           >
             {busyAction === plan
-              ? "処理中…"
+              ? tr("処理中…")
               : plan === "pro"
-                ? `Pro を年払いに切り替える（${PLAN_PRICE_DISPLAY.pro.annual}・${PLAN_ANNUAL_SAVINGS_LABEL}）`
-                : `Business を年払いに切り替える（${PLAN_PRICE_DISPLAY.business.annual}・${PLAN_ANNUAL_SAVINGS_LABEL}）`}
+                ? `${tr("Pro を年払いに切り替える")} (${PLAN_PRICE_DISPLAY.pro.annual} · ${tr(PLAN_ANNUAL_SAVINGS_LABEL)})`
+                : `${tr("Business を年払いに切り替える")} (${PLAN_PRICE_DISPLAY.business.annual} · ${tr(PLAN_ANNUAL_SAVINGS_LABEL)})`}
           </button>
         ) : null}
         {plan === "pro" ? (
-          <p className="text-sm text-slate-500">Business へのアップグレード時の周期</p>
+          <p className="text-sm text-slate-500">{tr("Business へのアップグレード時の周期")}</p>
         ) : null}
         {plan === "pro" ? billingIntervalToggle : null}
         {plan === "free" ? (
@@ -639,7 +647,7 @@ export function BusinessPlanSection({
                 (isAppLayout ? " app-touch-btn-primary app-plan-cta-primary w-full max-w-full" : "")
               }
             >
-              {busyAction === "pro" ? "処理中…" : appStoreOnly ? "Proを申し込む" : useIosIap ? "Proを申し込む（App Store）" : "Proを申し込む"}
+              {busyAction === "pro" ? tr("処理中…") : appStoreOnly ? tr("Proを申し込む") : useIosIap ? tr("Proを申し込む（App Store）") : tr("Proを申し込む")}
             </button>
             <button
               type="button"
@@ -650,7 +658,7 @@ export function BusinessPlanSection({
                 (isAppLayout ? " app-plan-cta-secondary w-full max-w-full" : "")
               }
             >
-              {busyAction === "business" ? "処理中…" : appStoreOnly ? "Businessを申し込む" : useIosIap ? "Businessを申し込む（App Store）" : "Businessプランを申し込む"}
+              {busyAction === "business" ? tr("処理中…") : appStoreOnly ? tr("Businessを申し込む") : useIosIap ? tr("Businessを申し込む（App Store）") : tr("Businessプランを申し込む")}
             </button>
           </>
         ) : null}
@@ -670,8 +678,8 @@ export function BusinessPlanSection({
               }
             >
               {busyAction === "portal" || busyAction === "business"
-                ? "処理中…"
-                : "Businessプランへアップグレード"}
+                ? tr("処理中…")
+                : tr("Businessプランへアップグレード")}
             </button>
             <button
               type="button"
@@ -682,7 +690,7 @@ export function BusinessPlanSection({
                 (isAppLayout ? " app-plan-cta-secondary w-full max-w-full" : "")
               }
             >
-              {appStoreOnly ? "サブスクリプションを管理" : "サブスクリプションを管理 / 解約する"}
+              {appStoreOnly ? tr("サブスクリプションを管理") : tr("サブスクリプションを管理 / 解約する")}
             </button>
           </>
         ) : null}
@@ -697,7 +705,7 @@ export function BusinessPlanSection({
                 (isAppLayout ? " app-touch-btn-primary app-plan-cta-primary w-full max-w-full" : "")
               }
             >
-              {busyAction === "portal" ? "処理中…" : appStoreOnly ? "サブスクリプションを管理" : "請求情報を管理"}
+              {busyAction === "portal" ? tr("処理中…") : appStoreOnly ? tr("サブスクリプションを管理") : tr("請求情報を管理")}
             </button>
             <button
               type="button"
@@ -708,7 +716,7 @@ export function BusinessPlanSection({
                 (isAppLayout ? " app-plan-cta-secondary w-full max-w-full" : "")
               }
             >
-              {appStoreOnly ? "サブスクリプションを管理" : "サブスクリプションを管理 / 解約する"}
+              {appStoreOnly ? tr("サブスクリプションを管理") : tr("サブスクリプションを管理 / 解約する")}
             </button>
           </>
         ) : null}
@@ -734,22 +742,22 @@ export function BusinessPlanSection({
                 : "text-sm font-semibold uppercase tracking-wide text-slate-500 sm:text-base"
             }
           >
-            料金プラン
+            {tr("料金プラン")}
           </p>
           <div className="app-plan-meta flex flex-col gap-1 text-sm text-[var(--app-text-muted)]">
             {showNextRenewal ? (
               <span>
-                次回更新日: <span className="font-medium text-slate-800">{currentPeriodEndLabel}</span>
+                {tr("次回更新日:")} <span className="font-medium text-slate-800">{currentPeriodEndLabel}</span>
               </span>
             ) : null}
             {showValidUntil ? (
               <span>
-                有効期限: <span className="font-medium text-slate-800">{periodLabel}</span>
+                {tr("有効期限:")} <span className="font-medium text-slate-800">{periodLabel}</span>
               </span>
             ) : null}
             {statusLabel ? (
               <span>
-                ステータス: <span className="font-medium text-slate-800">{statusLabel}</span>
+                {tr("ステータス:")} <span className="font-medium text-slate-800">{tr(statusLabel)}</span>
               </span>
             ) : null}
           </div>
@@ -778,14 +786,14 @@ export function BusinessPlanSection({
                     : "mb-2 inline-flex rounded-md border border-slate-900 bg-slate-900 px-2 py-0.5 text-xs font-medium text-white"
                 }
               >
-                現在のプラン
+                {tr("現在のプラン")}
               </p>
             ) : null}
             <p className={`text-sm font-semibold sm:text-base ${plan === "free" ? "text-slate-700" : "text-slate-500"}`}>Free</p>
             <p className={`mt-1.5 text-xl font-semibold sm:text-2xl ${plan === "free" ? "text-slate-900" : "text-slate-900"}`}>¥0</p>
             <ul className={`mt-3 space-y-2 text-sm leading-snug sm:text-[15px] ${plan === "free" ? "text-slate-700" : "text-slate-600"}`}>
               {PLAN_FEATURE_BULLETS.free.map((feature) => (
-                <li key={feature}>・{feature}</li>
+                <li key={feature}>・{tr(feature)}</li>
               ))}
             </ul>
           </div>
@@ -807,19 +815,19 @@ export function BusinessPlanSection({
                     : "mb-2 inline-flex rounded-md border border-slate-900 bg-slate-900 px-2 py-0.5 text-xs font-medium text-white"
                 }
               >
-                現在のプラン
+                {tr("現在のプラン")}
               </p>
             ) : null}
             <p className={`text-sm font-semibold sm:text-base ${plan === "pro" ? "text-slate-700" : "text-slate-500"}`}>Pro</p>
             <p className={`mt-1.5 text-xl font-semibold sm:text-2xl ${plan === "pro" ? "text-slate-900" : "text-slate-900"}`}>
-              {PLAN_PRICE_DISPLAY.pro.monthlyPerMonth}
+              {PLAN_PRICE_DISPLAY.pro.monthly}{tr("/月")}
             </p>
             <p className="mt-1 text-xs text-slate-500">
-              年払い {PLAN_PRICE_DISPLAY.pro.annual}（{PLAN_ANNUAL_SAVINGS_LABEL}）
+              {tr("年払い")} {PLAN_PRICE_DISPLAY.pro.annual} ({tr(PLAN_ANNUAL_SAVINGS_LABEL)})
             </p>
             <ul className={`mt-3 space-y-2 text-sm leading-snug sm:text-[15px] ${plan === "pro" ? "text-slate-700" : "text-slate-600"}`}>
               {PLAN_FEATURE_BULLETS.pro.map((feature) => (
-                <li key={feature}>・{feature}</li>
+                <li key={feature}>・{tr(feature)}</li>
               ))}
             </ul>
           </div>
@@ -841,41 +849,41 @@ export function BusinessPlanSection({
                     : "mb-2 inline-flex rounded-md border border-slate-900 bg-slate-900 px-2 py-0.5 text-xs font-medium text-white"
                 }
               >
-                現在のプラン
+                {tr("現在のプラン")}
               </p>
             ) : null}
             <div className="flex items-center gap-2">
               <p className={`text-sm font-semibold sm:text-base ${plan === "business" ? "text-slate-700" : "text-slate-500"}`}>Business</p>
               <span className="inline-flex rounded-md border border-[#e6e8eb] bg-slate-100 px-2 py-0.5 text-[10px] font-medium tracking-wide text-slate-600">
-                人気
+                {tr("人気")}
               </span>
             </div>
             <p className={`mt-1.5 text-xl font-semibold sm:text-2xl ${plan === "business" ? "text-slate-900" : "text-slate-900"}`}>
-              {PLAN_PRICE_DISPLAY.business.monthlyPerMonth}
+              {PLAN_PRICE_DISPLAY.business.monthly}{tr("/月")}
             </p>
             <p className="mt-1 text-xs text-slate-500">
-              年払い {PLAN_PRICE_DISPLAY.business.annual}（{PLAN_ANNUAL_SAVINGS_LABEL}）
+              {tr("年払い")} {PLAN_PRICE_DISPLAY.business.annual} ({tr(PLAN_ANNUAL_SAVINGS_LABEL)})
             </p>
             <ul className={`mt-3 space-y-2 text-sm leading-snug sm:text-[15px] ${plan === "business" ? "text-slate-700" : "text-slate-600"}`}>
               {PLAN_FEATURE_BULLETS.business.map((feature) => (
-                <li key={feature}>・{feature}</li>
+                <li key={feature}>・{tr(feature)}</li>
               ))}
             </ul>
           </div>
         </div>
       </div>
       {plan === "pro" && hasActiveWebBilling && !appStoreOnly ? (
-        <p className="mt-2 text-xs text-slate-500">{WEB_BILLING_PRO_UPGRADE_HINT}</p>
+        <p className="mt-2 text-xs text-slate-500">{tr(WEB_BILLING_PRO_UPGRADE_HINT)}</p>
       ) : null}
       {isPaid && isActiveLike && hasActiveWebBilling && !appStoreOnly ? (
-        <p className="mt-2 text-xs text-slate-500">解約もこの画面の「サブスクリプションを管理」から行えます。</p>
+        <p className="mt-2 text-xs text-slate-500">{tr("解約もこの画面の「サブスクリプションを管理」から行えます。")}</p>
       ) : null}
       {isPaid && isActiveLike && isAppleBilling ? (
         <p className="mt-2 text-xs text-slate-500">
-          App Store のサブスクリプションは iPhone の「設定」→「Apple ID」→「サブスクリプション」から管理・解約できます。
+          {tr("App Store のサブスクリプションは iPhone の「設定」→「Apple ID」→「サブスクリプション」から管理・解約できます。")}
         </p>
       ) : null}
-      {message ? <p className="mt-2 text-xs text-rose-600">{message}</p> : null}
+      {message ? <p className="mt-2 text-xs text-rose-600">{tr(message)}</p> : null}
     </AppSettingsCard>
   );
 }

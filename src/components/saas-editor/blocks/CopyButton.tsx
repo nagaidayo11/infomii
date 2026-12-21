@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useState, useCallback } from "react";
 
 type CopyButtonProps = {
@@ -9,6 +11,7 @@ type CopyButtonProps = {
 };
 
 export function CopyButton({ text, label = "コピー", className = "" }: CopyButtonProps) {
+  const tr = useSiteText();
   const [copied, setCopied] = useState(false);
 
   const handleCopy = useCallback(
@@ -33,7 +36,7 @@ export function CopyButton({ text, label = "コピー", className = "" }: CopyBu
       {copied ? (
         <>
           <span className="text-green-600">✓</span>
-          <span>コピーしました</span>
+          <span>{tr("コピーしました")}</span>
         </>
       ) : (
         <>

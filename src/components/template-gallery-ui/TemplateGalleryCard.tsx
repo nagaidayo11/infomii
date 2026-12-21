@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import Image from "next/image";
 import type { MultiPageTemplate } from "@/lib/multi-page-templates/types";
 
@@ -19,6 +21,7 @@ export function TemplateGalleryCard({
   onPreview,
   isLoading = false,
 }: TemplateGalleryCardProps) {
+  const tr = useSiteText();
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border border-ds-border bg-ds-card shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition hover:border-slate-300 hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)]">
       <div className="relative aspect-[5/3] overflow-hidden bg-slate-100">
@@ -59,14 +62,14 @@ export function TemplateGalleryCard({
             onClick={() => onUse(template.id)}
             className="w-full rounded-xl bg-ds-primary py-3 text-sm font-medium text-white shadow-sm transition hover:bg-ds-primary-hover active:scale-[0.99] disabled:opacity-60"
           >
-            {isLoading ? "作成中…" : "テンプレートを使う"}
+            {isLoading ? tr("作成中…") : tr("テンプレートを使う")}
           </button>
           <button
             type="button"
             onClick={() => onPreview(template.id)}
             className="w-full rounded-xl border border-slate-300 bg-white py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50 active:scale-[0.99]"
           >
-            プレビュー
+            {tr("プレビュー")}
           </button>
         </div>
       </div>

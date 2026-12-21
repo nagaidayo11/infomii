@@ -1,8 +1,10 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useMemo, useState, type CSSProperties } from "react";
 import { PublishModal } from "@/components/editor/PublishModal";
-import { formatRelativeTimeJa } from "@/lib/format-relative-time";
+import { formatRelativeTime } from "@/lib/format-relative-time";
 import { buildPublicUrl } from "@/lib/storage";
 import { useAppToast } from "./AppToastProvider";
 import { AppShellLink } from "./AppShellLink";
@@ -146,6 +148,7 @@ export function AppWorksListItem({
   liveOpsKeys = [],
   previewCards,
 }: AppWorksListItemProps) {
+  const tr = useSiteText();
   const { showToast } = useAppToast();
   const [shareOpen, setShareOpen] = useState(false);
   const published = status === "published";
@@ -181,11 +184,11 @@ export function AppWorksListItem({
         <AppShellLink
           href={editHref}
           className={`app-works-preview app-pressable no-underline ${preview.image ? "has-image" : "has-no-image"}`}
-          aria-label={`${title || "無題"}を編集`}
+          aria-label={`${tr("編集")} · ${title || tr("無題")}`}
           style={buildPreviewStyle(preview.image)}
         >
           <div className="app-works-preview-live">
-            <span className="app-works-preview-live-status">{published ? "公開中" : "下書き"}</span>
+            <span className="app-works-preview-live-status">{published ? tr("公開中") : tr("下書き")}</span>
             <div className="app-works-preview-live-copy">
               <strong>{preview.title}</strong>
               {preview.subtitle ? <span>{preview.subtitle}</span> : null}
@@ -199,7 +202,7 @@ export function AppWorksListItem({
             className="app-pressable flex min-w-0 flex-1 items-center gap-2 border-0 bg-transparent text-left no-underline"
           >
             <h3 className="min-w-0 flex-1 truncate text-base font-semibold text-[var(--app-text)]">
-              {title || "無題"}
+              {title || tr("無題")}
             </h3>
             <ChevronRight />
           </AppShellLink>
@@ -209,7 +212,7 @@ export function AppWorksListItem({
               onClick={() => onDelete(id)}
               disabled={deleting}
               className="app-works-delete-btn ui-pop-tap shrink-0"
-              aria-label={deleting ? "削除中" : "削除"}
+              aria-label={deleting ? tr("削除中") : tr("削除")}
             >
               {deleting ? (
                 <span
@@ -231,12 +234,12 @@ export function AppWorksListItem({
               }
               aria-hidden
             />
-            <span>{published ? "公開中" : "下書き"}</span>
+            <span>{published ? tr("公開中") : tr("下書き")}</span>
           </span>
 
           {showPublishSwitch && onTogglePublish ? (
             <AppSwitch
-              label="公開"
+              label={tr("公開")}
               checked={published}
               loading={publishToggling}
               onCheckedChange={(next) => {
@@ -245,16 +248,16 @@ export function AppWorksListItem({
             />
           ) : null}
 
-          <span className="app-meta shrink-0">{formatRelativeTimeJa(updatedAt)}</span>
+          <span className="app-meta shrink-0">{formatRelativeTime(updatedAt)}</span>
 
           <button
             type="button"
             onClick={handleShareClick}
             className="app-works-share-btn ui-pop-tap inline-flex shrink-0 items-center gap-0.5"
-            aria-label="送る"
+            aria-label={tr("送る")}
           >
             <QrLinkIcon className="h-3.5 w-3.5" />
-            <span>送る</span>
+            <span>{tr("送る")}</span>
           </button>
         </div>
         {liveOpsKeys.length > 0 ? (
@@ -268,7 +271,7 @@ export function AppWorksListItem({
         <PublishModal
           variant="share"
           publicUrl={publicUrl || buildPublicUrl(slug)}
-          pageTitle={title || "無題"}
+          pageTitle={title || tr("無題")}
           slug={slug}
           onClose={() => setShareOpen(false)}
         />

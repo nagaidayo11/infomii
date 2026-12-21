@@ -2,6 +2,7 @@
 
 import { OpeningBackdrop } from "@/components/lp/OpeningBackdrop";
 import { useEffect } from "react";
+import { useSiteText } from "@/components/SiteLanguage";
 import { useAuth } from "@/components/auth-provider";
 
 /**
@@ -9,6 +10,7 @@ import { useAuth } from "@/components/auth-provider";
  * Prefer the HTTP redirect in `src/middleware.ts` for SEO.
  */
 export default function RootPage() {
+  const tr = useSiteText();
   const { user, loading, enabled } = useAuth();
 
   useEffect(() => {
@@ -20,5 +22,5 @@ export default function RootPage() {
     window.location.replace("/dashboard");
   }, [enabled, loading, user]);
 
-  return <OpeningBackdrop />;
+  return <OpeningBackdrop label={tr("読み込み中")} />;
 }

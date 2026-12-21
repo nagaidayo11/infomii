@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import Image from "next/image";
 import { useRef } from "react";
 import type { PageBlock, ScheduleItem, MenuItem } from "./types";
@@ -18,6 +20,7 @@ type CardSettingsProps = {
 };
 
 export function CardSettings({ block }: CardSettingsProps) {
+  const tr = useSiteText();
   const updateBlock = usePageEditorStore((s) => s.updateBlock);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -26,14 +29,14 @@ export function CardSettings({ block }: CardSettingsProps) {
       <aside
         className="flex h-full w-[320px] shrink-0 flex-col border-l border-ds-border bg-ds-bg"
         role="region"
-        aria-label="カード設定"
+        aria-label={tr("カード設定")}
       >
         <div className="border-b border-ds-border bg-ds-card px-4 py-4">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-            カード設定
+            {tr("カード設定")}
           </h2>
           <p className="mt-3 text-sm text-slate-500">
-            プレビューでカードを選択すると編集できます。左からカードを追加できます。
+            {tr("プレビューでカードを選択すると編集できます。左からカードを追加できます。")}
           </p>
         </div>
       </aside>
@@ -56,7 +59,7 @@ export function CardSettings({ block }: CardSettingsProps) {
     <aside
       className="flex h-full w-[320px] shrink-0 flex-col border-l border-ds-border bg-ds-bg"
       role="region"
-      aria-label="カード設定"
+      aria-label={tr("カード設定")}
     >
       <div className="flex shrink-0 items-center justify-between border-b border-ds-border bg-ds-card px-4 py-3">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-600">
@@ -68,14 +71,14 @@ export function CardSettings({ block }: CardSettingsProps) {
         <div className="space-y-4">
           {block.type === "text" && (
             <>
-              <label className={labelClass}>テキスト</label>
+              <label className={labelClass}>{tr("テキスト")}</label>
               <textarea
                 value={block.content}
                 onChange={(e) =>
                   updateBlock(block.id, { content: e.target.value } as Partial<PageBlock>)
                 }
                 className={inputClass + " min-h-[120px] resize-y"}
-                placeholder="見出しや本文を入力"
+                placeholder={tr("見出しや本文を入力")}
                 rows={4}
               />
             </>
@@ -83,7 +86,7 @@ export function CardSettings({ block }: CardSettingsProps) {
 
           {block.type === "image" && (
             <>
-              <label className={labelClass}>画像</label>
+              <label className={labelClass}>{tr("画像")}</label>
               <input
                 ref={fileInputRef}
                 type="file"
@@ -96,7 +99,7 @@ export function CardSettings({ block }: CardSettingsProps) {
                 onClick={() => fileInputRef.current?.click()}
                 className="mt-2 w-full rounded-lg border border-dashed border-slate-300 py-2.5 text-xs font-medium text-slate-600 transition hover:border-ds-primary hover:bg-blue-50/50 hover:text-ds-primary"
               >
-                画像をアップロード
+                {tr("画像をアップロード")}
               </button>
               {block.src && (
                 <div className="relative mt-3 aspect-video overflow-hidden rounded-lg bg-slate-100">
@@ -109,7 +112,7 @@ export function CardSettings({ block }: CardSettingsProps) {
                   />
                 </div>
               )}
-              <label className={labelClass + " mt-3"}>代替テキスト</label>
+              <label className={labelClass + " mt-3"}>{tr("代替テキスト")}</label>
               <input
                 type="text"
                 value={block.alt ?? ""}
@@ -117,14 +120,14 @@ export function CardSettings({ block }: CardSettingsProps) {
                   updateBlock(block.id, { alt: e.target.value } as Partial<PageBlock>)
                 }
                 className={inputClass}
-                placeholder="画像の説明"
+                placeholder={tr("画像の説明")}
               />
             </>
           )}
 
           {block.type === "map" && (
             <>
-              <label className={labelClass}>住所・施設名</label>
+              <label className={labelClass}>{tr("住所・施設名")}</label>
               <input
                 type="text"
                 value={block.address ?? ""}
@@ -132,9 +135,9 @@ export function CardSettings({ block }: CardSettingsProps) {
                   updateBlock(block.id, { address: e.target.value } as Partial<PageBlock>)
                 }
                 className={inputClass}
-                placeholder="住所や施設名"
+                placeholder={tr("住所や施設名")}
               />
-              <label className={labelClass + " mt-3"}>埋め込みURL（任意）</label>
+              <label className={labelClass + " mt-3"}>{tr("埋め込みURL（任意）")}</label>
               <input
                 type="text"
                 value={block.embedUrl ?? ""}
@@ -142,14 +145,14 @@ export function CardSettings({ block }: CardSettingsProps) {
                   updateBlock(block.id, { embedUrl: e.target.value } as Partial<PageBlock>)
                 }
                 className={inputClass}
-                placeholder="Google Maps 埋め込みURL"
+                placeholder={tr("Google Maps 埋め込みURL")}
               />
             </>
           )}
 
           {block.type === "button" && (
             <>
-              <label className={labelClass}>ボタンラベル</label>
+              <label className={labelClass}>{tr("ボタンラベル")}</label>
               <input
                 type="text"
                 value={block.label}
@@ -157,9 +160,9 @@ export function CardSettings({ block }: CardSettingsProps) {
                   updateBlock(block.id, { label: e.target.value } as Partial<PageBlock>)
                 }
                 className={inputClass}
-                placeholder="ボタンのテキスト"
+                placeholder={tr("ボタンのテキスト")}
               />
-              <label className={labelClass + " mt-3"}>リンクURL</label>
+              <label className={labelClass + " mt-3"}>{tr("リンクURL")}</label>
               <input
                 type="text"
                 value={block.href ?? ""}
@@ -174,7 +177,7 @@ export function CardSettings({ block }: CardSettingsProps) {
 
           {block.type === "wifi" && (
             <>
-              <label className={labelClass}>ラベル</label>
+              <label className={labelClass}>{tr("ラベル")}</label>
               <input
                 type="text"
                 value={block.label ?? ""}
@@ -192,7 +195,7 @@ export function CardSettings({ block }: CardSettingsProps) {
                   updateBlock(block.id, { ssid: e.target.value } as Partial<PageBlock>)
                 }
                 className={inputClass}
-                placeholder="ネットワーク名"
+                placeholder={tr("ネットワーク名")}
               />
               <label className={labelClass + " mt-3"}>Password</label>
               <input
@@ -202,14 +205,14 @@ export function CardSettings({ block }: CardSettingsProps) {
                   updateBlock(block.id, { password: e.target.value } as Partial<PageBlock>)
                 }
                 className={inputClass}
-                placeholder="パスワード"
+                placeholder={tr("パスワード")}
               />
             </>
           )}
 
           {block.type === "schedule" && (
             <>
-              <label className={labelClass}>タイトル</label>
+              <label className={labelClass}>{tr("タイトル")}</label>
               <input
                 type="text"
                 value={block.title ?? ""}
@@ -217,10 +220,10 @@ export function CardSettings({ block }: CardSettingsProps) {
                   updateBlock(block.id, { title: e.target.value } as Partial<PageBlock>)
                 }
                 className={inputClass}
-                placeholder="営業時間"
+                placeholder={tr("営業時間")}
               />
               <div className="mt-4 flex items-center justify-between">
-                <label className={labelClass}>項目</label>
+                <label className={labelClass}>{tr("項目")}</label>
                 <button
                   type="button"
                   onClick={() => {
@@ -229,7 +232,7 @@ export function CardSettings({ block }: CardSettingsProps) {
                   }}
                   className="text-xs font-medium text-ds-primary hover:underline"
                 >
-                  + 追加
+                  {tr("+ 追加")}
                 </button>
               </div>
               <ul className="mt-2 space-y-2">
@@ -244,7 +247,7 @@ export function CardSettings({ block }: CardSettingsProps) {
                         updateBlock(block.id, { items } as Partial<PageBlock>);
                       }}
                       className={inputClass + " flex-1 text-xs"}
-                      placeholder="曜日"
+                      placeholder={tr("曜日")}
                     />
                     <input
                       type="text"
@@ -255,7 +258,7 @@ export function CardSettings({ block }: CardSettingsProps) {
                         updateBlock(block.id, { items } as Partial<PageBlock>);
                       }}
                       className={inputClass + " w-24 text-xs"}
-                      placeholder="時間"
+                      placeholder={tr("時間")}
                     />
                     <button
                       type="button"
@@ -264,7 +267,7 @@ export function CardSettings({ block }: CardSettingsProps) {
                         updateBlock(block.id, { items } as Partial<PageBlock>);
                       }}
                       className="shrink-0 rounded p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700"
-                      aria-label="削除"
+                      aria-label={tr("削除")}
                     >
                       ×
                     </button>
@@ -276,7 +279,7 @@ export function CardSettings({ block }: CardSettingsProps) {
 
           {block.type === "menu" && (
             <>
-              <label className={labelClass}>タイトル</label>
+              <label className={labelClass}>{tr("タイトル")}</label>
               <input
                 type="text"
                 value={block.title ?? ""}
@@ -284,10 +287,10 @@ export function CardSettings({ block }: CardSettingsProps) {
                   updateBlock(block.id, { title: e.target.value } as Partial<PageBlock>)
                 }
                 className={inputClass}
-                placeholder="メニュー"
+                placeholder={tr("メニュー")}
               />
               <div className="mt-4 flex items-center justify-between">
-                <label className={labelClass}>項目</label>
+                <label className={labelClass}>{tr("項目")}</label>
                 <button
                   type="button"
                   onClick={() => {
@@ -296,7 +299,7 @@ export function CardSettings({ block }: CardSettingsProps) {
                   }}
                   className="text-xs font-medium text-ds-primary hover:underline"
                 >
-                  + 追加
+                  {tr("+ 追加")}
                 </button>
               </div>
               <ul className="mt-2 space-y-3">
@@ -311,7 +314,7 @@ export function CardSettings({ block }: CardSettingsProps) {
                         updateBlock(block.id, { items } as Partial<PageBlock>);
                       }}
                       className={inputClass + " mb-2"}
-                      placeholder="品名"
+                      placeholder={tr("品名")}
                     />
                     <input
                       type="text"
@@ -322,7 +325,7 @@ export function CardSettings({ block }: CardSettingsProps) {
                         updateBlock(block.id, { items } as Partial<PageBlock>);
                       }}
                       className={inputClass + " mb-2"}
-                      placeholder="価格（例: 1,200）"
+                      placeholder={tr("価格（例: 1,200）")}
                     />
                     <input
                       type="text"
@@ -333,7 +336,7 @@ export function CardSettings({ block }: CardSettingsProps) {
                         updateBlock(block.id, { items } as Partial<PageBlock>);
                       }}
                       className={inputClass}
-                      placeholder="説明"
+                      placeholder={tr("説明")}
                     />
                     <button
                       type="button"
@@ -343,7 +346,7 @@ export function CardSettings({ block }: CardSettingsProps) {
                       }}
                       className="mt-2 text-xs text-slate-400 hover:text-red-600"
                     >
-                      削除
+                      {tr("削除")}
                     </button>
                   </li>
                 ))}
@@ -353,7 +356,7 @@ export function CardSettings({ block }: CardSettingsProps) {
 
           {block.type === "breakfast" && (
             <>
-              <label className={labelClass}>タイトル</label>
+              <label className={labelClass}>{tr("タイトル")}</label>
               <input
                 type="text"
                 value={block.title ?? ""}
@@ -361,9 +364,9 @@ export function CardSettings({ block }: CardSettingsProps) {
                   updateBlock(block.id, { title: e.target.value } as Partial<PageBlock>)
                 }
                 className={inputClass}
-                placeholder="朝食"
+                placeholder={tr("朝食")}
               />
-              <label className={labelClass + " mt-3"}>時間</label>
+              <label className={labelClass + " mt-3"}>{tr("時間")}</label>
               <input
                 type="text"
                 value={block.time ?? ""}
@@ -373,7 +376,7 @@ export function CardSettings({ block }: CardSettingsProps) {
                 className={inputClass}
                 placeholder="7:00–9:30"
               />
-              <label className={labelClass + " mt-3"}>会場</label>
+              <label className={labelClass + " mt-3"}>{tr("会場")}</label>
               <input
                 type="text"
                 value={block.place ?? ""}
@@ -381,9 +384,9 @@ export function CardSettings({ block }: CardSettingsProps) {
                   updateBlock(block.id, { place: e.target.value } as Partial<PageBlock>)
                 }
                 className={inputClass}
-                placeholder="1F ダイニング"
+                placeholder={tr("1F ダイニング")}
               />
-              <label className={labelClass + " mt-3"}>備考</label>
+              <label className={labelClass + " mt-3"}>{tr("備考")}</label>
               <input
                 type="text"
                 value={block.note ?? ""}
@@ -391,14 +394,14 @@ export function CardSettings({ block }: CardSettingsProps) {
                   updateBlock(block.id, { note: e.target.value } as Partial<PageBlock>)
                 }
                 className={inputClass}
-                placeholder="任意"
+                placeholder={tr("任意")}
               />
             </>
           )}
 
           {block.type === "checkout" && (
             <>
-              <label className={labelClass}>タイトル</label>
+              <label className={labelClass}>{tr("タイトル")}</label>
               <input
                 type="text"
                 value={block.title ?? ""}
@@ -406,9 +409,9 @@ export function CardSettings({ block }: CardSettingsProps) {
                   updateBlock(block.id, { title: e.target.value } as Partial<PageBlock>)
                 }
                 className={inputClass}
-                placeholder="チェックアウト"
+                placeholder={tr("チェックアウト")}
               />
-              <label className={labelClass + " mt-3"}>時刻</label>
+              <label className={labelClass + " mt-3"}>{tr("時刻")}</label>
               <input
                 type="text"
                 value={block.time ?? ""}
@@ -418,7 +421,7 @@ export function CardSettings({ block }: CardSettingsProps) {
                 className={inputClass}
                 placeholder="11:00"
               />
-              <label className={labelClass + " mt-3"}>補足</label>
+              <label className={labelClass + " mt-3"}>{tr("補足")}</label>
               <input
                 type="text"
                 value={block.note ?? ""}
@@ -426,9 +429,9 @@ export function CardSettings({ block }: CardSettingsProps) {
                   updateBlock(block.id, { note: e.target.value } as Partial<PageBlock>)
                 }
                 className={inputClass}
-                placeholder="任意"
+                placeholder={tr("任意")}
               />
-              <label className={labelClass + " mt-3"}>リンクURL</label>
+              <label className={labelClass + " mt-3"}>{tr("リンクURL")}</label>
               <input
                 type="text"
                 value={block.linkUrl ?? ""}
@@ -438,7 +441,7 @@ export function CardSettings({ block }: CardSettingsProps) {
                 className={inputClass}
                 placeholder="https://..."
               />
-              <label className={labelClass + " mt-3"}>リンクラベル</label>
+              <label className={labelClass + " mt-3"}>{tr("リンクラベル")}</label>
               <input
                 type="text"
                 value={block.linkLabel ?? ""}
@@ -446,14 +449,14 @@ export function CardSettings({ block }: CardSettingsProps) {
                   updateBlock(block.id, { linkLabel: e.target.value } as Partial<PageBlock>)
                 }
                 className={inputClass}
-                placeholder="詳細"
+                placeholder={tr("詳細")}
               />
             </>
           )}
 
           {block.type === "notice" && (
             <>
-              <label className={labelClass}>タイトル</label>
+              <label className={labelClass}>{tr("タイトル")}</label>
               <input
                 type="text"
                 value={block.title ?? ""}
@@ -461,19 +464,19 @@ export function CardSettings({ block }: CardSettingsProps) {
                   updateBlock(block.id, { title: e.target.value } as Partial<PageBlock>)
                 }
                 className={inputClass}
-                placeholder="お知らせ"
+                placeholder={tr("お知らせ")}
               />
-              <label className={labelClass + " mt-3"}>本文</label>
+              <label className={labelClass + " mt-3"}>{tr("本文")}</label>
               <textarea
                 value={block.body ?? ""}
                 onChange={(e) =>
                   updateBlock(block.id, { body: e.target.value } as Partial<PageBlock>)
                 }
                 className={inputClass + " min-h-[80px] resize-y"}
-                placeholder="告知内容"
+                placeholder={tr("告知内容")}
                 rows={3}
               />
-              <label className={labelClass + " mt-3"}>種類</label>
+              <label className={labelClass + " mt-3"}>{tr("種類")}</label>
               <select
                 value={block.variant ?? "info"}
                 onChange={(e) =>
@@ -483,8 +486,8 @@ export function CardSettings({ block }: CardSettingsProps) {
                 }
                 className={inputClass}
               >
-                <option value="info">お知らせ（青）</option>
-                <option value="warning">注意（黄）</option>
+                <option value="info">{tr("お知らせ（青）")}</option>
+                <option value="warning">{tr("注意（黄）")}</option>
               </select>
             </>
           )}
@@ -492,7 +495,7 @@ export function CardSettings({ block }: CardSettingsProps) {
           {block.type === "icon" && (
             <>
               <IconTokenSelect
-                label="アイコン"
+                label={tr("アイコン")}
                 value={block.icon}
                 onChange={(next) =>
                   updateBlock(block.id, { icon: next } as Partial<PageBlock>)
@@ -500,7 +503,7 @@ export function CardSettings({ block }: CardSettingsProps) {
                 className={inputClass}
                 labelClassName={labelClass}
               />
-              <label className={labelClass + " mt-3"}>ラベル</label>
+              <label className={labelClass + " mt-3"}>{tr("ラベル")}</label>
               <input
                 type="text"
                 value={block.label ?? ""}
@@ -508,28 +511,28 @@ export function CardSettings({ block }: CardSettingsProps) {
                   updateBlock(block.id, { label: e.target.value } as Partial<PageBlock>)
                 }
                 className={inputClass}
-                placeholder="ラベル"
+                placeholder={tr("ラベル")}
               />
-              <label className={labelClass + " mt-3"}>補足</label>
+              <label className={labelClass + " mt-3"}>{tr("補足")}</label>
               <textarea
                 value={block.description ?? ""}
                 onChange={(e) =>
                   updateBlock(block.id, { description: e.target.value } as Partial<PageBlock>)
                 }
                 className={inputClass + " min-h-[72px] resize-y"}
-                placeholder="任意（施設ページのアイコンカードと同様）"
+                placeholder={tr("任意（施設ページのアイコンカードと同様）")}
                 rows={3}
               />
             </>
           )}
 
           {block.type === "divider" && (
-            <p className="text-sm text-slate-500">設定はありません。ツールバーで複製・削除できます。</p>
+            <p className="text-sm text-slate-500">{tr("設定はありません。ツールバーで複製・削除できます。")}</p>
           )}
 
           {block.type === "gallery" && (
             <>
-              <label className={labelClass}>画像（各スロット）</label>
+              <label className={labelClass}>{tr("画像（各スロット）")}</label>
               {(block.items ?? []).map((item, i) => (
                 <div key={item.id} className="mt-2 space-y-2">
                   <input
@@ -555,7 +558,7 @@ export function CardSettings({ block }: CardSettingsProps) {
                     htmlFor={`gallery-upload-${block.id}-${i}`}
                     className="flex cursor-pointer items-center justify-center rounded-lg border border-dashed border-slate-300 py-2.5 text-xs font-medium text-slate-600 transition hover:border-ds-primary hover:bg-blue-50/50 hover:text-ds-primary"
                   >
-                    画像{i + 1}をアップロード
+                    {tr("画像")}{i + 1}{tr("をアップロード")}
                   </label>
                   {item.src ? (
                     <div className="relative aspect-video overflow-hidden rounded-lg bg-slate-100">
@@ -572,7 +575,7 @@ export function CardSettings({ block }: CardSettingsProps) {
                 }}
                 className="mt-2 text-xs font-medium text-ds-primary hover:underline"
               >
-                + 画像を追加
+                {tr("+ 画像を追加")}
               </button>
             </>
           )}

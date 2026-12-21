@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import {
   GALLERY_TEMPLATES,
   buildBlocksForTemplate,
@@ -25,6 +27,7 @@ export function TemplateGallery({
   onApply,
   className = "",
 }: TemplateGalleryProps) {
+  const tr = useSiteText();
   const setBlocks = usePageEditorStore((s) => s.setBlocks);
 
   const handleUse = (template: GalleryTemplate) => {
@@ -39,10 +42,10 @@ export function TemplateGallery({
     <section className={className}>
       <div className="mb-6">
         <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-          テンプレートギャラリー
+          {tr("テンプレートギャラリー")}
         </h2>
         <p className="mt-1 text-sm text-slate-500">
-          テンプレートを使うと、館内案内・WiFi・朝食・チェックアウト・周辺観光のブロックが自動で入ります。文言と画像はあとから編集できます。
+          {tr("テンプレートを使うと、館内案内・WiFi・朝食・チェックアウト・周辺観光のブロックが自動で入ります。文言と画像はあとから編集できます。")}
         </p>
       </div>
       <div className="grid gap-6 sm:grid-cols-2">

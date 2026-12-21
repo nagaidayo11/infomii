@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { ReactNode, useEffect } from "react";
 
 type AppToastProps = {
@@ -17,6 +19,7 @@ export default function AppToast({
   durationMs = 5000,
   action,
 }: AppToastProps) {
+  const tr = useSiteText();
   useEffect(() => {
     if (!onClose || durationMs <= 0) {
       return;
@@ -37,7 +40,7 @@ export default function AppToast({
       <div className={`ui-pop-in pointer-events-auto flex min-w-[260px] items-start gap-2 rounded-xl border px-4 py-3 text-sm shadow-lg backdrop-blur ${toneClass}`}>
         <span className="mt-0.5 text-base leading-none">{kind === "success" ? "✓" : kind === "error" ? "!" : "i"}</span>
         <div className="min-w-0 flex-1">
-          <p className="break-words">{message}</p>
+          <p className="break-words">{tr(message)}</p>
           {action ? <div className="mt-2">{action}</div> : null}
         </div>
         {onClose ? (
@@ -45,9 +48,9 @@ export default function AppToast({
             type="button"
             onClick={onClose}
             className="rounded border border-slate-300 bg-white px-2 py-0.5 text-xs text-slate-700 hover:bg-slate-50"
-            aria-label="通知を閉じる"
+            aria-label={tr("通知を閉じる")}
           >
-            閉じる
+            {tr("閉じる")}
           </button>
         ) : null}
       </div>

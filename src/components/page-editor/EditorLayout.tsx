@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import type { ReactNode } from "react";
 
 /**
@@ -16,11 +18,12 @@ type EditorLayoutProps = {
 };
 
 export function EditorLayout({ library, preview, settings }: EditorLayoutProps) {
+  const tr = useSiteText();
   return (
     <div
       className="flex h-[100vh] min-h-[640px] w-full overflow-hidden bg-ds-bg"
       role="application"
-      aria-label="ページエディタ"
+      aria-label={tr("ページエディタ")}
       data-editor-layout="3col"
     >
       <div data-editor-column="library" className="shrink-0">

@@ -1,4 +1,5 @@
 "use client";
+import { useSiteText } from "@/components/SiteLanguage";
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
@@ -17,6 +18,7 @@ export function AppFabPortal({
   disabled = false,
   ariaLabel = "新規ページを作成",
 }: AppFabPortalProps) {
+  const tr = useSiteText();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -35,7 +37,7 @@ export function AppFabPortal({
         right: "1rem",
         bottom: APP_FAB_BOTTOM_OFFSET,
       }}
-      aria-label={ariaLabel}
+      aria-label={tr(ariaLabel)}
     >
       <AppIconCompose size={26} />
     </button>,

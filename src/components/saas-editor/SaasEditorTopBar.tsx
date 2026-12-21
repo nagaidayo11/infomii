@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { motion } from "framer-motion";
 
 type SaasEditorTopBarProps = {
@@ -17,6 +19,7 @@ export function SaasEditorTopBar({
   onNewPage,
   onPreview,
 }: SaasEditorTopBarProps) {
+  const tr = useSiteText();
   const savedText =
     lastSavedAt != null
       ? new Date(lastSavedAt).toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" }) + " に保存"
@@ -46,7 +49,7 @@ export function SaasEditorTopBar({
             {isSaving ? (
               <>
                 <span className="h-2 w-2 animate-pulse rounded-full bg-amber-500" />
-                保存中…
+                {tr("保存中…")}
               </>
             ) : (
               <>
@@ -64,7 +67,7 @@ export function SaasEditorTopBar({
               className="rounded-[16px] border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
               style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.06)" }}
             >
-              プレビュー
+              {tr("プレビュー")}
             </button>
           )}
           {onNewPage && (
@@ -74,7 +77,7 @@ export function SaasEditorTopBar({
               className="rounded-[16px] bg-slate-800 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-700"
               style={{ boxShadow: "0 2px 8px rgba(15,23,42,0.2)" }}
             >
-              ページを追加
+              {tr("ページを追加")}
             </button>
           )}
         </div>

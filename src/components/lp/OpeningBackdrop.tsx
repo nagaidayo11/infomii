@@ -1,9 +1,9 @@
 import s from "./HotelTour.module.css";
 
-export function OpeningBackdrop() {
+export function OpeningBackdrop({ label = "読み込み中" }: { label?: string }) {
   return (
     <div className={s.backdrop} role="status">
-      <span className="sr-only">読み込み中</span>
+      <span className="sr-only">{label}</span>
     </div>
   );
 }

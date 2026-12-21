@@ -1,5 +1,6 @@
 "use client";
 
+import { useSiteLanguage } from "@/components/site-language-context";
 import type { EditorCard } from "@/components/editor/types";
 import {
   CARD_BLOCK_BODY_CLASS,
@@ -37,13 +38,15 @@ export function NoticeCard({ card, locale = "ja" }: NoticeCardProps) {
   const variant = (c?.variant as string) ?? "info";
   const isWarning = variant === "warning";
   const tone = DESK_TONE[isWarning ? "rose" : "amber"];
+  const siteLanguage = useSiteLanguage();
+  const labelLanguage = editable ? siteLanguage : locale;
   const labels =
-    locale === "ko"
+    labelLanguage === "ko"
       ? { eyebrow: isWarning ? "주의" : "안내", bodyPlaceholder: "본문", titlePlaceholder: "제목" }
-      : locale === "zh"
+      : labelLanguage === "zh"
         ? { eyebrow: isWarning ? "注意" : "通知", bodyPlaceholder: "正文", titlePlaceholder: "标题" }
-        : locale === "en"
-          ? { eyebrow: isWarning ? "Notice" : "Info", bodyPlaceholder: "Body", titlePlaceholder: "Title" }
+        : labelLanguage === "en"
+          ? { eyebrow: isWarning ? "Warning" : "Notice", bodyPlaceholder: "Body", titlePlaceholder: "Title" }
           : { eyebrow: isWarning ? "ご注意" : "お知らせ", bodyPlaceholder: "本文", titlePlaceholder: "タイトル" };
   const title = getLocalizedContent(c?.title as LocalizedString | undefined, locale);
 
@@ -85,11 +88,11 @@ export function NoticeCard({ card, locale = "ja" }: NoticeCardProps) {
         </div>
         {isWarning ? (
           <p className="mt-2 text-xs text-[var(--app-text-muted)]">
-            {locale === "en"
+            {labelLanguage === "en"
               ? "Please follow hotel guidelines."
-              : locale === "zh"
+              : labelLanguage === "zh"
                 ? "请遵守馆内规定。"
-                : locale === "ko"
+                : labelLanguage === "ko"
                   ? "호텔 안내를 확인해 주세요."
                   : "館内ルールにご協力ください。"}
           </p>
@@ -131,11 +134,11 @@ export function NoticeCard({ card, locale = "ja" }: NoticeCardProps) {
       </div>
       {isWarning ? (
         <p className={`mt-2 ${CARD_BLOCK_CAPTION_CLASS} ${tone.label}`}>
-          {locale === "en"
+          {labelLanguage === "en"
             ? "Please follow hotel guidelines."
-            : locale === "zh"
+            : labelLanguage === "zh"
               ? "请遵守馆内规定。"
-              : locale === "ko"
+              : labelLanguage === "ko"
                 ? "호텔 안내를 확인해 주세요."
                 : "館内ルールにご協力ください。"}
         </p>

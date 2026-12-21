@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import Link from "next/link";
 import { APP_BILLING_PATH } from "@/lib/app-billing-nav";
 import { useClientShell } from "@/components/app-shell/useClientShell";
@@ -19,6 +21,7 @@ const pricingHref = "/lp/business#pricing-plans";
  * ページ数上限到達時に表示するモーダル。Pro/Business プランへのアップグレードを促す。
  */
 export function PlanLimitModal({ open, onClose, message, currentPlan = "free" }: PlanLimitModalProps) {
+  const tr = useSiteText();
   const { isAppShell } = useClientShell();
   if (!open) return null;
 
@@ -41,7 +44,7 @@ export function PlanLimitModal({ open, onClose, message, currentPlan = "free" }:
         onClick={(e) => e.stopPropagation()}
       >
         <h2 id="plan-limit-title" className="text-lg font-semibold text-slate-900">
-          ページ数の上限に達しました
+          {tr("ページ数の上限に達しました")}
         </h2>
         <p className="mt-2 text-sm text-slate-600">
           {message ?? defaultMessage}
@@ -52,7 +55,7 @@ export function PlanLimitModal({ open, onClose, message, currentPlan = "free" }:
               href={upgradeHref}
               className="app-button-native inline-flex rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold !text-white shadow-sm transition hover:bg-slate-800"
             >
-              {isAppShell ? "Proプランを申し込む" : "Proプラン（¥1,280/月）"}
+              {isAppShell ? tr("Proプランを申し込む") : tr("Proプラン（¥1,280/月）")}
             </Link>
           )}
           <Link
@@ -63,14 +66,14 @@ export function PlanLimitModal({ open, onClose, message, currentPlan = "free" }:
                 : "app-button-native inline-flex rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-100"
             }
           >
-            {isAppShell ? "Businessプランを申し込む" : "Businessプラン（¥3,480/月）"}
+            {isAppShell ? tr("Businessプランを申し込む") : tr("Businessプラン（¥3,480/月）")}
           </Link>
           <button
             type="button"
             onClick={onClose}
             className="app-button-native rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50"
           >
-            閉じる
+            {tr("閉じる")}
           </button>
         </div>
       </div>

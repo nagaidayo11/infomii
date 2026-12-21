@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import Link from "next/link";
 import { getNavItemsByGroup, PRODUCT_TAGLINE } from "./app-nav-items";
 import { AppNavLink } from "./AppNavLink";
@@ -13,6 +15,7 @@ import { LayoutGroup } from "framer-motion";
  * Desktop sidebar (`lg+`). Mobile uses {@link MobileNavDrawer}.
  */
 export function Sidebar() {
+  const tr = useSiteText();
   const { hotelName, loaded: hotelNameLoaded } = useHotelName();
   const groups = getNavItemsByGroup();
 
@@ -20,7 +23,7 @@ export function Sidebar() {
     <aside
       className="relative z-10 hidden w-[248px] shrink-0 flex-col border-r border-slate-200/80 bg-[#f3f4f6] lg:flex"
       role="navigation"
-      aria-label="メインメニュー"
+      aria-label={tr("メインメニュー")}
     >
       <div className="px-3 pb-3 pt-4">
         <Link
@@ -37,7 +40,7 @@ export function Sidebar() {
                 {hotelName}
               </span>
             ) : (
-              <span className="mt-1 block text-[11px] leading-snug text-slate-500">{PRODUCT_TAGLINE}</span>
+              <span className="mt-1 block text-[11px] leading-snug text-slate-500">{tr(PRODUCT_TAGLINE)}</span>
             )}
           </span>
         </Link>
@@ -47,7 +50,7 @@ export function Sidebar() {
           {groups.map((group) => (
             <div key={group.id}>
               <p className="px-2.5 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                {group.label}
+                {tr(group.label)}
               </p>
               <div className="flex flex-col gap-0.5">
                 {group.items.map((item) => (
@@ -69,7 +72,7 @@ export function Sidebar() {
               <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
           </span>
-          ご意見・ご相談
+          {tr("ご意見・ご相談")}
         </Link>
         <Link
           href="/lp/business"
@@ -80,7 +83,7 @@ export function Sidebar() {
               <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
             </svg>
           </span>
-          サービス紹介
+          {tr("サービス紹介")}
         </Link>
       </div>
     </aside>

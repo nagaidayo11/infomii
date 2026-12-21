@@ -1,4 +1,5 @@
 "use client";
+import { useSiteText } from "@/components/SiteLanguage";
 
 import {
   useEffect,
@@ -69,6 +70,7 @@ export function PhoneDeviceFrame({
   manageScroll = true,
   onScreenWidthChange,
 }: PhoneDeviceFrameProps) {
+  const tr = useSiteText();
   const hostRef = useRef<HTMLDivElement>(null);
   const outerW = width + BEZEL_PX * 2;
   const inset = Math.max(0, verticalInset);
@@ -107,7 +109,7 @@ export function PhoneDeviceFrame({
         (fillHeight ? "h-full min-h-0 w-full items-center " : "items-start ") +
         className
       }
-      aria-label="スマートフォンプレビュー"
+      aria-label={tr("スマートフォンプレビュー")}
     >
       <div
         className="relative flex min-h-0 shrink-0 flex-col overflow-hidden"

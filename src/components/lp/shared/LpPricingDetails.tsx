@@ -1,14 +1,18 @@
 import { Button } from "@/components/ui";
 import { CheckoutButton } from "@/components/lp/CheckoutButton";
 import { HorizontalScrollHint } from "@/components/lp/HorizontalScrollHint";
+import { lpText } from "@/lib/lp/lp-text";
+import type { SupportedLocale } from "@/lib/localized-content";
 
 type LpPricingDetailsProps = {
+  lang?: SupportedLocale;
   freeSignupHref: string;
   hasProAnnual?: boolean;
   hasBusinessAnnual?: boolean;
 };
 
-export function LpPricingDetails({ freeSignupHref, hasProAnnual }: LpPricingDetailsProps) {
+export function LpPricingDetails({ lang = "ja", freeSignupHref, hasProAnnual }: LpPricingDetailsProps) {
+  const tr = lpText(lang);
   const no = <span className="text-slate-300">—</span>;
   const yes = <span className="font-medium text-emerald-700">✓</span>;
 
@@ -18,21 +22,21 @@ export function LpPricingDetails({ freeSignupHref, hasProAnnual }: LpPricingDeta
       aria-labelledby="pricing-details-heading"
       className="mt-10 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm ring-1 ring-slate-100"
     >
-      <h3 id="pricing-details-heading" className="text-sm font-semibold text-slate-900">プラン別の詳細比較</h3>
+      <h3 id="pricing-details-heading" className="text-sm font-semibold text-slate-900">{tr("プラン別の詳細比較")}</h3>
 
       <div className="mt-4">
-        <p className="mb-3 text-xs text-slate-500 sm:hidden">横にスクロールして比較できます</p>
+        <p className="mb-3 text-xs text-slate-500 sm:hidden">{tr("横にスクロールして比較できます")}</p>
         <HorizontalScrollHint
           className="relative min-w-0"
           viewportClassName="overflow-x-auto overscroll-x-contain"
           showEdgeFade={false}
         >
           <table className="w-full min-w-[720px] border-collapse text-sm">
-            <caption className="sr-only">Infomii プラン比較</caption>
+            <caption className="sr-only">{tr("Infomii プラン比較")}</caption>
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50">
                 <th scope="col" className="px-4 py-3 text-left text-xs font-semibold text-slate-500">
-                  項目
+                  {tr("項目")}
                 </th>
                 <th scope="col" className="px-3 py-3 text-center text-xs font-semibold text-slate-600">
                   Free
@@ -48,15 +52,15 @@ export function LpPricingDetails({ freeSignupHref, hasProAnnual }: LpPricingDeta
             <tbody className="divide-y divide-slate-100">
               <tr>
                 <th scope="row" className="px-4 py-2.5 text-left font-medium text-slate-700">
-                  公開ページ数
+                  {tr("公開ページ数")}
                 </th>
-                <td className="px-3 py-2.5 text-center tabular-nums">2本</td>
-                <td className="border-x border-slate-100 bg-emerald-50/40 px-3 py-2.5 text-center tabular-nums">最大20本</td>
-                <td className="px-3 py-2.5 text-center font-semibold text-emerald-700">無制限</td>
+                <td className="px-3 py-2.5 text-center tabular-nums">{tr("2本")}</td>
+                <td className="border-x border-slate-100 bg-emerald-50/40 px-3 py-2.5 text-center tabular-nums">{tr("最大20本")}</td>
+                <td className="px-3 py-2.5 text-center font-semibold text-emerald-700">{tr("無制限")}</td>
               </tr>
               <tr>
                 <th scope="row" className="px-4 py-2.5 text-left font-medium text-slate-700">
-                  QR / テンプレ
+                  {tr("QR / テンプレ")}
                 </th>
                 <td className="px-3 py-2.5 text-center">{yes}</td>
                 <td className="border-x border-slate-100 bg-emerald-50/40 px-3 py-2.5 text-center">{yes}</td>
@@ -64,7 +68,7 @@ export function LpPricingDetails({ freeSignupHref, hasProAnnual }: LpPricingDeta
               </tr>
               <tr>
                 <th scope="row" className="px-4 py-2.5 text-left font-medium text-slate-700">
-                  閲覧分析
+                  {tr("閲覧分析")}
                 </th>
                 <td className="px-3 py-2.5 text-center">{no}</td>
                 <td className="border-x border-slate-100 bg-emerald-50/40 px-3 py-2.5 text-center">{yes}</td>
@@ -72,7 +76,7 @@ export function LpPricingDetails({ freeSignupHref, hasProAnnual }: LpPricingDeta
               </tr>
               <tr>
                 <th scope="row" className="px-4 py-2.5 text-left font-medium text-slate-700">
-                  チーム招待
+                  {tr("チーム招待")}
                 </th>
                 <td className="px-3 py-2.5 text-center">{no}</td>
                 <td className="border-x border-slate-100 bg-emerald-50/40 px-3 py-2.5 text-center">{no}</td>
@@ -82,7 +86,7 @@ export function LpPricingDetails({ freeSignupHref, hasProAnnual }: LpPricingDeta
               </tr>
               <tr>
                 <th scope="row" className="px-4 py-2.5 text-left font-medium text-slate-700">
-                  多言語自動翻訳
+                  {tr("多言語自動翻訳")}
                 </th>
                 <td className="px-3 py-2.5 text-center">{no}</td>
                 <td className="border-x border-slate-100 bg-emerald-50/40 px-3 py-2.5 text-center">{no}</td>
@@ -96,13 +100,13 @@ export function LpPricingDetails({ freeSignupHref, hasProAnnual }: LpPricingDeta
 
         <div className="mt-6 flex flex-wrap gap-3">
           <Button href={freeSignupHref} className="min-h-[44px] !bg-emerald-600 !text-white hover:!bg-emerald-700">
-            無料ではじめる
+            {tr("無料ではじめる")}
           </Button>
-          <CheckoutButton plan="pro" variant="secondary" className="min-h-[44px]">
-            Proを試す{hasProAnnual ? "（月払い）" : ""}
+          <CheckoutButton lang={lang} plan="pro" variant="secondary" className="min-h-[44px]">
+            {tr("Proを試す")}{hasProAnnual ? tr("（月払い）") : ""}
           </CheckoutButton>
-          <CheckoutButton plan="business" variant="secondary" className="min-h-[44px]" adaptiveBusinessCta>
-            Businessを見る
+          <CheckoutButton lang={lang} plan="business" variant="secondary" className="min-h-[44px]" adaptiveBusinessCta>
+            {tr("Businessを見る")}
           </CheckoutButton>
         </div>
       </div>

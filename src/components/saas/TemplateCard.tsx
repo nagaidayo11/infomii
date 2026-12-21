@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useEffect, useState } from "react";
 import { EditorCoverImage } from "@/components/editor/EditorCoverImage";
 import {
@@ -34,6 +36,7 @@ export function TemplateCard({
   using,
   variant = "default",
 }: TemplateCardProps) {
+  const tr = useSiteText();
   const isApp = variant === "app";
   const categoryFallback =
     (category ? TEMPLATE_MARKETPLACE_CATEGORY_FALLBACKS[category] : "") || DEFAULT_FALLBACK;
@@ -148,7 +151,7 @@ export function TemplateCard({
               : "mt-1.5 h-[2.75rem] shrink-0 line-clamp-2 text-sm leading-[1.375rem] text-slate-600"
           }
         >
-          {description || "説明なし"}
+          {description || tr("説明なし")}
         </p>
         <div className={isApp ? "app-template-card-actions" : "mt-auto flex shrink-0 flex-col gap-2 pt-3"}>
           <button
@@ -161,7 +164,7 @@ export function TemplateCard({
                 : "app-button-native w-full min-h-[42px] rounded-md bg-slate-900 px-3 py-2 text-sm font-medium !text-white transition hover:bg-slate-800 disabled:opacity-60 sm:min-h-0 sm:w-auto sm:py-2"
             }
           >
-            {using ? "作成中…" : isApp ? "使う" : "このテンプレートを使う"}
+            {using ? tr("作成中…") : isApp ? tr("使う") : tr("このテンプレートを使う")}
           </button>
           <button
             type="button"
@@ -173,7 +176,7 @@ export function TemplateCard({
                 : "app-button-native w-full min-h-[42px] rounded-lg border border-slate-200 bg-white px-2.5 py-2.5 text-sm font-medium text-slate-600 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-0 sm:w-auto sm:py-1.5 sm:text-xs"
             }
           >
-            プレビュー
+            {tr("プレビュー")}
           </button>
         </div>
       </div>

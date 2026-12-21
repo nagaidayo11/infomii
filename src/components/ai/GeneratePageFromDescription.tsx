@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
@@ -162,6 +164,7 @@ function PromptChipRow({
   onSelect: (text: string) => void;
   chipClassName?: string;
 }) {
+  const tr = useSiteText();
   return (
     <div className={chipClassName.includes("app-ai-chip") ? "app-ai-chip-row" : "flex flex-wrap gap-2"}>
       {templates.map((tpl) => (
@@ -173,7 +176,7 @@ function PromptChipRow({
           className={chipClassName}
         >
           {tpl.icon ? <span className="inline-flex shrink-0">{tpl.icon}</span> : null}
-          <span>{tpl.label}</span>
+          <span>{tr(tpl.label)}</span>
         </button>
       ))}
     </div>
@@ -214,6 +217,7 @@ export function GeneratePageFromDescription({
   className?: string;
   variant?: "default" | "app";
 }) {
+  const tr = useSiteText();
   const router = useRouter();
   const [description, setDescription] = useState("");
   const [loading, setLoading] = useState(false);
@@ -303,15 +307,15 @@ export function GeneratePageFromDescription({
               <Image src="/app-icon-glossy.png" alt="" width={32} height={32} />
             </div>
             <div className="min-w-0">
-              <p className="app-ai-compose-kicker">最短で下書き</p>
-              <h2 className="app-ai-compose-title">AIでページ作成</h2>
+              <p className="app-ai-compose-kicker">{tr("最短で下書き")}</p>
+              <h2 className="app-ai-compose-title">{tr("AIでページ作成")}</h2>
             </div>
           </div>
         ) : (
           <div className="mb-3">
-            <h2 className="text-base font-semibold text-slate-900">説明から、最適な案内ページを設計</h2>
+            <h2 className="text-base font-semibold text-slate-900">{tr("説明から、最適な案内ページを設計")}</h2>
             <p className="mt-1 text-sm text-slate-500">
-              AIが内容を読み取り、構成・ブロック・ナビゲーションまで最適化します。
+              {tr("AIが内容を読み取り、構成・ブロック・ナビゲーションまで最適化します。")}
             </p>
           </div>
         )}
@@ -323,7 +327,7 @@ export function GeneratePageFromDescription({
                 : "mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800"
             }
           >
-            {error}
+            {tr(error)}
           </div>
         )}
         <div className={isApp ? "space-y-2.5" : "space-y-3"}>
@@ -336,7 +340,7 @@ export function GeneratePageFromDescription({
             />
           ) : (
             <div>
-              <p className="mb-2 text-xs font-semibold text-slate-700">宿泊施設向け（例文）</p>
+              <p className="mb-2 text-xs font-semibold text-slate-700">{tr("宿泊施設向け（例文）")}</p>
               <PromptChipRow
                 templates={PROMPT_TEMPLATES_HOSPITALITY}
                 loading={loading}
@@ -348,11 +352,11 @@ export function GeneratePageFromDescription({
           <div>
             {!isApp ? (
               <label htmlFor={textareaId} className="mb-1 block text-sm font-medium text-slate-700">
-                どんなページにする？
+                {tr("どんなページにする？")}
               </label>
             ) : (
               <label htmlFor={textareaId} className="sr-only">
-                作りたいページ
+                {tr("作りたいページ")}
               </label>
             )}
             <textarea
@@ -361,8 +365,8 @@ export function GeneratePageFromDescription({
               onChange={(e) => setDescription(e.target.value)}
               placeholder={
                 isApp
-                  ? "例: 京都2泊3日。集合・持ち物・日程"
-                  : "例: ビジネスホテルの館内案内。Wi-Fi・朝食・チェックアウト・周辺の駅を載せたい"
+                  ? tr("例: 京都2泊3日。集合・持ち物・日程")
+                  : tr("例: ビジネスホテルの館内案内。Wi-Fi・朝食・チェックアウト・周辺の駅を載せたい")
               }
               rows={3}
               className={
@@ -374,8 +378,8 @@ export function GeneratePageFromDescription({
             />
             {!isApp ? (
               <p className="mt-1 flex items-center justify-between text-xs text-slate-500">
-                <span>コツ: Wi-Fi・食事・チェックアウト・連絡先・周辺案内を入れると作りやすいです。</span>
-                <span>{description.trim().length} 文字</span>
+                <span>{tr("コツ: Wi-Fi・食事・チェックアウト・連絡先・周辺案内を入れると作りやすいです。")}</span>
+                <span>{description.trim().length} {tr("文字")}</span>
               </p>
             ) : null}
           </div>
@@ -388,7 +392,7 @@ export function GeneratePageFromDescription({
                 : "app-button-native rounded-md bg-slate-900 px-5 py-2.5 text-sm font-medium !text-white transition hover:bg-slate-800 disabled:opacity-60"
             }
           >
-            <span>{loading ? "ページ生成中…" : isApp ? "つくる" : "AIでページ作成"}</span>
+            <span>{loading ? tr("ページ生成中…") : isApp ? tr("つくる") : tr("AIでページ作成")}</span>
           </button>
         </div>
       </form>
@@ -396,8 +400,8 @@ export function GeneratePageFromDescription({
         loading &&
         createPortal(
           <FullScreenLoadingOverlay
-            title="ページ生成中…"
-            subtitle="AIが情報を整理し、構成と導線を設計しています"
+            title={tr("ページ生成中…")}
+            subtitle={tr("AIが情報を整理し、構成と導線を設計しています")}
             classNameZ="z-[90]"
           />,
           document.body

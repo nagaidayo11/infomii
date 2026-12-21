@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useClientShell } from "@/components/app-shell/useClientShell";
@@ -40,6 +42,7 @@ function normalizeHistoryUrl(url: string | URL | null | undefined): string | nul
 }
 
 export function GlobalRouteProgress({ manualPending = false }: { manualPending?: boolean }) {
+  const tr = useSiteText();
   const { isAppShell } = useClientShell();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -263,7 +266,7 @@ export function GlobalRouteProgress({ manualPending = false }: { manualPending?:
         />
       </div>
       <span className="sr-only" role="status" aria-live="polite">
-        {isPending ? "読み込み中" : ""}
+        {isPending ? tr("読み込み中") : ""}
       </span>
     </>
   );

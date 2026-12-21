@@ -1,4 +1,5 @@
 "use client";
+import { useSiteText } from "@/components/SiteLanguage";
 
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -50,7 +51,8 @@ export function PageHelp({
   const panelRef = useRef<HTMLDivElement>(null);
   const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const panelId = useId();
-  const a11yLabel = label ?? `${title}の説明`;
+  const tr = useSiteText();
+  const a11yLabel = label ? tr(label) : `${tr(title)}${tr("の説明")}`;
   const panelWidth = wide ? 352 : 320;
 
   const clearHoverTimer = () => {
@@ -141,12 +143,12 @@ export function PageHelp({
       onMouseEnter={openPanel}
       onMouseLeave={scheduleClose}
     >
-      <p className="text-sm font-semibold text-slate-900">{title}</p>
-      {description ? <p className="mt-1 text-xs text-slate-500">{description}</p> : null}
+      <p className="text-sm font-semibold text-slate-900">{tr(title)}</p>
+      {description ? <p className="mt-1 text-xs text-slate-500">{tr(description)}</p> : null}
       {items && items.length > 0 ? (
         <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-600">
           {items.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item}>{tr(item)}</li>
           ))}
         </ul>
       ) : null}

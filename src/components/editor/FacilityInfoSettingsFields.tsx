@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import type { ChangeEvent, ComponentType } from "react";
 import {
   facilityDefaultIcon,
@@ -44,6 +46,7 @@ export function FacilityInfoSettingsFields({
   checkboxRowClass,
   Input,
 }: FacilityInfoSettingsFieldsProps) {
+  const tr = useSiteText();
   const preset = getFacilityInfoPreset(type);
   if (!preset) return null;
 
@@ -52,13 +55,13 @@ export function FacilityInfoSettingsFields({
   return (
     <>
       <Input
-        label="タイトル"
+        label={tr("タイトル")}
         value={display("title")}
         onChange={(e) => updateLocalized("title", e.target.value)}
         placeholder={facilityTitlePlaceholder(preset, "ja")}
       />
       <IconTokenSelect
-        label="アイコン"
+        label={tr("アイコン")}
         value={iconValue}
         onChange={(next) => update("icon", next)}
         allowEmpty
@@ -83,12 +86,12 @@ export function FacilityInfoSettingsFields({
                 onChange={(e) => patchContent({ [flagKey]: e.target.checked })}
                 className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary"
               />
-              <span>{label}を表示</span>
+              <span>{label}{tr("を表示")}</span>
             </label>
             {visible ? (
               <>
                 <Input
-                  label="見出し"
+                  label={tr("見出し")}
                   value={
                     typeof (content.labelOverrides as Record<string, string> | undefined)?.[field.key] ===
                     "string"
@@ -103,18 +106,18 @@ export function FacilityInfoSettingsFields({
                 />
                 {field.multiline ? (
                   <div className="w-full">
-                    <label className={labelClass}>本文</label>
+                    <label className={labelClass}>{tr("本文")}</label>
                     <textarea
                       value={value}
                       onChange={(e) => updateLocalized(field.key, e.target.value)}
-                      placeholder={field.placeholder || "任意"}
+                      placeholder={field.placeholder || tr("任意")}
                       rows={2}
                       className={inputClass}
                     />
                   </div>
                 ) : (
                   <Input
-                    label="本文"
+                    label={tr("本文")}
                     value={value}
                     onChange={(e) => {
                       if (field.key === "phone" || field.key === "contact") update(field.key, e.target.value);

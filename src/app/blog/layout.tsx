@@ -1,8 +1,13 @@
+import { landingLanguage } from "@/lib/lp/language";
+import { siteText } from "@/lib/site/text";
+import { SiteLanguage } from "@/components/SiteLanguage";
+import { SiteLanguageSwitcher } from "@/components/SiteLanguageSwitcher";
 import Link from "next/link";
 import { InfomiiWordmark } from "@/components/brand/InfomiiWordmark";
-import { Button, Container } from "@/components/ui";
+import { Button } from "@/components/ui";
 import {
   LP_HEADER_BAR_CLASS,
+  LP_HEADER_ROW_CLASS,
   LP_HEADER_BRAND_CLASS,
   LP_HEADER_CTA_DESKTOP_CLASS,
   LP_HEADER_NAV_LINK_CLASS,
@@ -20,40 +25,43 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BlogLayout({
+export default async function BlogLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const lang = await landingLanguage();
+  const tr = siteText(lang);
   return (
-    <>
+    <SiteLanguage lang={lang}>
       <header className={`${LP_HEADER_BAR_CLASS} ${s.bar}`}>
-        <Container className="flex h-14 items-center gap-2 sm:gap-3">
+        <div className={LP_HEADER_ROW_CLASS}>
           <Link href="/blog" className={LP_HEADER_BRAND_CLASS}>
             <InfomiiWordmark />
-            <span className="ml-1.5 text-[0.82em] font-medium text-ds-accent">Blog</span>
+            <span className="ml-1.5 max-[390px]:sr-only text-[0.82em] font-medium text-ds-accent">Blog</span>
           </Link>
           <nav className="ml-auto flex shrink-0 items-center justify-end gap-0.5 sm:gap-1">
-            <Link href="/blog#articles" className={LP_HEADER_NAV_LINK_CLASS}>
-              記事一覧
+            <Link href="/blog#articles" className={`${LP_HEADER_NAV_LINK_CLASS} max-[390px]:px-1! max-[390px]:text-xs!`}>
+              {tr("記事一覧")}
             </Link>
-            <Button href="/login?ref=blog&next=%2Fdashboard%3Ftab%3Dcreate" size="md" className={LP_HEADER_CTA_DESKTOP_CLASS}>
-              無料ではじめる
+            <Button href="/login?ref=blog&next=%2Fdashboard%3Ftab%3Dcreate" size="md" className={`${LP_HEADER_CTA_DESKTOP_CLASS} max-[390px]:px-2! max-[390px]:text-xs!`}>
+              {tr("無料ではじめる")}
             </Button>
           </nav>
-        </Container>
+          <SiteLanguageSwitcher lang={lang} />
+        </div>
       </header>
       <div className={s.journal}>
         {children}
         <footer className={s.footer}>
-          <h2>自分の施設なら、どんな案内になる？</h2>
-          <p>スマホでの見え方や、案内ページを更新する流れを確認できます。</p>
+          <h2>{tr("自分の施設なら、どんな案内になる？")}</h2>
+          <p>{tr("スマホでの見え方や、案内ページを更新する流れを確認できます。")}</p>
           <Link className={s.button} href="/login?ref=blog&next=%2Fdashboard%3Ftab%3Dcreate">
-            無料ではじめる →
+            {tr("無料ではじめる →")}
           </Link>
-          <Link href="/demo/editor">登録なしでデモを試す →</Link>
+          <Link href="/demo/editor">{tr("登録なしでデモを試す →")}</Link>
         </footer>
       </div>
-    </>
+    </SiteLanguage>
   );
 }

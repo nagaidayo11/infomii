@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Editor2 } from "@/components/editor";
@@ -31,6 +33,7 @@ type EditorPageClientProps = {
 };
 
 export function EditorPageClient({ pageId, fromTemplate }: EditorPageClientProps) {
+  const tr = useSiteText();
   const router = useRouter();
   const [pageFound, setPageFound] = useState<boolean | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -180,7 +183,7 @@ export function EditorPageClient({ pageId, fromTemplate }: EditorPageClientProps
   if (!pageId) {
     return (
       <div className="flex h-full items-center justify-center text-slate-500">
-        ページが見つかりません
+        {tr("ページが見つかりません")}
       </div>
     );
   }
@@ -192,7 +195,7 @@ export function EditorPageClient({ pageId, fromTemplate }: EditorPageClientProps
   if (pageFound === false) {
     return (
       <div className="flex h-full items-center justify-center text-slate-500">
-        ページが見つかりません
+        {tr("ページが見つかりません")}
       </div>
     );
   }

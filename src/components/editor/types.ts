@@ -1,5 +1,7 @@
 import { personalDefaultContent } from "@/lib/editor/card-defaults-personal";
 import { defaultFacilityContent } from "@/lib/editor/facility-info-presets";
+import { localizeCardDefaults } from "@/lib/editor/localize-card-defaults";
+import type { SupportedLocale } from "@/lib/localized-content";
 import { BRAND_ACCENT } from "@/lib/brand-accent";
 
 /**
@@ -1617,6 +1619,7 @@ export function createEmptyCard(
   id: string,
   order: number,
   audience: "hotel" | "personal" = "hotel",
+  lang: SupportedLocale = "ja",
 ): EditorCard {
   let content = defaultContent(type);
   if (audience === "personal") {
@@ -1626,7 +1629,7 @@ export function createEmptyCard(
   return {
     id,
     type,
-    content,
+    content: localizeCardDefaults(content, lang),
     style: type === "space" ? { padding: 0 } : { innerBorderRadius: 8 },
     order,
   };

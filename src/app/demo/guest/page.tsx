@@ -1,5 +1,7 @@
 import { GuestCardPageView } from "@/components/guest/GuestCardPageView";
 import type { EditorCard } from "@/components/editor/types";
+import { landingLanguage } from "@/lib/lp/language";
+import { localizeDemoCards, localizeDemoText } from "@/lib/demo/localize-demo";
 
 const cards: EditorCard[] = [
   {
@@ -99,22 +101,24 @@ const TEMPLATE_GALLERY: Array<{
   { id: "clinic-reception", label: "クリニック 受付導線", category: "医療", variant: "clinic" },
 ];
 
-export default function DemoGuestPage({
+export default async function DemoGuestPage({
   searchParams,
 }: {
-  searchParams?: { frame?: string; template?: string };
+  searchParams?: Promise<{ frame?: string; template?: string }>;
 }) {
-  const withFrame = searchParams?.frame === "1";
+  const params = searchParams ? await searchParams : {};
+  const lang = await landingLanguage();
+  const withFrame = params.frame === "1";
 
   const page = (
     <GuestCardPageView
-      title="ご案内"
-      cards={cards}
-      initialLocale="ja"
+      title={localizeDemoText("ご案内", lang)}
+      cards={localizeDemoCards(cards, lang)}
+      initialLocale={lang}
       localeLocked
       pageBackground={{ mode: "solid", color: "#f8fafc", from: "#f8fafc", to: "#e2e8f0", angle: 180 }}
       unpublishedPreview
-      localeToggleHint="Businessプラン加入時は、言語トグルでページ全体を一括翻訳できます。"
+      localeToggleHint={localizeDemoText("Businessプラン加入時は、言語トグルでページ全体を一括翻訳できます。", lang)}
       disableLocaleSwitch
     />
   );
@@ -123,7 +127,7 @@ export default function DemoGuestPage({
     return page;
   }
 
-  const requestedTemplateId = searchParams?.template;
+  const requestedTemplateId = params.template;
   const selectedTemplate =
     TEMPLATE_GALLERY.find((entry) => entry.id === requestedTemplateId) ?? TEMPLATE_GALLERY[0];
   const selectedVariant = selectedTemplate.variant;
@@ -141,8 +145,8 @@ export default function DemoGuestPage({
         >
           <div className="min-h-full bg-slate-50">
             <div className="sticky top-0 z-10 border-b border-slate-200 bg-white/95 px-3 py-2 backdrop-blur">
-              <p className="text-[11px] font-semibold tracking-wide text-emerald-700">テンプレートギャラリー（24件）</p>
-              <p className="mt-0.5 text-[11px] text-slate-500">LPトップより多いパターンをこの画面で比較できます</p>
+              <p className="text-[11px] font-semibold tracking-wide text-emerald-700">{localizeDemoText("テンプレートギャラリー（24件）", lang)}</p>
+              <p className="mt-0.5 text-[11px] text-slate-500">{localizeDemoText("LPトップより多いパターンをこの画面で比較できます", lang)}</p>
             </div>
             <div className="px-3 pb-3 pt-2">
               <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
@@ -155,7 +159,7 @@ export default function DemoGuestPage({
                 />
               </div>
               <p className="mt-2 text-[11px] font-semibold text-slate-700">
-                {selectedTemplate.category} / {selectedTemplate.label}
+                {localizeDemoText(selectedTemplate.category, lang)} / {localizeDemoText(selectedTemplate.label, lang)}
               </p>
               <div className="mt-2 grid grid-cols-2 gap-2">
                 {TEMPLATE_GALLERY.map((template) => {
@@ -170,8 +174,8 @@ export default function DemoGuestPage({
                           : "border-slate-200 bg-white text-slate-600 hover:border-emerald-200 hover:bg-emerald-50/40"
                       }`}
                     >
-                      <span className="block font-semibold">{template.label}</span>
-                      <span className="mt-0.5 block text-[10px] opacity-80">{template.category}</span>
+                      <span className="block font-semibold">{localizeDemoText(template.label, lang)}</span>
+                      <span className="mt-0.5 block text-[10px] opacity-80">{localizeDemoText(template.category, lang)}</span>
                     </a>
                   );
                 })}

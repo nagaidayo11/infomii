@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useCallback, useRef, useState } from "react";
 import { getBrowserSupabaseClient } from "@/lib/supabase-browser";
 import { prepareImageForUpload } from "@/lib/prepare-image-upload";
@@ -20,6 +22,7 @@ export function ImageUpload({
   /** Image already saved on this block. Shown so the field is not an empty dropzone. */
   previewUrl?: string;
 }) {
+  const tr = useSiteText();
   const pageId = useEditor2Store((s) => s.pageMeta.pageId);
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
@@ -111,18 +114,18 @@ export function ImageUpload({
         <img src={preview} alt="" className="mb-2 h-28 w-full rounded-lg object-cover" draggable={false} />
       ) : null}
       {uploading ? (
-        <span className="text-sm text-slate-500">軽量化してアップロード中…</span>
+        <span className="text-sm text-slate-500">{tr("軽量化してアップロード中…")}</span>
       ) : (
         <>
           <span className="text-sm font-medium text-slate-600">
-            {preview ? "クリックまたはドロップで差し替え" : "クリックまたはドロップでアップロード"}
+            {preview ? tr("クリックまたはドロップで差し替え") : tr("クリックまたはドロップでアップロード")}
           </span>
           <span className="mt-1 text-xs text-slate-400">
-            JPEG / PNG / WebP / GIF（最大20MB・自動で軽量化）
+            {tr("JPEG / PNG / WebP / GIF（最大20MB・自動で軽量化）")}
           </span>
         </>
       )}
-      {error && <span className="mt-2 block text-xs text-red-600">{error}</span>}
+      {error && <span className="mt-2 block text-xs text-red-600">{tr(error)}</span>}
     </div>
   );
 }

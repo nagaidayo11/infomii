@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useCallback, useEffect, useState } from "react";
 import { AppSettingsCard } from "@/components/app-shell/AppSettingsCard";
 import { useClientShell } from "@/components/app-shell/useClientShell";
@@ -21,6 +23,7 @@ import {
 } from "./GuestShellEditorForm";
 
 export function GuestShellSettingsSection() {
+  const tr = useSiteText();
   const { isAppShell } = useClientShell();
   const [config, setConfig] = useState<GuestShellConfig>(() => createDefaultGuestShellConfig());
   const [loading, setLoading] = useState(true);
@@ -83,10 +86,10 @@ export function GuestShellSettingsSection() {
       <summary className="app-guest-shell-summary flex cursor-pointer list-none items-center justify-between gap-2 px-1 py-1 text-left outline-none ring-offset-2 focus-visible:ring-2 focus-visible:ring-emerald-500/30">
         <div>
           <h2 className={isAppShell ? "text-base font-semibold text-slate-900" : "text-sm font-semibold text-slate-900"}>
-            ゲストナビ（施設共通）
+            {tr("ゲストナビ（施設共通）")}
           </h2>
           <p className="mt-1 text-sm text-slate-500">
-            ルートページに設定がないときのフォールバックです。通常はエディタのルートページで編集します。
+            {tr("ルートページに設定がないときのフォールバックです。通常はエディタのルートページで編集します。")}
           </p>
         </div>
         <span className="shrink-0 text-xs font-medium text-slate-400 group-open:rotate-180 transition-transform">
@@ -96,7 +99,7 @@ export function GuestShellSettingsSection() {
 
       <div className="app-guest-shell-body mt-4 space-y-4 border-t border-slate-100 pt-4">
         {loading ? (
-          <div className="h-24 animate-pulse rounded-lg bg-slate-100" aria-label="読み込み中" />
+          <div className="h-24 animate-pulse rounded-lg bg-slate-100" aria-label={tr("読み込み中")} />
         ) : (
           <>
             <GuestShellEditorForm
@@ -115,7 +118,7 @@ export function GuestShellSettingsSection() {
                   onClick={() => setConfig(createDefaultGuestShellConfig())}
                   className="inline-flex min-h-[40px] items-center justify-center rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
                 >
-                  初期値に戻す
+                  {tr("初期値に戻す")}
                 </button>
               }
             />
@@ -125,7 +128,7 @@ export function GuestShellSettingsSection() {
                   "text-sm " + (messageTone === "success" ? "text-emerald-700" : "text-red-600")
                 }
               >
-                {message}
+                {tr(message)}
               </p>
             ) : null}
           </>

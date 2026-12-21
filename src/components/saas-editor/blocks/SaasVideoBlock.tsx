@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import type { SaasBlock } from "../types";
 
 function getEmbedUrl(url: string): string | null {
@@ -14,6 +16,7 @@ function getEmbedUrl(url: string): string | null {
 }
 
 export function SaasVideoBlock({ block }: { block: SaasBlock }) {
+  const tr = useSiteText();
   const url = (block.content.url as string) ?? (block.content.embedUrl as string) ?? "";
   const embedUrl = getEmbedUrl(url);
   const style = block.style || {};
@@ -34,7 +37,7 @@ export function SaasVideoBlock({ block }: { block: SaasBlock }) {
         />
       ) : (
         <div className="flex h-full w-full items-center justify-center text-sm text-slate-500">
-          YouTube / Vimeo URLを追加
+          {tr("YouTube / Vimeo URLを追加")}
         </div>
       )}
     </div>

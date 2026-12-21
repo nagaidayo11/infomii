@@ -532,3 +532,17 @@
 .screen :global(.guest-page-main) {
   overflow-wrap: anywhere;
 }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .feature .cover img, .cards a .cover img {
+    transition: transform 420ms var(--ui-ease-out);
+  }
+  .feature:hover .cover img, .cards a:hover .cover img {
+    transform: scale(1.045);
+  }
+  .cards a strong, .feature strong {
+    transition: color 180ms ease, transform 220ms var(--ui-ease-out);
+  }
+  .cards a:hover strong { color: var(--green); }
+  .feature:hover strong { transform: translateX(4px); }
+}

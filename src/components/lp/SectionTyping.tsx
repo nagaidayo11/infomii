@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useMemo, useState } from "react";
+import { useLayoutEffect, useRef, useMemo, useState } from "react";
 import s from "./SectionTyping.module.css";
 
 import { typing } from "./typing";
@@ -22,49 +22,103 @@ for (const row of ["kかきくけこ","gがぎぐげご","sさすせそ","tた�
   for (const kana of row.slice(1)) initials[kana] = row[0];
 }
 
+// Share one passive listener across all pending headings. A short rolling
+// window catches both single jumps and flicks spread over several frames.
+const pending = new Set<HTMLElement>();
+const samples: { time: number; y: number }[] = [];
+
+function onScroll() {
+  const time = performance.now();
+  const y = window.scrollY;
+  while (samples.length > 1 && samples[1].time < time - 180) samples.shift();
+  const start = samples[0];
+  samples.push({ time, y });
+  if (!start || Math.abs(y - start.y) < Math.min(280, window.innerHeight * 0.3)) return;
+
+  // Release only the content below the heading. The typewriter keeps its own clock.
+  for (const heading of pending) {
+    if (heading.hasAttribute("data-show-body")) continue;
+    const rect = heading.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) heading.dataset.showBody = "";
+  }
+}
+
+function watchScroll(heading: HTMLElement) {
+  if (!pending.size) {
+    samples.push({ time: performance.now(), y: window.scrollY });
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+  pending.add(heading);
+  return () => {
+    pending.delete(heading);
+    if (!pending.size) {
+      window.removeEventListener("scroll", onScroll);
+      samples.length = 0;
+    }
+  };
+}
+
 export function SectionTyping({ text }: { text: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const parts = useMemo(() => timeline(text), [text]);
   const [elapsed, setElapsed] = useState(Infinity);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!el || !window.IntersectionObserver || motion.matches) return;
+    if (!el) return;
+    el.dataset.state = "done";
+    if (!window.IntersectionObserver || motion.matches) return;
     let timer: number;
     const times = parts.flatMap(part => [
       ...part.keys.map(key => key.start), part.delay, part.delay + part.hold,
     ]);
+    // A deep link or restored scroll position can put the heading above the viewport.
+    if (el.getBoundingClientRect().bottom <= 0) return;
     el.dataset.state = "waiting";
+    let started = false;
     const observer = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      observer.disconnect();
+      // An anchor can scroll straight to the section body without intersecting the title.
+      if (el.getBoundingClientRect().bottom <= 0) return finish();
+      if (started || !entries.some(entry => entry.target === el && entry.isIntersecting)) return;
+      started = true;
       const start = performance.now();
       function tick() {
         const now = performance.now() - start;
         const next = times.find(time => time > now);
-        setElapsed(next === undefined ? Infinity : now);
-        if (next !== undefined) timer = window.setTimeout(tick, Math.ceil(next - now));
+        if (next === undefined) return finish();
+        setElapsed(now);
+        timer = window.setTimeout(tick, Math.ceil(next - now));
       }
       tick();
     }, { rootMargin: "0px 0px -5% 0px" });
-    function finish() {
+    const stopWatching = watchScroll(el);
+    const section = el.closest("section");
+    function stop() {
       observer.disconnect();
       clearTimeout(timer);
-      el?.removeAttribute("data-state");
+      stopWatching();
+      section?.removeEventListener("focusin", finish);
+      motion.removeEventListener("change", finish);
+    }
+    function finish() {
+      stop();
+      if (el) el.dataset.state = "done";
       setElapsed(Infinity);
     }
+    section?.addEventListener("focusin", finish);
     motion.addEventListener("change", finish);
     observer.observe(el);
+    if (section) observer.observe(section);
     return () => {
-      observer.disconnect();
-      clearTimeout(timer);
-      motion.removeEventListener("change", finish);
+      stop();
+      el.removeAttribute("data-state");
+      el.removeAttribute("data-show-body");
     };
   }, [parts]);
 
   return (
-    <span ref={ref} className={s.title} data-state={elapsed === Infinity ? "done" : "playing"}>
+    <span ref={ref} data-typed-heading="" className={s.title} data-state={elapsed === Infinity ? "done" : "playing"}>
       <span className="sr-only">{text}</span>
       <span aria-hidden>
         {parts.map(({ word, keys, delay, hold }, i) => {

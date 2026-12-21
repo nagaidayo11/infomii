@@ -1,8 +1,11 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { BRAND_ACCENT } from "@/lib/brand-accent";
 import { useState } from "react";
-import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
+import { readEditorText, writeEditorSource } from "@/lib/localized-content";
+import { getEditorContentLocale } from "@/components/editor/editor-content-locale";
 import { ImageUpload } from "@/components/editor/ImageUpload";
 import {
   AppFieldInput,
@@ -24,7 +27,7 @@ type TabsInfoItem = {
 };
 
 function readJaText(value: unknown): string {
-  return getLocalizedContent(value as LocalizedString | undefined, "ja");
+  return readEditorText(value, getEditorContentLocale());
 }
 
 type TabsInfoNativeSettingsProps = {
@@ -40,6 +43,7 @@ export function TabsInfoNativeSettings({
   title,
   onTitleChange,
 }: TabsInfoNativeSettingsProps) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.tabs) ? content.tabs : []) as TabsInfoItem[];
   const [expandedIndex, setExpandedIndex] = useState<number | null>(items.length > 0 ? 0 : null);
   const defaultIndex =
@@ -54,7 +58,10 @@ export function TabsInfoNativeSettings({
   const setItems = (next: TabsInfoItem[]) => onUpdate("tabs", next);
   const updateItem = (index: number, field: keyof TabsInfoItem, value: string) => {
     const next = [...items];
-    next[index] = { ...(next[index] ?? {}), [field]: value };
+    const localized = field === "label" || field === "body"
+      ? writeEditorSource((next[index] as Record<string, unknown> | undefined)?.[field], value, getEditorContentLocale())
+      : value;
+    next[index] = { ...(next[index] ?? {}), [field]: localized };
     setItems(next);
   };
   const patchItem = (index: number, patch: Partial<TabsInfoItem>) => {
@@ -89,19 +96,19 @@ export function TabsInfoNativeSettings({
   return (
     <div className="app-native-settings space-y-5">
       <div>
-        <AppFieldLabel htmlFor="native-tabs-title">タイトル</AppFieldLabel>
+        <AppFieldLabel htmlFor="native-tabs-title">{tr("タイトル")}</AppFieldLabel>
         <AppFieldInput
           id="native-tabs-title"
           value={title}
           onChange={(e) => onTitleChange(e.target.value)}
-          placeholder="施設のご案内"
+          placeholder={tr("施設のご案内")}
         />
       </div>
 
       <div>
         <div className="mb-1.5 flex items-center gap-1.5">
           <AppFieldLabel htmlFor="native-tabs-default" className="!mb-0">
-            初期表示タブ
+            {tr("初期表示タブ")}
           </AppFieldLabel>
           <PageHelp
             size="sm"
@@ -109,7 +116,7 @@ export function TabsInfoNativeSettings({
             title={FIELD_HELP.tabsDefaultIndex.title}
             description={FIELD_HELP.tabsDefaultIndex.description}
             items={[...FIELD_HELP.tabsDefaultIndex.items]}
-            label="初期表示タブの説明"
+            label={tr("初期表示タブの説明")}
           />
         </div>
         <AppFieldInput
@@ -123,7 +130,7 @@ export function TabsInfoNativeSettings({
       </div>
 
       <div>
-        <AppFieldLabel htmlFor="native-tabs-accent">アクセント色</AppFieldLabel>
+        <AppFieldLabel htmlFor="native-tabs-accent">{tr("アクセント色")}</AppFieldLabel>
         <div className="flex items-center gap-2">
           <input
             id="native-tabs-accent"
@@ -141,33 +148,33 @@ export function TabsInfoNativeSettings({
       </div>
 
       <div>
-        <AppFieldLabel htmlFor="native-tabs-image-width">画像の幅</AppFieldLabel>
+        <AppFieldLabel htmlFor="native-tabs-image-width">{tr("画像の幅")}</AppFieldLabel>
         <select
           id="native-tabs-image-width"
           value={readTabsInfoImageWidthMode(content)}
           onChange={(e) => onUpdate("imageWidthMode", e.target.value)}
           className="app-field-input"
         >
-          <option value="inset">余白あり</option>
-          <option value="full">画面いっぱい</option>
+          <option value="inset">{tr("余白あり")}</option>
+          <option value="full">{tr("画面いっぱい")}</option>
         </select>
         <p className="mt-1.5 text-[11px] leading-snug text-[var(--app-text-muted)]">
-          すべてのタブ画像に共通です。画面いっぱいだと写真が端まで広がります。
+          {tr("すべてのタブ画像に共通です。画面いっぱいだと写真が端まで広がります。")}
         </p>
       </div>
 
       <div>
         <AppSectionHeader
-          title="タブ項目"
+          title={tr("タブ項目")}
           trailing={
             <button type="button" onClick={addItem} className="app-native-add-btn ui-pop-tap">
-              + 追加
+              {tr("+ 追加")}
             </button>
           }
         />
         <div className="mt-2 overflow-hidden rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-surface)]">
           {items.length === 0 ? (
-            <p className="px-4 py-4 text-sm text-[var(--app-text-muted)]">タブを追加してください</p>
+            <p className="px-4 py-4 text-sm text-[var(--app-text-muted)]">{tr("タブを追加してください")}</p>
           ) : (
             items.map((item, i) => {
               const label = readJaText(item.label) || `タブ ${i + 1}`;
@@ -177,7 +184,7 @@ export function TabsInfoNativeSettings({
                 <div key={i} className="border-b border-[var(--app-border)] last:border-b-0">
                   <AppListRow
                     title={label}
-                    subtitle={body ? body.slice(0, 40) + (body.length > 40 ? "…" : "") : "本文未設定"}
+                    subtitle={body ? body.slice(0, 40) + (body.length > 40 ? "…" : "") : tr("本文未設定")}
                     onClick={() => setExpandedIndex(expanded ? null : i)}
                     trailing={
                       <svg
@@ -219,11 +226,11 @@ export function TabsInfoNativeSettings({
                           onClick={() => removeItem(i)}
                           className="app-native-settings-action app-native-settings-action--danger"
                         >
-                          削除
+                          {tr("削除")}
                         </button>
                       </div>
                       <div>
-                        <AppFieldLabel>タブラベル</AppFieldLabel>
+                        <AppFieldLabel>{tr("タブラベル")}</AppFieldLabel>
                         <AppFieldInput
                           value={readJaText(item.label)}
                           onChange={(e) => updateItem(i, "label", e.target.value)}
@@ -231,7 +238,7 @@ export function TabsInfoNativeSettings({
                         />
                       </div>
                       <div>
-                        <AppFieldLabel>画像（任意）</AppFieldLabel>
+                        <AppFieldLabel>{tr("画像（任意）")}</AppFieldLabel>
                         <ImageUpload
                           previewUrl={item.imageSrc}
                           onUploaded={(url) => updateItem(i, "imageSrc", url)}
@@ -243,7 +250,7 @@ export function TabsInfoNativeSettings({
                             onClick={() => updateItem(i, "imageSrc", "")}
                             className="mt-2 app-native-settings-action"
                           >
-                            画像を外す
+                            {tr("画像を外す")}
                           </button>
                         ) : null}
                         <label className={"mt-3 flex items-center gap-2 text-sm text-[var(--app-text)]" + (item.imageSrc ? "" : " opacity-50")}>
@@ -254,16 +261,16 @@ export function TabsInfoNativeSettings({
                             onChange={(e) => patchItem(i, { linkEnabled: e.target.checked })}
                             className="h-4 w-4 rounded border-slate-300 disabled:cursor-not-allowed"
                           />
-                          この画像からページへ進む
+                          {tr("この画像からページへ進む")}
                         </label>
                         {item.imageSrc ? null : (
                           <p className="mt-1 text-xs text-[var(--app-text-muted)]">
-                            画像を入れると、その画像からページへ進めるようになります。
+                            {tr("画像を入れると、その画像からページへ進めるようになります。")}
                           </p>
                         )}
                         {item.imageSrc && item.linkEnabled === true ? (
                           <div className="mt-2 space-y-2">
-                            <AppFieldLabel>遷移先</AppFieldLabel>
+                            <AppFieldLabel>{tr("遷移先")}</AppFieldLabel>
                             <select
                               value={
                                 item.linkType === "external" ||
@@ -276,25 +283,25 @@ export function TabsInfoNativeSettings({
                               }
                               className="app-field-input"
                             >
-                              <option value="internal">内部ページ</option>
-                              <option value="external">外部URL</option>
+                              <option value="internal">{tr("内部ページ")}</option>
+                              <option value="external">{tr("外部URL")}</option>
                             </select>
                             <AppFieldInput
                               value={item.href ?? ""}
                               onChange={(e) => patchItem(i, { href: e.target.value })}
                               placeholder={
-                                item.linkType === "external" ? "https://example.com" : "/p/sample または /v/sample"
+                                item.linkType === "external" ? "https://example.com" : tr("/p/sample または /v/sample")
                               }
                             />
                           </div>
                         ) : null}
                       </div>
                       <div>
-                        <AppFieldLabel>本文</AppFieldLabel>
+                        <AppFieldLabel>{tr("本文")}</AppFieldLabel>
                         <textarea
                           value={readJaText(item.body)}
                           onChange={(e) => updateItem(i, "body", e.target.value)}
-                          placeholder="タブに表示する内容"
+                          placeholder={tr("タブに表示する内容")}
                           rows={3}
                           className="app-field-input min-h-[5rem] py-2"
                         />

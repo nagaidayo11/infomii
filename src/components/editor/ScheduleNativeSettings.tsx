@@ -1,7 +1,10 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useState } from "react";
-import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
+import { readEditorText, writeEditorSource } from "@/lib/localized-content";
+import { getEditorContentLocale } from "@/components/editor/editor-content-locale";
 import {
   AppFieldInput,
   AppFieldLabel,
@@ -12,7 +15,7 @@ import {
 type ScheduleItem = { day?: string; time?: string; label?: string };
 
 function readJaText(value: unknown): string {
-  return getLocalizedContent(value as LocalizedString | undefined, "ja");
+  return readEditorText(value, getEditorContentLocale());
 }
 
 type ScheduleNativeSettingsProps = {
@@ -30,6 +33,7 @@ export function ScheduleNativeSettings({
   onTitleChange,
   isBusinessEnabled,
 }: ScheduleNativeSettingsProps) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.items) ? content.items : []) as ScheduleItem[];
   const [expandedIndex, setExpandedIndex] = useState<number | null>(items.length > 0 ? 0 : null);
   const dynamicEnabled = content.dynamicEnabled === true;
@@ -37,7 +41,7 @@ export function ScheduleNativeSettings({
   const setItems = (next: ScheduleItem[]) => onUpdate("items", next);
   const updateItem = (index: number, field: keyof ScheduleItem, value: string) => {
     const next = [...items];
-    next[index] = { ...(next[index] ?? {}), [field]: value };
+    next[index] = { ...(next[index] ?? {}), [field]: writeEditorSource((next[index] as Record<string, unknown> | undefined)?.[field], value, getEditorContentLocale()) };
     setItems(next);
   };
   const addItem = () => {
@@ -68,27 +72,27 @@ export function ScheduleNativeSettings({
   return (
     <div className="app-native-settings space-y-5">
       <div>
-        <AppFieldLabel htmlFor="native-schedule-title">タイトル</AppFieldLabel>
+        <AppFieldLabel htmlFor="native-schedule-title">{tr("タイトル")}</AppFieldLabel>
         <AppFieldInput
           id="native-schedule-title"
           value={title}
           onChange={(e) => onTitleChange(e.target.value)}
-          placeholder="今日の予定"
+          placeholder={tr("今日の予定")}
         />
       </div>
 
       <div>
         <AppSectionHeader
-          title="日程項目"
+          title={tr("日程項目")}
           trailing={
             <button type="button" onClick={addItem} className="app-native-add-btn ui-pop-tap">
-              + 追加
+              {tr("+ 追加")}
             </button>
           }
         />
         <div className="mt-2 overflow-hidden rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-surface)]">
           {items.length === 0 ? (
-            <p className="px-4 py-4 text-sm text-[var(--app-text-muted)]">日程を追加してください</p>
+            <p className="px-4 py-4 text-sm text-[var(--app-text-muted)]">{tr("日程を追加してください")}</p>
           ) : (
             items.map((item, i) => {
               const day = readJaText(item.day) || "区分";
@@ -99,7 +103,7 @@ export function ScheduleNativeSettings({
                 <div key={i} className="border-b border-[var(--app-border)] last:border-b-0">
                   <AppListRow
                     title={time ? `${day} ${time}` : day}
-                    subtitle={label || "補足未設定"}
+                    subtitle={label || tr("補足未設定")}
                     onClick={() => setExpandedIndex(expanded ? null : i)}
                     trailing={
                       <svg
@@ -141,19 +145,19 @@ export function ScheduleNativeSettings({
                           onClick={() => removeItem(i)}
                           className="app-native-settings-action app-native-settings-action--danger"
                         >
-                          削除
+                          {tr("削除")}
                         </button>
                       </div>
                       <div>
-                        <AppFieldLabel>曜日・区分</AppFieldLabel>
+                        <AppFieldLabel>{tr("曜日・区分")}</AppFieldLabel>
                         <AppFieldInput
                           value={readJaText(item.day)}
                           onChange={(e) => updateItem(i, "day", e.target.value)}
-                          placeholder="1日目"
+                          placeholder={tr("1日目")}
                         />
                       </div>
                       <div>
-                        <AppFieldLabel>時間</AppFieldLabel>
+                        <AppFieldLabel>{tr("時間")}</AppFieldLabel>
                         <AppFieldInput
                           value={readJaText(item.time)}
                           onChange={(e) => updateItem(i, "time", e.target.value)}
@@ -161,11 +165,11 @@ export function ScheduleNativeSettings({
                         />
                       </div>
                       <div>
-                        <AppFieldLabel>補足</AppFieldLabel>
+                        <AppFieldLabel>{tr("補足")}</AppFieldLabel>
                         <AppFieldInput
                           value={readJaText(item.label)}
                           onChange={(e) => updateItem(i, "label", e.target.value)}
-                          placeholder="那覇着・レンタカー拾う"
+                          placeholder={tr("那覇着・レンタカー拾う")}
                         />
                       </div>
                     </div>
@@ -179,7 +183,7 @@ export function ScheduleNativeSettings({
 
       <div className="rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-surface)] px-4 py-3">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-sm font-semibold text-[var(--app-text)]">動的強調（Business）</p>
+          <p className="text-sm font-semibold text-[var(--app-text)]">{tr("動的強調（Business）")}</p>
           <label className="inline-flex items-center gap-2 text-xs text-[var(--app-text-muted)]">
             <input
               type="checkbox"
@@ -188,23 +192,23 @@ export function ScheduleNativeSettings({
               onChange={(e) => onUpdate("dynamicEnabled", e.target.checked)}
               className="rounded border-[var(--app-border)]"
             />
-            有効
+            {tr("有効")}
           </label>
         </div>
         {!isBusinessEnabled ? (
           <p className="mt-2 text-xs leading-relaxed text-amber-800">
-            Businessプランで利用できます。未加入時は静的表示になります。
+            {tr("Businessプランで利用できます。未加入時は静的表示になります。")}
           </p>
         ) : (
           <div className="mt-3">
-            <AppFieldLabel>タイムゾーン</AppFieldLabel>
+            <AppFieldLabel>{tr("タイムゾーン")}</AppFieldLabel>
             <AppFieldInput
               value={typeof content.timezone === "string" ? content.timezone : "Asia/Tokyo"}
               onChange={(e) => onUpdate("timezone", e.target.value.trim() || "Asia/Tokyo")}
               placeholder="Asia/Tokyo"
             />
             <p className="mt-2 text-xs text-[var(--app-text-muted)]">
-              詳細な動的ルールは Web 版の設定パネルから編集できます。
+              {tr("詳細な動的ルールは Web 版の設定パネルから編集できます。")}
             </p>
           </div>
         )}

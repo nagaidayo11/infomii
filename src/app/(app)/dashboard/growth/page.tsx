@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/components/auth-provider";
@@ -38,6 +40,7 @@ function StatCard({ label, value, hint }: { label: string; value: string | numbe
 }
 
 export default function DashboardGrowthPage() {
+  const tr = useSiteText();
   const { user, loading: authLoading } = useAuth();
   const [data, setData] = useState<GrowthSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -89,8 +92,8 @@ export default function DashboardGrowthPage() {
   if (!allowed) {
     return (
       <main className="app-main-container py-8">
-        <h1 className="text-xl font-semibold text-slate-900">成長指標</h1>
-        <p className="mt-2 text-sm text-slate-600">このページは運用管理者のみ利用できます。</p>
+        <h1 className="text-xl font-semibold text-slate-900">{tr("成長指標")}</h1>
+        <p className="mt-2 text-sm text-slate-600">{tr("このページは運用管理者のみ利用できます。")}</p>
       </main>
     );
   }
@@ -99,9 +102,9 @@ export default function DashboardGrowthPage() {
     <main className="app-main-container space-y-6 py-8">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-slate-900">成長指標</h1>
+          <h1 className="text-xl font-semibold tracking-tight text-slate-900">{tr("成長指標")}</h1>
           <p className="mt-1 text-sm text-slate-600">
-            週次で見る実顧客・公開・課金のスナップショット（ops admin）
+            {tr("週次で見る実顧客・公開・課金のスナップショット（ops admin）")}
           </p>
         </div>
         <button
@@ -109,49 +112,49 @@ export default function DashboardGrowthPage() {
           onClick={() => void load()}
           className="app-button-native rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
         >
-          再読み込み
+          {tr("再読み込み")}
         </button>
       </div>
 
       <PageHelp
-        title="見方"
-        description="Authユーザーはテスト除外の見積もりも併記。施設数はデモ含むため、所属付き施設数を優先してください。有料は subscriptions の plan 集計です。"
+        title={tr("見方")}
+        description={tr("Authユーザーはテスト除外の見積もりも併記。施設数はデモ含むため、所属付き施設数を優先してください。有料は subscriptions の plan 集計です。")}
       />
 
       {error ? (
-        <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">{error}</p>
+        <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">{tr(error)}</p>
       ) : null}
 
       {data ? (
         <>
           <p className="text-xs text-slate-500">
-            更新: {new Date(data.generatedAt).toLocaleString("ja-JP")}
+            {tr("更新:")} {new Date(data.generatedAt).toLocaleString("ja-JP")}
           </p>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <StatCard
-              label="登録ユーザー（Auth）"
+              label={tr("登録ユーザー（Auth）")}
               value={data.authUsers}
               hint={`テストらしき除外見積: ${data.realCustomersEstimate}（除外${data.likelyTestUsers}）`}
             />
-            <StatCard label="新規登録 7日 / 28日" value={`${data.authUsers7d} / ${data.authUsers28d}`} />
+            <StatCard label={tr("新規登録 7日 / 28日")} value={`${data.authUsers7d} / ${data.authUsers28d}`} />
             <StatCard
-              label="所属付き施設"
+              label={tr("所属付き施設")}
               value={data.hotelsWithMembership}
               hint={`hotels 全体 ${data.hotels}（デモ含む）`}
             />
             <StatCard
-              label="公開ページ"
+              label={tr("公開ページ")}
               value={data.publishedPages}
               hint={`28日更新 ${data.publishedUpdated28d} · 下書き含め情報 ${data.informations}`}
             />
-            <StatCard label="エディタ pages" value={data.editorPages} />
+            <StatCard label={tr("エディタ pages")} value={data.editorPages} />
             <StatCard
-              label="有料サブスク"
+              label={tr("有料サブスク")}
               value={data.paidSubscriptions}
               hint={`Free ${data.planCounts.free} / Pro ${data.planCounts.pro} / Biz ${data.planCounts.business}`}
             />
-            <StatCard label="施設 新規28日" value={data.hotels28d} />
-            <StatCard label="subscriptions 行" value={data.subscriptions} />
+            <StatCard label={tr("施設 新規28日")} value={data.hotels28d} />
+            <StatCard label={tr("subscriptions 行")} value={data.subscriptions} />
           </div>
           <ul className="list-disc space-y-1 pl-5 text-sm text-slate-600">
             {data.notes.map((note) => (

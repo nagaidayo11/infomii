@@ -1,5 +1,9 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+import { SiteLanguageSwitcher } from "@/components/SiteLanguageSwitcher";
+import { formatRelativeTime } from "@/lib/format-relative-time";
+
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -55,6 +59,7 @@ function PageTitleEditButton({
   pageTitle: string;
   onRenamePageTitle?: (nextTitle: string) => Promise<void> | void;
 }) {
+  const tr = useSiteText();
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState(pageTitle ?? "");
   const rootRef = useRef<HTMLDivElement>(null);
@@ -93,7 +98,7 @@ function PageTitleEditButton({
     <div ref={rootRef} className="relative shrink-0">
       <button
         type="button"
-        aria-label="ページ名、フォント、フォントサイズを変更"
+        aria-label={tr("ページ名、フォント、フォントサイズを変更")}
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={() => setOpen((value) => !value)}
@@ -111,7 +116,7 @@ function PageTitleEditButton({
       {open ? (
         <div
           role="dialog"
-          aria-label="ページ名とヘッダー文字"
+          aria-label={tr("ページ名とヘッダー文字")}
           className="absolute left-0 top-full mt-2"
           style={{
             width: 320,
@@ -125,7 +130,7 @@ function PageTitleEditButton({
         >
           {onRenamePageTitle ? (
             <label className="mb-3 block">
-              <span className="mb-1.5 block text-xs font-medium text-slate-500">名称</span>
+              <span className="mb-1.5 block text-xs font-medium text-slate-500">{tr("名称")}</span>
               <input
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
@@ -146,17 +151,6 @@ function PageTitleEditButton({
   );
 }
 
-function formatSavedAt(ms: number): string {
-  const sec = Math.floor((Date.now() - ms) / 1000);
-  if (sec < 10) return "たった今";
-  if (sec < 60) return `${sec}秒前`;
-  const min = Math.floor(sec / 60);
-  if (min < 60) return `${min}分前`;
-  const h = Math.floor(min / 60);
-  if (h < 24) return `${h}時間前`;
-  return `${Math.floor(h / 24)}日前`;
-}
-
 function AutosaveStatus({
   saving,
   lastSavedAt,
@@ -168,6 +162,7 @@ function AutosaveStatus({
   saveError: string | null;
   onRetry?: () => void;
 }) {
+  const tr = useSiteText();
   if (saveError) {
     return (
       <span className="flex items-center gap-2 text-xs">
@@ -178,7 +173,7 @@ function AutosaveStatus({
             onClick={onRetry}
             className="rounded px-2 py-0.5 font-medium text-red-700 underline hover:no-underline"
           >
-            再試行
+            {tr("再試行")}
           </button>
         )}
       </span>
@@ -188,7 +183,7 @@ function AutosaveStatus({
     return (
       <span className="ui-pop-badge flex items-center gap-1.5 text-xs text-amber-600">
         <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-amber-500" />
-        保存中…
+        {tr("保存中…")}
       </span>
     );
   }
@@ -198,11 +193,11 @@ function AutosaveStatus({
     return (
       <span className="ui-pop-badge flex items-center gap-1.5 text-xs text-slate-500">
         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-slate-700" />
-        {justSaved ? "保存しました" : `${formatSavedAt(lastSavedAt)}に保存`}
+        {justSaved ? tr("保存しました") : `${tr("保存済み")} · ${formatRelativeTime(lastSavedAt, true)}`}
       </span>
     );
   }
-  return <span className="text-xs text-slate-400">未保存</span>;
+  return <span className="text-xs text-slate-400">{tr("未保存")}</span>;
 }
 
 function PreviewIcon({ className }: { className?: string }) {
@@ -255,6 +250,7 @@ export function EditorTopBar({
   publishNotice = null,
   liveOpsQuickLinks = null,
 }: EditorTopBarProps) {
+  const tr = useSiteText();
   const [moreOpen, setMoreOpen] = useState(false);
   const moreMenuRef = useRef<HTMLDivElement>(null);
   const moreMenuPanelRef = useRef<HTMLDivElement>(null);
@@ -291,24 +287,24 @@ export function EditorTopBar({
       <div
         className="flex min-w-0 flex-col gap-1.5 rounded-lg border border-[#e6e8eb] bg-slate-50/90 px-2.5 py-2 sm:flex-row sm:items-center sm:gap-3 sm:py-1.5"
         role="group"
-        aria-label="公開設定"
+        aria-label={tr("公開設定")}
       >
         {canTogglePublish ? (
           <div
             className="flex min-w-0 items-center gap-2"
             title={
               publishNotice === "draft_off"
-                ? "公開OFFです。ONにするとプレビュー・QR・公開URLが使えます。"
+                ? tr("公開OFFです。ONにするとプレビュー・QR・公開URLが使えます。")
                 : publishToggleChecked
-                  ? "ON: 公開URL・QRから閲覧できます。OFFにするとゲストは閲覧できません（編集の反映とは別です）。"
-                  : "OFF: ゲストは閲覧できません。ONにするとURL・QRが有効になります。"
+                  ? tr("ON: 公開URL・QRから閲覧できます。OFFにするとゲストは閲覧できません（編集の反映とは別です）。")
+                  : tr("OFF: ゲストは閲覧できません。ONにするとURL・QRが有効になります。")
             }
           >
             <button
               type="button"
               role="switch"
               aria-checked={publishToggleChecked}
-              aria-label="ゲスト向けの公開"
+              aria-label={tr("ゲスト向けの公開")}
               onClick={onTogglePublished}
               disabled={publishToggleLoading || publishing}
               className={
@@ -330,7 +326,7 @@ export function EditorTopBar({
               )}
             </button>
             <div className="min-w-0 leading-tight">
-              <div className="text-xs font-semibold text-slate-800">ゲスト公開</div>
+              <div className="text-xs font-semibold text-slate-800">{tr("ゲスト公開")}</div>
               <div
                 className={
                   "hidden text-[10px] lg:block " +
@@ -338,10 +334,10 @@ export function EditorTopBar({
                 }
               >
                 {publishNotice === "draft_off"
-                  ? "OFF（閲覧不可）"
+                  ? tr("OFF（閲覧不可）")
                   : publishToggleChecked
-                    ? "閲覧を許可"
-                    : "閲覧は不可"}
+                    ? tr("閲覧を許可")
+                    : tr("閲覧は不可")}
               </div>
             </div>
           </div>
@@ -353,11 +349,11 @@ export function EditorTopBar({
             }
             title={
               publishNotice === "draft_off"
-                ? "公開OFFです。公開後にプレビュー・QRが使えます。"
+                ? tr("公開OFFです。公開後にプレビュー・QRが使えます。")
                 : undefined
             }
           >
-            {isPublished ? "公開中" : "公開OFF"}
+            {isPublished ? tr("公開中") : tr("公開OFF")}
           </span>
         ) : null}
 
@@ -372,10 +368,10 @@ export function EditorTopBar({
             disabled={publishing || qrPreparing || publishUpToDate}
             title={
               publishUpToDate
-                ? "反映する変更はありません"
+                ? tr("反映する変更はありません")
                 : publishNotice === "unpublished_changes"
-                  ? "未反映の変更を公開ページへ反映します"
-                  : "編集を公開ページに反映します（翻訳チェックあり）。"
+                  ? tr("未反映の変更を公開ページへ反映します")
+                  : tr("編集を公開ページに反映します（翻訳チェックあり）。")
             }
             className={
               "ui-pop-tap shrink-0 rounded-lg px-3.5 py-2 text-xs font-bold transition disabled:cursor-not-allowed sm:py-1.5 " +
@@ -387,10 +383,10 @@ export function EditorTopBar({
             }
           >
             {publishing
-              ? "処理中…"
+              ? tr("処理中…")
               : publishNotice === "unpublished_changes"
-                ? `● ${publishActionLabel}`
-                : publishActionLabel}
+                ? `● ${tr(publishActionLabel)}`
+                : tr(publishActionLabel)}
           </button>
         ) : null}
       </div>
@@ -403,13 +399,13 @@ export function EditorTopBar({
     <header
       className="flex min-h-14 shrink-0 flex-wrap items-center gap-2 border-b border-slate-200 bg-white px-2 py-1.5 sm:flex-nowrap sm:gap-3 sm:px-4 sm:py-0"
       role="banner"
-      aria-label="エディタツールバー"
+      aria-label={tr("エディタツールバー")}
     >
       {/* Back to dashboard */}
       <Link
         href={backHref}
         className="flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800"
-        aria-label="ダッシュボードに戻る"
+        aria-label={tr("ダッシュボードに戻る")}
       >
         <svg
           className="h-4 w-4"
@@ -425,7 +421,7 @@ export function EditorTopBar({
             d="M15 19l-7-7 7-7"
           />
         </svg>
-        <span className="hidden xl:inline">{backHref === "/dashboard" ? "ダッシュボード" : "戻る"}</span>
+        <span className="hidden xl:inline">{backHref === "/dashboard" ? tr("ダッシュボード") : tr("戻る")}</span>
       </Link>
 
       <div className="h-4 w-px shrink-0 bg-slate-200/80" aria-hidden />
@@ -437,12 +433,12 @@ export function EditorTopBar({
             className="truncate text-sm font-semibold text-slate-900"
             title={pageTitle}
           >
-            {pageTitle || ""}
+            {demoMode ? tr(pageTitle || "デモ編集画面") : pageTitle || ""}
           </h1>
           <PageTitleEditButton pageTitle={pageTitle ?? ""} onRenamePageTitle={demoMode ? undefined : onRenamePageTitle} />
           {demoMode && (
             <span className="rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
-              デモ
+              {tr("デモ")}
             </span>
           )}
           <PageHelp
@@ -467,8 +463,8 @@ export function EditorTopBar({
           onClick={onUndo}
           disabled={!canUndo || !onUndo}
           className="ui-pop-tap grid size-8 place-items-center rounded-md text-lg leading-none text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-50"
-          title="戻る"
-          aria-label="戻る"
+          title={tr("戻る")}
+          aria-label={tr("戻る")}
         >
           <span aria-hidden="true">↶</span>
         </button>
@@ -477,8 +473,8 @@ export function EditorTopBar({
           onClick={onRedo}
           disabled={!canRedo || !onRedo}
           className="ui-pop-tap grid size-8 place-items-center rounded-md text-lg leading-none text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-50"
-          title="進む"
-          aria-label="進む"
+          title={tr("進む")}
+          aria-label={tr("進む")}
         >
           <span aria-hidden="true">↷</span>
         </button>
@@ -487,9 +483,9 @@ export function EditorTopBar({
           onClick={onClearAll}
           disabled={!canClearAll || !onClearAll}
           className="ui-pop-tap rounded-md px-2 py-1.5 text-xs font-medium text-rose-700 transition-colors hover:bg-rose-100 hover:text-rose-700 disabled:cursor-not-allowed disabled:opacity-50"
-          title="ページ内ブロックを全削除"
+          title={tr("ページ内ブロックを全削除")}
         >
-          全削除
+          {tr("全削除")}
         </button>
         {onBulkFont ? (
           <button
@@ -497,9 +493,9 @@ export function EditorTopBar({
             onClick={(e) => onBulkFont(e.currentTarget)}
             data-bulk-font-anchor="true"
             className="ui-pop-tap rounded-md px-2 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100"
-            title="ページ内ブロックのフォントを一括変更"
+            title={tr("ページ内ブロックのフォントを一括変更")}
           >
-            フォント
+            {tr("フォント")}
           </button>
         ) : null}
         {liveOpsQuickLinks && liveOpsQuickLinks.length > 0
@@ -519,7 +515,7 @@ export function EditorTopBar({
           type="button"
           onClick={onPreview}
           disabled={!publicUrl || previewPreparing}
-          title="未反映があれば公開に反映し、ゲスト表示を別タブで開きます"
+          title={tr("未反映があれば公開に反映し、ゲスト表示を別タブで開きます")}
           className={previewQrBtnClass + " bg-slate-100"}
         >
           {previewPreparing ? (
@@ -527,15 +523,15 @@ export function EditorTopBar({
           ) : (
             <PreviewIcon className="h-4 w-4 shrink-0 text-slate-500" />
           )}
-          <span>{previewPreparing ? "準備中…" : "プレビュー"}</span>
+          <span>{previewPreparing ? tr("準備中…") : tr("プレビュー")}</span>
         </button>
         <button
           type="button"
           onClick={onQr}
           disabled={publishing || qrPreparing}
-          title="未反映があれば公開に反映し、QRコードと公開URLを表示します"
+          title={tr("未反映があれば公開に反映し、QRコードと公開URLを表示します")}
           className={previewQrBtnClass}
-          aria-label="QRコードとURLを表示"
+          aria-label={tr("QRコードとURLを表示")}
         >
           {qrPreparing ? (
             <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-slate-300 border-t-slate-600" />
@@ -557,12 +553,13 @@ export function EditorTopBar({
               <path d="M14 17h4" />
             </svg>
           )}
-          <span>{qrPreparing ? "開いています…" : "QR / URL"}</span>
+          <span>{qrPreparing ? tr("開いています…") : "QR / URL"}</span>
         </button>
       </div>
 
       {/* 公開まわり（sm〜lg はプレビュー・QR と同列） */}
       <div className="ml-auto flex shrink-0 flex-wrap items-center justify-end gap-1.5 pr-1 sm:gap-2">
+        <SiteLanguageSwitcher />
         <div className="flex items-center gap-1.5 lg:hidden">
           <span
             className={
@@ -571,19 +568,19 @@ export function EditorTopBar({
             }
             title={
               publishNotice === "draft_off"
-                ? "公開OFFです。ONにするとプレビュー・QR・公開URLが使えます。"
+                ? tr("公開OFFです。ONにするとプレビュー・QR・公開URLが使えます。")
                 : undefined
             }
           >
-            {isPublished ? "公開中" : "公開OFF"}
+            {isPublished ? tr("公開中") : tr("公開OFF")}
           </span>
           {publishNotice === "unpublished_changes" ? (
             <span
               className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-sm shadow-emerald-600/25"
-              title="未反映の変更があります。プレビュー・QR・公開更新のいずれかで公開ページへ反映できます"
+              title={tr("未反映の変更があります。プレビュー・QR・公開更新のいずれかで公開ページへ反映できます")}
               role="status"
             >
-              未反映
+              {tr("未反映")}
             </span>
           ) : null}
           <AutosaveStatus saving={saving} lastSavedAt={lastSavedAt} saveError={saveError} onRetry={onRetry} />
@@ -598,9 +595,9 @@ export function EditorTopBar({
                 : "border-slate-200 bg-white text-slate-600")
             }
             aria-pressed={scrollPriorityMode}
-            aria-label="スクロールとブロック移動を切り替え"
+            aria-label={tr("スクロールとブロック移動を切り替え")}
           >
-            {scrollPriorityMode ? "スクロール" : "ブロック移動"}
+            {scrollPriorityMode ? tr("スクロール") : tr("ブロック移動")}
           </button>
         </div>
         <div className="flex items-center gap-1 lg:hidden">
@@ -609,18 +606,18 @@ export function EditorTopBar({
             onClick={onUndo}
             disabled={!canUndo || !onUndo}
             className="ui-pop-tap rounded-md border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium text-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
-            title="ひとつ前に戻す"
+            title={tr("ひとつ前に戻す")}
           >
-            戻る
+            {tr("戻る")}
           </button>
           <button
             type="button"
             onClick={onRedo}
             disabled={!canRedo || !onRedo}
             className="ui-pop-tap rounded-md border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium text-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
-            title="ひとつ先に進む"
+            title={tr("ひとつ先に進む")}
           >
-            進む
+            {tr("進む")}
           </button>
         </div>
 
@@ -630,7 +627,7 @@ export function EditorTopBar({
             type="button"
             onClick={onPreview}
             disabled={!publicUrl || previewPreparing}
-            title="未反映があれば公開に反映し、ゲスト表示を別タブで開きます"
+            title={tr("未反映があれば公開に反映し、ゲスト表示を別タブで開きます")}
             className={previewQrBtnClass}
           >
             {previewPreparing ? (
@@ -638,16 +635,16 @@ export function EditorTopBar({
             ) : (
               <PreviewIcon className="h-4 w-4 shrink-0 text-slate-500" />
             )}
-            <span>{previewPreparing ? "準備中…" : "プレビュー"}</span>
+            <span>{previewPreparing ? tr("準備中…") : tr("プレビュー")}</span>
           </button>
           <div className="h-5 w-px shrink-0 bg-slate-200/90" aria-hidden />
           <button
             type="button"
             onClick={onQr}
             disabled={publishing || qrPreparing}
-            title="未反映があれば公開に反映し、QRコードと公開URLを表示します"
+            title={tr("未反映があれば公開に反映し、QRコードと公開URLを表示します")}
             className={previewQrBtnClass}
-            aria-label="QRコードとURLを表示"
+            aria-label={tr("QRコードとURLを表示")}
           >
             {qrPreparing ? (
               <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-slate-300 border-t-slate-600" />
@@ -669,7 +666,7 @@ export function EditorTopBar({
                 <path d="M14 17h4" />
               </svg>
             )}
-            <span>{qrPreparing ? "開いています…" : "QR / URL"}</span>
+            <span>{qrPreparing ? tr("開いています…") : "QR / URL"}</span>
           </button>
           {publishClusterNode ? (
             <>
@@ -693,7 +690,7 @@ export function EditorTopBar({
             className="ui-pop-tap flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-[#e6e8eb] bg-white text-slate-700 transition hover:bg-slate-50"
             aria-expanded={moreOpen}
             aria-haspopup="true"
-            aria-label="その他の操作"
+            aria-label={tr("その他の操作")}
           >
             <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden>
               <circle cx="12" cy="6" r="1.5" />
@@ -707,7 +704,7 @@ export function EditorTopBar({
                 <button
                   type="button"
                   className="fixed inset-0 z-[139] bg-slate-900/20 lg:hidden"
-                  aria-label="メニューを閉じる"
+                  aria-label={tr("メニューを閉じる")}
                   onClick={() => setMoreOpen(false)}
                 />
                 <div
@@ -715,7 +712,7 @@ export function EditorTopBar({
                   className="ui-pop-in fixed right-2 top-14 z-[140] max-h-[min(360px,65vh)] w-[min(calc(100vw-1rem),300px)] overflow-y-auto rounded-lg border border-[#e6e8eb] bg-white py-2 shadow-md"
                   role="menu"
                 >
-                <div className="px-4 pb-1 text-[11px] font-semibold tracking-wide text-slate-500">確認・共有</div>
+                <div className="px-4 pb-1 text-[11px] font-semibold tracking-wide text-slate-500">{tr("確認・共有")}</div>
                 <button
                   type="button"
                   role="menuitem"
@@ -726,7 +723,7 @@ export function EditorTopBar({
                     onPreview();
                   }}
                 >
-                  {previewPreparing ? "プレビュー準備中…" : "プレビュー"}
+                  {previewPreparing ? tr("プレビュー準備中…") : tr("プレビュー")}
                 </button>
                 <button
                   type="button"
@@ -738,12 +735,12 @@ export function EditorTopBar({
                     onQr();
                   }}
                 >
-                  {qrPreparing ? "QRを準備中…" : "QRコード・公開URL"}
+                  {qrPreparing ? tr("QRを準備中…") : tr("QRコード・公開URL")}
                 </button>
                 {!demoMode && (
                   <>
                     <div className="border-t border-slate-100" />
-                    <div className="px-4 pb-1 pt-2 text-[11px] font-semibold tracking-wide text-slate-500">公開</div>
+                    <div className="px-4 pb-1 pt-2 text-[11px] font-semibold tracking-wide text-slate-500">{tr("公開")}</div>
                   </>
                 )}
                 {canTogglePublish && (
@@ -758,10 +755,10 @@ export function EditorTopBar({
                     }}
                   >
                     {publishToggleLoading
-                      ? "公開状態を切替中…"
+                      ? tr("公開状態を切替中…")
                       : publishToggleChecked
-                        ? "ゲスト公開をOFFにする"
-                        : "ゲスト公開をONにする"}
+                        ? tr("ゲスト公開をOFFにする")
+                        : tr("ゲスト公開をONにする")}
                   </button>
                 )}
                 {showPublishActionButton && (
@@ -769,7 +766,7 @@ export function EditorTopBar({
                     type="button"
                     role="menuitem"
                     disabled={publishing || qrPreparing || publishUpToDate}
-                    title={publishUpToDate ? "反映する変更はありません" : undefined}
+                    title={publishUpToDate ? tr("反映する変更はありません") : undefined}
                     className={
                       "flex w-full px-4 py-3 text-left text-sm font-bold disabled:opacity-40 " +
                       (publishNotice === "unpublished_changes"
@@ -784,14 +781,14 @@ export function EditorTopBar({
                     }}
                   >
                     {publishing
-                      ? "処理中…"
+                      ? tr("処理中…")
                       : publishNotice === "unpublished_changes"
-                        ? `● ${publishActionLabel}`
-                        : publishActionLabel}
+                        ? `● ${tr(publishActionLabel)}`
+                        : tr(publishActionLabel)}
                   </button>
                 )}
                 <div className="border-t border-slate-100" />
-                <div className="px-4 pb-1 pt-2 text-[11px] font-semibold tracking-wide text-slate-500">編集操作</div>
+                <div className="px-4 pb-1 pt-2 text-[11px] font-semibold tracking-wide text-slate-500">{tr("編集操作")}</div>
                 <button
                   type="button"
                   role="menuitem"
@@ -804,7 +801,7 @@ export function EditorTopBar({
                     setMoreOpen(false);
                   }}
                 >
-                  元に戻す
+                  {tr("元に戻す")}
                 </button>
                 <button
                   type="button"
@@ -816,7 +813,7 @@ export function EditorTopBar({
                     setMoreOpen(false);
                   }}
                 >
-                  やり直す
+                  {tr("やり直す")}
                 </button>
                 <button
                   type="button"
@@ -828,7 +825,7 @@ export function EditorTopBar({
                     setMoreOpen(false);
                   }}
                 >
-                  ブロックをすべて削除
+                  {tr("ブロックをすべて削除")}
                 </button>
                 {onBulkFont && (
                   <>
@@ -843,7 +840,7 @@ export function EditorTopBar({
                         setMoreOpen(false);
                       }}
                     >
-                      一括フォント切替
+                      {tr("一括フォント切替")}
                     </button>
                   </>
                 )}
@@ -858,7 +855,7 @@ export function EditorTopBar({
                         className="flex w-full px-4 py-3 text-left text-sm font-medium text-emerald-900 hover:bg-emerald-50"
                         onClick={() => setMoreOpen(false)}
                       >
-                        {link.label}を切替
+                        {link.label}{tr("を切替")}
                       </Link>
                     ))}
                   </>

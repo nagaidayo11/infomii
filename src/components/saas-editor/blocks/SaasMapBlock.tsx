@@ -1,8 +1,11 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import type { SaasBlock } from "../types";
 
 export function SaasMapBlock({ block }: { block: SaasBlock }) {
+  const tr = useSiteText();
   const address = (block.content.address as string) ?? "";
   const embedUrl = (block.content.embedUrl as string) ?? "";
   const buttonLabel = (block.content.buttonLabel as string) ?? "地図を開く";
@@ -29,7 +32,7 @@ export function SaasMapBlock({ block }: { block: SaasBlock }) {
         {mapSrc ? (
           <iframe
             src={mapSrc}
-            title="地図"
+            title={tr("地図")}
             className="absolute inset-0 h-full w-full border-0"
             allowFullScreen
             loading="lazy"
@@ -41,7 +44,7 @@ export function SaasMapBlock({ block }: { block: SaasBlock }) {
             style={{ margin: 8 }}
           >
             <span className="text-4xl">📍</span>
-            <span className="text-sm font-medium">住所または埋め込みURLを追加</span>
+            <span className="text-sm font-medium">{tr("住所または埋め込みURLを追加")}</span>
           </div>
         )}
       </div>

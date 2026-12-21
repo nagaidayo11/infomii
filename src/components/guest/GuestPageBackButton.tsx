@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { PublicFooterBackButton } from "@/components/public-footer-back-button";
 import { guestParentSlugFromReferer } from "@/lib/guest-page-link";
+import { useLocale } from "@/components/locale-context";
 
 type GuestPageBackButtonProps = {
   /** Server-resolved back control (preferred). */
@@ -16,6 +17,8 @@ type GuestPageBackButtonProps = {
  */
 export function GuestPageBackButton({ serverBack, currentSlug }: GuestPageBackButtonProps) {
   const [clientBack, setClientBack] = useState<ReactNode>(null);
+  const locale = useLocale();
+  const backLabel = locale === "ko" ? "← 뒤로" : locale === "zh" ? "← 返回" : locale === "en" ? "← Back" : "← 戻る";
 
   useEffect(() => {
     if (serverBack) return;
@@ -27,7 +30,7 @@ export function GuestPageBackButton({ serverBack, currentSlug }: GuestPageBackBu
     setClientBack(
       <PublicFooterBackButton
         fallbackHref={`/v/${encodeURIComponent(parent)}`}
-        label="← 戻る"
+        label={backLabel}
       />,
     );
   }, [serverBack, currentSlug]);

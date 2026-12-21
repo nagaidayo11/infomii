@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -51,6 +53,7 @@ function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
 }
 
 export function AppPagesListView() {
+  const tr = useSiteText();
   const router = useRouter();
   const initialCache = getPagesListViewCache();
   const [sets, setSets] = useState<PageConnectionSet[]>(initialCache?.sets ?? []);
@@ -195,7 +198,7 @@ export function AppPagesListView() {
     if (!canEdit || deleteBusyRef.current) return;
     const ok = await confirm({
       title: "作品を削除",
-      message: `${page.title?.trim() ? `「${page.title}」を` : "この作品を"}削除しますか？\n削除すると元に戻せません。`,
+      message: `${page.title || tr("無題")}\n${tr("ページを削除しますか？")}\n${tr("削除すると元に戻せません。")}`,
       confirmLabel: "削除",
       destructive: true,
     });
@@ -216,8 +219,8 @@ export function AppPagesListView() {
 
   return (
     <AppTabPage
-      title={APP_PAGES_TAB_LABEL}
-      description={loading ? undefined : `${pageCount}件`}
+      title={tr(APP_PAGES_TAB_LABEL)}
+      description={loading ? undefined : pageCount === 1 ? tr("1件") : `${pageCount}${tr("件")}`}
       className="app-pages-tab"
       contentClassName=""
       style={{ paddingBottom: APP_SCROLL_WITH_FAB_PADDING }}
@@ -228,9 +231,9 @@ export function AppPagesListView() {
               type="button"
               onClick={() => void load({ silent: true })}
               className="app-pressable ui-pop-tap rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-2 text-sm font-medium text-[var(--app-text)]"
-              aria-label="一覧を更新"
+              aria-label={tr("一覧を更新")}
             >
-              更新
+              {tr("再取得")}
             </button>
           ) : null}
           <PageHelp
@@ -250,22 +253,22 @@ export function AppPagesListView() {
       ) : pageCount === 0 ? (
         <AppEmptyState
           icon={<AppIconEmptyPages />}
-          title="作品がまだありません"
-          description="AIで作るか、テンプレートから始めると、ここに並びます。"
+          title={tr("作品がまだありません")}
+          description={tr("AIで作るか、テンプレートから始めると、ここに並びます。")}
           action={
             <div className="flex flex-col gap-3">
               <AppShellLink
                 href="/templates"
                 className="app-touch-btn app-touch-btn-primary app-pressable flex items-center justify-center bg-[var(--app-accent)] font-semibold !text-white no-underline hover:!text-white"
               >
-                テンプレートへ
+                {tr("テンプレートへ")}
               </AppShellLink>
               <button
                 type="button"
                 onClick={() => void handleCreate()}
                 className="app-touch-btn app-pressable border border-[var(--app-border)] bg-[var(--app-surface)] font-semibold text-[var(--app-text)]"
               >
-                空の作品から作る
+                {tr("空の作品から作る")}
               </button>
             </div>
           }

@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useDraggable } from "@dnd-kit/core";
 import { BLOCK_LIBRARY_ITEMS, type PageBlockType } from "./types";
 import { usePageEditorStore } from "./store";
@@ -118,6 +120,7 @@ const MAIN_CARD_TYPES: PageBlockType[] = [
 ];
 
 export function BlockLibrary() {
+  const tr = useSiteText();
   const byOrder = (a: (typeof BLOCK_LIBRARY_ITEMS)[0], b: (typeof BLOCK_LIBRARY_ITEMS)[0]) =>
     MAIN_CARD_TYPES.indexOf(a.type) - MAIN_CARD_TYPES.indexOf(b.type);
   const mainItems = BLOCK_LIBRARY_ITEMS.filter((item) => MAIN_CARD_TYPES.includes(item.type)).sort(byOrder);
@@ -127,12 +130,12 @@ export function BlockLibrary() {
     <aside
       className="flex h-full w-[280px] shrink-0 flex-col border-r border-ds-border bg-ds-bg transition-colors"
       role="region"
-      aria-label="カードを追加"
+      aria-label={tr("カードを追加")}
     >
       <div className="shrink-0 border-b border-ds-border bg-ds-card px-4 py-3">
-        <h2 className="text-sm font-semibold text-slate-800">カードを追加</h2>
+        <h2 className="text-sm font-semibold text-slate-800">{tr("カードを追加")}</h2>
         <p className="mt-1 text-xs text-slate-500">
-          クリックで追加、またはドラッグして並べ替え
+          {tr("クリックで追加、またはドラッグして並べ替え")}
         </p>
       </div>
       <div className="flex-1 overflow-y-auto p-3">
@@ -150,7 +153,7 @@ export function BlockLibrary() {
           <>
             <div className="my-4 border-t border-ds-border pt-4">
               <p className="mb-2 px-1 text-[10px] font-medium uppercase tracking-wider text-slate-400">
-                その他
+                {tr("その他")}
               </p>
             </div>
             <div className="space-y-2">

@@ -1,3 +1,5 @@
+import { landingLanguage } from "@/lib/lp/language";
+import { localizeLp, lpText } from "@/lib/lp/lp-text";
 import type { Metadata } from "next";
 import LpHotelSaaSPage from "@/components/lp/LpHotelSaaSPage";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -12,7 +14,7 @@ import {
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://infomii.com";
 
-export const metadata: Metadata = {
+const japaneseMetadata: Metadata = {
   title: {
     absolute: "リゾートホテル向けインフォメーション｜スマホ案内を無料ではじめる | Infomii",
   },
@@ -37,7 +39,30 @@ export const metadata: Metadata = {
 };
 
 /** Vertical keyword LP: resort-specific copy + shared product/pricing. */
-export default function LpResortPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await landingLanguage();
+  if (lang === "ja") return japaneseMetadata;
+  const tr = lpText(lang);
+  const title = tr("リゾートホテル向けインフォメーション｜スマホ案内を無料ではじめる | Infomii");
+  const description = tr("リゾートホテルの滞在案内・体験導線・食事時間を、ゲストのスマホで見せる。紙の差し替え不要。無料で1ページから公開。");
+  return {
+    title: { absolute: title }, description, alternates: japaneseMetadata.alternates,
+    openGraph: {
+      ...japaneseMetadata.openGraph,
+      title: tr("リゾートホテル向けインフォメーション | Infomii"),
+      description: tr("滞在中の案内をスマホに。送迎・アクティビティ・食事時間をQRで統一。"),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: tr("リゾートホテル向けインフォメーション | Infomii"),
+      description: tr("紙の館内案内をスマホへ。無料ではじめられます。"),
+    },
+  };
+}
+
+export default async function LpResortPage() {
+  const lang = await landingLanguage();
+  const tr = lpText(lang);
   return (
     <>
       <JsonLd
@@ -46,13 +71,13 @@ export default function LpResortPage() {
           websiteJsonLd(),
           softwareApplicationJsonLd(),
           breadcrumbJsonLd([
-            { name: "ホーム", path: "/lp/business" },
-            { name: "リゾート向け", path: "/lp/resort" },
+            { name: tr("ホーム"), path: "/lp/business" },
+            { name: tr("リゾート向け"), path: "/lp/resort" },
           ]),
-          faqJsonLd(RESORT_LP_CONTENT.faq),
+          faqJsonLd(localizeLp(RESORT_LP_CONTENT.faq, lang)),
         ]}
       />
-      <LpHotelSaaSPage content={RESORT_LP_CONTENT} />
+      <LpHotelSaaSPage lang={lang} content={RESORT_LP_CONTENT} />
     </>
   );
 }

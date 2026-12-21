@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { readAndClearDashboardInviteError, readAndClearDashboardInviteSuccess } from "@/lib/invite-pending";
 import { createPortal } from "react-dom";
@@ -51,6 +53,7 @@ export function DashboardView() {
 }
 
 function DashboardViewWeb() {
+  const tr = useSiteText();
   const router = useRouter();
   const { displayName, loaded: profileLoaded } = useProfileDisplayName();
   const greetingName = displayName ? formatDisplayNameWithSan(displayName) : null;
@@ -80,7 +83,7 @@ function DashboardViewWeb() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (readAndClearDashboardInviteSuccess()) {
-      setInviteNotice({ type: "ok", text: "招待先に参加しました。" });
+      setInviteNotice({ type: "ok", text: tr("招待先に参加しました。") });
     }
     const err = readAndClearDashboardInviteError();
     if (err) {
@@ -154,7 +157,7 @@ function DashboardViewWeb() {
       setCardPages((prev) => prev.filter((p) => p.id !== id));
       await loadBootstrap();
     } catch (e) {
-      alert(e instanceof Error ? e.message : "削除に失敗しました");
+      alert(e instanceof Error ? e.message : tr("削除に失敗しました"));
     } finally {
       setDeletingId(null);
       deleteBusyRef.current = false;
@@ -168,7 +171,7 @@ function DashboardViewWeb() {
         prev.map((page) => (page.id === id ? { ...page, title: nextTitle } : page))
       );
     } catch (e) {
-      alert(e instanceof Error ? e.message : "ページ名の更新に失敗しました");
+      alert(e instanceof Error ? e.message : tr("ページ名の更新に失敗しました"));
     }
   }
 
@@ -180,7 +183,7 @@ function DashboardViewWeb() {
       await setInformationStatusBySlug(target.slug, nextStatus);
       await loadBootstrap();
     } catch (e) {
-      alert(e instanceof Error ? e.message : "公開状態の変更に失敗しました");
+      alert(e instanceof Error ? e.message : tr("公開状態の変更に失敗しました"));
     } finally {
       setTogglingPublishId(null);
     }
@@ -196,11 +199,11 @@ function DashboardViewWeb() {
 
   async function handleCreatePage() {
     if (createBusyRef.current) return;
-    const entered = window.prompt("新規ページ名を入力してください");
+    const entered = window.prompt(tr("新規ページ名を入力してください"));
     if (entered == null) return;
     const normalizedTitle = entered.trim();
     if (!normalizedTitle) {
-      setCreateError("タイトルを入力して下さい。");
+      setCreateError(tr("タイトルを入力して下さい。"));
       return;
     }
     setCreateError(null);
@@ -215,7 +218,7 @@ function DashboardViewWeb() {
       }
     } catch (e) {
       const err = e as Error & { code?: string };
-      const message = err instanceof Error ? err.message : "ページの作成に失敗しました";
+      const message = err instanceof Error ? err.message : tr("ページの作成に失敗しました");
       if (err.code === PAGE_LIMIT_REACHED) {
         setPlanLimitModalOpen(true);
         setCreateError(null);
@@ -283,7 +286,7 @@ function DashboardViewWeb() {
                   : "app-page-title"
               }
             >
-              ダッシュボード
+              {tr("ダッシュボード")}
             </h1>
             <LiveOpsDashboardHelp className="mt-1 shrink-0" />
           </div>
@@ -296,13 +299,13 @@ function DashboardViewWeb() {
               disabled={creating}
               className="app-button-native inline-flex min-h-[40px] items-center justify-center rounded-md bg-slate-900 px-4 py-2 text-sm font-medium !text-white transition hover:bg-slate-800 disabled:opacity-60"
             >
-              {creating ? "作成中…" : "ページを作成"}
+              {creating ? tr("作成中…") : tr("ページを作成")}
             </button>
             <Link
               href="/templates?category=business"
               className="app-button-native inline-flex min-h-[40px] items-center justify-center rounded-md border border-[#e6e8eb] bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
             >
-              テンプレート
+              {tr("テンプレート")}
             </Link>
           </div>
         ) : null}
@@ -310,7 +313,7 @@ function DashboardViewWeb() {
 
       {role === "viewer" && (
         <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-900">
-          閲覧権限のため、ページの作成・編集はできません。オーナーに編集権限の付与を依頼してください。
+          {tr("閲覧権限のため、ページの作成・編集はできません。オーナーに編集権限の付与を依頼してください。")}
         </p>
       )}
 
@@ -319,8 +322,8 @@ function DashboardViewWeb() {
           href="/dashboard/team"
           className="block rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950 transition hover:bg-amber-100/80"
         >
-          <span className="font-semibold">公開の承認待ちが {teamPendingApprovals} 件あります</span>
-          <span className="mt-0.5 block text-xs text-amber-800/90">チーム画面で内容を確認し、承認または却下できます。</span>
+          <span className="font-semibold">{tr("公開の承認待ちが")} {teamPendingApprovals} {tr("件あります")}</span>
+          <span className="mt-0.5 block text-xs text-amber-800/90">{tr("チーム画面で内容を確認し、承認または却下できます。")}</span>
         </Link>
       ) : null}
 
@@ -331,17 +334,17 @@ function DashboardViewWeb() {
       )}
 
       {loading ? (
-        <div className="h-80 animate-pulse rounded-2xl bg-slate-100" aria-label="利用状況を読み込み中" />
+        <div className="h-80 animate-pulse rounded-2xl bg-slate-100" aria-label={tr("利用状況を読み込み中")} />
       ) : (
-        <section aria-label="案内ページの利用状況" className="space-y-4">
+        <section aria-label={tr("案内ページの利用状況")} className="space-y-4">
           <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
             {[
-              { label: "閲覧数 · 7日間", value: viewMetrics || pageViewAnalytics ? sevenDayViews : null, href: "/dashboard/analytics", primary: true },
-              { label: "QR経由 · 7日間", value: viewMetrics?.qrViews7d, href: "/dashboard/qr" },
-              { label: "公開中のページ", value: published.length, href: "/dashboard/pages" },
-              { label: "下書き", value: items.length - published.length, href: "/dashboard/pages" },
+              { label: tr("閲覧数 · 7日間"), value: viewMetrics || pageViewAnalytics ? sevenDayViews : null, href: "/dashboard/analytics", primary: true },
+              { label: tr("QR経由 · 7日間"), value: viewMetrics?.qrViews7d, href: "/dashboard/qr" },
+              { label: tr("公開中のページ"), value: published.length, href: "/dashboard/pages" },
+              { label: tr("下書き"), value: items.length - published.length, href: "/dashboard/pages" },
             ].map(({ label, value, href, primary }) => (
-              <Link key={label} href={href} className="rounded-2xl border border-slate-200 bg-white p-4 text-slate-900 transition hover:border-slate-400 sm:p-5">
+              <Link key={label} href={href} className="dashboard-metric rounded-2xl border border-slate-200 bg-white p-4 text-slate-900 sm:p-5">
                 <span className="flex justify-between gap-1 text-xs font-medium">
                   {label}<span aria-hidden="true" className={primary ? "text-emerald-700" : undefined}>↗</span>
                 </span>
@@ -353,16 +356,16 @@ function DashboardViewWeb() {
             <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h2 className="text-sm font-semibold text-slate-700">閲覧の推移</h2>
+                  <h2 className="text-sm font-semibold text-slate-700">{tr("閲覧の推移")}</h2>
                   <p className="mt-1 text-3xl font-semibold tabular-nums text-slate-950">
                     {pageViewAnalytics ? chartTotal.toLocaleString("ja-JP") : "—"}
-                    <span className="ml-2 text-xs font-medium text-slate-500">閲覧</span>
+                    <span className="ml-2 text-xs font-medium text-slate-500">{tr("閲覧")}</span>
                   </p>
                 </div>
-                <div className="flex gap-0.5 rounded-lg bg-slate-100 p-1" aria-label="集計期間">
+                <div className="flex gap-0.5 rounded-lg bg-slate-100 p-1" aria-label={tr("集計期間")}>
                   {([7, 30] as const).map((days) => (
                     <button key={days} type="button" aria-pressed={chartDays === days} onClick={() => setChartDays(days)} className={`rounded-md px-3 py-1 text-xs font-medium ${chartDays === days ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>
-                      {days}日
+                      {days}{tr("日")}
                     </button>
                   ))}
                 </div>
@@ -370,12 +373,12 @@ function DashboardViewWeb() {
               {pageViewAnalytics ? (
                 <div className="relative mt-5">
                   {chartTotal === 0 && (
-                    <p className="pointer-events-none absolute inset-x-0 top-1/3 text-center text-xs text-slate-500">この期間の閲覧はまだありません</p>
+                    <p className="pointer-events-none absolute inset-x-0 top-1/3 text-center text-xs text-slate-500">{tr("この期間の閲覧はまだありません")}</p>
                   )}
-                  <ol className="flex h-36 items-end gap-1 border-b border-slate-200 bg-[linear-gradient(to_bottom,#f1f5f9_1px,transparent_1px)] bg-[length:100%_25%] px-1 sm:gap-2" aria-label="日別の閲覧数（UTC）">
+                  <ol className="flex h-36 items-end gap-1 border-b border-slate-200 bg-[linear-gradient(to_bottom,#f1f5f9_1px,transparent_1px)] bg-[length:100%_25%] px-1 sm:gap-2" aria-label={tr("日別の閲覧数（UTC）")}>
                     {chartData.map((day) => (
-                      <li key={day.date} className="flex h-full min-w-0 flex-1 items-end" title={`${day.label} · ${day.count}閲覧`}>
-                        <span className="sr-only">{day.label}、{day.count}閲覧</span>
+                      <li key={day.date} className="flex h-full min-w-0 flex-1 items-end" title={`${day.label} · ${day.count} ${tr("閲覧")}`}>
+                        <span className="sr-only">{day.label}、{day.count} {tr("閲覧")}</span>
                         <span aria-hidden="true" className={`w-full rounded-t ${day.count ? "bg-emerald-600 hover:bg-emerald-700" : "bg-slate-200"}`} style={{ height: day.count ? `${day.count / chartMax * 100}%` : 1 }} />
                       </li>
                     ))}
@@ -386,13 +389,13 @@ function DashboardViewWeb() {
                   </div>
                 </div>
               ) : (
-                <p className="grid h-40 place-items-center text-sm text-slate-500">閲覧データを取得できませんでした</p>
+                <p className="grid h-40 place-items-center text-sm text-slate-500">{tr("閲覧データを取得できませんでした")}</p>
               )}
             </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
               <div className="flex items-center justify-between gap-3">
-                <h2 className="text-sm font-semibold text-slate-900">人気ページ · 7日間</h2>
-                <Link href="/dashboard/analytics" className="shrink-0 text-xs font-medium text-emerald-700 hover:underline">分析へ ↗</Link>
+                <h2 className="text-sm font-semibold text-slate-900">{tr("人気ページ · 7日間")}</h2>
+                <Link href="/dashboard/analytics" className="shrink-0 text-xs font-medium text-emerald-700 hover:underline">{tr("分析へ ↗")}</Link>
               </div>
               {topPages.length > 0 ? (
                 <ol className="mt-5 space-y-4">
@@ -410,7 +413,7 @@ function DashboardViewWeb() {
                 </ol>
               ) : (
                 <p className="mt-5 text-sm text-slate-500">
-                  {viewMetrics ? "閲覧されたページがここに表示されます。" : "ページ別の閲覧数を取得できませんでした。"}
+                  {viewMetrics ? tr("閲覧されたページがここに表示されます。") : tr("ページ別の閲覧数を取得できませんでした。")}
                 </p>
               )}
             </div>
@@ -446,14 +449,14 @@ function DashboardViewWeb() {
       ) : null}
 
       <details className="app-smooth-details rounded-xl border border-slate-200 bg-white">
-        <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-slate-700">最近の活動</summary>
+        <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-slate-700">{tr("最近の活動")}</summary>
         <div className="px-4 pb-4">
           <RecentFacilityActivity
             items={activityItems}
             loading={loading}
             moreHref={bootstrap?.subscription?.plan === "business" ? "/dashboard/team" : "/settings"}
-            moreLabel={bootstrap?.subscription?.plan === "business" ? "チーム・履歴へ" : "設定へ"}
-            emptyHint="ページを編集すると、ここに最近の活動が表示されます"
+            moreLabel={bootstrap?.subscription?.plan === "business" ? tr("チーム・履歴へ") : tr("設定へ")}
+            emptyHint={tr("ページを編集すると、ここに最近の活動が表示されます")}
           />
         </div>
       </details>
@@ -461,9 +464,9 @@ function DashboardViewWeb() {
       {(loading || items.length === 0 || recent.length > 0) ? (
       <section>
         <div className="flex items-center justify-between gap-2">
-          <h2 className="app-section-title">最近のページ</h2>
+          <h2 className="app-section-title">{tr("最近のページ")}</h2>
           <Link href="/dashboard/pages" className="text-xs font-medium text-slate-500 hover:text-slate-800">
-            すべて見る
+            {tr("すべて見る")}
           </Link>
         </div>
         {loading ? (
@@ -476,8 +479,8 @@ function DashboardViewWeb() {
           <EmptyState
             className="mt-3"
             compact
-            title="まだ案内ページがありません"
-            description="テンプレートから始めるか、空白ページを作成すると、ここに最近のページが表示されます。"
+            title={tr("まだ案内ページがありません")}
+            description={tr("テンプレートから始めるか、空白ページを作成すると、ここに最近のページが表示されます。")}
             action={
               canEdit ? (
                 <>
@@ -485,7 +488,7 @@ function DashboardViewWeb() {
                     href="/templates?category=business"
                     className="app-button-native inline-flex min-h-[40px] items-center justify-center rounded-md bg-slate-900 px-4 py-2 text-sm font-medium !text-white hover:bg-slate-800"
                   >
-                    テンプレートを選ぶ
+                    {tr("テンプレートを選ぶ")}
                   </Link>
                   <button
                     type="button"
@@ -493,7 +496,7 @@ function DashboardViewWeb() {
                     disabled={creating}
                     className="app-button-native inline-flex min-h-[40px] items-center justify-center rounded-md border border-[#e6e8eb] bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-60"
                   >
-                    空白から作成
+                    {tr("空白から作成")}
                   </button>
                 </>
               ) : undefined
@@ -529,9 +532,9 @@ function DashboardViewWeb() {
       ) : null}
 
       <p className="text-center text-xs text-slate-500">
-        使いづらい点や、欲しい機能・ブロックがあれば{" "}
+        {tr("使いづらい点や、欲しい機能・ブロックがあれば")}{" "}
         <Link href="/contact" className="font-medium text-slate-700 underline underline-offset-2 hover:text-emerald-700">
-          気軽にご連絡ください
+          {tr("気軽にご連絡ください")}
         </Link>
       </p>
 
@@ -543,8 +546,8 @@ function DashboardViewWeb() {
       {mounted && creating &&
         createPortal(
           <FullScreenLoadingOverlay
-            title="作成中…"
-            subtitle="新しい案内ページを用意しています"
+            title={tr("作成中…")}
+            subtitle={tr("新しい案内ページを用意しています")}
             classNameZ="z-40"
           />,
           document.body

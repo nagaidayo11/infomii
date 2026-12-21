@@ -4,15 +4,19 @@ import { Button } from "@/components/ui";
 import { CheckoutButton } from "@/components/lp/CheckoutButton";
 import { PLAN_PRICE_DISPLAY } from "@/lib/plan-pricing";
 import type { LpPlanDefinition } from "@/lib/lp/plans";
+import { lpText } from "@/lib/lp/lp-text";
+import type { SupportedLocale } from "@/lib/localized-content";
 
 type LpPricingCardProps = {
+  lang?: SupportedLocale;
   plan: LpPlanDefinition;
   freeSignupHref: string;
   hasProAnnual?: boolean;
   hasBusinessAnnual?: boolean;
 };
 
-export function LpPricingCard({ plan, freeSignupHref, hasProAnnual, hasBusinessAnnual }: LpPricingCardProps) {
+export function LpPricingCard({ lang = "ja", plan, freeSignupHref, hasProAnnual, hasBusinessAnnual }: LpPricingCardProps) {
+  const tr = lpText(lang);
   const isFree = plan.id === "free";
   const isPro = plan.id === "pro";
   const isBusiness = plan.id === "business";
@@ -27,14 +31,14 @@ export function LpPricingCard({ plan, freeSignupHref, hasProAnnual, hasBusinessA
   ].join(" ");
 
   return (
-    <article className={shellClass} aria-label={`${plan.name}プラン`}>
+    <article className={shellClass} aria-label={`${plan.name}${tr("プラン")}`}>
       <div className="flex flex-wrap items-center gap-2">
         <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{plan.name}</p>
         {plan.highlighted ? (
-          <span className="text-xs font-semibold text-emerald-700">まずはここから</span>
+          <span className="text-xs font-semibold text-emerald-700">{tr("まずはここから")}</span>
         ) : null}
         {plan.recommended ? (
-          <span className="text-xs font-semibold text-emerald-700">おすすめ</span>
+          <span className="text-xs font-semibold text-emerald-700">{tr("おすすめ")}</span>
         ) : null}
       </div>
 
@@ -76,22 +80,24 @@ export function LpPricingCard({ plan, freeSignupHref, hasProAnnual, hasBusinessA
         ) : isPro ? (
           <>
             <CheckoutButton
+              lang={lang}
               plan="pro"
               variant="secondary"
               className="min-h-[52px] w-full !text-base"
             >
               {plan.ctaLabel}
-              {hasProAnnual ? "（月払い）" : ""}
+              {hasProAnnual ? tr("（月払い）") : ""}
             </CheckoutButton>
             {hasProAnnual ? (
-              <CheckoutButton plan="pro" interval="yearly" variant="secondary" className="min-h-[44px] w-full">
-                {PLAN_PRICE_DISPLAY.pro.annualButton}
+              <CheckoutButton lang={lang} plan="pro" interval="yearly" variant="secondary" className="min-h-[44px] w-full">
+                {tr(PLAN_PRICE_DISPLAY.pro.annualButton)}
               </CheckoutButton>
             ) : null}
           </>
         ) : isBusiness ? (
           <>
             <CheckoutButton
+              lang={lang}
               plan="business"
               variant="secondary"
               className="min-h-[52px] w-full !text-base"
@@ -101,8 +107,8 @@ export function LpPricingCard({ plan, freeSignupHref, hasProAnnual, hasBusinessA
               {plan.ctaLabel}
             </CheckoutButton>
             {hasBusinessAnnual ? (
-              <CheckoutButton plan="business" interval="yearly" variant="secondary" className="min-h-[44px] w-full">
-                {PLAN_PRICE_DISPLAY.business.annualButton}
+              <CheckoutButton lang={lang} plan="business" interval="yearly" variant="secondary" className="min-h-[44px] w-full">
+                {tr(PLAN_PRICE_DISPLAY.business.annualButton)}
               </CheckoutButton>
             ) : null}
           </>
@@ -114,19 +120,20 @@ export function LpPricingCard({ plan, freeSignupHref, hasProAnnual, hasBusinessA
   );
 }
 
-export function LpPricingCompareLink({ hint = "迷ったらまず無料登録から" }: { hint?: string }) {
+export function LpPricingCompareLink({ lang = "ja", hint }: { lang?: SupportedLocale; hint?: string }) {
+  const tr = lpText(lang);
   return (
     <p className="mt-6 text-center text-sm text-slate-600">
       <a
         href="#pricing-details"
         className="font-medium text-emerald-700 underline decoration-emerald-300 underline-offset-4 hover:text-emerald-800"
       >
-        機能の詳細比較を見る
+        {tr("機能の詳細比較を見る")}
       </a>
       <span className="mx-2 text-slate-300" aria-hidden>
         ·
       </span>
-      {hint}
+      {hint ?? tr("迷ったらまず無料登録から")}
     </p>
   );
 }

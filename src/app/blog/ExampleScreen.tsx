@@ -6,7 +6,8 @@ import type { EditorCard } from "@/components/editor/types";
 import type { GuestShellConfig } from "@/lib/guest-shell";
 import s from "./journal.module.css";
 
-export function ExampleScreen({ title, cards, shell }: {
+export function ExampleScreen({ title, cards, shell, lang }: {
+  lang: import("@/lib/localized-content").SupportedLocale;
   title: string;
   cards: EditorCard[];
   shell: GuestShellConfig;
@@ -21,7 +22,7 @@ export function ExampleScreen({ title, cards, shell }: {
 
   return (
     <div ref={screen} className={s.screen} data-phone-screen="" role="group"
-      aria-label={title + "の表示例"}
+      aria-label={title}
       onClickCapture={(event) => {
         const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#example-"]');
         if (!link) return;
@@ -32,7 +33,7 @@ export function ExampleScreen({ title, cards, shell }: {
       <GuestCardPageView
         title="ホテル青葉"
         cards={cards}
-        initialLocale="ja"
+        initialLocale={lang}
         localeLocked
         isEmbed
         embedFit="device"

@@ -1,5 +1,8 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+import { SiteLanguageSwitcher } from "@/components/SiteLanguageSwitcher";
+
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useState, type ReactNode } from "react";
 import type { EditorTopBarProps } from "@/components/editor/EditorTopBar";
@@ -118,6 +121,7 @@ export function EditorAppTopBar({
   liveOpsQuickLinks = null,
   onOpenPageSettings,
 }: EditorAppTopBarProps) {
+  const tr = useSiteText();
   const [moreOpen, setMoreOpen] = useState(false);
   const [renameOpen, setRenameOpen] = useState(false);
   const [renameDraft, setRenameDraft] = useState("");
@@ -151,12 +155,12 @@ export function EditorAppTopBar({
         paddingRight: "max(0.5rem, var(--infomii-safe-right-fallback, env(safe-area-inset-right, 0px)))",
       }}
       role="banner"
-      aria-label="エディタ（アプリ）"
+      aria-label={tr("エディタ（アプリ）")}
     >
       <AppShellLink
         href={backHref}
         className="editor-topbar-btn editor-topbar-btn--round shrink-0"
-        aria-label="ホームに戻る"
+        aria-label={tr("ホームに戻る")}
       >
         <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden>
           <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
@@ -164,7 +168,7 @@ export function EditorAppTopBar({
       </AppShellLink>
 
       <div className="min-w-0 overflow-hidden px-0.5">
-        <p className="truncate text-sm font-semibold leading-tight">{pageTitle || "編集中"}</p>
+        <p className="truncate text-sm font-semibold leading-tight">{demoMode ? tr(pageTitle || "デモ編集画面") : pageTitle || tr("編集中")}</p>
         <div className="editor-save-hint">
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
@@ -175,26 +179,27 @@ export function EditorAppTopBar({
               exit={{ opacity: 0 }}
               transition={{ duration: reduceMotion ? 0 : 0.15 }}
             >
-              {saveHint}
+              {tr(saveHint)}
             </motion.span>
           </AnimatePresence>
         </div>
       </div>
 
       <div className="flex shrink-0 items-center justify-end gap-1">
+        <SiteLanguageSwitcher />
         {publishNotice === "unpublished_changes" ? (
           <span
             className="rounded-full bg-amber-300 px-1.5 py-0.5 text-[10px] font-bold text-amber-950 shadow-sm"
-            title="未反映の変更があります。プレビュー・QR・公開更新で反映できます"
+            title={tr("未反映の変更があります。プレビュー・QR・公開更新で反映できます")}
             role="status"
           >
-            未反映
+            {tr("未反映")}
           </span>
         ) : null}
         {publishNotice === "draft_off" ? (
           <span
             className="rounded-full bg-amber-300/90 px-1.5 py-0.5 text-[10px] font-semibold text-amber-950"
-            title="公開OFFです。ONにすると送れます"
+            title={tr("公開OFFです。ONにすると送れます")}
             role="status"
           >
             OFF
@@ -204,11 +209,11 @@ export function EditorAppTopBar({
           <AppSwitch
             variant="on-dark"
             compact
-            label="公開"
+            label={tr("公開")}
             checked={publishToggleChecked}
             loading={publishToggleLoading}
             disabled={publishing}
-            ariaLabel="ゲスト向けの公開"
+            ariaLabel={tr("ゲスト向けの公開")}
             onCheckedChange={() => onTogglePublished?.()}
             className="min-h-0 max-w-[5.5rem] shrink-0"
           />
@@ -219,14 +224,14 @@ export function EditorAppTopBar({
           onClick={handleSend}
           disabled={publishing || qrPreparing}
           className="editor-topbar-btn editor-topbar-btn--share h-10 shrink-0"
-          aria-label="送る"
+          aria-label={tr("送る")}
         >
           {qrPreparing ? (
             <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
           ) : (
             <>
               <ShareArrowIcon className="h-4 w-4" />
-              <span className="editor-topbar-share-label">送る</span>
+              <span className="editor-topbar-share-label">{tr("送る")}</span>
             </>
           )}
         </button>
@@ -237,7 +242,7 @@ export function EditorAppTopBar({
           className="editor-topbar-btn h-10 w-10 shrink-0"
           aria-expanded={moreOpen}
           aria-haspopup="dialog"
-          aria-label="その他の操作"
+          aria-label={tr("その他の操作")}
         >
           <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden>
             <circle cx="12" cy="6" r="1.5" />
@@ -250,7 +255,7 @@ export function EditorAppTopBar({
       <AppBottomSheet
         open={moreOpen}
         onClose={() => setMoreOpen(false)}
-        title="その他の操作"
+        title={tr("その他の操作")}
         panelClassName="app-bottom-sheet-panel--topbar-actions"
       >
         {saveError ? (
@@ -265,19 +270,19 @@ export function EditorAppTopBar({
                   setMoreOpen(false);
                 }}
               >
-                再試行
+                {tr("再試行")}
               </button>
             ) : null}
           </div>
         ) : null}
 
         {showPublishActionButton ? (
-          <AppSheetSection label="公開">
+          <AppSheetSection label={tr("公開")}>
             <button
               type="button"
               role="menuitem"
               disabled={publishing || qrPreparing || publishUpToDate}
-              title={publishUpToDate ? "反映する変更はありません" : undefined}
+              title={publishUpToDate ? tr("反映する変更はありません") : undefined}
               className={
                 "app-sheet-action app-sheet-action--primary" +
                 (publishNotice === "unpublished_changes"
@@ -293,7 +298,7 @@ export function EditorAppTopBar({
               }}
             >
               {publishing
-                ? "処理中…"
+                ? tr("処理中…")
                 : publishNotice === "unpublished_changes"
                   ? `● ${publishActionLabel}`
                   : publishActionLabel}
@@ -301,7 +306,7 @@ export function EditorAppTopBar({
           </AppSheetSection>
         ) : null}
 
-        <AppSheetSection label="確認・送る">
+        <AppSheetSection label={tr("確認・送る")}>
           <button
             type="button"
             role="menuitem"
@@ -312,7 +317,7 @@ export function EditorAppTopBar({
               onPreview();
             }}
           >
-            見え方を確認
+            {tr("見え方を確認")}
           </button>
           <button
             type="button"
@@ -324,12 +329,12 @@ export function EditorAppTopBar({
               handleSend();
             }}
           >
-            {qrPreparing ? "準備中…" : "送る・見せる"}
+            {qrPreparing ? tr("準備中…") : tr("送る・見せる")}
           </button>
         </AppSheetSection>
 
         {onOpenPageSettings || onRenamePageTitle || onBulkFont || (liveOpsQuickLinks && liveOpsQuickLinks.length > 0) ? (
-          <AppSheetSection label="ページ">
+          <AppSheetSection label={tr("ページ")}>
             {onOpenPageSettings ? (
               <button
                 type="button"
@@ -340,7 +345,7 @@ export function EditorAppTopBar({
                   setMoreOpen(false);
                 }}
               >
-                ページ設定
+                {tr("ページ設定")}
               </button>
             ) : null}
             {onRenamePageTitle ? (
@@ -354,7 +359,7 @@ export function EditorAppTopBar({
                   setRenameOpen(true);
                 }}
               >
-                ページ名を変更
+                {tr("ページ名を変更")}
               </button>
             ) : null}
             {onBulkFont ? (
@@ -367,7 +372,7 @@ export function EditorAppTopBar({
                   setMoreOpen(false);
                 }}
               >
-                一括フォント切替
+                {tr("一括フォント切替")}
               </button>
             ) : null}
             {liveOpsQuickLinks?.map((link) => (
@@ -378,13 +383,13 @@ export function EditorAppTopBar({
                 className="app-sheet-action"
                 onClick={() => setMoreOpen(false)}
               >
-                {link.label}を切替
+                {link.label}{tr("を切替")}
               </AppShellLink>
             ))}
           </AppSheetSection>
         ) : null}
 
-        <AppSheetSection label="編集">
+        <AppSheetSection label={tr("編集")}>
           <button
             type="button"
             role="menuitem"
@@ -395,7 +400,7 @@ export function EditorAppTopBar({
               setMoreOpen(false);
             }}
           >
-            元に戻す
+            {tr("元に戻す")}
           </button>
           <button
             type="button"
@@ -407,12 +412,12 @@ export function EditorAppTopBar({
               setMoreOpen(false);
             }}
           >
-            やり直す
+            {tr("やり直す")}
           </button>
         </AppSheetSection>
 
         {onClearAll ? (
-          <AppSheetSection label="注意">
+          <AppSheetSection label={tr("注意")}>
             <button
               type="button"
               role="menuitem"
@@ -423,17 +428,17 @@ export function EditorAppTopBar({
                 setMoreOpen(false);
               }}
             >
-              ブロックをすべて削除
+              {tr("ブロックをすべて削除")}
             </button>
           </AppSheetSection>
         ) : null}
       </AppBottomSheet>
 
       {onRenamePageTitle ? (
-        <AppBottomSheet open={renameOpen} onClose={() => setRenameOpen(false)} title="ページ名を変更">
+        <AppBottomSheet open={renameOpen} onClose={() => setRenameOpen(false)} title={tr("ページ名を変更")}>
           <div className="app-sheet-section px-3 pb-4">
             <label className="app-sheet-section-label" htmlFor="editor-rename-page-title">
-              ページ名
+              {tr("ページ名")}
             </label>
             <input
               id="editor-rename-page-title"
@@ -441,7 +446,7 @@ export function EditorAppTopBar({
               value={renameDraft}
               onChange={(e) => setRenameDraft(e.target.value)}
               className="app-editor-rename-input mt-1.5 w-full rounded-xl border border-[var(--app-border)] bg-white px-3 py-2.5 text-base text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
-              placeholder="旅のしおり"
+              placeholder={tr("旅のしおり")}
               autoFocus
               onKeyDown={(e) => {
                 if (e.key !== "Enter") return;
@@ -460,7 +465,7 @@ export function EditorAppTopBar({
                 className="app-sheet-action flex-1"
                 onClick={() => setRenameOpen(false)}
               >
-                キャンセル
+                {tr("キャンセル")}
               </button>
               <button
                 type="button"
@@ -473,7 +478,7 @@ export function EditorAppTopBar({
                   setRenameOpen(false);
                 }}
               >
-                保存
+                {tr("保存")}
               </button>
             </div>
           </div>

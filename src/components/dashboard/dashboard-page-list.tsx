@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
 import Link from "next/link";
 import { buildPublicQrUrl } from "@/lib/storage";
@@ -25,22 +27,23 @@ type DashboardPageListProps = {
  * Stripe-like dense table with hover rows.
  */
 export function DashboardPageList({ rows, loading }: DashboardPageListProps) {
+  const tr = useSiteText();
   return (
     <DashboardCard padding="none" className="overflow-hidden">
       <div className="border-b border-slate-100 px-5 py-4">
         <DashboardCardHeader
-          title="ページ一覧"
-          description="ゲスト向け案内ページの管理"
+          title={tr("ページ一覧")}
+          description={tr("ゲスト向け案内ページの管理")}
         />
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead>
             <tr className="border-b border-slate-100 bg-slate-50/50 text-xs font-medium uppercase tracking-wider text-slate-500">
-              <th className="px-5 py-3 font-medium">ページ名</th>
-              <th className="px-4 py-3 font-medium">閲覧（7日）</th>
-              <th className="px-4 py-3 font-medium">QRコード</th>
-              <th className="px-5 py-3 text-right font-medium">編集</th>
+              <th className="px-5 py-3 font-medium">{tr("ページ名")}</th>
+              <th className="px-4 py-3 font-medium">{tr("閲覧（7日）")}</th>
+              <th className="px-4 py-3 font-medium">{tr("QRコード")}</th>
+              <th className="px-5 py-3 text-right font-medium">{tr("編集")}</th>
             </tr>
           </thead>
           <tbody>
@@ -54,7 +57,7 @@ export function DashboardPageList({ rows, loading }: DashboardPageListProps) {
             {!loading && rows.length === 0 && (
               <tr>
                 <td colSpan={4} className="px-5 py-10 text-center text-slate-500">
-                  ページがありません。新規作成から追加してください。
+                  {tr("ページがありません。新規作成から追加してください。")}
                 </td>
               </tr>
             )}
@@ -77,13 +80,13 @@ export function DashboardPageList({ rows, loading }: DashboardPageListProps) {
                             : "bg-amber-50 text-amber-800")
                         }
                       >
-                        {row.status === "published" ? "公開中" : "下書き"}
+                        {row.status === "published" ? tr("公開中") : tr("下書き")}
                       </span>
                     </div>
                   </td>
                   <td className="px-4 py-3 tabular-nums text-slate-700">
                     {row.views7d}
-                    <span className="ml-1 text-xs text-slate-400">7日</span>
+                    <span className="ml-1 text-xs text-slate-400">{tr("7日")}</span>
                   </td>
                   <td className="px-4 py-3">
                     <a
@@ -92,7 +95,7 @@ export function DashboardPageList({ rows, loading }: DashboardPageListProps) {
                       rel="noreferrer"
                       className="inline-flex rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 shadow-sm hover:bg-slate-50"
                     >
-                      QRコード生成
+                      {tr("QRコード生成")}
                     </a>
                   </td>
                   <td className="px-5 py-3 text-right">
@@ -100,7 +103,7 @@ export function DashboardPageList({ rows, loading }: DashboardPageListProps) {
                       href="/dashboard/pages"
                       className="inline-flex rounded-md bg-slate-900 px-3 py-1.5 text-xs font-semibold !text-white hover:bg-slate-800"
                     >
-                      ページ一覧
+                      {tr("ページ一覧")}
                     </Link>
                   </td>
                 </tr>

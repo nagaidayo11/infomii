@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useEffect, useMemo, useState } from "react";
 import type { EditorCard } from "@/components/editor/types";
 import { getBodyFontSizeStyle } from "@/components/editor/types";
@@ -15,6 +17,7 @@ type CsvResponse = { ok?: boolean; rows?: string[][]; error?: string };
 const cache = new Map<string, { at: number; rows: string[][] }>();
 
 export function MenuSheetSyncCard({ card, locale = "ja" }: { card: EditorCard; isSelected?: boolean; locale?: string }) {
+  const tr = useSiteText();
   const editor = useCardContentEditor(card);
   const c = editor.content;
   const bind = { editable: editor.editable, onActivate: editor.onActivate };
@@ -104,7 +107,7 @@ export function MenuSheetSyncCard({ card, locale = "ja" }: { card: EditorCard; i
       <CardTitleInline title={title} onSave={(v) => editor.setField("title", v)} placeholder="メニュー" bind={bind} />
       {loading ? (
         <p className="mt-3 text-sm text-slate-500" style={getBodyFontSizeStyle()}>
-          読み込み中…
+          {tr("読み込み中…")}
         </p>
       ) : null}
       {!loading && failed ? (

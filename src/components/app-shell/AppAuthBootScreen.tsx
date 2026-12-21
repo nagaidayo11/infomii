@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { APP_TAB_BAR_OFFSET, APP_TAB_BAR_SAFE_INSET } from "./app-tab-metrics";
 import { APP_TAB_CONFIGS } from "./app-tab-config";
 
@@ -36,6 +38,7 @@ function EditorBootSkeleton() {
 }
 
 function TabBarPlaceholder() {
+  const tr = useSiteText();
   return (
     <nav
       className="app-auth-boot-tabbar pointer-events-none fixed inset-x-0 bottom-0 z-50 border-t border-[var(--app-border)] bg-[var(--app-surface)]/95 backdrop-blur-md"
@@ -51,7 +54,7 @@ function TabBarPlaceholder() {
             className="flex min-h-[3.25rem] flex-1 flex-col items-center justify-center gap-0.5 px-1 py-1 text-[10px] font-medium text-[var(--app-text-muted)] opacity-50"
           >
             <span className="app-shell-skeleton h-6 w-6 rounded-md" />
-            <span>{tab.label}</span>
+            <span>{tr(tab.label)}</span>
           </div>
         ))}
       </div>
@@ -68,6 +71,7 @@ export function AppAuthBootScreen({
   onRetry,
   onLogin,
 }: AppAuthBootScreenProps) {
+  const tr = useSiteText();
   const showTabBar = variant === "tabs";
 
   return (
@@ -75,7 +79,7 @@ export function AppAuthBootScreen({
       className="app-auth-boot app-ambient-bg flex h-[100dvh] w-full flex-col overflow-hidden"
       role="status"
       aria-busy="true"
-      aria-label="起動中"
+      aria-label={tr("起動中")}
     >
       <main
         className="app-shell-main min-h-0 flex-1 overflow-hidden px-4"
@@ -84,9 +88,9 @@ export function AppAuthBootScreen({
         {variant === "editor" ? <EditorBootSkeleton /> : <DashboardBootSkeleton />}
         {recoverable ? (
           <div className="mx-auto mt-5 w-full max-w-lg rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)]/92 p-4 shadow-sm">
-            <p className="text-sm font-semibold text-[var(--app-text)]">読み込みに時間がかかっています</p>
+            <p className="text-sm font-semibold text-[var(--app-text)]">{tr("読み込みに時間がかかっています")}</p>
             <p className="mt-1 text-xs leading-relaxed text-[var(--app-text-muted)]">
-              通信状況を確認して、もう一度読み込み直してください。
+              {tr("通信状況を確認して、もう一度読み込み直してください。")}
             </p>
             <div className="mt-3 grid grid-cols-2 gap-2">
               <button
@@ -94,14 +98,14 @@ export function AppAuthBootScreen({
                 onClick={onRetry}
                 className="app-pressable rounded-xl bg-[var(--app-accent)] px-3 py-2 text-sm font-semibold text-white"
               >
-                再読み込み
+                {tr("再読み込み")}
               </button>
               <button
                 type="button"
                 onClick={onLogin}
                 className="app-pressable rounded-xl border border-[var(--app-border)] bg-white px-3 py-2 text-sm font-semibold text-[var(--app-text)]"
               >
-                ログインへ
+                {tr("ログインへ")}
               </button>
             </div>
           </div>

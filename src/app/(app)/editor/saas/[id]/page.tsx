@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
@@ -8,6 +10,7 @@ import { useEffect } from "react";
  * SaasEditor は別テーブル使用のため、メインエディタ（pages/cards）に統一。
  */
 export default function SaasEditorRedirectPage() {
+  const tr = useSiteText();
   const router = useRouter();
 
   useEffect(() => {
@@ -16,7 +19,7 @@ export default function SaasEditorRedirectPage() {
 
   return (
     <div className="flex h-screen items-center justify-center bg-slate-100">
-      <p className="text-sm text-slate-600">リダイレクト中…</p>
+      <p className="text-sm text-slate-600">{tr("リダイレクト中…")}</p>
     </div>
   );
 }

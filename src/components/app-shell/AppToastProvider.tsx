@@ -1,5 +1,7 @@
 "use client";
 
+import { browserSiteText } from "@/lib/site/text";
+
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   createContext,
@@ -72,6 +74,7 @@ function AppToastViewport({
   toasts: AppToastItem[];
   onDismiss: (id: number) => void;
 }) {
+  const tr = browserSiteText();
   const reduceMotion = useReducedMotion();
   const [mounted, setMounted] = useState(false);
 
@@ -94,11 +97,11 @@ function AppToastViewport({
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: reduceMotion ? 0.12 : 0.22, ease: [0.22, 1, 0.36, 1] }}
           >
-            <p className="app-toast-message">{toast.message}</p>
+            <p className="app-toast-message">{tr(toast.message)}</p>
             <button
               type="button"
               className="app-toast-dismiss"
-              aria-label="閉じる"
+              aria-label={tr("閉じる")}
               onClick={() => onDismiss(toast.id)}
             >
               ×

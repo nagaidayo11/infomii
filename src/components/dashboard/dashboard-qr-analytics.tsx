@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import Link from "next/link";
 import { DashboardCard, DashboardCardHeader, DashboardStatTile } from "./dashboard-card";
 import type { HotelViewMetrics } from "@/lib/storage";
@@ -16,6 +18,7 @@ export function DashboardQrAnalytics({
   metrics,
   loading,
 }: DashboardQrAnalyticsProps) {
+  const tr = useSiteText();
   const totalScans7d = metrics?.qrViews7d ?? 0;
   const totalViews7d = metrics?.totalViews7d ?? 0;
   const popular = metrics?.topPages ?? [];
@@ -24,8 +27,8 @@ export function DashboardQrAnalytics({
     <div className="grid gap-4 lg:grid-cols-2">
       <DashboardCard>
         <DashboardCardHeader
-          title="QR アナリティクス"
-          description="直近7日のスキャンと閲覧"
+          title={tr("QR アナリティクス")}
+          description={tr("直近7日のスキャンと閲覧")}
         />
         {loading ? (
           <div className="grid gap-3 sm:grid-cols-2">
@@ -36,12 +39,12 @@ export function DashboardQrAnalytics({
           <>
             <div className="grid gap-3 sm:grid-cols-2">
               <DashboardStatTile
-                label="QRスキャン合計（7日）"
+                label={tr("QRスキャン合計（7日）")}
                 value={totalScans7d}
                 sub={`全閲覧 ${totalViews7d} 件のうち QR 経由`}
               />
               <DashboardStatTile
-                label="本日のQR"
+                label={tr("本日のQR")}
                 value={metrics?.qrViewsToday ?? 0}
                 sub={`本日の全閲覧 ${metrics?.totalViewsToday ?? 0} 件`}
               />
@@ -49,7 +52,7 @@ export function DashboardQrAnalytics({
             {/* Simple 7d activity bar: QR share of total */}
             <div className="mt-4">
               <p className="text-xs font-medium text-slate-500">
-                7日間の内訳
+                {tr("7日間の内訳")}
               </p>
               <div className="mt-2 flex h-2 overflow-hidden rounded-full bg-slate-100">
                 {totalViews7d > 0 ? (
@@ -74,7 +77,7 @@ export function DashboardQrAnalytics({
                 )}
               </div>
               <p className="mt-1 text-xs text-slate-500">
-                緑 = QR経由 / 灰 = その他
+                {tr("緑 = QR経由 / 灰 = その他")}
               </p>
             </div>
           </>
@@ -83,8 +86,8 @@ export function DashboardQrAnalytics({
 
       <DashboardCard>
         <DashboardCardHeader
-          title="人気ページ"
-          description="閲覧数が多い順（7日）"
+          title={tr("人気ページ")}
+          description={tr("閲覧数が多い順（7日）")}
         />
         {loading ? (
           <div className="space-y-2">
@@ -97,7 +100,7 @@ export function DashboardQrAnalytics({
           </div>
         ) : popular.length === 0 ? (
           <p className="rounded-lg border border-dashed border-slate-200 py-8 text-center text-sm text-slate-500">
-            まだ閲覧データがありません
+            {tr("まだ閲覧データがありません")}
           </p>
         ) : (
           <ul className="space-y-2">
@@ -115,7 +118,7 @@ export function DashboardQrAnalytics({
                   </span>
                 </div>
                 <div className="flex shrink-0 items-center gap-3 text-xs text-slate-500">
-                  <span className="tabular-nums">{page.views} 回</span>
+                  <span className="tabular-nums">{page.views} {tr("回")}</span>
                   <span className="tabular-nums text-emerald-600">
                     QR {page.qrViews}
                   </span>
@@ -123,7 +126,7 @@ export function DashboardQrAnalytics({
                     href="/dashboard/pages"
                     className="rounded-md border border-slate-200 px-2 py-1 font-medium text-slate-700 hover:bg-white"
                   >
-                    ページ一覧
+                    {tr("ページ一覧")}
                   </Link>
                 </div>
               </li>

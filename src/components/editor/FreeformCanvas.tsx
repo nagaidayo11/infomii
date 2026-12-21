@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import {
   useCallback,
   useEffect,
@@ -25,6 +27,7 @@ import { GuestHamburgerMenu } from "@/components/guest/GuestHamburgerMenu";
 import { GuestHeaderBackButton } from "@/components/guest/GuestHeaderBackButton";
 import { GuestHeaderTitle, headerTitleStyle } from "@/components/guest/GuestHeaderTitle";
 import { GuestLanguageToggle } from "@/components/guest/GuestLanguageToggle";
+import type { SupportedLocale } from "@/lib/localized-content";
 import { LocaleProvider } from "@/components/locale-context";
 import { PhoneDeviceFrame } from "@/components/ui/PhoneDeviceFrame";
 import {
@@ -346,6 +349,7 @@ type FreeformCanvasProps = {
   guestNavMaxVisible?: number;
   unframed?: boolean;
   lastAddedCardId?: string | null;
+  previewLocale?: SupportedLocale;
 };
 
 export function FreeformCanvas({
@@ -368,7 +372,9 @@ export function FreeformCanvas({
   guestNavMaxVisible,
   unframed = false,
   lastAddedCardId = null,
+  previewLocale = "ja",
 }: FreeformCanvasProps) {
+  const tr = useSiteText();
   const clientShell = useClientShell();
   const canvasRef = useRef<HTMLDivElement>(null);
   const appTrashRef = useRef<HTMLDivElement>(null);
@@ -423,7 +429,6 @@ export function FreeformCanvas({
   const [absorbingCardId, setAbsorbingCardId] = useState<string | null>(null);
   const [appLongPressPendingId, setAppLongPressPendingId] = useState<string | null>(null);
   const [autoHeights, setAutoHeights] = useState<Record<string, number>>({});
-  const previewLocale = "ja";
   const navStyle = guestShell ? getGuestShellNavStyle(guestShell) : "off";
   const shellTabs = guestShell
     ? resolveVisibleGuestShellTabs(guestShell, {
@@ -1195,7 +1200,7 @@ export function FreeformCanvas({
             <div className="flex items-center justify-between gap-2">
               {showChildBack ? <GuestHeaderBackButton /> : null}
               <GuestHeaderTitle
-                title={pageTitle.trim() || "（無題）"}
+                title={pageTitle.trim() || tr("（無題）")}
                 style={headerTitleStyle({
                   fontFamily: headerTitleFontFamily,
                   fontSize: headerTitleFontSize,
@@ -1204,7 +1209,7 @@ export function FreeformCanvas({
               />
               <div className="flex shrink-0 items-center gap-1.5">
                 {isBusinessPlan ? (
-                  <GuestLanguageToggle locale="ja" editorHint />
+                  <GuestLanguageToggle locale={previewLocale} editorHint />
                 ) : null}
                 {navStyle === "hamburger" && shellTabs.length > 0 ? (
                   <GuestHamburgerMenu
@@ -1510,7 +1515,7 @@ export function FreeformCanvas({
         ) : null}
         {unframed && appUndoVisible && onUndo ? (
           <div className="app-editor-undo-toast" role="status">
-            <span>ブロックを削除しました</span>
+            <span>{tr("ブロックを削除しました")}</span>
             <button
               type="button"
               onClick={() => {
@@ -1518,7 +1523,7 @@ export function FreeformCanvas({
                 setAppUndoVisible(false);
               }}
             >
-              元に戻す
+              {tr("元に戻す")}
             </button>
           </div>
         ) : null}

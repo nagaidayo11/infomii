@@ -1,5 +1,8 @@
 "use client";
 
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
+import { SiteLanguageSwitcher } from "@/components/SiteLanguageSwitcher";
+
 import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
 import { FormEvent, Suspense, useEffect, useState } from "react";
 import Link from "next/link";
@@ -110,6 +113,8 @@ function formatEmailAuthError(message: string, code?: string): string {
 }
 
 function LoginForm() {
+  const tr = useSiteText();
+  const lang = useSiteLanguage();
   const router = useRouter();
   const searchParams = useSearchParams();
   const { user, loading } = useAuth();
@@ -139,7 +144,10 @@ function LoginForm() {
     searchParams.get("access") !== "revoked" &&
     searchParams.get("mobile") !== "1" &&
     !(typeof window !== "undefined" && readPendingInviteCode());
-  const showBootRecovery = useBootAutoReload(waitingToEnter, isAppShell);
+  const showBootRecovery = useBootAutoReload(
+    waitingToEnter || (!isAppShell && loading),
+    isAppShell,
+  );
 
   useEffect(() => {
     const stored = readPendingInviteCode();
@@ -418,14 +426,14 @@ function LoginForm() {
             : "flex min-h-screen flex-col items-center justify-center bg-slate-50"
         }
       >
-        {showInvite ? <p>招待コードを適用しています…</p> : <InfomiiLoader />}
+        {showInvite ? <p>{tr("招待コードを適用しています…")}</p> : <InfomiiLoader label={tr("読み込み中")} />}
         {showBootRecovery ? (
           <button
             type="button"
             className="mt-4 text-sm font-medium text-emerald-700 underline underline-offset-2"
             onClick={() => window.location.reload()}
           >
-            進まないときは再読み込み
+            {tr("進まないときは再読み込み")}
           </button>
         ) : null}
       </div>
@@ -452,23 +460,24 @@ function LoginForm() {
                 <InfomiiWordmark />
               </span>
             </Link>
-            <p className="mt-1 text-xs text-slate-500 sm:text-sm">案内を1つ作って、QRで届ける</p>
+            <p className="mt-1 text-xs text-slate-500 sm:text-sm">{tr("案内を1つ作って、QRで届ける")}</p>
+            <div className="mt-3 flex justify-center">
+              <SiteLanguageSwitcher />
+            </div>
           </div>
         ) : null}
 
         {/* Supabase 未設定時 */}
         {!hasSupabaseEnv && (
           <div className="mb-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-            <p className="font-medium">Supabase の設定が必要です</p>
+            <p className="font-medium">{tr("Supabase の設定が必要です")}</p>
             <p className="mt-1 text-amber-800">
-              <code className="rounded bg-amber-100 px-1">.env.local</code> に
-              NEXT_PUBLIC_SUPABASE_URL と NEXT_PUBLIC_SUPABASE_ANON_KEY
-              を設定してください。
+              <code className="rounded bg-amber-100 px-1">.env.local</code> {tr("に\n              NEXT_PUBLIC_SUPABASE_URL と NEXT_PUBLIC_SUPABASE_ANON_KEY\n              を設定してください。")}
             </p>
             <p className="mt-2 text-xs text-amber-800">
-              手順はリポジトリの{" "}
+              {tr("手順はリポジトリの")}{" "}
               <code className="rounded bg-amber-100 px-1">docs/SETUP.md</code>{" "}
-              を参照してください。
+              {tr("を参照してください。")}
             </p>
           </div>
         )}
@@ -487,7 +496,7 @@ function LoginForm() {
             role="status"
             aria-live="polite"
           >
-            {message}
+            {tr(message)}
           </p>
         ) : null}
 
@@ -501,25 +510,25 @@ function LoginForm() {
           {isAppShell ? (
             <div className="space-y-3 border-b border-[var(--app-border)] p-4">
               <div className="pb-1 text-center">
-                <p className="text-lg font-bold text-[var(--app-text)]">{APP_BRAND_TAGLINE}</p>
-                <p className="mt-1 text-sm text-[var(--app-text-muted)]">{APP_BRAND_SUBLINE}</p>
+                <p className="text-lg font-bold text-[var(--app-text)]">{tr(APP_BRAND_TAGLINE)}</p>
+                <p className="mt-1 text-sm text-[var(--app-text-muted)]">{tr(APP_BRAND_SUBLINE)}</p>
               </div>
               <button
                 type="button"
                 onClick={() => void handleOAuthLogin("apple")}
-                aria-label="Appleでサインイン"
+                aria-label={tr("Appleでサインイン")}
                 disabled={submitting || !hasSupabaseEnv}
                 className="app-touch-btn flex w-full items-center justify-center gap-2 bg-black font-semibold text-white disabled:opacity-50"
               >
                 <svg aria-hidden className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M17.05 20.28c-.98.95-2.05 1.88-3.51 1.9-1.46.02-1.93-.86-3.6-.86-1.67 0-2.19.84-3.57.88-1.38.05-2.43-1.4-3.41-2.35C2.67 17.2 1.69 12.98 3.37 9.9c.84-1.52 2.39-2.48 4.06-2.51 1.59-.03 3.09 1.04 3.6 1.04.51 0 2.34-1.28 3.95-1.09.67.03 2.56.27 3.77 2.05-.09.06-2.25 1.31-2.22 3.9.03 3.08 2.7 4.1 2.74 4.12-.02.06-.43 1.47-1.26 2.87zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
                 </svg>
-                Appleでサインイン
+                {tr("Appleでサインイン")}
               </button>
               <button
                 type="button"
                 onClick={() => void handleOAuthLogin("google")}
-                aria-label="Googleで続ける"
+                aria-label={tr("Googleで続ける")}
                 disabled={submitting || !hasSupabaseEnv}
                 className="app-touch-btn flex w-full items-center justify-center gap-2 border border-[var(--app-border)] bg-[var(--app-surface)] font-semibold text-[var(--app-text)] disabled:opacity-50"
               >
@@ -529,9 +538,9 @@ function LoginForm() {
                   <path fill="#FBBC05" d="M3.9636 10.7113c-.18-.5409-.2836-1.1186-.2836-1.7113s.1036-1.1705.2836-1.7113V4.9568H.9573C.3477 6.1718 0 7.5445 0 9s.3477 2.8282.9573 4.0432l3.0063-2.3319z" />
                   <path fill="#EA4335" d="M9 3.5782c1.3214 0 2.5077.4541 3.4405 1.3459l2.5813-2.5813C13.4632.8918 11.4268 0 9 0 5.4818 0 2.4382 2.0155.9573 4.9568l3.0063 2.3319C4.6718 5.1614 6.6559 3.5782 9 3.5782z" />
                 </svg>
-                Googleで続ける
+                {tr("Googleで続ける")}
               </button>
-              <p className="text-center text-sm text-[var(--app-text-muted)]">またはメールで</p>
+              <p className="text-center text-sm text-[var(--app-text-muted)]">{tr("またはメールで")}</p>
             </div>
           ) : null}
 
@@ -543,7 +552,7 @@ function LoginForm() {
                   : "text-base font-semibold text-slate-900 sm:text-lg"
               }
             >
-              {isSignUp ? "メールアドレスで新規登録" : "メールでログイン"}
+              {isSignUp ? tr("メールアドレスで新規登録") : tr("メールでログイン")}
             </h1>
 
             {isSignUp ? (
@@ -555,14 +564,15 @@ function LoginForm() {
                   className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300"
                 />
                 <span>
+                  {lang !== "ja" && tr("同意文の冒頭")}
                   <Link href={getLegalPageUrl("/terms", isAppShell)} className="text-[var(--app-accent)] underline">
-                    利用規約
+                    {tr("利用規約")}
                   </Link>
-                  と
+                  {tr("と")}
                   <Link href={getLegalPageUrl("/privacy", isAppShell)} className="text-[var(--app-accent)] underline">
-                    プライバシーポリシー
+                    {tr("プライバシーポリシー")}
                   </Link>
-                  に同意します
+                  {lang === "ja" && "に同意します"}
                 </span>
               </label>
             ) : null}
@@ -573,7 +583,7 @@ function LoginForm() {
                   htmlFor="email"
                   className="block text-sm font-medium text-slate-700"
                 >
-                  メールアドレス
+                  {tr("メールアドレス")}
                 </label>
                 <input
                   id="email"
@@ -592,7 +602,7 @@ function LoginForm() {
                   htmlFor="password"
                   className="block text-sm font-medium text-slate-700"
                 >
-                  パスワード
+                  {tr("パスワード")}
                 </label>
                 <input
                   id="password"
@@ -604,7 +614,7 @@ function LoginForm() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-                  placeholder="6文字以上"
+                  placeholder={tr("6文字以上")}
                 />
                 {!isSignUp && (
                   <div className="mt-1 text-right">
@@ -612,7 +622,7 @@ function LoginForm() {
                       href="/forgot-password"
                       className="inline-flex min-h-[40px] items-center text-xs font-medium text-slate-600 underline underline-offset-2 hover:text-slate-800 sm:text-sm"
                     >
-                      パスワードをお忘れですか？
+                      {tr("パスワードをお忘れですか？")}
                     </Link>
                   </div>
                 )}
@@ -630,35 +640,35 @@ function LoginForm() {
                 }
               >
                 {submitting
-                  ? "処理中..."
+                  ? tr("処理中...")
                   : isSignUp
-                    ? "メールで登録する"
-                    : "メールでログイン"}
+                    ? tr("メールで登録する")
+                    : tr("メールでログイン")}
               </button>
               {!isAppShell ? (
                 <>
               <div className="relative py-0.5">
                 <div className="absolute inset-x-0 top-1/2 h-px bg-slate-200" />
                 <span className="relative mx-auto block w-fit bg-white px-2 text-[11px] text-slate-400">
-                  または
+                  {tr("または")}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => void handleOAuthLogin("apple")}
-                aria-label="Appleでサインイン"
+                aria-label={tr("Appleでサインイン")}
                 disabled={submitting || !hasSupabaseEnv}
                 className="app-button-native flex w-full min-h-[44px] items-center justify-center gap-2 rounded-lg bg-black px-3 py-2 text-[13px] font-medium text-white shadow-sm transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50 sm:rounded-xl sm:py-2.5"
               >
                 <svg aria-hidden className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M17.05 20.28c-.98.95-2.05 1.88-3.51 1.9-1.46.02-1.93-.86-3.6-.86-1.67 0-2.19.84-3.57.88-1.38.05-2.43-1.4-3.41-2.35C2.67 17.2 1.69 12.98 3.37 9.9c.84-1.52 2.39-2.48 4.06-2.51 1.59-.03 3.09 1.04 3.6 1.04.51 0 2.34-1.28 3.95-1.09.67.03 2.56.27 3.77 2.05-.09.06-2.25 1.31-2.22 3.9.03 3.08 2.7 4.1 2.74 4.12-.02.06-.43 1.47-1.26 2.87zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
                 </svg>
-                Appleでサインイン
+                {tr("Appleでサインイン")}
               </button>
               <button
                 type="button"
                 onClick={() => void handleOAuthLogin("google")}
-                aria-label="Googleでログイン"
+                aria-label={tr("Googleでログイン")}
                 disabled={submitting || !hasSupabaseEnv}
                 className="app-button-native flex w-full min-h-[44px] items-center justify-center gap-2 rounded-lg border px-3 py-2 text-[13px] font-medium text-[#3c4043] shadow-sm transition hover:bg-[#f8f9fa] active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1a73e8]/30 disabled:cursor-not-allowed disabled:opacity-50 sm:rounded-xl sm:py-2.5"
                 style={{ backgroundColor: "#ffffff", borderColor: "#dadce0" }}
@@ -685,7 +695,7 @@ function LoginForm() {
                     d="M9 3.5782c1.3214 0 2.5077.4541 3.4405 1.3459l2.5813-2.5813C13.4632.8918 11.4268 0 9 0 5.4818 0 2.4382 2.0155.9573 4.9568l3.0063 2.3319C4.6718 5.1614 6.6559 3.5782 9 3.5782z"
                   />
                 </svg>
-                Googleでログイン
+                {tr("Googleでログイン")}
               </button>
                 </>
               ) : null}
@@ -699,17 +709,17 @@ function LoginForm() {
                 disabled={submitting}
                 className="app-button-native w-full min-h-[44px] rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 shadow-sm transition hover:bg-slate-50 disabled:opacity-50 sm:rounded-xl sm:text-sm"
               >
-                {isSignUp ? "ログイン画面へ" : "新規登録（メールアドレス）"}
+                {isSignUp ? tr("ログイン画面へ") : tr("新規登録（メールアドレス）")}
               </button>
               <p className="pt-0.5 text-center text-[11px] leading-snug text-slate-500 sm:text-xs">
-                新規登録はメールアドレス。Apple / Google はログイン専用。
+                {tr("新規登録はメールアドレス。Apple / Google はログイン専用。")}
               </p>
             </div>
           </form>
 
           <div className="border-t border-slate-100">
             <div className="flex justify-center py-1.5">
-              <span className="text-[11px] text-slate-400">または</span>
+              <span className="text-[11px] text-slate-400">{tr("または")}</span>
             </div>
             <button
               type="button"
@@ -717,7 +727,7 @@ function LoginForm() {
               aria-expanded={inviteOpen}
               className="flex min-h-[44px] w-full items-center justify-between gap-2 px-4 py-2.5 text-left text-sm font-medium text-slate-700 transition hover:bg-slate-50 sm:px-5"
             >
-              <span>招待コードでログイン</span>
+              <span>{tr("招待コードでログイン")}</span>
               <span
                 className="text-slate-400 transition-transform"
                 style={{ transform: inviteOpen ? "rotate(180deg)" : undefined }}
@@ -729,13 +739,13 @@ function LoginForm() {
             {inviteOpen ? (
               <div className="border-t border-slate-100 px-4 pb-4 pt-2 sm:px-5">
                 <p className="text-[11px] leading-snug text-slate-500 sm:text-xs">
-                  メールアドレス・パスワードは不要です。オーナーから共有されたコードを入力し、参加を確定します。
+                  {tr("メールアドレス・パスワードは不要です。オーナーから共有されたコードを入力し、参加を確定します。")}
                 </p>
                 <label
                   htmlFor="hotel-invite-main"
                   className="mt-3 block text-xs font-medium text-slate-700 sm:text-sm"
                 >
-                  招待コード
+                  {tr("招待コード")}
                 </label>
                 <input
                   id="hotel-invite-main"
@@ -754,7 +764,7 @@ function LoginForm() {
                   maxLength={20}
                   autoComplete="one-time-code"
                   className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-mono uppercase tracking-wide placeholder:font-sans placeholder:normal-case"
-                  placeholder="例: JZL6LBCH"
+                  placeholder={tr("例: JZL6LBCH")}
                 />
                 <form
                   onSubmit={(e) => void handleInviteOnlyLogin(e)}
@@ -765,7 +775,7 @@ function LoginForm() {
                     disabled={submitting || !hasSupabaseEnv || !inviteInput.trim()}
                     className="app-button-native w-full min-h-[44px] rounded-lg bg-emerald-600 px-3 py-2 text-sm font-semibold !text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50 sm:rounded-xl sm:py-2.5"
                   >
-                    {submitting ? "参加処理中…" : "このコードでログイン"}
+                    {submitting ? tr("参加処理中…") : tr("このコードでログイン")}
                   </button>
                 </form>
               </div>
@@ -774,12 +784,12 @@ function LoginForm() {
         </div>
 
         <p className="mt-3 text-center text-[11px] text-slate-500 sm:mt-4 sm:text-xs">
-          公開ページはログイン不要です。
+          {tr("公開ページはログイン不要です。")}
           <Link
             href="/"
             className="ml-1 text-slate-600 underline hover:text-slate-800"
           >
-            トップへ
+            {tr("トップへ")}
           </Link>
         </p>
       </FadeIn>
@@ -788,11 +798,12 @@ function LoginForm() {
 }
 
 export default function LoginPage() {
+  const tr = useSiteText();
   return (
     <Suspense
       fallback={
         <div className="flex min-h-screen items-center justify-center bg-slate-50">
-          <InfomiiLoader />
+          <InfomiiLoader label={tr("読み込み中")} />
         </div>
       }
     >

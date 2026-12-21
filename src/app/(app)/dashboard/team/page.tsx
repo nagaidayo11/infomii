@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AuthGate } from "@/components/auth-gate";
 import {
@@ -82,6 +84,10 @@ function roleLabelJa(role: "owner" | "admin" | "editor" | "viewer"): string {
   }
 }
 
+function roleLabel(role: "owner" | "admin" | "editor" | "viewer", tr: (source: string) => string): string {
+  return tr(roleLabelJa(role));
+}
+
 function roleBadgeClass(role: "owner" | "admin" | "editor" | "viewer"): string {
   switch (role) {
     case "owner":
@@ -131,9 +137,9 @@ function formatAuditDayHeading(dayKey: string, todayKey: string): string {
   const yLog = dayKey.slice(0, 4);
   const yNow = todayKey.slice(0, 4);
   if (yLog === yNow) {
-    return new Intl.DateTimeFormat("ja-JP", { timeZone: JST, month: "long", day: "numeric", weekday: "short" }).format(anchor);
+    return new Intl.DateTimeFormat(undefined, { timeZone: JST, month: "long", day: "numeric", weekday: "short" }).format(anchor);
   }
-  return new Intl.DateTimeFormat("ja-JP", {
+  return new Intl.DateTimeFormat(undefined, {
     timeZone: JST,
     year: "numeric",
     month: "long",
@@ -143,7 +149,7 @@ function formatAuditDayHeading(dayKey: string, todayKey: string): string {
 }
 
 function formatAuditTimeJst(iso: string): string {
-  return new Intl.DateTimeFormat("ja-JP", { timeZone: JST, hour: "2-digit", minute: "2-digit", hour12: false }).format(
+  return new Intl.DateTimeFormat(undefined, { timeZone: JST, hour: "2-digit", minute: "2-digit", hour12: false }).format(
     new Date(iso),
   );
 }
@@ -170,6 +176,7 @@ function groupAuditLogsByDay(logs: TeamAuditLogRow[], todayJst: string): AuditLo
 }
 
 export default function TeamPage() {
+  const tr = useSiteText();
   const { isAppShell } = useClientShell();
   const { isBusiness, resolved: planResolved } = useHotelPlanAccess();
   const { hotelName } = useHotelName();
@@ -530,14 +537,14 @@ export default function TeamPage() {
   }
 
   const teamDescription = hotelName
-    ? `${hotelName} のメンバー招待と公開申請の承認`
-    : "メンバー招待と公開申請の承認";
+    ? `${hotelName} · ${tr("メンバー招待と公開申請の承認")}`
+    : tr("メンバー招待と公開申請の承認");
 
   const teamBody = (
     <>
         {!planResolved ? (
           <FadeIn>
-            <div className={isAppShell ? "app-shell-skeleton h-40 rounded-xl" : "h-40 animate-pulse rounded-lg bg-slate-100"} aria-label="プラン情報を読み込み中" />
+            <div className={isAppShell ? "app-shell-skeleton h-40 rounded-xl" : "h-40 animate-pulse rounded-lg bg-slate-100"} aria-label={tr("プラン情報を読み込み中")} />
           </FadeIn>
         ) : null}
 
@@ -547,16 +554,15 @@ export default function TeamPage() {
               <AppTeamUpgradeCard upgradeHref={businessUpgradeHref} />
             ) : (
             <section className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-amber-900">
-              <h2 className="text-base font-semibold">Businessプラン限定機能です</h2>
+              <h2 className="text-base font-semibold">{tr("Businessプラン限定機能です")}</h2>
               <p className="mt-2 text-sm leading-relaxed">
-                チーム招待・公開申請の承認フローはBusinessプランでご利用いただけます。
-                現在のプランではこの画面の操作はできません。
+                {tr("チーム招待・公開申請の承認フローはBusinessプランでご利用いただけます。\n                現在のプランではこの画面の操作はできません。")}
               </p>
               <a
                 href={businessUpgradeHref}
                 className="app-button-native mt-4 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold !text-white shadow-sm transition hover:bg-slate-800 hover:!text-white"
               >
-                Businessプランを見る
+                {tr("Businessプランを見る")}
               </a>
             </section>
             )}
@@ -565,7 +571,7 @@ export default function TeamPage() {
 
         {error && (
           <div className={isAppShell ? "app-shell-card border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" : "rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"}>
-            {error}
+            {tr(error)}
           </div>
         )}
 
@@ -584,27 +590,27 @@ export default function TeamPage() {
                 <>
                 <section className="grid gap-3 sm:grid-cols-3">
                   <AnalyticsSummaryCard
-                    label="メンバー"
+                    label={tr("メンバー")}
                     value={`${members.length}/${HOTEL_TEAM_MAX_MEMBERS}`}
-                    sub="オーナー含む"
+                    sub={tr("オーナー含む")}
                     href="#team-members"
                   />
                   <AnalyticsSummaryCard
-                    label="承認待ち"
+                    label={tr("承認待ち")}
                     value={pendingApprovalCount}
-                    sub={pendingApprovalCount > 0 ? "要対応" : "なし"}
+                    sub={pendingApprovalCount > 0 ? tr("要対応") : tr("なし")}
                     href="#team-approvals"
                   />
                   <AnalyticsSummaryCard
-                    label="有効な招待"
+                    label={tr("有効な招待")}
                     value={activePendingInvites.length}
-                    sub="未使用コード"
+                    sub={tr("未使用コード")}
                     href="#team-invite-issue"
                   />
                 </section>
                 <div className="mt-3">
                   <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
-                    <span>メンバー枠</span>
+                    <span>{tr("メンバー枠")}</span>
                     <span className="tabular-nums">
                       {members.length}/{HOTEL_TEAM_MAX_MEMBERS}
                     </span>
@@ -615,7 +621,7 @@ export default function TeamPage() {
                     aria-valuenow={members.length}
                     aria-valuemin={0}
                     aria-valuemax={HOTEL_TEAM_MAX_MEMBERS}
-                    aria-label="メンバー枠の使用状況"
+                    aria-label={tr("メンバー枠の使用状況")}
                   >
                     <div
                       className="h-full rounded-full bg-slate-800 transition-[width] duration-300"
@@ -641,13 +647,13 @@ export default function TeamPage() {
                   {isAppShell ? (
                     <AppTeamDetailsSummary
                       icon={<AppFeatureIconApproval size={24} />}
-                      title="公開申請"
-                      subtitle="編集担当からの申請を承認/却下（オーナー/管理者）"
+                      title={tr("公開申請")}
+                      subtitle={tr("編集担当からの申請を承認/却下（オーナー/管理者）")}
                       alertDot={pendingApprovalCount > 0 || TEAM_PENDING_RED_DOT_PREVIEW}
                       badge={
                         pendingApprovalCount > 0 ? (
                           <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900">
-                            承認待ち {pendingApprovalCount}件
+                            {tr("承認待ち")} {pendingApprovalCount}{tr("件")}
                           </span>
                         ) : null
                       }
@@ -662,22 +668,22 @@ export default function TeamPage() {
                               className="h-2 w-2 shrink-0 rounded-full bg-red-500 shadow-sm ring-2 ring-white"
                               title={
                                 pendingApprovalCount > 0
-                                  ? "承認待ちの申請があります"
-                                  : "確認用（承認待ちはありません）"
+                                  ? tr("承認待ちの申請があります")
+                                  : tr("確認用（承認待ちはありません）")
                               }
                               aria-hidden
                             />
                           ) : null}
-                          <span className="text-base font-semibold text-slate-900">公開申請</span>
+                          <span className="text-base font-semibold text-slate-900">{tr("公開申請")}</span>
                         </span>
                         {pendingApprovalCount > 0 ? (
                           <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900">
-                            承認待ち {pendingApprovalCount}件
+                            {tr("承認待ち")} {pendingApprovalCount}{tr("件")}
                           </span>
                         ) : null}
                       </div>
                       <p className="mt-0.5 text-sm text-slate-500">
-                        編集担当からの申請を承認/却下（オーナー/管理者）。タップで開きます。
+                        {tr("編集担当からの申請を承認/却下（オーナー/管理者）。タップで開きます。")}
                       </p>
                     </div>
                     <span
@@ -695,16 +701,16 @@ export default function TeamPage() {
                         onChange={(e) => setApprovalFilter(e.target.value as "pending" | "approved" | "rejected" | "all")}
                         className="min-h-[40px] rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700"
                       >
-                        <option value="pending">承認待ち</option>
-                        <option value="approved">承認済み</option>
-                        <option value="rejected">却下済み</option>
-                        <option value="all">すべて</option>
+                        <option value="pending">{tr("承認待ち")}</option>
+                        <option value="approved">{tr("承認済み")}</option>
+                        <option value="rejected">{tr("却下済み")}</option>
+                        <option value="all">{tr("すべて")}</option>
                       </select>
                     </div>
                     {loading ? (
                       <div className="h-24 animate-pulse rounded-xl bg-slate-100" />
                     ) : approvals.length === 0 ? (
-                      <p className="text-sm text-slate-500">該当する公開申請はありません</p>
+                      <p className="text-sm text-slate-500">{tr("該当する公開申請はありません")}</p>
                     ) : (
                       <ul className="space-y-2">
                         {approvals.map((row) => (
@@ -714,7 +720,7 @@ export default function TeamPage() {
                           >
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <p className="text-sm font-medium text-slate-900">
-                                {row.pageTitle || "（タイトル未設定）"}
+                                {row.pageTitle || tr("（タイトル未設定）")}
                               </p>
                               <span
                                 className={
@@ -726,15 +732,15 @@ export default function TeamPage() {
                                       : "bg-rose-50 text-rose-700")
                                 }
                               >
-                                {row.status === "pending" ? "承認待ち" : row.status === "approved" ? "承認済み" : "却下"}
+                                {row.status === "pending" ? tr("承認待ち") : row.status === "approved" ? tr("承認済み") : tr("却下")}
                               </span>
                             </div>
                             <p className="text-xs text-slate-500">
-                              申請日時: {new Date(row.requestedAt).toLocaleString("ja-JP")}
-                              {row.reviewedAt ? ` / 処理日時: ${new Date(row.reviewedAt).toLocaleString("ja-JP")}` : ""}
+                              {tr("申請日時:")} {new Date(row.requestedAt).toLocaleString(undefined)}
+                              {row.reviewedAt ? ` / 処理日時: ${new Date(row.reviewedAt).toLocaleString(undefined)}` : ""}
                             </p>
                             <p className="text-xs text-slate-500">
-                              申請者:{" "}
+                              {tr("申請者:")}{" "}
                               {row.requestedByLabel?.trim() ||
                                 resolveUserLabel({
                                   displayName: row.requestedByDisplayName,
@@ -743,10 +749,10 @@ export default function TeamPage() {
                                 })}
                             </p>
                             {row.reviewedAt && row.reviewedByLabel ? (
-                              <p className="text-xs text-slate-500">処理者: {row.reviewedByLabel}</p>
+                              <p className="text-xs text-slate-500">{tr("処理者:")} {row.reviewedByLabel}</p>
                             ) : null}
                             {row.reviewComment ? (
-                              <p className="text-xs text-slate-500">コメント: {row.reviewComment}</p>
+                              <p className="text-xs text-slate-500">{tr("コメント:")} {row.reviewComment}</p>
                             ) : null}
                             {canReviewApprovals && row.status === "pending" && (
                               <div className="flex flex-wrap gap-2">
@@ -756,7 +762,7 @@ export default function TeamPage() {
                                   onClick={() => void handleApprovalAction(row.id, "approve")}
                                   className="app-button-native min-h-[40px] rounded-md bg-slate-900 px-3 py-2 text-xs font-medium text-white hover:bg-slate-800 disabled:opacity-50"
                                 >
-                                  承認して公開
+                                  {tr("承認して公開")}
                                 </button>
                                 <button
                                   type="button"
@@ -768,7 +774,7 @@ export default function TeamPage() {
                                   }}
                                   className="app-button-native min-h-[40px] rounded-lg border border-rose-200 bg-white px-3 py-2 text-xs font-medium text-rose-700 shadow-sm hover:bg-rose-50 disabled:opacity-50"
                                 >
-                                  却下
+                                  {tr("却下")}
                                 </button>
                               </div>
                             )}
@@ -787,9 +793,9 @@ export default function TeamPage() {
               {isAppShell ? (
                 <AppScreenSection
                   id="team-members"
-                  title="メンバー"
+                  title={tr("メンバー")}
                   icon={<AppFeatureIconMembers size={22} />}
-                  subtitle={!loading ? `${members.length}/${HOTEL_TEAM_MAX_MEMBERS}名` : "読み込み中…"}
+                  subtitle={!loading ? `${members.length}/${HOTEL_TEAM_MAX_MEMBERS}${tr("名")}` : tr("読み込み中…")}
                 >
                   {loading ? (
                     <div className="app-team-section-inner">
@@ -816,7 +822,7 @@ export default function TeamPage() {
                                   })}
                                 </p>
                                 {m.userId === currentUserId ? (
-                                  <span className="text-xs text-[var(--app-text-muted)]">（自分）</span>
+                                  <span className="text-xs text-[var(--app-text-muted)]">{tr("（自分）")}</span>
                                 ) : null}
                               </div>
                               {m.displayName?.trim() && m.email ? (
@@ -828,7 +834,7 @@ export default function TeamPage() {
                                   roleBadgeClass(m.role)
                                 }
                               >
-                                {roleLabelJa(m.role)}
+                                {roleLabel(m.role, tr)}
                               </span>
                             </div>
                           </div>
@@ -839,7 +845,7 @@ export default function TeamPage() {
                               disabled={removingId === m.userId}
                               className="app-plan-cta-secondary app-pressable min-h-[40px] w-full px-3 py-2 text-sm font-medium sm:w-auto"
                             >
-                              {removingId === m.userId ? "削除中…" : "削除"}
+                              {removingId === m.userId ? tr("削除中…") : tr("削除")}
                             </button>
                           ) : null}
                         </div>
@@ -850,10 +856,10 @@ export default function TeamPage() {
               ) : (
               <section id="team-members" className="app-panel app-panel-pad">
                 <div className="flex flex-wrap items-end justify-between gap-2">
-                  <h2 className="app-section-title">メンバー</h2>
+                  <h2 className="app-section-title">{tr("メンバー")}</h2>
                   {!loading ? (
                     <p className="text-xs font-medium text-slate-500">
-                      {members.length}/{HOTEL_TEAM_MAX_MEMBERS}名
+                      {members.length}/{HOTEL_TEAM_MAX_MEMBERS}{tr("名")}
                     </p>
                   ) : null}
                 </div>
@@ -884,7 +890,7 @@ export default function TeamPage() {
                               </p>
                               {m.userId === currentUserId ? (
                                 <span className="text-xs text-slate-500">
-                                  （自分）
+                                  {tr("（自分）")}
                                 </span>
                               ) : null}
                             </div>
@@ -897,7 +903,7 @@ export default function TeamPage() {
                                 roleBadgeClass(m.role)
                               }
                             >
-                              {roleLabelJa(m.role)}
+                              {roleLabel(m.role, tr)}
                             </span>
                           </div>
                         </div>
@@ -908,7 +914,7 @@ export default function TeamPage() {
                             disabled={removingId === m.userId}
                             className="min-h-[40px] w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-600 hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:opacity-50 sm:min-h-0 sm:w-auto sm:border-0 sm:bg-transparent sm:py-1.5 sm:text-xs"
                           >
-                            {removingId === m.userId ? "削除中…" : "削除"}
+                            {removingId === m.userId ? tr("削除中…") : tr("削除")}
                           </button>
                         ) : null}
                       </li>
@@ -927,9 +933,9 @@ export default function TeamPage() {
               {isAppShell ? (
                 <AppScreenSection
                   id="team-invite-issue"
-                  title="招待"
+                  title={tr("招待")}
                   icon={<AppFeatureIconInvite size={22} />}
-                  subtitle={`コードまたはリンクで参加 · 最大${HOTEL_TEAM_MAX_MEMBERS}名`}
+                  subtitle={`コードまたはリンクで参加 · 最大${HOTEL_TEAM_MAX_MEMBERS}${tr("名")}`}
                 >
                   <div className="app-team-section-inner">
                     <div className="flex flex-col gap-3">
@@ -938,9 +944,9 @@ export default function TeamPage() {
                         onChange={(e) => setInviteRole(e.target.value as "admin" | "editor" | "viewer")}
                         className="app-settings-profile-input min-h-[44px] w-full"
                       >
-                        <option value="admin">管理者（承認・メンバー管理）</option>
-                        <option value="editor">編集担当（編集・公開申請）</option>
-                        <option value="viewer">閲覧担当（閲覧のみ）</option>
+                        <option value="admin">{tr("管理者（承認・メンバー管理）")}</option>
+                        <option value="editor">{tr("編集担当（編集・公開申請）")}</option>
+                        <option value="viewer">{tr("閲覧担当（閲覧のみ）")}</option>
                       </select>
                       <button
                         type="button"
@@ -948,11 +954,11 @@ export default function TeamPage() {
                         disabled={creating}
                         className="app-plan-cta-primary app-pressable ui-pop-tap w-full"
                       >
-                        {creating ? "発行中…" : "招待コードを発行"}
+                        {creating ? tr("発行中…") : tr("招待コードを発行")}
                       </button>
                     </div>
                     <div className="mt-5 border-t border-[var(--app-border)] pt-4">
-                      <h3 className="text-sm font-bold text-[var(--app-text)]">有効な招待コード</h3>
+                      <h3 className="text-sm font-bold text-[var(--app-text)]">{tr("有効な招待コード")}</h3>
                       {loading ? (
                         <div className="app-shell-skeleton mt-3 h-24 rounded-xl" aria-hidden />
                       ) : activePendingInvites.length === 0 ? (
@@ -961,13 +967,13 @@ export default function TeamPage() {
                           compact
                           title={
                             invites.length === 0
-                              ? "まだ招待コードがありません"
-                              : "有効な招待コードはありません"
+                              ? tr("まだ招待コードがありません")
+                              : tr("有効な招待コードはありません")
                           }
                           description={
                             invites.length === 0
-                              ? "上から編集担当や管理者を招待できます。"
-                              : "使いきったか無効化したコードは表示しません。新しいコードを発行してください。"
+                              ? tr("上から編集担当や管理者を招待できます。")
+                              : tr("使いきったか無効化したコードは表示しません。新しいコードを発行してください。")
                           }
                         />
                       ) : (
@@ -984,8 +990,9 @@ export default function TeamPage() {
                                     )
                                   }
                                 >
-                                  {roleLabelJa(
+                                  {roleLabel(
                                     inv.role === "admin" ? "admin" : inv.role === "viewer" ? "viewer" : "editor",
+                                    tr,
                                   )}
                                 </span>
                               </div>
@@ -995,7 +1002,7 @@ export default function TeamPage() {
                                   onClick={() => void handleCopyInviteLink(inv)}
                                   className="app-plan-cta-secondary app-pressable min-h-[40px] px-3 py-2 text-sm"
                                 >
-                                  {copiedInviteId === inv.id ? "コピーしました" : "リンクをコピー"}
+                                  {copiedInviteId === inv.id ? tr("コピーしました") : tr("リンクをコピー")}
                                 </button>
                                 <button
                                   type="button"
@@ -1003,7 +1010,7 @@ export default function TeamPage() {
                                   disabled={!isBusiness}
                                   className="app-pressable min-h-[40px] px-3 py-2 text-sm text-rose-700"
                                 >
-                                  無効化
+                                  {tr("無効化")}
                                 </button>
                               </div>
                             </li>
@@ -1015,9 +1022,9 @@ export default function TeamPage() {
                 </AppScreenSection>
               ) : (
               <section id="team-invite-issue" className="app-panel app-panel-pad">
-                <h2 className="app-section-title">招待</h2>
+                <h2 className="app-section-title">{tr("招待")}</h2>
                 <p className="mt-1 text-sm text-slate-500">
-                  コードまたはリンクを共有すると、相手がログイン後に施設に参加できます。1施設のメンバーは最大{HOTEL_TEAM_MAX_MEMBERS}名までです（オーナー含む）。
+                  {tr("コードまたはリンクを共有すると、相手がログイン後に施設に参加できます。1施設のメンバーは最大")}{HOTEL_TEAM_MAX_MEMBERS}{tr("名までです（オーナー含む）。")}
                 </p>
                 <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                   <select
@@ -1025,9 +1032,9 @@ export default function TeamPage() {
                     onChange={(e) => setInviteRole(e.target.value as "admin" | "editor" | "viewer")}
                     className="min-h-[44px] w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm text-slate-900 sm:w-auto"
                   >
-                    <option value="admin">管理者（承認・メンバー管理）</option>
-                    <option value="editor">編集担当（編集・公開申請）</option>
-                    <option value="viewer">閲覧担当（閲覧のみ）</option>
+                    <option value="admin">{tr("管理者（承認・メンバー管理）")}</option>
+                    <option value="editor">{tr("編集担当（編集・公開申請）")}</option>
+                    <option value="viewer">{tr("閲覧担当（閲覧のみ）")}</option>
                   </select>
                   <button
                     type="button"
@@ -1035,12 +1042,12 @@ export default function TeamPage() {
                     disabled={creating}
                     className="app-button-native min-h-[44px] w-full rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold !text-white shadow-sm transition hover:bg-slate-800 disabled:opacity-60 sm:w-auto"
                   >
-                    {creating ? "発行中…" : "招待コードを発行"}
+                    {creating ? tr("発行中…") : tr("招待コードを発行")}
                   </button>
                 </div>
 
                 <div className="mt-5 border-t border-slate-100 pt-4">
-                  <h3 className="text-sm font-semibold text-slate-800">有効な招待コード</h3>
+                  <h3 className="text-sm font-semibold text-slate-800">{tr("有効な招待コード")}</h3>
                   {loading ? (
                     <div className="mt-3 h-24 animate-pulse rounded-xl bg-slate-100" />
                   ) : activePendingInvites.length === 0 ? (
@@ -1049,13 +1056,13 @@ export default function TeamPage() {
                       compact
                       title={
                         invites.length === 0
-                          ? "まだ招待コードがありません"
-                          : "有効な招待コードはありません"
+                          ? tr("まだ招待コードがありません")
+                          : tr("有効な招待コードはありません")
                       }
                       description={
                         invites.length === 0
-                          ? "上から編集担当や管理者を招待できます。"
-                          : "使いきったか無効化したコードは表示しません。新しいコードを発行してください。"
+                          ? tr("上から編集担当や管理者を招待できます。")
+                          : tr("使いきったか無効化したコードは表示しません。新しいコードを発行してください。")
                       }
                     />
                   ) : (
@@ -1077,8 +1084,9 @@ export default function TeamPage() {
                                 )
                               }
                             >
-                              {roleLabelJa(
+                              {roleLabel(
                                 inv.role === "admin" ? "admin" : inv.role === "viewer" ? "viewer" : "editor",
+                                tr,
                               )}
                             </span>
                           </div>
@@ -1088,7 +1096,7 @@ export default function TeamPage() {
                               onClick={() => void handleCopyInviteLink(inv)}
                               className="min-h-[40px] rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 sm:min-h-0 sm:py-1.5 sm:text-xs"
                             >
-                              {copiedInviteId === inv.id ? "コピーしました" : "招待リンクをコピー"}
+                              {copiedInviteId === inv.id ? tr("コピーしました") : tr("招待リンクをコピー")}
                             </button>
                             <button
                               type="button"
@@ -1096,7 +1104,7 @@ export default function TeamPage() {
                               disabled={!isBusiness}
                               className="min-h-[40px] rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-600 hover:border-red-200 hover:bg-red-50 hover:text-red-600 sm:min-h-0 sm:py-1.5 sm:text-xs"
                             >
-                              無効化
+                              {tr("無効化")}
                             </button>
                           </div>
                         </li>
@@ -1117,15 +1125,15 @@ export default function TeamPage() {
                   {isAppShell ? (
                     <AppTeamDetailsSummary
                       icon={<AppFeatureIconJoin size={24} />}
-                      title="招待コードで参加"
-                      subtitle="ほかの施設から招待された場合のみ使います"
+                      title={tr("招待コードで参加")}
+                      subtitle={tr("ほかの施設から招待された場合のみ使います")}
                     />
                   ) : (
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 outline-none transition hover:bg-slate-50/80 sm:px-5 sm:py-3.5 [&::-webkit-details-marker]:hidden">
                     <div className="min-w-0">
-                      <span className="text-sm font-semibold text-slate-900">招待コードで参加</span>
+                      <span className="text-sm font-semibold text-slate-900">{tr("招待コードで参加")}</span>
                       <p className="mt-0.5 text-xs text-slate-500">
-                        ほかの施設から招待された場合のみ使います。
+                        {tr("ほかの施設から招待された場合のみ使います。")}
                       </p>
                     </div>
                     <span
@@ -1142,7 +1150,7 @@ export default function TeamPage() {
                         type="text"
                         value={redeemCode}
                         onChange={(e) => setRedeemCode(e.target.value.toUpperCase())}
-                        placeholder="例: ABCD1234"
+                        placeholder={tr("例: ABCD1234")}
                         className="min-h-[44px] w-full flex-1 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-mono uppercase placeholder:normal-case placeholder:text-slate-400"
                         maxLength={12}
                       />
@@ -1151,7 +1159,7 @@ export default function TeamPage() {
                         disabled={redeeming || !redeemCode.trim()}
                         className="app-button-native min-h-[44px] w-full shrink-0 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold !text-white shadow-sm transition hover:bg-slate-800 disabled:opacity-50 sm:w-auto"
                       >
-                        {redeeming ? "適用中…" : "参加する"}
+                        {redeeming ? tr("適用中…") : tr("参加する")}
                       </button>
                     </form>
                   </div>
@@ -1166,12 +1174,12 @@ export default function TeamPage() {
                     {isAppShell ? (
                       <AppTeamDetailsSummary
                         icon={<AppFeatureIconAudit size={24} />}
-                        title="操作履歴"
-                        subtitle="日別一覧 · 直近3日が展開された状態で始まります"
+                        title={tr("操作履歴")}
+                        subtitle={tr("日別一覧 · 直近3日が展開された状態で始まります")}
                         badge={
                           auditLogs.length > 0 ? (
                             <span className="border-l border-slate-200 pl-2 text-xs tabular-nums text-slate-500">
-                              {auditLogs.length}件
+                              {auditLogs.length}{tr("件")}
                             </span>
                           ) : null
                         }
@@ -1180,15 +1188,15 @@ export default function TeamPage() {
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 outline-none transition hover:bg-slate-50/80 sm:px-6 sm:py-4 [&::-webkit-details-marker]:hidden">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-base font-semibold text-slate-900">操作履歴</span>
+                          <span className="text-base font-semibold text-slate-900">{tr("操作履歴")}</span>
                           {auditLogs.length > 0 ? (
                             <span className="border-l border-slate-200 pl-2 text-xs tabular-nums text-slate-500">
-                              {auditLogs.length}件
+                              {auditLogs.length}{tr("件")}
                             </span>
                           ) : null}
                         </div>
                         <p className="mt-0.5 text-sm text-slate-500">
-                          開くと日別一覧が表示されます。各日の中身は直近3日が展開された状態で始まります。
+                          {tr("開くと日別一覧が表示されます。各日の中身は直近3日が展開された状態で始まります。")}
                         </p>
                       </div>
                       <span
@@ -1203,9 +1211,9 @@ export default function TeamPage() {
                       {auditLoading ? (
                         <div className="h-24 animate-pulse rounded-xl bg-slate-100" />
                       ) : auditLogs.length === 0 ? (
-                        <p className="text-sm text-slate-500">表示できる操作履歴はありません</p>
+                        <p className="text-sm text-slate-500">{tr("表示できる操作履歴はありません")}</p>
                       ) : (
-                        <div className="space-y-2" role="list" aria-label="操作履歴（日付別）">
+                        <div className="space-y-2" role="list" aria-label={tr("操作履歴（日付別）")}>
                           {auditLogGroups.map((group) => {
                             const open = auditDayOpen.has(group.dayKey);
                             const count = group.items.length;
@@ -1232,7 +1240,7 @@ export default function TeamPage() {
                                 >
                                   <span>{group.label}</span>
                                   <span className="flex shrink-0 items-center gap-2 text-xs font-normal text-slate-500">
-                                    <span className="tabular-nums">{count}件</span>
+                                    <span className="tabular-nums">{count}{tr("件")}</span>
                                     <span className="text-slate-400" aria-hidden>
                                       {open ? "▲" : "▼"}
                                     </span>
@@ -1254,7 +1262,7 @@ export default function TeamPage() {
                                           </p>
                                         </div>
                                         <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                                          操作: {log.actorLabel?.trim() || "不明"} ／ 対象: {formatAuditTarget(log)}
+                                          {tr("操作:")} {log.actorLabel?.trim() || tr("不明")} {tr("／ 対象:")} {formatAuditTarget(log)}
                                         </p>
                                       </li>
                                     ))}
@@ -1279,7 +1287,7 @@ export default function TeamPage() {
     <AuthGate>
       {isAppShell ? (
         <AppTeamPageShell
-          title="チーム"
+          title={tr("チーム")}
           description={teamDescription}
           headerAction={isBusiness ? <TeamRolePermissionsHelp className="shrink-0" /> : undefined}
         >
@@ -1290,11 +1298,11 @@ export default function TeamPage() {
           <FadeIn>
             <header className="app-page-header flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div className="min-w-0">
-                <h1 className="app-page-title">チーム・招待</h1>
+                <h1 className="app-page-title">{tr("チーム・招待")}</h1>
                 <p className="app-page-subtitle">
                   {hotelName
-                    ? `${hotelName} のメンバーを招待し、編集権限または閲覧権限を付与できます。`
-                    : "施設のメンバーを招待し、編集権限または閲覧権限を付与できます。"}
+                    ? `${hotelName} · ${tr("施設のメンバーを招待し、編集権限または閲覧権限を付与できます。")}`
+                    : tr("施設のメンバーを招待し、編集権限または閲覧権限を付与できます。")}
                 </p>
               </div>
               {isBusiness ? <TeamRolePermissionsHelp className="shrink-0 self-start sm:self-auto" /> : null}
@@ -1311,18 +1319,18 @@ export default function TeamPage() {
             setRejectTargetId(null);
             setRejectComment("");
           }}
-          title="公開申請を却下"
+          title={tr("公開申請を却下")}
           size="comfortable"
         >
           <div className="app-team-section-inner">
             <p className="text-sm leading-relaxed text-[var(--app-text-muted)]">
-              却下理由を入力できます（任意）。入力内容は履歴に記録されます。
+              {tr("却下理由を入力できます（任意）。入力内容は履歴に記録されます。")}
             </p>
             <textarea
               value={rejectComment}
               onChange={(e) => setRejectComment(e.target.value)}
               rows={4}
-              placeholder="例: 住所表記に誤りがあるため修正後に再申請してください"
+              placeholder={tr("例: 住所表記に誤りがあるため修正後に再申請してください")}
               className="app-settings-profile-input mt-3 w-full resize-none"
             />
             <div className="mt-2 flex flex-wrap gap-2">
@@ -1338,7 +1346,7 @@ export default function TeamPage() {
                   onClick={() => appendRejectTemplate(template)}
                   className="app-pressable rounded-full border border-[var(--app-border)] bg-[var(--app-surface-muted)] px-2.5 py-1 text-xs text-[var(--app-text-muted)]"
                 >
-                  追記: {template.slice(0, 12)}…
+                  {tr("追記:")} {template.slice(0, 12)}…
                 </button>
               ))}
             </div>
@@ -1352,7 +1360,7 @@ export default function TeamPage() {
                 }}
                 className="app-sheet-action flex-1"
               >
-                キャンセル
+                {tr("キャンセル")}
               </button>
               <button
                 type="button"
@@ -1360,7 +1368,7 @@ export default function TeamPage() {
                 onClick={() => void submitRejectModal()}
                 className="app-sheet-action app-sheet-action--danger flex-1"
               >
-                却下を確定
+                {tr("却下を確定")}
               </button>
             </div>
           </div>
@@ -1368,15 +1376,15 @@ export default function TeamPage() {
       ) : rejectModalOpen ? (
         <div className="ui-overlay-fade fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
           <div className="ui-pop-in w-full max-w-md rounded-lg border border-[#e6e8eb] bg-white p-5 shadow-md">
-            <h3 className="text-base font-semibold text-slate-900">公開申請を却下</h3>
+            <h3 className="text-base font-semibold text-slate-900">{tr("公開申請を却下")}</h3>
             <p className="mt-1 text-sm text-slate-500">
-              却下理由を入力できます（任意）。入力内容は履歴に記録されます。
+              {tr("却下理由を入力できます（任意）。入力内容は履歴に記録されます。")}
             </p>
             <textarea
               value={rejectComment}
               onChange={(e) => setRejectComment(e.target.value)}
               rows={4}
-              placeholder="例: 住所表記に誤りがあるため修正後に再申請してください"
+              placeholder={tr("例: 住所表記に誤りがあるため修正後に再申請してください")}
               className="mt-3 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-800 outline-none focus:border-slate-400"
             />
             <div className="mt-2 flex flex-wrap gap-2">
@@ -1392,7 +1400,7 @@ export default function TeamPage() {
                   onClick={() => appendRejectTemplate(template)}
                   className="app-button-native rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs text-slate-600 shadow-sm hover:bg-slate-100"
                 >
-                  追記: {template.slice(0, 12)}...
+                  {tr("追記:")} {template.slice(0, 12)}...
                 </button>
               ))}
             </div>
@@ -1406,7 +1414,7 @@ export default function TeamPage() {
                 }}
                 className="app-button-native rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm hover:bg-slate-50"
               >
-                キャンセル
+                {tr("キャンセル")}
               </button>
               <button
                 type="button"
@@ -1414,7 +1422,7 @@ export default function TeamPage() {
                 onClick={() => void submitRejectModal()}
                 className="app-button-native rounded-lg bg-rose-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-rose-700 disabled:opacity-50"
               >
-                却下を確定
+                {tr("却下を確定")}
               </button>
             </div>
           </div>

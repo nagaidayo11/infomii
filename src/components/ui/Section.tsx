@@ -56,11 +56,11 @@ export function Section({
             )}
             <h2 className={`${titleClass} ${popTitle ? popTitleClass : ""}`.trim()}>{title}</h2>
             {description != null && description !== "" && (
-              <p className={descriptionClass}>{description}</p>
+              <p data-after-typing="" className={descriptionClass}>{description}</p>
             )}
           </div>
         </ScrollReveal>
-        <div className="mt-10 sm:mt-12">{children}</div>
+        <div data-after-typing="" className="mt-10 sm:mt-12">{children}</div>
       </div>
     </section>
   );

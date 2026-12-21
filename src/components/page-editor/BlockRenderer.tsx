@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import Image from "next/image";
 import type { PageBlock } from "./types";
 import { usePageEditorStore } from "./store";
@@ -21,6 +23,7 @@ export function BlockRenderer({
   mode,
   isSelected = false,
 }: BlockRendererProps) {
+  const tr = useSiteText();
   const updateBlock = usePageEditorStore((s) => s.updateBlock);
   const selectBlock = usePageEditorStore((s) => s.selectBlock);
 
@@ -87,10 +90,10 @@ export function BlockRenderer({
               </div>
             ) : (
               <div className="flex aspect-video items-center justify-center rounded-lg bg-slate-100 text-sm text-slate-500">
-                右パネルから画像をアップロード
+                {tr("右パネルから画像をアップロード")}
               </div>
             )}
-            <p className="mt-2 text-center text-xs text-slate-500">画像は右の設定パネルから追加できます</p>
+            <p className="mt-2 text-center text-xs text-slate-500">{tr("画像は右の設定パネルから追加できます")}</p>
           </div>
         );
       }
@@ -130,7 +133,7 @@ export function BlockRenderer({
               onChange={(e) =>
                 updateBlock(block.id, { href: e.target.value } as Partial<PageBlock>)
               }
-              placeholder="リンクURL"
+              placeholder={tr("リンクURL")}
               className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
             />
             <span className="inline-flex rounded-xl bg-ds-primary px-4 py-2 text-sm font-medium text-white shadow-sm">
@@ -158,7 +161,7 @@ export function BlockRenderer({
             <div className="flex flex-wrap items-center gap-3">
               <div className="w-full min-w-0 shrink-0 sm:w-48">
                 <IconTokenSelect
-                  label="アイコン"
+                  label={tr("アイコン")}
                   hideLabel
                   value={block.icon}
                   onChange={(next) =>
@@ -174,7 +177,7 @@ export function BlockRenderer({
                 onChange={(e) =>
                   updateBlock(block.id, { label: e.target.value } as Partial<PageBlock>)
                 }
-                placeholder="ラベル"
+                placeholder={tr("ラベル")}
                 className="min-w-0 flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm"
               />
             </div>
@@ -183,7 +186,7 @@ export function BlockRenderer({
               onChange={(e) =>
                 updateBlock(block.id, { description: e.target.value } as Partial<PageBlock>)
               }
-              placeholder="補足（任意）"
+              placeholder={tr("補足（任意）")}
               className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800 outline-none placeholder:text-slate-400"
               rows={2}
             />
@@ -237,18 +240,18 @@ export function BlockRenderer({
                   address: e.target.value,
                 } as Partial<PageBlock>)
               }
-              placeholder="住所"
+              placeholder={tr("住所")}
               className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
             />
             <div className="flex h-32 items-center justify-center rounded-lg bg-slate-100 text-sm text-slate-500">
-              地図プレビュー
+              {tr("地図プレビュー")}
             </div>
           </div>
         );
       }
       return (
         <div className="my-2 rounded-xl bg-slate-100 py-8 text-center text-sm text-slate-600">
-          {block.address || "地図"}
+          {block.address || tr("地図")}
         </div>
       );
 
@@ -259,8 +262,8 @@ export function BlockRenderer({
             className={baseCard + " space-y-2 p-4"}
             onClick={() => selectBlock(block.id)}
           >
-            <p className="text-xs font-medium text-slate-500">ギャラリー</p>
-            <p className="text-xs text-slate-500">右パネルから各画像をアップロードしてください</p>
+            <p className="text-xs font-medium text-slate-500">{tr("ギャラリー")}</p>
+            <p className="text-xs text-slate-500">{tr("右パネルから各画像をアップロードしてください")}</p>
             <div className="mt-2 grid grid-cols-2 gap-2">
               {block.items.map((item) => (
                 <div
@@ -277,7 +280,7 @@ export function BlockRenderer({
                     />
                   ) : (
                     <div className="flex h-full items-center justify-center p-2 text-center text-[10px] text-slate-400">
-                      未設定
+                      {tr("未設定")}
                     </div>
                   )}
                 </div>
@@ -313,7 +316,7 @@ export function BlockRenderer({
       if (editable) {
         return (
           <div className={baseCard + " p-4"} onClick={() => selectBlock(block.id)}>
-            <p className="text-xs font-medium text-slate-500">WiFi — 右パネルで編集</p>
+            <p className="text-xs font-medium text-slate-500">{tr("WiFi — 右パネルで編集")}</p>
             <p className="mt-1 text-sm text-slate-700">{block.label || "WiFi"}</p>
           </div>
         );
@@ -329,15 +332,15 @@ export function BlockRenderer({
       if (editable) {
         return (
           <div className={baseCard + " p-4"} onClick={() => selectBlock(block.id)}>
-            <p className="text-xs font-medium text-slate-500">Schedule — 右パネルで編集</p>
-            <p className="mt-1 text-sm text-slate-700">{block.title || "営業時間"}</p>
+            <p className="text-xs font-medium text-slate-500">{tr("Schedule — 右パネルで編集")}</p>
+            <p className="mt-1 text-sm text-slate-700">{block.title || tr("営業時間")}</p>
           </div>
         );
       }
       return (
         <div className="rounded-xl border border-ds-border bg-ds-card p-4 shadow-[var(--shadow-ds-sm)]">
-          <p className="text-sm font-medium text-slate-800">{block.title || "営業時間"}</p>
-          <p className="mt-1 text-xs text-slate-600">{block.items?.length ?? 0} 件</p>
+          <p className="text-sm font-medium text-slate-800">{block.title || tr("営業時間")}</p>
+          <p className="mt-1 text-xs text-slate-600">{block.items?.length ?? 0} {tr("件")}</p>
         </div>
       );
 
@@ -345,15 +348,15 @@ export function BlockRenderer({
       if (editable) {
         return (
           <div className={baseCard + " p-4"} onClick={() => selectBlock(block.id)}>
-            <p className="text-xs font-medium text-slate-500">メニュー — 右パネルで編集</p>
-            <p className="mt-1 text-sm text-slate-700">{block.title || "メニュー"}</p>
+            <p className="text-xs font-medium text-slate-500">{tr("メニュー — 右パネルで編集")}</p>
+            <p className="mt-1 text-sm text-slate-700">{block.title || tr("メニュー")}</p>
           </div>
         );
       }
       return (
         <div className="rounded-xl border border-ds-border bg-ds-card p-4 shadow-[var(--shadow-ds-sm)]">
-          <p className="text-sm font-medium text-slate-800">{block.title || "メニュー"}</p>
-          <p className="mt-1 text-xs text-slate-600">{block.items?.length ?? 0} 品</p>
+          <p className="text-sm font-medium text-slate-800">{block.title || tr("メニュー")}</p>
+          <p className="mt-1 text-xs text-slate-600">{block.items?.length ?? 0} {tr("品")}</p>
         </div>
       );
 
@@ -361,14 +364,14 @@ export function BlockRenderer({
       if (editable) {
         return (
           <div className={baseCard + " p-4"} onClick={() => selectBlock(block.id)}>
-            <p className="text-xs font-medium text-slate-500">朝食 — 右パネルで編集</p>
-            <p className="mt-1 text-sm text-slate-700">{block.title || "朝食"}</p>
+            <p className="text-xs font-medium text-slate-500">{tr("朝食 — 右パネルで編集")}</p>
+            <p className="mt-1 text-sm text-slate-700">{block.title || tr("朝食")}</p>
           </div>
         );
       }
       return (
         <div className="rounded-xl border border-ds-border bg-ds-card p-4 shadow-[var(--shadow-ds-sm)]">
-          <p className="text-sm font-medium text-slate-800">{block.title || "朝食"}</p>
+          <p className="text-sm font-medium text-slate-800">{block.title || tr("朝食")}</p>
           {(block.time || block.place) && (
             <p className="mt-1 text-xs text-slate-600">
               {[block.time, block.place].filter(Boolean).join(" · ")}
@@ -381,14 +384,14 @@ export function BlockRenderer({
       if (editable) {
         return (
           <div className={baseCard + " p-4"} onClick={() => selectBlock(block.id)}>
-            <p className="text-xs font-medium text-slate-500">チェックアウト — 右パネルで編集</p>
-            <p className="mt-1 text-sm text-slate-700">{block.title || "チェックアウト"}</p>
+            <p className="text-xs font-medium text-slate-500">{tr("チェックアウト — 右パネルで編集")}</p>
+            <p className="mt-1 text-sm text-slate-700">{block.title || tr("チェックアウト")}</p>
           </div>
         );
       }
       return (
         <div className="rounded-xl border border-ds-border bg-ds-card p-4 shadow-[var(--shadow-ds-sm)]">
-          <p className="text-sm font-medium text-slate-800">{block.title || "チェックアウト"}</p>
+          <p className="text-sm font-medium text-slate-800">{block.title || tr("チェックアウト")}</p>
           {block.time && <p className="mt-1 text-xs text-slate-600">{block.time}</p>}
         </div>
       );
@@ -397,15 +400,15 @@ export function BlockRenderer({
       if (editable) {
         return (
           <div className={baseCard + " p-4"} onClick={() => selectBlock(block.id)}>
-            <p className="text-xs font-medium text-slate-500">お知らせ — 右パネルで編集</p>
-            <p className="mt-1 text-sm text-slate-700">{block.title || "お知らせ"}</p>
+            <p className="text-xs font-medium text-slate-500">{tr("お知らせ — 右パネルで編集")}</p>
+            <p className="mt-1 text-sm text-slate-700">{block.title || tr("お知らせ")}</p>
           </div>
         );
       }
       const noticeVariant = block.variant === "warning" ? "bg-amber-50 border-amber-200/80" : "bg-sky-50/80 border-sky-200/80";
       return (
         <div className={`rounded-xl border bg-ds-card p-4 shadow-[var(--shadow-ds-sm)] ${noticeVariant}`}>
-          <p className="text-sm font-medium text-slate-800">{block.title || "お知らせ"}</p>
+          <p className="text-sm font-medium text-slate-800">{block.title || tr("お知らせ")}</p>
           {block.body && <p className="mt-1 text-xs text-slate-600">{block.body}</p>}
         </div>
       );

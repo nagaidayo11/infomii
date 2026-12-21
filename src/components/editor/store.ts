@@ -5,6 +5,9 @@ import { nanoid } from "nanoid";
 import { moveCardInStack } from "@/lib/freeform-stack";
 import type { PageStyleForSave } from "@/lib/storage";
 import type { CardStyle, EditorCard, CardType } from "./types";
+import type { SupportedLocale } from "@/lib/localized-content";
+import { localizeCardDefaults } from "@/lib/editor/localize-card-defaults";
+import { getEditorContentLocale } from "./editor-content-locale";
 import { CARD_TYPE_LABELS, createEmptyCard } from "./types";
 
 /** All registered card types may be inserted / loaded. */
@@ -80,7 +83,7 @@ export type Editor2State = {
   highlightFromTemplate: (cardIds: string[]) => void;
   /** Load cards from API (e.g. AI generate). Adds id, normalizes order. */
   loadGeneratedCards: (cards: GeneratedCardInput[]) => void;
-  addCard: (type: CardType, index?: number, audience?: "hotel" | "personal") => void;
+  addCard: (type: CardType, index?: number, audience?: "hotel" | "personal", lang?: SupportedLocale) => void;
   /** Insert a card with explicit content (label-row presets → `info`). */
   addCardWithContent: (
     type: CardType,
@@ -239,12 +242,12 @@ export const useEditor2Store = create<Editor2State>((set, get) => ({
     set({ cards, selectedCardId: cards[0]?.id ?? null });
   },
 
-  addCard: (type, index?: number, audience: "hotel" | "personal" = "hotel") => {
+  addCard: (type, index?: number, audience: "hotel" | "personal" = "hotel", lang: SupportedLocale = "ja") => {
     if (!ALLOWED_CARD_TYPES.includes(type)) return;
     const { cards, historyPast } = get();
     const insertAt = index != null ? Math.min(Math.max(0, index), cards.length) : cards.length;
     const id = nanoid(10);
-    const card = createEmptyCard(type, id, insertAt, audience);
+    const card = createEmptyCard(type, id, insertAt, audience, lang);
     const next = [...cards];
     next.splice(insertAt, 0, card);
     const withOrder = next.map((c, i) => ({ ...c, order: i }));
@@ -266,7 +269,7 @@ export const useEditor2Store = create<Editor2State>((set, get) => ({
     const card: EditorCard = {
       id,
       type,
-      content: { ...content },
+      content: localizeCardDefaults({ ...content }, getEditorContentLocale()),
       style: type === "space" ? { padding: 0 } : { innerBorderRadius: 8 },
       order: insertAt,
     };

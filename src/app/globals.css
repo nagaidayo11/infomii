@@ -2080,3 +2080,78 @@ body.lux-shell:has(.lp-page)::before {
       opacity 180ms ease-out;
   }
 }
+
+/* Shared feedback for navigation and actions outside the guest canvas. */
+.site-nav-link {
+  position: relative;
+  --nav-inset: 0px;
+}
+.site-nav-link.inline-flex { --nav-inset: .5rem; }
+.site-nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--nav-inset);
+  bottom: calc(50% - .9rem);
+  height: 2px;
+  background: var(--color-ds-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+:is(.site-nav-link, .language-trigger, .language-options button, .dashboard-metric, .app-nav-item, .lp-page summary):focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 2px;
+}
+.site-nav-link:focus-visible::after { transform: scaleX(1); }
+.language-options button[aria-current] {
+  box-shadow: inset 3px 0 #059669;
+}
+@media (hover: hover) and (pointer: fine) {
+  .site-nav-link:hover::after { transform: scaleX(1); }
+  .language-trigger:is(:hover, [aria-expanded="true"]),
+  .language-options button:not([aria-current]):hover,
+  .app-nav-item:hover .app-nav-icon {
+    color: #047857;
+    background-color: #ecfdf5;
+  }
+  .dashboard-metric:hover {
+    border-color: #86d5bc;
+    box-shadow: 0 9px 22px -12px rgb(4 120 87 / 30%);
+  }
+  .dashboard-metric:hover [aria-hidden],
+  .lp-page summary:hover,
+  .lp-page summary:hover svg {
+    color: #047857;
+  }
+  .lp-action:not(:disabled, [aria-disabled="true"]):hover {
+    box-shadow: 0 7px 18px -6px rgb(4 120 87 / 50%) !important;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .site-nav-link::after { transition: transform 210ms var(--ui-ease-out); }
+    .language-trigger svg, .language-options button, .app-nav-item .app-nav-icon,
+    .dashboard-metric, .dashboard-metric [aria-hidden], .lp-page summary,
+    .app-button-native:not(.ui-pop-tap, :disabled, [aria-disabled="true"]) {
+      transition: transform 200ms var(--ui-ease-out), color 160ms ease,
+        border-color 180ms ease, background-color 160ms ease, box-shadow 220ms ease;
+    }
+    .language-trigger:hover svg { transform: rotate(-14deg); }
+    .language-trigger[aria-expanded="true"] svg { transform: rotate(0); }
+    .app-nav-item:hover .app-nav-icon { transform: translateX(2px); }
+    .dashboard-metric:hover { transform: translateY(-3px); }
+    .dashboard-metric:hover [aria-hidden] { transform: translate(2px, -2px); }
+    .dashboard-metric:active { transform: translateY(0); }
+    .lp-page summary:hover { transform: translateX(3px); }
+  }
+}
+
+/* The heading owns the clock. Keep space reserved while its text is composed. */
+@media (prefers-reduced-motion: no-preference) {
+  .lp-page section:has([data-typed-heading]:not([data-show-body]):is([data-state="waiting"], [data-state="playing"])) [data-after-typing] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .lp-page section:has([data-typed-heading]:is([data-state="done"], [data-show-body])):not(:focus-within) [data-after-typing] {
+    transition: opacity 450ms ease-out;
+  }
+}

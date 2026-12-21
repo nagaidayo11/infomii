@@ -1,7 +1,10 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useState, type ReactNode } from "react";
-import { getLocalizedContent, writeEditorJapanese, type LocalizedString } from "@/lib/localized-content";
+import { readEditorText, writeEditorSource } from "@/lib/localized-content";
+import { getEditorContentLocale } from "@/components/editor/editor-content-locale";
 import {
   AppFieldInput,
   AppFieldLabel,
@@ -12,7 +15,7 @@ import { NativeCollapsibleItemSection } from "@/components/editor/NativeCollapsi
 import { moveAndKeepExpanded } from "@/components/editor/NativeItemSectionToolbar";
 
 function readJaText(value: unknown): string {
-  return getLocalizedContent(value as LocalizedString | undefined, "ja");
+  return readEditorText(value, getEditorContentLocale());
 }
 
 
@@ -43,6 +46,7 @@ export function MenuItemsNativeSettings({
   sectionTitle?: string;
   addLabel?: string;
 }) {
+  const tr = useSiteText();
   const items = (Array.isArray(content.items) ? content.items : []) as MenuItem[];
   const [expandedIndex, setExpandedIndex] = useState<number | null>(items.length > 0 ? 0 : null);
   const setItems = (next: MenuItem[]) => onUpdate("items", next);
@@ -51,7 +55,7 @@ export function MenuItemsNativeSettings({
     const next = [...items];
     next[index] = {
       ...(next[index] ?? {}),
-      [field]: writeEditorJapanese((next[index] as Record<string, unknown> | undefined)?.[field], value),
+      [field]: writeEditorSource((next[index] as Record<string, unknown> | undefined)?.[field], value, getEditorContentLocale()),
     };
     setItems(next);
   };
@@ -70,13 +74,13 @@ export function MenuItemsNativeSettings({
               setExpandedIndex(next.length - 1);
             }}
           >
-            + 追加
+            {tr("+ 追加")}
           </button>
         }
       />
       <div className="mt-2 overflow-hidden rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-surface)]">
         {items.length === 0 ? (
-          <p className="px-4 py-3 text-sm text-[var(--app-text-muted)]">項目を追加してください</p>
+          <p className="px-4 py-3 text-sm text-[var(--app-text-muted)]">{tr("項目を追加してください")}</p>
         ) : (
           items.map((item, i) => {
             const expanded = expandedIndex === i;
@@ -97,47 +101,47 @@ export function MenuItemsNativeSettings({
               >
                 {fields.includes("name") ? (
                   <div>
-                    <AppFieldLabel>メニュー名</AppFieldLabel>
+                    <AppFieldLabel>{tr("メニュー名")}</AppFieldLabel>
                     <AppFieldInput
                       value={readJaText(item.name)}
                       onChange={(e) => updateItem(i, "name", e.target.value)}
-                      placeholder="朝食ビュッフェ"
+                      placeholder={tr("朝食ビュッフェ")}
                     />
                   </div>
                 ) : null}
                 {fields.includes("price") ? (
                   <div>
-                    <AppFieldLabel>価格</AppFieldLabel>
+                    <AppFieldLabel>{tr("価格")}</AppFieldLabel>
                     <AppFieldInput
                       value={readJaText(item.price)}
                       onChange={(e) => updateItem(i, "price", e.target.value)}
-                      placeholder="1,800円"
+                      placeholder={tr("1,800円")}
                     />
                   </div>
                 ) : null}
                 {fields.includes("description") ? (
                   <div>
-                    <AppFieldLabel>説明</AppFieldLabel>
+                    <AppFieldLabel>{tr("説明")}</AppFieldLabel>
                     <AppFieldInput
                       value={readJaText(item.description)}
                       onChange={(e) => updateItem(i, "description", e.target.value)}
-                      placeholder="任意"
+                      placeholder={tr("任意")}
                     />
                   </div>
                 ) : null}
                 {fields.includes("tag") ? (
                   <div>
-                    <AppFieldLabel>タグ</AppFieldLabel>
+                    <AppFieldLabel>{tr("タグ")}</AppFieldLabel>
                     <AppFieldInput
                       value={readJaText(item.tag)}
                       onChange={(e) => updateItem(i, "tag", e.target.value)}
-                      placeholder="人気 / 新作"
+                      placeholder={tr("人気 / 新作")}
                     />
                   </div>
                 ) : null}
                 {fields.includes("sizes") ? (
                   <div>
-                    <AppFieldLabel>サイズ価格</AppFieldLabel>
+                    <AppFieldLabel>{tr("サイズ価格")}</AppFieldLabel>
                     <AppFieldInput
                       value={readJaText(item.sizes)}
                       onChange={(e) => updateItem(i, "sizes", e.target.value)}
@@ -147,28 +151,28 @@ export function MenuItemsNativeSettings({
                 ) : null}
                 {fields.includes("note") ? (
                   <div>
-                    <AppFieldLabel>備考</AppFieldLabel>
+                    <AppFieldLabel>{tr("備考")}</AppFieldLabel>
                     <AppFieldInput
                       value={readJaText(item.note)}
                       onChange={(e) => updateItem(i, "note", e.target.value)}
-                      placeholder="任意"
+                      placeholder={tr("任意")}
                     />
                   </div>
                 ) : null}
                 {fields.includes("includes") ? (
                   <div>
-                    <AppFieldLabel>内容</AppFieldLabel>
+                    <AppFieldLabel>{tr("内容")}</AppFieldLabel>
                     <AppFieldInput
                       value={readJaText(item.includes)}
                       onChange={(e) => updateItem(i, "includes", e.target.value)}
-                      placeholder="サラダ・スープ付き"
+                      placeholder={tr("サラダ・スープ付き")}
                     />
                   </div>
                 ) : null}
                 {fields.includes("image") ? (
                   <>
                     <div>
-                      <AppFieldLabel>画像</AppFieldLabel>
+                      <AppFieldLabel>{tr("画像")}</AppFieldLabel>
                       <ImageUpload
                         previewUrl={typeof item.imageSrc === "string" ? item.imageSrc : ""}
                         onUploaded={(url) => updateItem(i, "imageSrc", url)}
@@ -176,11 +180,11 @@ export function MenuItemsNativeSettings({
                       />
                     </div>
                     <div>
-                      <AppFieldLabel>代替テキスト</AppFieldLabel>
+                      <AppFieldLabel>{tr("代替テキスト")}</AppFieldLabel>
                       <AppFieldInput
                         value={readJaText(item.imageAlt)}
                         onChange={(e) => updateItem(i, "imageAlt", e.target.value)}
-                        placeholder="任意"
+                        placeholder={tr("任意")}
                       />
                     </div>
                   </>

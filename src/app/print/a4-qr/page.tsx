@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { use, useEffect, useMemo, useState, type CSSProperties } from "react";
 import PrintButton from "@/components/print-button";
+import { useSiteText } from "@/components/SiteLanguage";
 import {
   QR_PRINT_SIZES,
   QR_PRINT_TEMPLATES,
@@ -37,6 +38,7 @@ const TEXT_SIZE_CLASS: Record<TextSizePreset, string> = {
 };
 
 export default function PrintA4QrPage({ searchParams }: PrintA4QrPageProps) {
+  const tr = useSiteText();
   const params = use(searchParams);
   const url = (params.url ?? "").trim();
   const qrValue = (params.qr ?? url).trim();
@@ -150,10 +152,10 @@ export default function PrintA4QrPage({ searchParams }: PrintA4QrPageProps) {
       `}</style>
 
       <section className="mx-auto mb-4 w-full max-w-[794px] rounded-lg border border-slate-200 bg-white p-4 print:hidden">
-        <h2 className="text-sm font-semibold text-slate-800">印刷設定</h2>
+        <h2 className="text-sm font-semibold text-slate-800">{tr("印刷設定")}</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-4">
           <label className="text-xs text-slate-500">
-            印刷テンプレート
+            {tr("印刷テンプレート")}
             <select
               value={template}
               onChange={(e) => setTemplate(normalizeQrPrintTemplateId(e.target.value))}
@@ -162,13 +164,13 @@ export default function PrintA4QrPage({ searchParams }: PrintA4QrPageProps) {
             >
               {Object.values(QR_PRINT_TEMPLATES).map((tpl) => (
                 <option key={tpl.id} value={tpl.id}>
-                  {tpl.label}
+                  {tr(tpl.label)}
                 </option>
               ))}
             </select>
           </label>
           <label className="text-xs text-slate-500">
-            印刷サイズ
+            {tr("印刷サイズ")}
             <select
               value={size}
               onChange={(e) => setSize(normalizeQrPrintSizeId(e.target.value))}
@@ -176,13 +178,13 @@ export default function PrintA4QrPage({ searchParams }: PrintA4QrPageProps) {
             >
               {Object.values(QR_PRINT_SIZES).map((s) => (
                 <option key={s.id} value={s.id}>
-                  {s.label}
+                  {tr(s.label)}
                 </option>
               ))}
             </select>
           </label>
           <label className="text-xs text-slate-500 sm:col-span-2">
-            任意テキスト（QR以外はここだけ印字）
+            {tr("任意テキスト（QR以外はここだけ印字）")}
             <input
               type="text"
               value={customText}
@@ -200,7 +202,7 @@ export default function PrintA4QrPage({ searchParams }: PrintA4QrPageProps) {
               checked={textPos === "top"}
               onChange={() => setTextPos("top")}
             />
-            テキスト位置: 上
+            {tr("テキスト位置: 上")}
           </label>
           <label className="text-xs text-slate-600">
             <input
@@ -209,28 +211,28 @@ export default function PrintA4QrPage({ searchParams }: PrintA4QrPageProps) {
               checked={textPos === "bottom"}
               onChange={() => setTextPos("bottom")}
             />
-            テキスト位置: 下
+            {tr("テキスト位置: 下")}
           </label>
           <label className="text-xs text-slate-600">
-            テキストサイズ
+            {tr("テキストサイズ")}
             <select
               value={textSize}
               onChange={(e) => setTextSize((e.target.value as TextSizePreset) ?? "l")}
               className="ml-2 rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-800"
             >
-              <option value="m">標準</option>
-              <option value="l">大（推奨）</option>
-              <option value="xl">特大</option>
+              <option value="m">{tr("標準")}</option>
+              <option value="l">{tr("大（推奨）")}</option>
+              <option value="xl">{tr("特大")}</option>
             </select>
           </label>
         </div>
         {!canUseTemplate ? (
-          <p className="mt-2 text-xs text-slate-500">Freeプランはシンプル固定です。Pro以上でテンプレート選択が使えます。</p>
+          <p className="mt-2 text-xs text-slate-500">{tr("Freeプランはシンプル固定です。Pro以上でテンプレート選択が使えます。")}</p>
         ) : (
-          <p className="mt-2 text-xs text-slate-500">{templateSpec.description}</p>
+          <p className="mt-2 text-xs text-slate-500">{tr(templateSpec.description)}</p>
         )}
         <p className="mt-1 text-[11px] text-slate-400">
-          ※ 印刷ダイアログの「ヘッダーとフッター」はOFFにしてください（ブラウザ仕様でページ側から強制不可）。
+          {tr("※ 印刷ダイアログの「ヘッダーとフッター」はOFFにしてください（ブラウザ仕様でページ側から強制不可）。")}
         </p>
       </section>
 
@@ -248,7 +250,7 @@ export default function PrintA4QrPage({ searchParams }: PrintA4QrPageProps) {
           <div className={templateSpec.qrWrapClassName}>
             <Image
               className="qr-image"
-              alt="QRコード"
+              alt={tr("QRコード")}
               width={sizeSpec.qrPrintSize}
               height={sizeSpec.qrPrintSize}
               src={qrSrc}

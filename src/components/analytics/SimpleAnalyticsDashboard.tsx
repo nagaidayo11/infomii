@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AuthGate } from "@/components/auth-gate";
@@ -21,6 +23,7 @@ function formatDayLabel(isoDate: string): string {
  * 今週QRスキャン・ページ閲覧数・人気ページランキング
  */
 export function SimpleAnalyticsDashboard() {
+  const tr = useSiteText();
   const [metrics, setMetrics] = useState<HotelViewMetrics | null>(null);
   const [dailyQr, setDailyQr] = useState<QrScanDayBucket[]>([]);
   const [loading, setLoading] = useState(true);
@@ -63,30 +66,30 @@ export function SimpleAnalyticsDashboard() {
           <header className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-                分析ダッシュボード
+                {tr("分析ダッシュボード")}
               </h1>
               <p className="mt-1 text-sm text-slate-500">
-                直近7日のQRスキャンとページ閲覧の概要
+                {tr("直近7日のQRスキャンとページ閲覧の概要")}
               </p>
             </div>
             <Link
               href="/dashboard"
               className="text-sm font-medium text-slate-600 hover:text-slate-900"
             >
-              ← ダッシュボード
+              {tr("← ダッシュボード")}
             </Link>
           </header>
 
           {error && (
             <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
-              {error}
+              {tr(error)}
             </div>
           )}
 
           {/* メトリクスカード（3枚） */}
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="rounded-xl border border-ds-border bg-ds-card p-5 shadow-sm">
-              <p className="text-xs font-medium text-slate-500">今週QRスキャン</p>
+              <p className="text-xs font-medium text-slate-500">{tr("今週QRスキャン")}</p>
               {loading ? (
                 <div className="mt-3 h-10 w-20 animate-pulse rounded-lg bg-slate-100" />
               ) : (
@@ -94,10 +97,10 @@ export function SimpleAnalyticsDashboard() {
                   {qrWeek}
                 </p>
               )}
-              <p className="mt-1 text-[11px] text-slate-400">QR経由のアクセス（7日）</p>
+              <p className="mt-1 text-[11px] text-slate-400">{tr("QR経由のアクセス（7日）")}</p>
             </div>
             <div className="rounded-xl border border-ds-border bg-ds-card p-5 shadow-sm">
-              <p className="text-xs font-medium text-slate-500">ページ閲覧数</p>
+              <p className="text-xs font-medium text-slate-500">{tr("ページ閲覧数")}</p>
               {loading ? (
                 <div className="mt-3 h-10 w-20 animate-pulse rounded-lg bg-slate-100" />
               ) : (
@@ -105,10 +108,10 @@ export function SimpleAnalyticsDashboard() {
                   {viewsWeek}
                 </p>
               )}
-              <p className="mt-1 text-[11px] text-slate-400">全ページ合計（7日）</p>
+              <p className="mt-1 text-[11px] text-slate-400">{tr("全ページ合計（7日）")}</p>
             </div>
             <div className="rounded-xl border border-ds-border bg-ds-card p-5 shadow-sm">
-              <p className="text-xs font-medium text-slate-500">本日の閲覧</p>
+              <p className="text-xs font-medium text-slate-500">{tr("本日の閲覧")}</p>
               {loading ? (
                 <div className="mt-3 h-10 w-20 animate-pulse rounded-lg bg-slate-100" />
               ) : (
@@ -116,7 +119,7 @@ export function SimpleAnalyticsDashboard() {
                   {metrics?.totalViewsToday ?? 0}
                 </p>
               )}
-              <p className="mt-1 text-[11px] text-slate-400">当日の合計</p>
+              <p className="mt-1 text-[11px] text-slate-400">{tr("当日の合計")}</p>
             </div>
           </div>
 
@@ -124,9 +127,9 @@ export function SimpleAnalyticsDashboard() {
             {/* チャート：7日QR */}
             <div className="rounded-xl border border-ds-border bg-ds-card p-5 shadow-sm">
               <h2 className="text-sm font-semibold text-slate-900">
-                QRスキャン推移（7日）
+                {tr("QRスキャン推移（7日）")}
               </h2>
-              <p className="mt-0.5 text-xs text-slate-500">日別のQR経由アクセス</p>
+              <p className="mt-0.5 text-xs text-slate-500">{tr("日別のQR経由アクセス")}</p>
               {loading ? (
                 <div className="mt-6 h-36 animate-pulse rounded-lg bg-slate-100" />
               ) : (
@@ -164,9 +167,9 @@ export function SimpleAnalyticsDashboard() {
             {/* チャート：閲覧の内訳（QR vs その他） */}
             <div className="rounded-xl border border-ds-border bg-ds-card p-5 shadow-sm">
               <h2 className="text-sm font-semibold text-slate-900">
-                閲覧の内訳（7日）
+                {tr("閲覧の内訳（7日）")}
               </h2>
-              <p className="mt-0.5 text-xs text-slate-500">QR経由とその他の比率</p>
+              <p className="mt-0.5 text-xs text-slate-500">{tr("QR経由とその他の比率")}</p>
               {loading ? (
                 <div className="mt-6 h-36 animate-pulse rounded-lg bg-slate-100" />
               ) : viewsWeek > 0 ? (
@@ -188,13 +191,13 @@ export function SimpleAnalyticsDashboard() {
                     />
                   </div>
                   <div className="mt-3 flex justify-between text-xs text-slate-600">
-                    <span>QR経由 {qrWeek}</span>
-                    <span>その他 {viewsWeek - qrWeek}</span>
+                    <span>{tr("QR経由")} {qrWeek}</span>
+                    <span>{tr("その他")} {viewsWeek - qrWeek}</span>
                   </div>
                 </>
               ) : (
                 <p className="mt-8 text-center text-sm text-slate-500">
-                  まだ閲覧データがありません
+                  {tr("まだ閲覧データがありません")}
                 </p>
               )}
             </div>
@@ -204,10 +207,10 @@ export function SimpleAnalyticsDashboard() {
           <div className="rounded-xl border border-ds-border bg-ds-card shadow-sm">
             <div className="border-b border-ds-border px-5 py-4">
               <h2 className="text-sm font-semibold text-slate-900">
-                人気ページランキング
+                {tr("人気ページランキング")}
               </h2>
               <p className="mt-0.5 text-xs text-slate-500">
-                閲覧数が多い順（7日）
+                {tr("閲覧数が多い順（7日）")}
               </p>
             </div>
             {loading ? (
@@ -218,7 +221,7 @@ export function SimpleAnalyticsDashboard() {
               </div>
             ) : ranking.length === 0 ? (
               <p className="px-5 py-10 text-center text-sm text-slate-500">
-                ランキングできるデータがありません
+                {tr("ランキングできるデータがありません")}
               </p>
             ) : (
               <ul className="divide-y divide-slate-100">
@@ -236,13 +239,13 @@ export function SimpleAnalyticsDashboard() {
                       </span>
                     </div>
                     <div className="flex shrink-0 items-center gap-4 text-xs tabular-nums text-slate-600">
-                      <span>閲覧 {page.views}</span>
+                      <span>{tr("閲覧")} {page.views}</span>
                       <span className="text-blue-600">QR {page.qrViews}</span>
                       <Link
                         href="/dashboard/pages"
                         className="rounded-lg border border-ds-border bg-white px-2 py-1 font-medium hover:bg-slate-50"
                       >
-                        ページ一覧
+                        {tr("ページ一覧")}
                       </Link>
                     </div>
                   </li>
@@ -253,11 +256,11 @@ export function SimpleAnalyticsDashboard() {
 
           <p className="text-center text-xs text-slate-400">
             <Link href="/dashboard/analytics/page-views" className="hover:text-slate-600">
-              QR分析（ページビュー）
+              {tr("QR分析（ページビュー）")}
             </Link>
             {" · "}
             <Link href="/dashboard/qr" className="hover:text-slate-600">
-              QR管理へ
+              {tr("QR管理へ")}
             </Link>
           </p>
         </div>

@@ -1,5 +1,8 @@
 "use client";
 
+import { normalizeLocale } from "@/lib/localized-content";
+import { siteText } from "@/lib/site/text";
+
 import { useState } from "react";
 import type { EditorCard } from "@/components/editor/types";
 import { InlineEditable } from "@/components/editor/InlineEditable";
@@ -19,7 +22,8 @@ type CouponCardProps = {
   locale?: string;
 };
 
-export function CouponCard({ card }: CouponCardProps) {
+export function CouponCard({ card, locale = "ja" }: CouponCardProps) {
+  const tr = siteText(normalizeLocale(locale) ?? "en");
   const editor = useCardContentEditor(card);
   const { isNativeUi } = useClientShell();
   const resolveGuestHref = useGuestPageHref();
@@ -70,7 +74,7 @@ export function CouponCard({ card }: CouponCardProps) {
     return (
       <NativeHotelSection title={titleNode} icon={<NativeDiningIcon />} onActivate={bind.onActivate}>
         <div className="app-native-coupon">
-          <p className="text-xs font-normal uppercase tracking-wide text-[var(--app-text-muted)]">クーポンコード</p>
+          <p className="text-xs font-normal uppercase tracking-wide text-[var(--app-text-muted)]">{tr("クーポンコード")}</p>
           <div className="mt-1 flex items-center justify-between gap-2">
             <p className="app-native-coupon-code">
               <PlainInline
@@ -83,7 +87,7 @@ export function CouponCard({ card }: CouponCardProps) {
             </p>
             {!bind.editable ? (
               <button type="button" onClick={handleCopy} className="app-native-coupon-copy">
-                {copied ? "コピー済み" : "コピー"}
+                {tr(copied ? "コピー済み" : "コピー")}
               </button>
             ) : null}
           </div>
@@ -171,7 +175,7 @@ export function CouponCard({ card }: CouponCardProps) {
         className={`mt-3 border border-amber-300 bg-amber-50 px-3 py-3 ${editorInnerRadiusClassName}`}
       >
         <p className="text-xs font-normal uppercase tracking-wide text-amber-700" style={getBodyFontSizeStyle()}>
-          クーポンコード
+          {tr("クーポンコード")}
         </p>
         <div className="mt-1 flex items-center justify-between gap-2">
           <p className="font-mono text-lg font-bold text-amber-900" style={getBodyFontSizeStyle()}>
@@ -189,7 +193,7 @@ export function CouponCard({ card }: CouponCardProps) {
               onClick={handleCopy}
               className={`shrink-0 border border-amber-300 bg-white px-2 py-1 text-xs font-normal text-amber-800 hover:bg-amber-100 ${editorInnerRadiusClassName}`}
             >
-              {copied ? "コピー済み" : "コピー"}
+              {tr(copied ? "コピー済み" : "コピー")}
             </button>
           ) : null}
         </div>

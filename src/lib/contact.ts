@@ -1,4 +1,6 @@
 import { SUPPORT_EMAIL } from "@/lib/app-store-compliance";
+import type { SupportedLocale } from "@/lib/localized-content";
+import { siteText } from "@/lib/site/text";
 
 export const CONTACT_TOPICS = [
   { id: "usability", label: "使いづらい点" },
@@ -61,11 +63,12 @@ export function validateContactPayload(input: {
   return { ok: true, value: { topic, message, email, name } };
 }
 
-export function buildContactMailto(payload: ContactPayload): string {
-  const subject = `【Infomii】${contactTopicLabel(payload.topic)}`;
+export function buildContactMailto(payload: ContactPayload, lang: SupportedLocale = "ja"): string {
+  const tr = siteText(lang);
+  const subject = `【Infomii】${tr(contactTopicLabel(payload.topic))}`;
   const body = [
-    payload.name ? `お名前: ${payload.name}` : null,
-    `返信先: ${payload.email}`,
+    payload.name ? `${tr("お名前:")} ${payload.name}` : null,
+    `${tr("返信先:")} ${payload.email}`,
     "",
     payload.message,
   ]

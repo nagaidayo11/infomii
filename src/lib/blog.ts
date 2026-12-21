@@ -1,3 +1,5 @@
+import type { SupportedLocale } from "@/lib/localized-content";
+import articles from "./site/articles.json";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -302,9 +304,22 @@ function renderMarkdownToHtml(markdown: string): { html: string; headings: BlogH
   return { html: out.join("\n"), headings };
 }
 
-function readMarkdownFile(filePath: string): BlogPost {
+function readMarkdownFile(filePath: string, lang: SupportedLocale): BlogPost {
   const raw = fs.readFileSync(filePath, "utf8");
-  const { frontmatter, body } = parseFrontmatter(raw);
+  const { frontmatter, body: original } = parseFrontmatter(raw);
+  const translations: Record<string, string[]> = articles;
+  const index = ["en", "ko", "zh"].indexOf(lang);
+  // Keep Markdown structure, links and frontmatter identifiers in the original file.
+  const translate = (line: string) => line.split(/(^#{1,5} |^\d+\. |^- |\||\*\*|\[|\]\([^)]+\)|｜|^> )/).map((part, i) => {
+    if (i % 2) return part;
+    const translated = translations[part.trim()]?.[index];
+    return translated ? part.replace(/\S.*\S|\S/, () => translated) : part;
+  }).join("");
+  const body = lang === "ja" ? original : original.split("\n").map(translate).join("\n");
+  if (lang !== "ja") {
+    frontmatter.title = translate(frontmatter.title ?? "");
+    frontmatter.description = translate(frontmatter.description ?? "");
+  }
   const slug = path.basename(filePath, ".md");
   const rendered = renderMarkdownToHtml(body);
 
@@ -327,11 +342,11 @@ function readMarkdownFile(filePath: string): BlogPost {
   };
 }
 
-export function getAllPosts(): BlogPostMeta[] {
+export function getAllPosts(lang: SupportedLocale = "ja"): BlogPostMeta[] {
   if (!fs.existsSync(BLOG_DIR)) return [];
   const files = fs.readdirSync(BLOG_DIR).filter((name) => name.endsWith(".md"));
   return files
-    .map((file) => readMarkdownFile(path.join(BLOG_DIR, file)))
+    .map((file) => readMarkdownFile(path.join(BLOG_DIR, file), lang))
     .sort((a, b) => (a.date < b.date ? 1 : -1))
     .map(({ slug, title, date, updated, description }) => ({
       slug,
@@ -342,10 +357,10 @@ export function getAllPosts(): BlogPostMeta[] {
     }));
 }
 
-export function getPostBySlug(slug: string): BlogPost | null {
+export function getPostBySlug(slug: string, lang: SupportedLocale = "ja"): BlogPost | null {
   const filePath = path.join(BLOG_DIR, `${slug}.md`);
   if (!fs.existsSync(filePath)) return null;
-  return readMarkdownFile(filePath);
+  return readMarkdownFile(filePath, lang);
 }
 
 export type BlogCategory = {
@@ -530,8 +545,8 @@ export function getPostCategories(slug: string): BlogCategory[] {
     .filter((c): c is BlogCategory => Boolean(c));
 }
 
-export function getPostsByCategory(categoryId: string): BlogPostMeta[] {
-  return getAllPosts().filter((post) => getPostCategoryIds(post.slug).includes(categoryId));
+export function getPostsByCategory(categoryId: string, lang: SupportedLocale = "ja"): BlogPostMeta[] {
+  return getAllPosts(lang).filter((post) => getPostCategoryIds(post.slug).includes(categoryId));
 }
 
 function slugTokens(slug: string): string[] {
@@ -539,8 +554,8 @@ function slugTokens(slug: string): string[] {
 }
 
 /** カテゴリ一致 + slug トークン重複でスコア付けした関連記事。弱関連は出さない。 */
-export function getRelatedPosts(slug: string, limit = 4, preferred: string[] = []): BlogPostMeta[] {
-  const all = getAllPosts();
+export function getRelatedPosts(slug: string, limit = 4, preferred: string[] = [], lang: SupportedLocale = "ja"): BlogPostMeta[] {
+  const all = getAllPosts(lang);
   const currentCategories = new Set(getPostCategoryIds(slug));
   const currentTokens = new Set(slugTokens(slug));
 
@@ -559,8 +574,8 @@ export function getRelatedPosts(slug: string, limit = 4, preferred: string[] = [
     .map((entry) => entry.post);
 }
 
-export function getPillarPosts(): BlogPostMeta[] {
-  const bySlug = new Map(getAllPosts().map((post) => [post.slug, post]));
+export function getPillarPosts(lang: SupportedLocale = "ja"): BlogPostMeta[] {
+  const bySlug = new Map(getAllPosts(lang).map((post) => [post.slug, post]));
   return BLOG_PILLAR_SLUGS.map((slug) => bySlug.get(slug)).filter(
     (post): post is BlogPostMeta => Boolean(post),
   );

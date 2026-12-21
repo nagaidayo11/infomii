@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -11,6 +13,7 @@ import { withAppClientQuery } from "@/lib/app-href";
 import { trackGa4Event } from "@/lib/analytics/ga4";
 
 function AuthConfirmedInner() {
+  const tr = useSiteText();
   const { isAppShell } = useClientShell();
   const searchParams = useSearchParams();
   const isAppClient = isAppShell || searchParams.get("client") === "app";
@@ -41,23 +44,23 @@ function AuthConfirmedInner() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
             </svg>
           </div>
-          <h1 className="text-xl font-semibold text-slate-900">メールアドレスを確認しました</h1>
+          <h1 className="text-xl font-semibold text-slate-900">{tr("メールアドレスを確認しました")}</h1>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            登録ありがとうございます。メールアドレスとパスワードでログインして、ページ作成を始められます。
+            {tr("登録ありがとうございます。メールアドレスとパスワードでログインして、ページ作成を始められます。")}
           </p>
           {isAppClient ? (
             <AppShellLink
               href={loginHref}
               className="app-touch-btn mt-6 inline-flex w-full items-center justify-center bg-[var(--app-accent)] font-semibold text-white"
             >
-              ログイン画面へ
+              {tr("ログイン画面へ")}
             </AppShellLink>
           ) : (
             <Link
               href={loginHref}
               className="app-button-native mt-6 inline-flex w-full min-h-[44px] items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold !text-white hover:bg-slate-800"
             >
-              ログイン画面へ
+              {tr("ログイン画面へ")}
             </Link>
           )}
         </div>

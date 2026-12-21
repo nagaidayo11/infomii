@@ -1,7 +1,10 @@
 "use client";
 
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
+import { setEditorContentLocale } from "@/components/editor/editor-content-locale";
+
 import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { EDITOR_FONT_OPTIONS } from "@/lib/editor-font-options";
 import { resolveGuestNavLinkLimit } from "@/lib/plan-limits";
 import { useHotelPlanAccess } from "@/lib/hooks/use-hotel-plan-tier";
@@ -41,6 +44,11 @@ import {
   type CardType,
 } from "./types";
 import { type SupportedLocale } from "@/lib/localized-content";
+import {
+  demoStorageKey,
+  localizeDemoCards,
+  readDemoStorage,
+} from "@/lib/demo/localize-demo";
 import {
   infoContentFromFacilityPreset,
   isFacilityInfoType,
@@ -104,7 +112,6 @@ type Editor2Props = {
   startUnselected?: boolean;
 };
 
-const DEMO_STORAGE_KEY = "editor2:demo-state:v2";
 const DEMO_FRONTDESK_PRESET_TYPES: CardType[] = ["hero", "welcome", "wifi", "faq", "emergency"];
 const TRANSLATION_OVERLAY_LABELS = "JA / EN / 中文 / 한국어";
 
@@ -150,6 +157,9 @@ export function Editor2({
   demoPreviewUrl = "/p/demo-hub-menu",
   startUnselected = false,
 }: Editor2Props) {
+  const tr = useSiteText();
+  const siteLang = useSiteLanguage();
+  setEditorContentLocale(siteLang);
   const isDemoMode = mode === "demo";
   const { isAppShell } = useClientShell();
   const { showToast } = useAppToast();
@@ -168,7 +178,7 @@ export function Editor2({
   const confirmUser = useCallback(
     async (options: AppConfirmOptions | string) => {
       if (typeof options === "string") {
-        if (useAppEditorChrome) return appConfirm({ title: "確認", message: options });
+        if (useAppEditorChrome) return appConfirm({ title: tr("確認"), message: options });
         return typeof window !== "undefined" ? window.confirm(options) : false;
       }
       if (useAppEditorChrome) return appConfirm(options);
@@ -189,7 +199,7 @@ export function Editor2({
   const [bulkFontOpen, setBulkFontOpen] = useState(false);
   const [bulkFontFamily, setBulkFontFamily] = useState<string>("");
   const [bulkFontAnchor, setBulkFontAnchor] = useState<{ top: number; left: number } | null>(null);
-  const editorLocale: SupportedLocale = "ja";
+  const editorLocale: SupportedLocale = isDemoMode ? siteLang : "ja";
   const [localeTranslating, setLocaleTranslating] = useState(false);
   const { planTier: effectivePlanTier, storedPlanTier } = useHotelPlanAccess(isDemoMode);
   const planTier = effectivePlanTier as EditorPlanTier;
@@ -288,7 +298,7 @@ export function Editor2({
     (type: CardType) => {
       if (!useAppEditorChrome) return;
       const label = CARD_TYPE_LABELS[type] ?? type;
-      showToast(`「${label}」を追加しました`, "success");
+      showToast(tr("「{label}」を追加しました").replace("{label}", tr(label)), "success");
       setCloseLibraryNonce((n) => n + 1);
       setOpenSettingsNonce((n) => n + 1);
     },
@@ -297,10 +307,10 @@ export function Editor2({
 
   const addCard = useCallback(
     (type: CardType, index?: number) => {
-      addCardRaw(type, index, libraryAudience);
+      addCardRaw(type, index, libraryAudience, siteLang);
       notifyBlockPlaced(type);
     },
-    [addCardRaw, libraryAudience, notifyBlockPlaced],
+    [addCardRaw, libraryAudience, notifyBlockPlaced, siteLang],
   );
   const updateCard = useEditor2Store((s) => s.updateCard);
   const reorderCards = useEditor2Store((s) => s.reorderCards);
@@ -414,7 +424,7 @@ export function Editor2({
     if (!isDemoMode) return;
     if (typeof window !== "undefined") {
       try {
-        const raw = window.localStorage.getItem(DEMO_STORAGE_KEY);
+        const raw = readDemoStorage(siteLang);
         if (raw) {
           const parsed = JSON.parse(raw) as {
             cards?: typeof cards;
@@ -427,7 +437,7 @@ export function Editor2({
             };
           };
           if (Array.isArray(parsed.cards) && parsed.cards.length > 0) {
-            setCards(parsed.cards);
+            setCards(localizeDemoCards(parsed.cards, siteLang));
             selectCard(startUnselected ? null : (parsed.cards[0]?.id ?? null));
             if (parsed.background) {
               setPageBackground({
@@ -456,13 +466,17 @@ export function Editor2({
       : useAppEditorChrome
         ? getStarterCardTypes("personal")
         : STARTER_CARD_TYPES;
-    const starterCards = starterTypes.map((type, i) =>
-      createEmptyCard(
-        type,
-        `demo-${i}-${Math.random().toString(36).slice(2, 8)}`,
-        i,
-        useAppEditorChrome ? "personal" : "hotel",
-      )
+    const starterCards = localizeDemoCards(
+      starterTypes.map((type, i) =>
+        createEmptyCard(
+          type,
+          `demo-${i}-${Math.random().toString(36).slice(2, 8)}`,
+          i,
+          useAppEditorChrome ? "personal" : "hotel",
+          siteLang,
+        )
+      ),
+      siteLang,
     );
     setCards(starterCards);
     selectCard(startUnselected ? null : (starterCards[0]?.id ?? null));
@@ -472,13 +486,19 @@ export function Editor2({
       slug: "demo-preview",
       publicUrl: demoPreviewUrl,
     });
-  }, [isDemoMode, demoPreviewUrl, setCards, selectCard, setPageMeta, setPageBackground, startUnselected, useAppEditorChrome]);
+  }, [isDemoMode, demoPreviewUrl, setCards, selectCard, setPageMeta, setPageBackground, startUnselected, useAppEditorChrome, siteLang]);
+
+  useLayoutEffect(() => {
+    if (!isDemoMode || siteLang === "ja") return;
+    const localized = localizeDemoCards(cards, siteLang);
+    if (JSON.stringify(localized) !== JSON.stringify(cards)) setCards(localized);
+  }, [isDemoMode, siteLang, cards, setCards]);
 
   useEffect(() => {
     if (!isDemoMode || typeof window === "undefined") return;
     try {
       window.localStorage.setItem(
-        DEMO_STORAGE_KEY,
+        demoStorageKey(siteLang),
         JSON.stringify({
           cards,
           background: {
@@ -503,6 +523,7 @@ export function Editor2({
     pageGradientTo,
     pageGradientAngle,
     setAutosaveStatus,
+    siteLang,
   ]);
 
   useEffect(() => {
@@ -859,7 +880,7 @@ export function Editor2({
       if (!canUseCardType(type, planTier)) {
         if (isDemoMode) {
           const tierLabel = getMinimumPlanForCardType(type) === "business" ? "Business" : "Pro";
-          setDemoLockMessage(`このブロックは${tierLabel}プラン限定です。`);
+          setDemoLockMessage(tr("このブロックは{plan}プラン限定です。").replace("{plan}", tierLabel));
         } else {
           openPlanUpsell(type);
         }
@@ -883,8 +904,8 @@ export function Editor2({
       const usage = await getCurrentHotelTranslationUsage().catch(() => null);
       if (usage && usage.usedRuns >= usage.includedRuns) {
         return flow === "preview"
-          ? `未翻訳項目があります。今月の翻訳実行枠（${usage.includedRuns}回）に達しているためプレビューできません。`
-          : `未翻訳項目があります。今月の翻訳実行枠（${usage.includedRuns}回）に達しているため公開できません。`;
+          ? tr("未翻訳項目があります。今月の翻訳実行枠（{count}回）に達しているためプレビューできません。").replace("{count}", String(usage.includedRuns))
+          : tr("未翻訳項目があります。今月の翻訳実行枠（{count}回）に達しているため公開できません。").replace("{count}", String(usage.includedRuns));
       }
 
       setLocaleTranslating(true);
@@ -931,13 +952,13 @@ export function Editor2({
             if (remaining.length === 0) return null;
             lastFailure =
               flow === "preview"
-                ? "一部の文章を翻訳できませんでした。プレビューは訳が揃ってから開きます。"
-                : "一部の文章を翻訳できませんでした。時間をおいて再試行してください。";
+                ? tr("一部の文章を翻訳できませんでした。プレビューは訳が揃ってから開きます。")
+                : tr("一部の文章を翻訳できませんでした。時間をおいて再試行してください。");
           } catch {
             lastFailure =
               flow === "preview"
-                ? "自動翻訳に失敗しました。時間をおいて再試行するか、そのままプレビューを続けられます。"
-                : "自動翻訳に失敗しました。時間をおいて再試行してください。";
+                ? tr("自動翻訳に失敗しました。時間をおいて再試行するか、そのままプレビューを続けられます。")
+                : tr("自動翻訳に失敗しました。時間をおいて再試行してください。");
           }
         }
         return lastFailure;
@@ -987,7 +1008,7 @@ export function Editor2({
 
   const publishNow = useCallback(async (opts?: { silent?: boolean }) => {
     if (isDemoMode) {
-      setDemoLockMessage("デモモードではプレビュー・公開・QR発行はできません。無料登録で続きから編集できます。");
+      setDemoLockMessage(tr("デモモードではプレビュー・公開・QR発行はできません。無料登録で続きから編集できます。"));
       return;
     }
     if (!pageId) return;
@@ -1020,7 +1041,7 @@ export function Editor2({
         });
       }
     } catch (e) {
-      alert(e instanceof Error ? e.message : "公開処理に失敗しました。");
+      alert(e instanceof Error ? e.message : tr("公開処理に失敗しました。"));
     } finally {
       setPublishing(false);
     }
@@ -1028,7 +1049,7 @@ export function Editor2({
 
   const handlePublishClick = useCallback(async () => {
     if (isDemoMode) {
-      setDemoLockMessage("デモモードではプレビュー・公開・QR発行はできません。無料登録で続きから編集できます。");
+      setDemoLockMessage(tr("デモモードではプレビュー・公開・QR発行はできません。無料登録で続きから編集できます。"));
       return;
     }
     await publishNow();
@@ -1041,7 +1062,7 @@ export function Editor2({
         if (!canUseCardType(type, planTier)) {
           if (isDemoMode) {
             const tierLabel = getMinimumPlanForCardType(type) === "business" ? "Business" : "Pro";
-            setDemoLockMessage(`このセットには${tierLabel}プラン限定ブロックが含まれています。`);
+            setDemoLockMessage(tr("このセットには{plan}プラン限定ブロックが含まれています。").replace("{plan}", tierLabel));
           } else {
             openPlanUpsell(type);
           }
@@ -1060,11 +1081,11 @@ export function Editor2({
           placed += 1;
           continue;
         }
-        addCardRaw(type, undefined, libraryAudience);
+        addCardRaw(type, undefined, libraryAudience, siteLang);
         placed += 1;
       }
       if (useAppEditorChrome && placed > 0) {
-        showToast(`${placed}件のブロックを追加しました`, "success");
+        showToast(tr("{count}件のブロックを追加しました").replace("{count}", String(placed)), "success");
         setCloseLibraryNonce((n) => n + 1);
         setOpenSettingsNonce((n) => n + 1);
       }
@@ -1077,6 +1098,7 @@ export function Editor2({
       isDemoMode,
       openPlanUpsell,
       useAppEditorChrome,
+      siteLang,
       showToast,
       setCloseLibraryNonce,
       setOpenSettingsNonce,
@@ -1089,7 +1111,7 @@ export function Editor2({
       if (!content) return;
       addCardWithContent("info", content);
       if (useAppEditorChrome) {
-        showToast(`「${preset.label}」を追加しました`, "success");
+        showToast(tr("「{label}」を追加しました").replace("{label}", tr(preset.label)), "success");
         setCloseLibraryNonce((n) => n + 1);
         setOpenSettingsNonce((n) => n + 1);
       }
@@ -1099,7 +1121,7 @@ export function Editor2({
 
   const handleClearAll = useCallback(async () => {
     if (cards.length === 0) return;
-    const ok = await confirmUser("このページのブロックをすべて削除します。よろしいですか？");
+    const ok = await confirmUser(tr("このページのブロックをすべて削除します。よろしいですか？"));
     if (!ok) return;
     clearCards();
     if (!pageId) return;
@@ -1111,7 +1133,7 @@ export function Editor2({
       });
       setAutosaveStatus({ isSaving: false, lastSavedAt: Date.now(), saveError: null });
     } catch (err) {
-      const msg = err instanceof Error ? err.message : "保存に失敗しました";
+      const msg = err instanceof Error ? err.message : tr("保存に失敗しました");
       setAutosaveStatus({ isSaving: false, saveError: msg });
     }
   }, [cards.length, clearCards, pageId, setAutosaveStatus]);
@@ -1130,7 +1152,7 @@ export function Editor2({
 
   const handleTogglePublished = useCallback(async () => {
     if (isDemoMode) {
-      setDemoLockMessage("デモモードでは公開状態の変更は利用できません。無料登録で解放されます。");
+      setDemoLockMessage(tr("デモモードでは公開状態の変更は利用できません。無料登録で解放されます。"));
       return;
     }
     if (!pageMeta.slug || publishToggleLoading) return;
@@ -1140,7 +1162,7 @@ export function Editor2({
       await setInformationStatusBySlug(pageMeta.slug, nextStatus);
       setPublishStatus(nextStatus);
       if (useAppEditorChrome) {
-        showToast(nextStatus === "published" ? "公開しました" : "非公開にしました", "success");
+        showToast(nextStatus === "published" ? tr("公開しました") : tr("非公開にしました"), "success");
         appTapHaptic("success");
       }
       if (nextStatus === "published") {
@@ -1149,7 +1171,7 @@ export function Editor2({
         setPublishedBaselineSignature(null);
       }
     } catch (e) {
-      alert(e instanceof Error ? e.message : "公開状態の変更に失敗しました。");
+      alert(e instanceof Error ? e.message : tr("公開状態の変更に失敗しました。"));
     } finally {
       setPublishToggleLoading(false);
     }
@@ -1160,14 +1182,14 @@ export function Editor2({
 
     if (hotelRole === "editor") {
       notifyUser(
-        "未反映の編集があります。プレビュー・QRを表示するには、先にツールバーの「公開申請」を送信するか、承認後に公開ページへ反映してください。",
+        tr("未反映の編集があります。プレビュー・QRを表示するには、先にツールバーの「公開申請」を送信するか、承認後に公開ページへ反映してください。"),
         "error",
       );
       return false;
     }
 
     notifyUser(
-      "未反映の変更があります。プレビュー・QRを表示するには、先にツールバーの「公開更新」で公開ページへ反映してください。",
+      tr("未反映の変更があります。プレビュー・QRを表示するには、先にツールバーの「公開更新」で公開ページへ反映してください。"),
       "error",
     );
     return false;
@@ -1176,13 +1198,13 @@ export function Editor2({
   /** 公開済みページのみ: 保存してQR/URLモーダルを開く（初回公開は「公開」ボタンを使用） */
   const handleQrClick = useCallback(async () => {
     if (isDemoMode) {
-      setDemoLockMessage("デモモードではプレビュー・公開・QR発行はできません。無料登録で続きから編集できます。");
+      setDemoLockMessage(tr("デモモードではプレビュー・公開・QR発行はできません。無料登録で続きから編集できます。"));
       return;
     }
     if (!pageId || !pageMeta.slug) return;
     if (publishStatus !== "published") {
       notifyUser(
-        "QRコードを表示するには、先にページを公開してください。\n「公開」ボタンから公開すると、URLとQRを確認できます。",
+        tr("QRコードを表示するには、先にページを公開してください。\n「公開」ボタンから公開すると、URLとQRを確認できます。"),
         "error",
       );
       return;
@@ -1191,7 +1213,7 @@ export function Editor2({
     const saveErr = useEditor2Store.getState().saveError;
     if (saveErr) {
       notifyUser(
-        `最新の編集がサーバーに保存できていません。\n${saveErr}\n\nツールバーの「再試行」で保存してから、もう一度 QR / URL を押してください。`,
+        tr("最新の編集がサーバーに保存できていません。\n{error}\n\nツールバーの「再試行」で保存してから、もう一度 QR / URL を押してください。").replace("{error}", saveErr),
         "error",
       );
       return;
@@ -1210,7 +1232,7 @@ export function Editor2({
         slug: pageMeta.slug,
       });
     } catch (e) {
-      notifyUser(e instanceof Error ? e.message : "保存に失敗しました。", "error");
+      notifyUser(e instanceof Error ? e.message : tr("保存に失敗しました。"), "error");
     } finally {
       setQrModalPreparing(false);
     }
@@ -1226,11 +1248,11 @@ export function Editor2({
   );
 
   const handlePreviewClick = useCallback(async () => {
-    if (guardDemoAction("デモモードではプレビュー・公開・QR発行はできません。無料登録で続きから編集できます。")) {
+    if (guardDemoAction(tr("デモモードではプレビュー・公開・QR発行はできません。無料登録で続きから編集できます。"))) {
       return;
     }
     if (!pageId || !pageMeta.slug) {
-      notifyUser("プレビューするページが見つかりません。一度保存してから再度お試しください。", "error");
+      notifyUser(tr("プレビューするページが見つかりません。一度保存してから再度お試しください。"), "error");
       return;
     }
 
@@ -1249,10 +1271,10 @@ export function Editor2({
     if (!useSameTabPreview) {
       // Must open the tab synchronously on tap — await before window.open breaks mobile Safari.
       // Keep the placeholder until translation is saved, so the guest page is not the untranslated draft.
-      previewWindow = openGuestPreviewPlaceholderTab();
+      previewWindow = openGuestPreviewPlaceholderTab(siteLang);
       if (!previewWindow) {
         notifyUser(
-          "プレビューを別タブで開けませんでした。ブラウザのポップアップブロックを解除してから、もう一度お試しください。",
+          tr("プレビューを別タブで開けませんでした。ブラウザのポップアップブロックを解除してから、もう一度お試しください。"),
           "error",
         );
         return;
@@ -1266,7 +1288,7 @@ export function Editor2({
       if (saveErr) {
         closeGuestPreviewTab(previewWindow);
         notifyUser(
-          `最新の編集がサーバーに保存できていません。\n${saveErr}\n\nツールバーの「再試行」で保存してから、もう一度プレビューを押してください。`,
+          tr("最新の編集がサーバーに保存できていません。\n{error}\n\nツールバーの「再試行」で保存してから、もう一度プレビューを押してください。").replace("{error}", saveErr),
           "error",
         );
         return;
@@ -1274,7 +1296,7 @@ export function Editor2({
 
       const translationError = await ensureTranslationsBeforeGuestAction({ translationSource: "preview" });
       if (translationError) {
-        const continuePreview = await confirmUser(`${translationError}\n\nこのままプレビューを開きますか？`);
+        const continuePreview = await confirmUser(`${translationError}\n\n${tr("このままプレビューを開きますか？")}`);
         if (!continuePreview) {
           closeGuestPreviewTab(previewWindow);
           return;
@@ -1312,6 +1334,7 @@ export function Editor2({
     }
   }, [
     guardDemoAction,
+    siteLang,
     pageMeta.slug,
     pageId,
     flushAutosaveNow,
@@ -1321,7 +1344,7 @@ export function Editor2({
   ]);
 
   const handlePublishClickStrict = useCallback(async () => {
-    if (guardDemoAction("デモモードではプレビュー・公開・QR発行はできません。無料登録で続きから編集できます。")) {
+    if (guardDemoAction(tr("デモモードではプレビュー・公開・QR発行はできません。無料登録で続きから編集できます。"))) {
       return;
     }
     if (openQualityGateIfNeeded("publish", "publish_click_strict")) {
@@ -1332,7 +1355,7 @@ export function Editor2({
       const err = useEditor2Store.getState().saveError;
       if (err) {
         notifyUser(
-          `最新の編集がサーバーに保存できていません。\n${err}\n\nツールバーの保存エラー横「再試行」で保存してから、もう一度お試しください。`,
+          tr("最新の編集がサーバーに保存できていません。\n{error}\n\nツールバーの保存エラー横「再試行」で保存してから、もう一度お試しください。").replace("{error}", err),
           "error",
         );
         return;
@@ -1342,12 +1365,12 @@ export function Editor2({
     try {
       if (hotelRole === "editor") {
         if (!pageMeta.slug) {
-          notifyUser("公開申請対象ページが見つかりません。", "error");
+          notifyUser(tr("公開申請対象ページが見つかりません。"), "error");
           return;
         }
         await requestPublishApprovalBySlug(pageMeta.slug);
         setHasPendingApproval(true);
-        notifyUser("公開申請を送信しました。オーナー/管理者の承認後に公開されます。", "success");
+        notifyUser(tr("公開申請を送信しました。オーナー/管理者の承認後に公開されます。"), "success");
         return;
       }
       if ((hotelRole === "owner" || hotelRole === "admin") && hasPendingApproval && pageMeta.slug) {
@@ -1356,7 +1379,7 @@ export function Editor2({
         setHasPendingApproval(false);
         setPublishStatus("published");
         setPublishedBaselineSignature(buildEditorContentSignatureFromStore());
-        notifyUser("公開申請を承認し、公開しました。", "success");
+        notifyUser(tr("公開申請を承認し、公開しました。"), "success");
         return;
       }
       await handlePublishClick();
@@ -1377,7 +1400,7 @@ export function Editor2({
 
   const handleTogglePublishedStrict = useCallback(async () => {
     if (isDemoMode) {
-      setDemoLockMessage("デモモードでは公開状態の変更は利用できません。無料登録で解放されます。");
+      setDemoLockMessage(tr("デモモードでは公開状態の変更は利用できません。無料登録で解放されます。"));
       return;
     }
     setTogglePublishBusy(true);
@@ -1394,7 +1417,7 @@ export function Editor2({
       const saveErr = useEditor2Store.getState().saveError;
       if (saveErr) {
         notifyUser(
-          `最新の編集がサーバーに保存できていません。\n${saveErr}\n\nツールバーの「再試行」で保存してから、もう一度ゲスト公開をオンにしてください。`,
+          tr("最新の編集がサーバーに保存できていません。\n{error}\n\nツールバーの「再試行」で保存してから、もう一度ゲスト公開をオンにしてください。").replace("{error}", saveErr),
           "error",
         );
         return;
@@ -1446,7 +1469,7 @@ export function Editor2({
   const onBulkFontFromAnchor = useCallback(
     (anchorEl: HTMLElement) => {
       if (isDemoMode) {
-        setDemoLockMessage("デモモードでは詳細設定は利用できません。無料登録で解放されます。");
+        setDemoLockMessage(tr("デモモードでは詳細設定は利用できません。無料登録で解放されます。"));
         return;
       }
       bulkFontSnapshotRef.current = cloneCardsSnapshot(cards);
@@ -1516,7 +1539,7 @@ export function Editor2({
           onBulkFont={onBulkFontFromAnchor}
           onPreview={handlePreviewClick}
           onPublish={handlePublishClickStrict}
-          publishActionLabel={publishActionLabel}
+          publishActionLabel={tr(publishActionLabel)}
           onQr={handleQrClick}
           onTogglePublished={hotelRole === "editor" ? undefined : handleTogglePublishedStrict}
           publishToggleLoading={publishToggleLoading}
@@ -1530,7 +1553,7 @@ export function Editor2({
         <EditorTopBar
           backHref={isDemoMode ? "/lp/business" : "/dashboard"}
           demoMode={isDemoMode}
-          pageTitle={isDemoMode ? "デモ編集画面" : pageMeta.title}
+          pageTitle={isDemoMode ? tr("デモ編集画面") : pageMeta.title}
           saving={isSaving}
           lastSavedAt={lastSavedAt}
           saveError={saveError}
@@ -1549,7 +1572,7 @@ export function Editor2({
           onPreview={handlePreviewClick}
           previewPreparing={previewBusy || localeTranslating}
           onPublish={handlePublishClickStrict}
-          publishActionLabel={publishActionLabel}
+          publishActionLabel={tr(publishActionLabel)}
           onQr={handleQrClick}
           onTogglePublished={isDemoMode || hotelRole === "editor" ? undefined : handleTogglePublishedStrict}
           publishToggleLoading={publishToggleLoading}
@@ -1565,41 +1588,41 @@ export function Editor2({
   const showEditorBusyOverlay =
     previewBusy || publishFlowBusy || publishing || togglePublishBusy || qrModalPreparing;
   const showBusinessTranslationOverlay = isBusinessPlan && localeTranslating;
-  let editorBusyTitle = "公開中...";
-  let editorBusySubtitle = "保存と公開設定を実行しています";
+  let editorBusyTitle = tr("公開中...");
+  let editorBusySubtitle = tr("保存と公開設定を実行しています");
   if (previewBusy && showBusinessTranslationOverlay) {
-    editorBusyTitle = `${TRANSLATION_OVERLAY_LABELS} 一括翻訳中...`;
-    editorBusySubtitle = "プレビュー用に翻訳確認中です";
+    editorBusyTitle = tr("{langs} 一括翻訳中...").replace("{langs}", TRANSLATION_OVERLAY_LABELS);
+    editorBusySubtitle = tr("プレビュー用に翻訳確認中です");
   } else if (previewBusy) {
-    editorBusyTitle = "プレビュー準備中...";
-    editorBusySubtitle = "保存してプレビューを開きます";
+    editorBusyTitle = tr("プレビュー準備中...");
+    editorBusySubtitle = tr("保存してプレビューを開きます");
   } else if (togglePublishBusy) {
     if (showBusinessTranslationOverlay) {
-      editorBusyTitle = `${TRANSLATION_OVERLAY_LABELS} 一括翻訳中...`;
-      editorBusySubtitle = "公開前に多言語データを整えています";
+      editorBusyTitle = tr("{langs} 一括翻訳中...").replace("{langs}", TRANSLATION_OVERLAY_LABELS);
+      editorBusySubtitle = tr("公開前に多言語データを整えています");
     } else {
-      editorBusyTitle = "公開準備中...";
+      editorBusyTitle = tr("公開準備中...");
       editorBusySubtitle =
         publishStatus === "published"
-          ? "公開OFFへ切り替えています"
-          : "公開ONへ切り替えています";
+          ? tr("公開OFFへ切り替えています")
+          : tr("公開ONへ切り替えています");
     }
   } else if (qrModalPreparing) {
-    editorBusyTitle = "QRを表示しています";
-    editorBusySubtitle = "最新の編集内容を保存しています";
+    editorBusyTitle = tr("QRを表示しています");
+    editorBusySubtitle = tr("最新の編集内容を保存しています");
   } else if (publishFlowBusy && showBusinessTranslationOverlay) {
     editorBusyTitle =
-      publishStatus === "published" ? "公開中の内容を更新しています" : `${TRANSLATION_OVERLAY_LABELS} 一括翻訳中...`;
+      publishStatus === "published" ? tr("公開中の内容を更新しています") : tr("{langs} 一括翻訳中...").replace("{langs}", TRANSLATION_OVERLAY_LABELS);
     editorBusySubtitle =
       publishStatus === "published"
-        ? `多言語を再生成しています（${TRANSLATION_OVERLAY_LABELS}）`
-        : "公開前に多言語データを取得・反映しています";
+        ? tr("多言語を再生成しています（{langs}）").replace("{langs}", TRANSLATION_OVERLAY_LABELS)
+        : tr("公開前に多言語データを取得・反映しています");
   } else if (publishFlowBusy) {
-    editorBusyTitle = publishStatus === "published" ? "公開中の内容を更新しています" : "公開準備中...";
+    editorBusyTitle = publishStatus === "published" ? tr("公開中の内容を更新しています") : tr("公開準備中...");
     editorBusySubtitle =
       publishStatus === "published"
-        ? "保存と公開内容の反映を実行しています"
-        : "保存と公開処理を実行しています";
+        ? tr("保存と公開内容の反映を実行しています")
+        : tr("保存と公開処理を実行しています");
   }
 
   return (
@@ -1617,7 +1640,7 @@ export function Editor2({
                 if (!canUseCardType(type, planTier)) {
                   if (isDemoMode) {
                     const tierLabel = getMinimumPlanForCardType(type) === "business" ? "Business" : "Pro";
-                    setDemoLockMessage(`このブロックは${tierLabel}プラン限定です。`);
+                    setDemoLockMessage(tr("このブロックは{plan}プラン限定です。").replace("{plan}", tierLabel));
                   } else {
                     openPlanUpsell(type);
                   }
@@ -1632,7 +1655,7 @@ export function Editor2({
               onLockedAddCard={(type) => {
                 if (isDemoMode) {
                   const tierLabel = getMinimumPlanForCardType(type) === "business" ? "Business" : "Pro";
-                  setDemoLockMessage(`このブロックは${tierLabel}プラン限定です。`);
+                  setDemoLockMessage(tr("このブロックは{plan}プラン限定です。").replace("{plan}", tierLabel));
                 } else {
                   openPlanUpsell(type);
                 }
@@ -1668,7 +1691,8 @@ export function Editor2({
                   guestShell={previewGuestShell}
                   showChildBack={previewIsChildPage}
                   pageSlug={pageMeta.slug}
-                  pageTitle={pageMeta.title}
+                  pageTitle={isDemoMode ? tr("デモ編集画面") : pageMeta.title}
+                  previewLocale={siteLang}
                   headerTitleFontFamily={headerTitleFontFamily}
                   headerTitleFontSize={headerTitleFontSize}
                   isBusinessPlan={isBusinessPlan}
@@ -1784,7 +1808,7 @@ export function Editor2({
           onLockedAddCard={(type) => {
             if (isDemoMode) {
               const tierLabel = getMinimumPlanForCardType(type) === "business" ? "Business" : "Pro";
-              setDemoLockMessage(`このブロックは${tierLabel}プラン限定です。`);
+              setDemoLockMessage(tr("このブロックは{plan}プラン限定です。").replace("{plan}", tierLabel));
             } else {
               openPlanUpsell(type);
             }
@@ -1797,13 +1821,13 @@ export function Editor2({
                 <div>
                   <h3 className="text-lg font-semibold text-slate-900">
                     {planUpsellState.requiredPlan === "business"
-                      ? "この機能はBusinessプラン限定です"
-                      : "この機能はProプラン以上で利用できます"}
+                      ? tr("この機能はBusinessプラン限定です")
+                      : tr("この機能はProプラン以上で利用できます")}
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed text-slate-600">
                     {planUpsellState.requiredPlan === "business"
-                      ? "Businessプランにアップグレードすると、今選んだ機能をすぐ使えます。"
-                      : "Proプランにアップグレードすると、訴求ブロックやページ上限の拡張が利用できます。"}
+                      ? tr("Businessプランにアップグレードすると、今選んだ機能をすぐ使えます。")
+                      : tr("Proプランにアップグレードすると、訴求ブロックやページ上限の拡張が利用できます。")}
                   </p>
                 </div>
                 <span
@@ -1818,20 +1842,20 @@ export function Editor2({
               <div className="mt-4 grid grid-cols-3 gap-2 text-xs">
                 <div className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-2 text-slate-600">
                   <p className="font-semibold text-slate-700">Free</p>
-                  <p className="mt-1 text-[11px]">1ページ運用</p>
+                  <p className="mt-1 text-[11px]">{tr("1ページ運用")}</p>
                 </div>
                 <div className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-2 text-slate-600">
                   <p className="font-semibold text-slate-700">Pro</p>
-                  <p className="mt-1 text-[11px]">ページ・分析の拡張</p>
+                  <p className="mt-1 text-[11px]">{tr("ページ・分析の拡張")}</p>
                 </div>
                 <div className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-2 text-slate-700">
                   <p className="font-semibold">Business</p>
-                  <p className="mt-1 text-[11px]">無制限 + 多言語/運用</p>
+                  <p className="mt-1 text-[11px]">{tr("無制限 + 多言語/運用")}</p>
                 </div>
               </div>
               {planUpsellState.lockedType ? (
                 <p className="mt-3 text-xs text-slate-500">
-                  選択ブロック: {CARD_TYPE_LABELS[planUpsellState.lockedType] ?? planUpsellState.lockedType}
+                  {tr("選択ブロック:")} {tr(CARD_TYPE_LABELS[planUpsellState.lockedType] ?? planUpsellState.lockedType)}
                 </p>
               ) : null}
               <div className="mt-5 flex flex-wrap justify-end gap-2">
@@ -1840,7 +1864,7 @@ export function Editor2({
                   onClick={() => setPlanUpsellState({ open: false, lockedType: null, requiredPlan: "business" })}
                   className="min-h-[44px] rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
                 >
-                  閉じる
+                  {tr("閉じる")}
                 </button>
                 <a
                   href={isAppShell ? "/settings/billing" : "/lp/business#pricing-plans"}
@@ -1850,10 +1874,10 @@ export function Editor2({
                   className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-slate-900 px-4 py-2 text-sm font-medium !text-white no-underline hover:bg-slate-800"
                 >
                   {isAppShell
-                    ? "プランを見る"
+                    ? tr("プランを見る")
                     : planUpsellState.requiredPlan === "business"
-                      ? "Businessプランを見る"
-                      : "Proプランを見る"}
+                      ? tr("Businessプランを見る")
+                      : tr("Proプランを見る")}
                 </a>
               </div>
             </div>
@@ -1889,7 +1913,7 @@ export function Editor2({
         {demoLockMessage && (
           <div className="ui-overlay-fade fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
             <div className="ui-pop-in w-full max-w-md rounded-lg border border-[#e6e8eb] bg-white p-5 shadow-md">
-              <h3 className="text-lg font-semibold text-slate-900">デモモード制限</h3>
+              <h3 className="text-lg font-semibold text-slate-900">{tr("デモモード制限")}</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">{demoLockMessage}</p>
               <div className="mt-5 flex justify-end gap-2">
                 <button
@@ -1897,13 +1921,13 @@ export function Editor2({
                   onClick={() => setDemoLockMessage(null)}
                   className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
                 >
-                  閉じる
+                  {tr("閉じる")}
                 </button>
                 <a
                   href="/login?ref=demo-editor&next=%2Fdashboard%3Ftab%3Dcreate"
                   className="rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold !text-white no-underline hover:bg-slate-800"
                 >
-                  無料登録して続ける
+                  {tr("無料登録して続ける")}
                 </a>
               </div>
             </div>
@@ -1913,13 +1937,13 @@ export function Editor2({
           <AppBottomSheet
             open={bulkFontOpen}
             onClose={cancelBulkFontModal}
-            title="フォント一括変更"
+            title={tr("フォント一括変更")}
             panelClassName="app-bottom-sheet-panel--bulk-font"
           >
             <p className="editor-bulk-font-hint px-3 text-sm text-[var(--app-text-muted)]">
-              候補を選ぶと即時プレビューされます。確定は「一括適用」です。
+              {tr("候補を選ぶと即時プレビューされます。確定は「一括適用」です。")}
             </p>
-            <div className="editor-bulk-font-options" role="listbox" aria-label="フォント候補">
+            <div className="editor-bulk-font-options" role="listbox" aria-label={tr("フォント候補")}>
               {EDITOR_FONT_OPTIONS.map((opt) => (
                 <button
                   key={opt.label + opt.value}
@@ -1942,14 +1966,14 @@ export function Editor2({
             </div>
             <div className="editor-bulk-font-actions">
               <button type="button" className="app-sheet-action" onClick={cancelBulkFontModal}>
-                閉じる
+                {tr("閉じる")}
               </button>
               <button
                 type="button"
                 className="app-sheet-action app-sheet-action--primary"
                 onClick={applyBulkFontModal}
               >
-                一括適用
+                {tr("一括適用")}
               </button>
             </div>
           </AppBottomSheet>
@@ -1960,8 +1984,8 @@ export function Editor2({
             className="ui-pop-in fixed z-[90] w-[min(420px,calc(100vw-20px))] rounded-lg border border-[#e6e8eb] bg-white p-5 shadow-md"
             style={{ top: bulkFontAnchor.top, left: bulkFontAnchor.left }}
           >
-            <h3 className="text-lg font-semibold text-slate-900">フォント一括変更</h3>
-            <p className="mt-1 text-sm text-slate-500">選ぶとプレビューに反映されます。</p>
+            <h3 className="text-lg font-semibold text-slate-900">{tr("フォント一括変更")}</h3>
+            <p className="mt-1 text-sm text-slate-500">{tr("選ぶとプレビューに反映されます。")}</p>
             <div className="mt-3 max-h-[min(45vh,320px)] space-y-1 overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch]">
               {EDITOR_FONT_OPTIONS.map((opt) => (
                 <button
@@ -1980,13 +2004,13 @@ export function Editor2({
                   }
                 >
                   <span className="text-xs font-medium">
-                    {opt.label.replace("（読みやすい標準）", "").replace("（Shippori Mincho）", "")}
+                    {tr(opt.label).replace(tr("（読みやすい標準）"), "").replace("（Shippori Mincho）", "")}
                     {bulkFontFamily === opt.value && (
                       <span className="ml-1.5 text-emerald-700" aria-hidden="true">✓</span>
                     )}
                   </span>
                   <span className="text-base" style={opt.value ? { fontFamily: opt.value } : undefined}>
-                    館内のご案内 Aa
+                    {tr("館内のご案内 Aa")}
                   </span>
                 </button>
               ))}
@@ -1997,14 +2021,14 @@ export function Editor2({
                 onClick={cancelBulkFontModal}
                 className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
               >
-                閉じる
+                {tr("閉じる")}
               </button>
               <button
                 type="button"
                 onClick={applyBulkFontModal}
                 className="rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold !text-white hover:bg-slate-800"
               >
-                一括適用
+                {tr("一括適用")}
               </button>
             </div>
           </div>

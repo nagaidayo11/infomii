@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { purchaseAppleSubscription } from "@/lib/apple-iap-client";
@@ -28,6 +30,7 @@ export function UpgradeCtaBanner({
   publishedCount,
   maxPublishedPages,
 }: UpgradeCtaBannerProps) {
+  const tr = useSiteText();
   const { isAppShell } = useClientShell();
   const useAppStore = isAppShell || (shouldUseAppleIapBilling() && isNativeIapAvailable());
 
@@ -48,10 +51,10 @@ export function UpgradeCtaBanner({
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3 className="text-sm font-semibold text-slate-900">
-              Proプランで{PLAN_PAGE_LIMITS.pro}ページ・分析まで拡張できます
+              {tr("Proプランで")}{PLAN_PAGE_LIMITS.pro}{tr("ページ・分析まで拡張できます")}
             </h3>
             <p className="mt-1 text-xs text-slate-500">
-              無料プランは{PLAN_PAGE_LIMITS.free}ページまで。インバウンドやチーム運用はBusinessが本命です。
+              {tr("無料プランは")}{PLAN_PAGE_LIMITS.free}{tr("ページまで。インバウンドやチーム運用はBusinessが本命です。")}
             </p>
           </div>
           <div className="flex w-full shrink-0 flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
@@ -67,7 +70,7 @@ export function UpgradeCtaBanner({
               variant="secondary"
               className="w-full justify-center !rounded-md !border-slate-900 !bg-slate-900 !px-3 !py-2 !text-sm !font-medium !text-white hover:!border-slate-800 hover:!bg-slate-800 sm:w-auto"
             >
-              Proを申し込む（¥1,280/月）
+              {tr("Proを申し込む（¥1,280/月）")}
             </DashboardCheckoutButton>
           </div>
         </div>
@@ -81,10 +84,10 @@ export function UpgradeCtaBanner({
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3 className="text-sm font-semibold text-amber-900">
-              ページ数の上限に近づいています
+              {tr("ページ数の上限に近づいています")}
             </h3>
             <p className="mt-1 text-xs text-amber-800">
-              公開中 {publishedCount}/{maxPublishedPages} 件。Businessプランで無制限まで拡張できます。
+              {tr("公開中")} {publishedCount}/{maxPublishedPages} {tr("件。Businessプランで無制限まで拡張できます。")}
             </p>
           </div>
           <div className="flex w-full shrink-0 flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
@@ -95,7 +98,7 @@ export function UpgradeCtaBanner({
               {pricingLabel}
             </Link>
             <DashboardCheckoutButton plan="business" useAppStore={useAppStore} variant="secondary" className="w-full justify-center !rounded-md sm:w-auto">
-              Businessプランを申し込む（¥3,480/月）
+              {tr("Businessプランを申し込む（¥3,480/月）")}
             </DashboardCheckoutButton>
           </div>
         </div>
@@ -119,6 +122,7 @@ function DashboardCheckoutButton({
   className?: string;
   children: React.ReactNode;
 }) {
+  const tr = useSiteText();
   const [loading, setLoading] = useState(false);
   const [canManageBilling, setCanManageBilling] = useState(true);
   const [message, setMessage] = useState<string | null>(null);
@@ -182,12 +186,12 @@ function DashboardCheckoutButton({
         onClick={handleClick}
         disabled={loading || !canManageBilling}
       >
-        {loading ? "処理中…" : children}
+        {loading ? tr("処理中…") : children}
       </Button>
       {!canManageBilling ? (
-        <p className="text-xs text-slate-500">課金操作はオーナーのみ可能です。オーナーに依頼してください。</p>
+        <p className="text-xs text-slate-500">{tr("課金操作はオーナーのみ可能です。オーナーに依頼してください。")}</p>
       ) : null}
-      {message ? <p className="text-xs text-rose-600">{message}</p> : null}
+      {message ? <p className="text-xs text-rose-600">{tr(message)}</p> : null}
     </div>
   );
 }

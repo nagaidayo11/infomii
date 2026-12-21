@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -20,6 +22,7 @@ import { useAppToast } from "@/components/app-shell/AppToastProvider";
 import { useClientShell } from "@/components/app-shell/useClientShell";
 
 export function LiveOpsQuickOps({ opsKey }: { opsKey: LiveOpsKey }) {
+  const tr = useSiteText();
   const def = LIVE_OPS_DEFINITIONS[opsKey];
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -165,21 +168,21 @@ export function LiveOpsQuickOps({ opsKey }: { opsKey: LiveOpsKey }) {
     <div className="app-main-container mx-auto max-w-lg space-y-5 pb-10">
       <header className="app-page-header">
         <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
-          {def.quickOpsEyebrow}
+          {tr(def.quickOpsEyebrow)}
         </p>
-        <h1 className="mt-1 app-page-title">{def.quickOpsTitle}</h1>
-        <p className="app-page-subtitle">{def.quickOpsSubtitle}</p>
+        <h1 className="mt-1 app-page-title">{tr(def.quickOpsTitle)}</h1>
+        <p className="app-page-subtitle">{tr(def.quickOpsSubtitle)}</p>
       </header>
 
       {!canEdit && !loading ? (
         <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-900">
-          閲覧権限のため更新できません。オーナーに編集権限の付与を依頼してください。
+          {tr("閲覧権限のため更新できません。オーナーに編集権限の付与を依頼してください。")}
         </p>
       ) : null}
 
       {error ? (
         <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">
-          {error}
+          {tr(error)}
         </div>
       ) : null}
 
@@ -200,23 +203,23 @@ export function LiveOpsQuickOps({ opsKey }: { opsKey: LiveOpsKey }) {
         </div>
       ) : pageMissing ? (
         <EmptyBlock
-          title="ページが見つかりません"
+          title={tr("ページが見つかりません")}
           body="指定のページにアクセスできないか、削除されている可能性があります。"
           actionHref="/dashboard/pages"
-          actionLabel="ページ一覧へ"
+          actionLabel={tr("ページ一覧へ")}
         />
       ) : pagesWithOps.length === 0 ? (
         <EmptyBlock
-          title={def.emptyNoBlocksTitle}
-          body={def.emptyNoBlocksBody}
+          title={tr(def.emptyNoBlocksTitle)}
+          body={tr(def.emptyNoBlocksBody)}
           actionHref={pageIdParam ? `/editor/${pageIdParam}` : "/dashboard/pages"}
-          actionLabel={pageIdParam ? "編集画面で追加" : "ページ一覧へ"}
+          actionLabel={pageIdParam ? tr("編集画面で追加") : tr("ページ一覧へ")}
         />
       ) : (
         <>
           <section className="space-y-2">
             <label className="block text-xs font-medium text-slate-500" htmlFor="ops-page">
-              対象ページ
+              {tr("対象ページ")}
             </label>
             <select
               id="ops-page"
@@ -226,7 +229,7 @@ export function LiveOpsQuickOps({ opsKey }: { opsKey: LiveOpsKey }) {
             >
               {pagesWithOps.map((p) => (
                 <option key={p.id} value={p.id}>
-                  {p.title || "無題のページ"}
+                  {p.title || tr("無題のページ")}
                 </option>
               ))}
             </select>
@@ -243,14 +246,14 @@ export function LiveOpsQuickOps({ opsKey }: { opsKey: LiveOpsKey }) {
               title={def.emptyPageNoBlocksTitle}
               body={def.emptyPageNoBlocksBody}
               actionHref={`/editor/${pageIdParam}`}
-              actionLabel="編集画面を開く"
+              actionLabel={tr("編集画面を開く")}
             />
           ) : (
             <>
               {pageTargets.length > 1 ? (
                 <section className="space-y-2">
                   <label className="block text-xs font-medium text-slate-500" htmlFor="ops-card">
-                    ブロック
+                    {tr("ブロック")}
                   </label>
                   <select
                     id="ops-card"
@@ -273,7 +276,7 @@ export function LiveOpsQuickOps({ opsKey }: { opsKey: LiveOpsKey }) {
 
               <section className="space-y-3">
                 <div className="flex items-end justify-between gap-2">
-                  <h2 className="text-sm font-semibold text-slate-800">混雑レベル</h2>
+                  <h2 className="text-sm font-semibold text-slate-800">{tr("混雑レベル")}</h2>
                   <p className="text-xs text-slate-500">{updatedLabel}</p>
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -309,7 +312,7 @@ export function LiveOpsQuickOps({ opsKey }: { opsKey: LiveOpsKey }) {
 
               <section className="space-y-2">
                 <label className="block text-xs font-medium text-slate-500" htmlFor="ops-note">
-                  メモ（任意）
+                  {tr("メモ（任意）")}
                 </label>
                 <textarea
                   id="ops-note"
@@ -320,7 +323,7 @@ export function LiveOpsQuickOps({ opsKey }: { opsKey: LiveOpsKey }) {
                     setSaveNotice(null);
                   }}
                   rows={2}
-                  placeholder="例: 最終入場は9:00です"
+                  placeholder={tr("例: 最終入場は9:00です")}
                   className="min-h-[72px] w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-900 outline-none placeholder:text-slate-400 focus:border-slate-400 focus:ring-2 focus:ring-slate-200 disabled:opacity-60"
                 />
               </section>
@@ -331,7 +334,7 @@ export function LiveOpsQuickOps({ opsKey }: { opsKey: LiveOpsKey }) {
                 onClick={() => void handleSave()}
                 className="app-button-native inline-flex min-h-[52px] w-full items-center justify-center rounded-xl bg-slate-900 px-4 text-base font-semibold !text-white transition hover:bg-slate-800 disabled:opacity-60"
               >
-                {saving ? "保存中…" : "更新する"}
+                {saving ? tr("保存中…") : tr("更新する")}
               </button>
 
               {pageIdParam ? (
@@ -340,7 +343,7 @@ export function LiveOpsQuickOps({ opsKey }: { opsKey: LiveOpsKey }) {
                     href={`/editor/${pageIdParam}`}
                     className="font-medium text-slate-600 underline-offset-2 hover:underline"
                   >
-                    編集画面を開く
+                    {tr("編集画面を開く")}
                   </a>
                 </p>
               ) : null}

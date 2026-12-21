@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useClientShell } from "@/components/app-shell/useClientShell";
@@ -74,6 +76,7 @@ export function PublishModal({
   variant = "publish-success",
   showBusinessUpsell = false,
 }: PublishModalProps) {
+  const tr = useSiteText();
   const isShare = variant === "share";
   const { isAppShell } = useClientShell();
   const [mounted, setMounted] = useState(false);
@@ -247,18 +250,18 @@ export function PublishModal({
             )}
           </div>
           <h2 id="publish-modal-title" className="text-xl font-semibold text-slate-900">
-            {isAppShell ? (isShare ? "送る・見せる" : "公開できました") : isShare ? "QR・リンク" : "公開しました"}
+            {isAppShell ? (isShare ? tr("送る・見せる") : tr("公開できました")) : isShare ? tr("QR・リンク") : tr("公開しました")}
           </h2>
           <p className="mt-1 text-sm text-slate-500">
-            {isAppShell ? "共有で送る、QRを見せる。相手はアプリ不要です。" : pageTitle}
+            {isAppShell ? tr("共有で送る、QRを見せる。相手はアプリ不要です。") : pageTitle}
           </p>
         </div>
 
         <div className="publish-modal-content space-y-5 p-4 sm:p-6">
           {isAppShell ? (
             <div className="publish-app-summary">
-              <p className="publish-app-summary-kicker">公開ページ</p>
-              <p className="publish-app-summary-title">{pageTitle || "無題のページ"}</p>
+              <p className="publish-app-summary-kicker">{tr("公開ページ")}</p>
+              <p className="publish-app-summary-title">{pageTitle || tr("無題のページ")}</p>
             </div>
           ) : null}
 
@@ -272,10 +275,10 @@ export function PublishModal({
                   className={action.className}
                   aria-label={
                     action.id === "share"
-                      ? "共有"
+                      ? tr("共有")
                       : action.id === "copy"
-                        ? "リンクをコピー"
-                        : "ページを開く"
+                        ? tr("リンクをコピー")
+                        : tr("ページを開く")
                   }
                 >
                   <span className="publish-share-btn-icon">{action.icon}</span>
@@ -303,7 +306,7 @@ export function PublishModal({
 
           <div className="publish-qr-section flex flex-col items-center">
             <p className="mb-3 text-xs font-medium uppercase tracking-wide text-slate-400">
-              {isAppShell ? "QRを見せる" : "QRコード"}
+              {isAppShell ? tr("QRを見せる") : tr("QRコード")}
             </p>
             <div className="flex shrink-0 overflow-hidden rounded-2xl border-2 border-slate-100 bg-white p-3 shadow-inner">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -318,7 +321,7 @@ export function PublishModal({
           </div>
 
           <div className="publish-url-section">
-            <p className="mb-1.5 text-xs font-medium text-slate-500">公開URL</p>
+            <p className="mb-1.5 text-xs font-medium text-slate-500">{tr("公開URL")}</p>
             <input
               type="text"
               readOnly
@@ -340,16 +343,16 @@ export function PublishModal({
                 Grow with Business
               </p>
               <p className="relative mt-1 text-sm font-semibold text-slate-900">
-                外国語ゲストにも同じ案内を届けませんか？
+                {tr("外国語ゲストにも同じ案内を届けませんか？")}
               </p>
               <p className="relative mt-1 text-xs leading-relaxed text-slate-600">
-                Businessなら公開時に主要言語へ展開し、言語切替・チーム編集まで施設単位で回せます。
+                {tr("Businessなら公開時に主要言語へ展開し、言語切替・チーム編集まで施設単位で回せます。")}
               </p>
               <a
                 href="/settings/billing"
                 className="relative mt-3 inline-flex min-h-[40px] items-center justify-center rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold !text-white shadow-sm hover:bg-emerald-800"
               >
-                Businessを確認する
+                {tr("Businessを確認する")}
               </a>
             </div>
           ) : null}
@@ -361,7 +364,7 @@ export function PublishModal({
             onClick={onClose}
             className="min-h-[44px] rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold !text-white hover:bg-slate-800"
           >
-            閉じる
+            {tr("閉じる")}
           </button>
         </div>
       </div>

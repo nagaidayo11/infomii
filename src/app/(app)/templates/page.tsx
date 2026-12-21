@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
+
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
@@ -351,6 +353,7 @@ function usePreviewPaintReady(enabled: boolean, nonce: string) {
  * Use Template creates a page and populates cards, then opens the editor.
  */
 export default function TemplatesPage() {
+  const tr = useSiteText();
   const clientShell = useClientShell();
   const { isAppShell } = clientShell;
   const router = useRouter();
@@ -674,14 +677,14 @@ export default function TemplatesPage() {
                   <div className="flex min-h-0 flex-1 flex-col">
                     <div className="flex shrink-0 items-center justify-between gap-3 px-4 py-3">
                       <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                        テンプレートプレビュー
+                        {tr("テンプレートプレビュー")}
                       </p>
                       <button
                         type="button"
                         onClick={closePreview}
                         className="app-button-native shrink-0 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
                       >
-                        閉じる
+                        {tr("閉じる")}
                       </button>
                     </div>
                     <div className="min-h-0 flex-1 overflow-hidden">{previewGuestView}</div>
@@ -692,7 +695,7 @@ export default function TemplatesPage() {
                         onClick={() => void handleUseTemplate(previewTemplate.id)}
                         className="app-button-native inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-slate-900 px-4 text-sm font-semibold !text-white hover:bg-slate-800 disabled:opacity-60"
                       >
-                        {usingId === previewTemplate.id ? "作成中…" : "このテンプレートを使う"}
+                        {usingId === previewTemplate.id ? tr("作成中…") : tr("このテンプレートを使う")}
                       </button>
                     </div>
                   </div>
@@ -701,19 +704,19 @@ export default function TemplatesPage() {
                     <div className="flex min-h-0 flex-col overflow-y-auto border-b border-slate-100 px-5 py-5 sm:px-7 sm:py-6 lg:border-b-0 lg:border-r">
                       <div className="flex items-start justify-between gap-3">
                         <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                          テンプレートプレビュー
+                          {tr("テンプレートプレビュー")}
                         </p>
                         <button
                           type="button"
                           onClick={closePreview}
                           className="app-button-native shrink-0 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50 lg:hidden"
                         >
-                          閉じる
+                          {tr("閉じる")}
                         </button>
                       </div>
                       {previewCategoryLabel ? (
                         <p className="mt-3 inline-flex w-fit rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600">
-                          {previewCategoryLabel}
+                          {tr(previewCategoryLabel)}
                         </p>
                       ) : null}
                       <h3 className="mt-2 text-xl font-bold leading-snug tracking-tight text-slate-900 sm:text-2xl">
@@ -721,12 +724,12 @@ export default function TemplatesPage() {
                       </h3>
                       <p className="mt-3 text-sm leading-relaxed text-slate-600">
                         {previewTemplate.description?.trim() ||
-                          "この型からすぐ編集を始められます。写真も文言もあとから自由に変更できます。"}
+                          tr("この型からすぐ編集を始められます。写真も文言もあとから自由に変更できます。")}
                       </p>
 
                       {previewIncluded.length > 0 ? (
                         <div className="mt-5">
-                          <p className="text-xs font-semibold text-slate-800">含まれている主なブロック</p>
+                          <p className="text-xs font-semibold text-slate-800">{tr("含まれている主なブロック")}</p>
                           <ul className="mt-2 space-y-1.5">
                             {previewIncluded.map((label) => (
                               <li
@@ -734,13 +737,13 @@ export default function TemplatesPage() {
                                 className="flex items-start gap-2 text-sm leading-snug text-slate-600"
                               >
                                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600" aria-hidden />
-                                <span>{label}</span>
+                                <span>{tr(label)}</span>
                               </li>
                             ))}
                           </ul>
                           {previewContentCardCount > previewIncluded.length ? (
                             <p className="mt-2 text-[11px] text-slate-400">
-                              全{previewContentCardCount}ブロック構成
+                              {previewContentCardCount} {tr("ブロック構成")}
                             </p>
                           ) : null}
                         </div>
@@ -748,11 +751,11 @@ export default function TemplatesPage() {
 
                       <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50/80 px-3.5 py-3">
                         <p className="text-xs font-semibold text-slate-800">
-                          ゲストナビ: {getTemplateGuestNavLabel(previewNavStyle)}
+                          {tr("ゲストナビ:")} {tr(getTemplateGuestNavLabel(previewNavStyle))}
                         </p>
                         <p className="mt-1 text-[11px] leading-relaxed text-slate-500">
-                          {getTemplateGuestNavHint(previewNavStyle)}
-                          。ページ作成時にこの設定が入ります。あとからページ設定で変更できます。
+                          {tr(getTemplateGuestNavHint(previewNavStyle))}
+                          {tr("。ページ作成時にこの設定が入ります。あとからページ設定で変更できます。")}
                         </p>
                       </div>
 
@@ -763,14 +766,14 @@ export default function TemplatesPage() {
                           onClick={() => void handleUseTemplate(previewTemplate.id)}
                           className="app-button-native inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-slate-900 px-4 text-sm font-semibold !text-white hover:bg-slate-800 disabled:opacity-60"
                         >
-                          {usingId === previewTemplate.id ? "作成中…" : "このテンプレートを使う"}
+                          {usingId === previewTemplate.id ? tr("作成中…") : tr("このテンプレートを使う")}
                         </button>
                         <button
                           type="button"
                           onClick={closePreview}
                           className="app-button-native hidden min-h-[40px] w-full items-center justify-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 hover:bg-slate-50 lg:inline-flex"
                         >
-                          閉じる
+                          {tr("閉じる")}
                         </button>
                       </div>
                     </div>
@@ -799,22 +802,22 @@ export default function TemplatesPage() {
     return (
       <>
         <AppTabPage
-          title="テンプレート"
-          description="旅行・推し活・おでかけ。近い型からすぐ始められます。"
+          title={tr("テンプレート")}
+          description={tr("旅行・推し活・おでかけ。近い型からすぐ始められます。")}
           className="pb-4"
           contentClassName="space-y-4"
         >
           <AppSection revealDelay={0}>
             <section className="app-template-intro">
-              <p className="app-template-intro-kicker">個人向けテンプレ</p>
-              <h2 className="app-template-intro-title">作りたい雰囲気から選ぶ</h2>
+              <p className="app-template-intro-kicker">{tr("個人向けテンプレ")}</p>
+              <h2 className="app-template-intro-title">{tr("作りたい雰囲気から選ぶ")}</h2>
               <p className="app-template-intro-body">
-                旅のしおり、ライブ遠征、リンクまとめ。あとから写真も文章も自由に変えられます。
+                {tr("旅のしおり、ライブ遠征、リンクまとめ。あとから写真も文章も自由に変えられます。")}
               </p>
             </section>
           </AppSection>
           <AppSection revealDelay={0}>
-            <div className="app-template-recommend-rail" aria-label="おすすめテンプレート">
+            <div className="app-template-recommend-rail" aria-label={tr("おすすめテンプレート")}>
               {APP_TEMPLATE_RECOMMENDS.map((item) => (
                 <Link
                   key={item.href}
@@ -829,33 +832,33 @@ export default function TemplatesPage() {
                   className="app-template-recommend-card app-pressable no-underline"
                   style={{ "--template-recommend-image": `url(${item.image})` } as CSSProperties}
                 >
-                  <span className="app-template-recommend-kicker">{item.kicker}</span>
-                  <span className="app-template-recommend-title">{item.title}</span>
-                  <span className="app-template-recommend-body">{item.body}</span>
+                  <span className="app-template-recommend-kicker">{tr(item.kicker)}</span>
+                  <span className="app-template-recommend-title">{tr(item.title)}</span>
+                  <span className="app-template-recommend-body">{tr(item.body)}</span>
                 </Link>
               ))}
             </div>
           </AppSection>
           <AppSection revealDelay={0}>
             <AppSegmentedControl
-              options={TEMPLATE_AUDIENCE_OPTIONS}
+              options={TEMPLATE_AUDIENCE_OPTIONS.map(option => ({ ...option, label: tr(option.label) }))}
               value={audience}
               onChange={(next) => setAudience(next as TemplateMarketplaceAudience)}
-              ariaLabel="テンプレートの向け先"
+              ariaLabel={tr("テンプレートの向け先")}
             />
           </AppSection>
           <AppSection revealDelay={0}>
             <AppSegmentedControl
-              options={visibleCategories}
+              options={visibleCategories.map(option => ({ ...option, label: tr(option.label) }))}
               value={category}
               onChange={setCategory}
-              ariaLabel="テンプレートカテゴリ"
+              ariaLabel={tr("テンプレートカテゴリ")}
             />
           </AppSection>
 
           {error ? (
             <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
-              {error}
+              {tr(error)}
             </div>
           ) : null}
 
@@ -872,16 +875,16 @@ export default function TemplatesPage() {
             ) : !hasTemplates ? (
               <AppEmptyState
                 icon={<AppIconEmptyTemplates />}
-                title="テンプレートがまだありません"
-                description="しばらくしてからもう一度お試しください。"
+                title={tr("テンプレートがまだありません")}
+                description={tr("しばらくしてからもう一度お試しください。")}
               />
             ) : (
               <div key={`${audience}-${category}`} className="space-y-6 dashboard-tab-fade">
                 {showCaseStudyFeatured ? (
                   <AppSection className="app-template-group space-y-2" revealDelay={0}>
-                    <h2 className="app-template-section-heading">導入事例テンプレ</h2>
+                    <h2 className="app-template-section-heading">{tr("導入事例テンプレ")}</h2>
                     <p className="text-sm text-[var(--app-text-muted)]">
-                      ビジネスホテル・温泉旅館・リゾートの導入イメージ。実際の運用に近い構成から始められます。
+                      {tr("ビジネスホテル・温泉旅館・リゾートの導入イメージ。実際の運用に近い構成から始められます。")}
                     </p>
                     <TemplateRail
                       items={caseStudyTemplates}
@@ -909,11 +912,11 @@ export default function TemplatesPage() {
                           {group.sectionLabel}
                         </h2>
                       ) : null}
-                      <h3 className="app-template-category-heading">{group.label}</h3>
+                      <h3 className="app-template-category-heading">{tr(group.label)}</h3>
                       <TemplateRail
                         items={group.items}
                         variant="app"
-                        groupLabel={group.label}
+                        groupLabel={tr(group.label)}
                         highlightSlug={highlightSlug}
                         usingId={usingId}
                         onUse={handleUseTemplate}
@@ -935,9 +938,9 @@ export default function TemplatesPage() {
     <div className="app-main-container space-y-6">
       <header className="app-page-header flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
-          <h1 className="app-page-title">テンプレート</h1>
+          <h1 className="app-page-title">{tr("テンプレート")}</h1>
           <p className="app-page-subtitle">
-            ゲスト案内・館内ハブ・混雑ボードなど、Infomiiで作れる宿泊ページの型から選べます。
+            {tr("ゲスト案内・館内ハブ・混雑ボードなど、Infomiiで作れる宿泊ページの型から選べます。")}
           </p>
         </div>
         <PageHelp
@@ -961,14 +964,14 @@ export default function TemplatesPage() {
                 : "bg-white font-medium text-slate-600 ring-1 ring-[#e6e8eb] hover:bg-slate-50")
             }
           >
-            {c.label}
+            {tr(c.label)}
           </button>
         ))}
       </div>
 
       {error && (
         <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
-          {error}
+          {tr(error)}
         </div>
       )}
 
@@ -985,24 +988,24 @@ export default function TemplatesPage() {
           </div>
         ) : !hasTemplates ? (
           <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/50 p-8 text-center">
-            <p className="text-slate-600">テンプレートがまだありません。</p>
+            <p className="text-slate-600">{tr("テンプレートがまだありません。")}</p>
             <p className="mt-1 text-sm text-slate-500">
-              管理者が Supabase の templates テーブルに登録するとここに表示されます。
+              {tr("管理者が Supabase の templates テーブルに登録するとここに表示されます。")}
             </p>
             <Link
               href="/dashboard"
               className="app-button-native mt-3 inline-block rounded-lg bg-slate-900 px-3 py-1.5 text-sm font-semibold !text-white shadow-sm hover:bg-slate-800"
             >
-              ダッシュボードに戻る
+              {tr("ダッシュボードに戻る")}
             </Link>
           </div>
         ) : (
           <div key={`${audience}-${category}`} className="space-y-6 dashboard-tab-fade">
             {showCaseStudyFeatured ? (
               <AppSection className="space-y-2">
-                <h2 className="text-base font-bold tracking-tight text-slate-800">導入事例テンプレ</h2>
+                <h2 className="text-base font-bold tracking-tight text-slate-800">{tr("導入事例テンプレ")}</h2>
                 <p className="text-sm text-slate-600">
-                  ビジネスホテル・温泉旅館・リゾートの導入イメージ。実際の運用に近い構成から始められます。
+                  {tr("ビジネスホテル・温泉旅館・リゾートの導入イメージ。実際の運用に近い構成から始められます。")}
                 </p>
                 <TemplateRail
                   items={caseStudyTemplates}
@@ -1028,11 +1031,11 @@ export default function TemplatesPage() {
                       {group.sectionLabel}
                     </h2>
                   ) : null}
-                  <h3 className="text-sm font-semibold text-slate-700">{group.label}</h3>
+                  <h3 className="text-sm font-semibold text-slate-700">{tr(group.label)}</h3>
                   <TemplateRail
                     items={group.items}
                     variant="default"
-                    groupLabel={group.label}
+                    groupLabel={tr(group.label)}
                     highlightSlug={highlightSlug}
                     usingId={usingId}
                     onUse={handleUseTemplate}
@@ -1046,9 +1049,9 @@ export default function TemplatesPage() {
       </div>
 
       <p className="text-center text-sm text-slate-400">
-        <Link href="/dashboard" className="hover:text-slate-600">← ダッシュボード</Link>
+        <Link href="/dashboard" className="hover:text-slate-600">{tr("← ダッシュボード")}</Link>
         {" · "}
-        <Link href="/dashboard/pages" className="hover:text-slate-600">ページ一覧</Link>
+        <Link href="/dashboard/pages" className="hover:text-slate-600">{tr("ページ一覧")}</Link>
       </p>
 
       {previewDialog}
@@ -1072,6 +1075,7 @@ function TemplatePreviewGuestView({
   clientShell: ReturnType<typeof useClientShell>;
   framed: boolean;
 }) {
+  const lang = useSiteLanguage();
   const header = (
     <div className="flex items-start justify-between gap-2">
       <h1 className="min-w-0 flex-1 break-words text-[15px] font-bold leading-tight tracking-tight text-slate-900">
@@ -1081,7 +1085,7 @@ function TemplatePreviewGuestView({
         <GuestHamburgerMenu
           tabs={shellTabs}
           currentSlug="preview"
-          locale="ja"
+          locale={lang}
           clientApp={clientShell.isAppShell}
           previewMode
           contained={framed}
@@ -1095,14 +1099,14 @@ function TemplatePreviewGuestView({
       <GuestBottomTabBar
         tabs={shellTabs}
         currentSlug="preview"
-        locale="ja"
+        locale={lang}
         clientApp={clientShell.isAppShell}
         previewMode
       />
     ) : null;
 
   const body = (
-    <LocaleProvider value="ja">
+    <LocaleProvider value={lang}>
       <ClientShellContext.Provider value={{ ...clientShell, isNativeUi: false }}>
         <div
           className="guest-page guest-content-gutter min-h-full w-full"

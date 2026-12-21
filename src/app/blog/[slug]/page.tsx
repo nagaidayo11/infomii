@@ -1,3 +1,5 @@
+import { landingLanguage } from "@/lib/lp/language";
+import { siteText } from "@/lib/site/text";
 import { exampleFor } from "../examples";
 import { topicFor } from "../topics";
 import s from "../journal.module.css";
@@ -32,11 +34,13 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: BlogPostPageProps): Promise<Metadata> {
+  const lang = await landingLanguage();
+  const tr = siteText(lang);
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = getPostBySlug(slug, lang);
   if (!post) {
     return {
-      title: "記事が見つかりません",
+      title: tr("記事が見つかりません"),
       robots: { index: false, follow: false },
     };
   }
@@ -64,8 +68,10 @@ export async function generateMetadata({
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
+  const lang = await landingLanguage();
+  const tr = siteText(lang);
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = getPostBySlug(slug, lang);
   if (!post) notFound();
 
   const categories = getPostCategories(post.slug);
@@ -74,6 +80,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     post.slug,
     Math.max(3, post.relatedSlugs?.length ?? 0),
     post.relatedSlugs,
+    lang,
   );
   const tocHeadings = post.headings.filter((heading) => heading.level === 2);
   const jsonLd = [
@@ -88,8 +95,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         : {}),
     }),
     breadcrumbJsonLd([
-      { name: "ホーム", path: "/lp/business" },
-      { name: "ブログ", path: "/blog" },
+      { name: tr("ホーム"), path: "/lp/business" },
+      { name: tr("ブログ"), path: "/blog" },
       ...(primaryCategory
         ? [
             {
@@ -122,7 +129,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     headings.splice(
       headings.filter((h) => before.includes(`id="${h.id}"`)).length,
       0,
-      { id: "example", level: 2, text: "構成例　" + example.title.ja },
+      { id: "example", level: 2, text: tr("構成例") + " " + example.title[lang] },
     );
   const contents = (
     <ol className={s.contents}>
@@ -138,18 +145,18 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     <main className={s.wrap}>
       <JsonLd data={jsonLd} />
       <article data-format={layout}>
-        <nav aria-label="パンくず" className={s.crumb}>
-          <Link href="/blog">ブログ</Link>
+        <nav aria-label={tr("パンくず")} className={s.crumb}>
+          <Link href="/blog">{tr("ブログ")}</Link>
           {categories.map((c) => (
             <Link key={c.id} href={`/blog/category/${c.id}`}>
-              {c.label}
+              {tr(c.label)}
             </Link>
           ))}
         </nav>
         <header className={s.lead}>
           <div>
             <p className={s.meta}>
-              公開 {post.date} {post.updated && `　更新 ${post.updated}`}
+              {lang === "ja" ? "公開" : tr("公開日")} {post.date} {post.updated && `　${tr("更新")} ${post.updated}`}
             </p>
             <h1>
               {post.title.split("｜")[0]}
@@ -163,24 +170,24 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </header>
         <div className={s.columns}>
           <aside>
-            <nav aria-label="目次">
-              <strong>この記事の目次</strong>
+            <nav aria-label={tr("目次")}>
+              <strong>{tr("この記事の目次")}</strong>
               {contents}
               <Link className={s.button} href="/login?ref=blog&next=%2Fdashboard%3Ftab%3Dcreate">
-                無料ではじめる →
+                {tr("無料ではじめる →")}
               </Link>
             </nav>
           </aside>
           <div>
             <details className={s.mobile}>
-              <summary>この記事の目次</summary>
+              <summary>{tr("この記事の目次")}</summary>
               {contents}
             </details>
             <p className={s.mobileStart}>
               <Link className={s.button} href="/login?ref=blog&next=%2Fdashboard%3Ftab%3Dcreate">
-                無料ではじめる →
+                {tr("無料ではじめる →")}
               </Link>
-              <Link href="/demo/editor">登録なしでデモを試す</Link>
+              <Link href="/demo/editor">{tr("登録なしでデモを試す")}</Link>
             </p>
             {intro && (
               <div
@@ -204,21 +211,21 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       </article>
       <nav
         className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 py-6"
-        aria-label="記事を読み終えた方へ"
+        aria-label={tr("記事を読み終えた方へ")}
       >
         <Link
           className="font-semibold underline underline-offset-4"
           href="/blog#articles"
         >
-          ← 記事一覧へ
+          {tr("← 記事一覧へ")}
         </Link>
         <Link className={s.button} href="/login?ref=blog&next=%2Fdashboard%3Ftab%3Dcreate">
-          無料ではじめる →
+          {tr("無料ではじめる →")}
         </Link>
       </nav>
       {relatedPosts.length > 0 && (
         <section className={s.archive}>
-          <h2>関連する記事</h2>
+          <h2>{tr("関連する記事")}</h2>
           <Articles posts={relatedPosts} />
         </section>
       )}

@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
+
 import { useState } from "react";
 import Link from "next/link";
 import { nanoid } from "nanoid";
@@ -23,6 +25,8 @@ type NewPageOnboardingProps = {
  * Empty-canvas helper: add starter blocks or open templates.
  */
 export function NewPageOnboarding({ pageId, pageTitle }: NewPageOnboardingProps) {
+  const tr = useSiteText();
+  const lang = useSiteLanguage();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { isAppShell } = useClientShell();
@@ -48,7 +52,7 @@ export function NewPageOnboarding({ pageId, pageTitle }: NewPageOnboardingProps)
         : "hotel";
       const starterTypes = getStarterCardTypes(audience);
       const cards = starterTypes.map((type, i) =>
-        createEmptyCard(type, nanoid(10), i, audience),
+        createEmptyCard(type, nanoid(10), i, audience, lang),
       );
       const { updatedIds } = await savePageCards(pageId, cards);
       const merged = cards.map((c) => ({
@@ -86,15 +90,15 @@ export function NewPageOnboarding({ pageId, pageTitle }: NewPageOnboardingProps)
           </div>
         ) : null}
         <h2 className="text-lg font-semibold text-slate-900">
-          {isAppShell ? "ここから作っていこう" : "空のページです"}
+          {isAppShell ? tr("ここから作っていこう") : tr("空のページです")}
         </h2>
         <p className={"truncate text-sm text-slate-500 " + (isAppShell ? "mt-1" : "mt-1")}>
-          {pageTitle || "無題のページ"}
+          {pageTitle || tr("無題のページ")}
         </p>
         <p className="mt-3 text-sm leading-relaxed text-slate-600">
           {isAppShell
-            ? "下の「追加」から好きなブロックを選ぶか、旅のしおり向けの基本セットを一括で入れられます。"
-            : "左のライブラリからブロックを追加するか、下のショートカットを使って始めてください。"}
+            ? tr("下の「追加」から好きなブロックを選ぶか、旅のしおり向けの基本セットを一括で入れられます。")
+            : tr("左のライブラリからブロックを追加するか、下のショートカットを使って始めてください。")}
         </p>
 
         <div className="mt-5 space-y-2">
@@ -110,10 +114,10 @@ export function NewPageOnboarding({ pageId, pageTitle }: NewPageOnboardingProps)
             }
           >
             {loading
-              ? "追加中…"
+              ? tr("追加中…")
               : isAppShell
                 ? `基本セットを入れる（${starterAudienceLabel()}）`
-                : "基本ブロックを入れる"}
+                : tr("基本ブロックを入れる")}
           </button>
           <Link
             href={toShellHref("/templates")}
@@ -124,9 +128,9 @@ export function NewPageOnboarding({ pageId, pageTitle }: NewPageOnboardingProps)
                 : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50")
             }
           >
-            はじめの型を見る
+            {tr("はじめの型を見る")}
           </Link>
-          {error ? <p className="text-sm text-red-600">{error}</p> : null}
+          {error ? <p className="text-sm text-red-600">{tr(error)}</p> : null}
         </div>
       </div>
     </div>

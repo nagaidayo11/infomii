@@ -1,3 +1,7 @@
+"use client";
+
+import { useSiteText } from "@/components/SiteLanguage";
+
 type PageStatusPillProps = {
   status: "draft" | "published";
   className?: string;
@@ -5,6 +9,7 @@ type PageStatusPillProps = {
 
 /** Unified draft / published badge for SaaS lists. */
 export function PageStatusPill({ status, className = "" }: PageStatusPillProps) {
+  const tr = useSiteText();
   const published = status === "published";
   return (
     <span
@@ -16,7 +21,7 @@ export function PageStatusPill({ status, className = "" }: PageStatusPillProps) 
         (className ? ` ${className}` : "")
       }
     >
-      {published ? "公開中" : "下書き"}
+      {published ? tr("公開中") : tr("下書き")}
     </span>
   );
 }

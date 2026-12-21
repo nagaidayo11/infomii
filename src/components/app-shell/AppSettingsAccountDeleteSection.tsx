@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AppSettingsCard } from "@/components/app-shell/AppSettingsCard";
@@ -10,6 +12,7 @@ import { deleteCurrentUserAccount } from "@/lib/account-api";
 import { withAppClientQuery } from "@/lib/app-href";
 
 export function AppSettingsAccountDeleteSection() {
+  const tr = useSiteText();
   const { isAppShell } = useClientShell();
   const { confirm, prompt } = useAppDialog();
   const router = useRouter();
@@ -70,14 +73,14 @@ export function AppSettingsAccountDeleteSection() {
       disabled={busy}
     >
       {isAppShell ? <AppSettingsIconDelete size={22} /> : null}
-      <span>{busy ? "削除中…" : "アカウントを削除"}</span>
+      <span>{busy ? tr("削除中…") : tr("アカウントを削除")}</span>
     </button>
   );
 
   if (isAppShell) {
     return (
       <section className="app-settings-danger app-shell-card overflow-hidden">
-        {error ? <p className="px-4 py-2 text-sm text-rose-700">{error}</p> : null}
+        {error ? <p className="px-4 py-2 text-sm text-rose-700">{tr(error)}</p> : null}
         {deleteButton}
       </section>
     );
@@ -86,13 +89,12 @@ export function AppSettingsAccountDeleteSection() {
   return (
     <AppSettingsCard className="app-settings-danger overflow-hidden" padding="none">
       <div className="px-4 py-3">
-        <h2 className="text-base font-semibold text-rose-800">アカウントを削除</h2>
+        <h2 className="text-base font-semibold text-rose-800">{tr("アカウントを削除")}</h2>
         <p className="mt-1 text-sm leading-relaxed text-rose-900/80">
-          ログイン情報とプロフィールを削除します。オーナーのみのワークスペースは関連データごと削除されます。
-          有料プラン契約中や他メンバーがいる場合は先に解約・権限移譲が必要です。
+          {tr("ログイン情報とプロフィールを削除します。オーナーのみのワークスペースは関連データごと削除されます。\n          有料プラン契約中や他メンバーがいる場合は先に解約・権限移譲が必要です。")}
         </p>
       </div>
-      {error ? <p className="px-4 pb-2 text-sm text-rose-700">{error}</p> : null}
+      {error ? <p className="px-4 pb-2 text-sm text-rose-700">{tr(error)}</p> : null}
       {deleteButton}
     </AppSettingsCard>
   );

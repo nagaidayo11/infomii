@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useState, type ReactNode } from "react";
 import { BRAND_ACCENT } from "@/lib/brand-accent";
 import { readStoredColor } from "@/lib/localized-content";
@@ -54,10 +56,11 @@ export function AccentColorNativeField({
   onUpdate: (key: string, value: unknown) => void;
   hint?: string;
 }) {
+  const tr = useSiteText();
   const accentColor = readAccentColor(content);
 
   return (
-    <NativeField label="アクセント色">
+    <NativeField label={tr("アクセント色")}>
       <div className="flex items-center gap-2">
         <input
           type="color"
@@ -102,13 +105,14 @@ export function TextNativeSettings({
   display,
   updateLocalized,
 }: Pick<LocalizedFieldProps, "display" | "updateLocalized">) {
+  const tr = useSiteText();
   return (
     <div className="app-native-settings space-y-5">
-      <NativeField label="テキスト">
+      <NativeField label={tr("テキスト")}>
         <AppFieldTextarea
           value={display("content")}
           onChange={(e) => updateLocalized("content", e.target.value)}
-          placeholder="見出しまたは本文"
+          placeholder={tr("見出しまたは本文")}
           rows={4}
         />
       </NativeField>
@@ -122,42 +126,43 @@ export function HeadingBodyNativeSettings({
   display,
   updateLocalized,
 }: LocalizedFieldProps) {
+  const tr = useSiteText();
   const dividerEnabled = content.dividerEnabled === true;
   return (
     <div className="app-native-settings space-y-5">
-      <NativeField label="タイトル">
+      <NativeField label={tr("タイトル")}>
         <AppFieldInput
           value={display("title")}
           onChange={(e) => updateLocalized("title", e.target.value)}
-          placeholder="見出しテキスト"
+          placeholder={tr("見出しテキスト")}
         />
       </NativeField>
-      <NativeField label="本文">
+      <NativeField label={tr("本文")}>
         <AppFieldTextarea
           value={display("body")}
           onChange={(e) => updateLocalized("body", e.target.value)}
-          placeholder="本文テキスト"
+          placeholder={tr("本文テキスト")}
           rows={4}
         />
       </NativeField>
       <NativeToggle
         checked={dividerEnabled}
         onChange={(v) => onUpdate("dividerEnabled", v)}
-        label="区切り線を表示"
+        label={tr("区切り線を表示")}
       />
       {dividerEnabled ? (
         <div>
-          <AppSectionHeader title="線種" as="p" />
+          <AppSectionHeader title={tr("線種")} as="p" />
           <AppOptionCardRow className="mt-2">
             <AppOptionCard
               selected={(content.dividerStyle as string) !== "dashed"}
               onClick={() => onUpdate("dividerStyle", "solid")}
-              label="実線"
+              label={tr("実線")}
             />
             <AppOptionCard
               selected={(content.dividerStyle as string) === "dashed"}
               onClick={() => onUpdate("dividerStyle", "dashed")}
-              label="破線"
+              label={tr("破線")}
             />
           </AppOptionCardRow>
         </div>
@@ -171,16 +176,17 @@ export function ButtonNativeSettings({
   updateLocalized,
   onUpdate,
 }: Pick<LocalizedFieldProps, "display" | "updateLocalized" | "onUpdate">) {
+  const tr = useSiteText();
   return (
     <div className="app-native-settings space-y-5">
-      <NativeField label="ラベル">
+      <NativeField label={tr("ラベル")}>
         <AppFieldInput
           value={display("label")}
           onChange={(e) => updateLocalized("label", e.target.value)}
-          placeholder="ボタンテキスト"
+          placeholder={tr("ボタンテキスト")}
         />
       </NativeField>
-      <NativeField label="リンク">
+      <NativeField label={tr("リンク")}>
         <AppFieldInput
           value={display("href")}
           onChange={(e) => onUpdate("href", e.target.value)}
@@ -195,21 +201,22 @@ export function QuoteNativeSettings({
   display,
   updateLocalized,
 }: Pick<LocalizedFieldProps, "display" | "updateLocalized">) {
+  const tr = useSiteText();
   return (
     <div className="app-native-settings space-y-5">
-      <NativeField label="引用文">
+      <NativeField label={tr("引用文")}>
         <AppFieldTextarea
           value={display("quote")}
           onChange={(e) => updateLocalized("quote", e.target.value)}
-          placeholder="引用文"
+          placeholder={tr("引用文")}
           rows={3}
         />
       </NativeField>
-      <NativeField label="出典・著者">
+      <NativeField label={tr("出典・著者")}>
         <AppFieldInput
           value={display("author")}
           onChange={(e) => updateLocalized("author", e.target.value)}
-          placeholder="フロント / レビュー投稿者"
+          placeholder={tr("フロント / レビュー投稿者")}
         />
       </NativeField>
     </div>
@@ -224,6 +231,7 @@ export function MapNativeSettings({
 }: Pick<LocalizedFieldProps, "display" | "updateLocalized" | "onUpdate"> & {
   content?: Record<string, unknown>;
 }) {
+  const tr = useSiteText();
   const pins = (Array.isArray(content?.pins) ? content.pins : []) as Array<{
     name?: string;
     walk?: string;
@@ -240,36 +248,36 @@ export function MapNativeSettings({
 
   return (
     <div className="app-native-settings space-y-5">
-      <NativeField label="タイトル">
+      <NativeField label={tr("タイトル")}>
         <AppFieldInput
           value={display("title")}
           onChange={(e) => updateLocalized("title", e.target.value)}
-          placeholder="例: 場所"
+          placeholder={tr("例: 場所")}
         />
       </NativeField>
-      <NativeField label="住所">
+      <NativeField label={tr("住所")}>
         <AppFieldTextarea
           value={display("address")}
           onChange={(e) => updateLocalized("address", e.target.value)}
-          placeholder="住所または場所名"
+          placeholder={tr("住所または場所名")}
           rows={2}
         />
       </NativeField>
-      <NativeField label="Googleマップ埋め込み">
+      <NativeField label={tr("Googleマップ埋め込み")}>
         <AppFieldTextarea
           value={display("mapEmbedUrl")}
           onChange={(e) => onUpdate("mapEmbedUrl", e.target.value)}
-          placeholder="共有URL または iframe埋め込みコード"
+          placeholder={tr("共有URL または iframe埋め込みコード")}
           rows={3}
         />
       </NativeField>
       <p className="text-xs text-[var(--app-text-muted)]">
-        共有URL・「地図を埋め込む」のiframeコードのどちらでもOKです。
+        {tr("共有URL・「地図を埋め込む」のiframeコードのどちらでもOKです。")}
       </p>
       <AccentColorNativeField content={content} onUpdate={onUpdate} />
       <div>
         <AppSectionHeader
-          title="周辺ピン"
+          title={tr("周辺ピン")}
           trailing={
             <button
               type="button"
@@ -280,13 +288,13 @@ export function MapNativeSettings({
               }}
               className="app-native-add-btn ui-pop-tap"
             >
-              + 追加
+              {tr("+ 追加")}
             </button>
           }
         />
         <div className="mt-2 overflow-hidden rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-surface)]">
           {pins.length === 0 ? (
-            <p className="px-4 py-3 text-sm text-[var(--app-text-muted)]">周辺スポットを追加できます</p>
+            <p className="px-4 py-3 text-sm text-[var(--app-text-muted)]">{tr("周辺スポットを追加できます")}</p>
           ) : (
             pins.map((pin, i) => {
               const expanded = expandedIndex === i;
@@ -309,25 +317,25 @@ export function MapNativeSettings({
                     setExpandedIndex(null);
                   }}
                 >
-                  <NativeField label="スポット名">
+                  <NativeField label={tr("スポット名")}>
                     <AppFieldInput
                       value={pin.name ?? ""}
                       onChange={(e) => updatePin(i, "name", e.target.value)}
-                      placeholder="コンビニ"
+                      placeholder={tr("コンビニ")}
                     />
                   </NativeField>
-                  <NativeField label="徒歩目安">
+                  <NativeField label={tr("徒歩目安")}>
                     <AppFieldInput
                       value={pin.walk ?? ""}
                       onChange={(e) => updatePin(i, "walk", e.target.value)}
-                      placeholder="徒歩2分"
+                      placeholder={tr("徒歩2分")}
                     />
                   </NativeField>
-                  <NativeField label="補足">
+                  <NativeField label={tr("補足")}>
                     <AppFieldInput
                       value={pin.note ?? ""}
                       onChange={(e) => updatePin(i, "note", e.target.value)}
-                      placeholder="24時間営業"
+                      placeholder={tr("24時間営業")}
                     />
                   </NativeField>
                 </NativeCollapsibleItemSection>
@@ -348,29 +356,30 @@ export function WelcomeNativeSettings({
 }: Pick<LocalizedFieldProps, "display" | "updateLocalized" | "onUpdate"> & {
   content?: Record<string, unknown>;
 }) {
+  const tr = useSiteText();
   return (
     <div className="app-native-settings space-y-5">
-      <NativeField label="タイトル">
+      <NativeField label={tr("タイトル")}>
         <AppFieldInput
           value={display("title")}
           onChange={(e) => updateLocalized("title", e.target.value)}
-          placeholder="ようこそ"
+          placeholder={tr("ようこそ")}
         />
       </NativeField>
-      <NativeField label="メッセージ（任意）">
+      <NativeField label={tr("メッセージ（任意）")}>
         <AppFieldTextarea
           value={display("message")}
           onChange={(e) => updateLocalized("message", e.target.value)}
-          placeholder="空欄にすると表示しません"
+          placeholder={tr("空欄にすると表示しません")}
           rows={3}
         />
       </NativeField>
-      <p className="text-[11px] leading-snug text-slate-400">空欄にするとページ上では非表示になります</p>
+      <p className="text-[11px] leading-snug text-slate-400">{tr("空欄にするとページ上では非表示になります")}</p>
       {readWelcomeLayout(content?.layout) === "quote" ? (
       <AccentColorNativeField
         content={content}
         onUpdate={onUpdate}
-        hint="左のアクセントラインに使われます。"
+        hint={tr("左のアクセントラインに使われます。")}
       />
       ) : null}
     </div>
@@ -386,26 +395,27 @@ export function CheckoutNativeSettings({
 }: LocalizedFieldProps & {
   patchContent: (patch: Record<string, unknown>) => void;
 }) {
+  const tr = useSiteText();
   const showTime = content.show_time !== false;
   const showNote =
     content.show_note === true || (content.show_note !== false && Boolean(display("note")));
 
   return (
     <div className="app-native-settings space-y-5">
-      <NativeField label="タイトル">
+      <NativeField label={tr("タイトル")}>
         <AppFieldInput
           value={display("title")}
           onChange={(e) => updateLocalized("title", e.target.value)}
-          placeholder="チェックアウト"
+          placeholder={tr("チェックアウト")}
         />
       </NativeField>
       <NativeToggle
         checked={showTime}
         onChange={(v) => patchContent({ show_time: v })}
-        label="時刻を表示"
+        label={tr("時刻を表示")}
       />
       {showTime ? (
-        <NativeField label="時間">
+        <NativeField label={tr("時間")}>
           <AppFieldInput
             value={display("time")}
             onChange={(e) => updateLocalized("time", e.target.value)}
@@ -416,29 +426,29 @@ export function CheckoutNativeSettings({
       <NativeToggle
         checked={showNote}
         onChange={(v) => patchContent({ show_note: v })}
-        label="補足を表示"
+        label={tr("補足を表示")}
       />
       {showNote ? (
-        <NativeField label="補足">
+        <NativeField label={tr("補足")}>
           <AppFieldInput
             value={display("note")}
             onChange={(e) => updateLocalized("note", e.target.value)}
-            placeholder="任意"
+            placeholder={tr("任意")}
           />
         </NativeField>
       ) : null}
-      <NativeField label="リンクURL">
+      <NativeField label={tr("リンクURL")}>
         <AppFieldInput
           value={display("linkUrl")}
           onChange={(e) => onUpdate("linkUrl", e.target.value)}
           placeholder="https://..."
         />
       </NativeField>
-      <NativeField label="リンクラベル">
+      <NativeField label={tr("リンクラベル")}>
         <AppFieldInput
           value={display("linkLabel")}
           onChange={(e) => updateLocalized("linkLabel", e.target.value)}
-          placeholder="詳細"
+          placeholder={tr("詳細")}
         />
       </NativeField>
     </div>
@@ -451,36 +461,37 @@ export function NoticeNativeSettings({
   display,
   updateLocalized,
 }: LocalizedFieldProps) {
+  const tr = useSiteText();
   const variant = (content.variant as string) ?? "info";
   return (
     <div className="app-native-settings space-y-5">
-      <NativeField label="タイトル">
+      <NativeField label={tr("タイトル")}>
         <AppFieldInput
           value={display("title")}
           onChange={(e) => updateLocalized("title", e.target.value)}
-          placeholder="お知らせ"
+          placeholder={tr("お知らせ")}
         />
       </NativeField>
-      <NativeField label="本文">
+      <NativeField label={tr("本文")}>
         <AppFieldTextarea
           value={display("body")}
           onChange={(e) => updateLocalized("body", e.target.value)}
-          placeholder="お知らせ内容"
+          placeholder={tr("お知らせ内容")}
           rows={3}
         />
       </NativeField>
       <div>
-        <AppSectionHeader title="重要度" as="p" />
+        <AppSectionHeader title={tr("重要度")} as="p" />
         <AppOptionCardRow className="mt-2">
           <AppOptionCard
             selected={variant !== "warning"}
             onClick={() => onUpdate("variant", "info")}
-            label="お知らせ"
+            label={tr("お知らせ")}
           />
           <AppOptionCard
             selected={variant === "warning"}
             onClick={() => onUpdate("variant", "warning")}
-            label="ご注意"
+            label={tr("ご注意")}
           />
         </AppOptionCardRow>
       </div>
@@ -494,41 +505,42 @@ export function HighlightNativeSettings({
   display,
   updateLocalized,
 }: LocalizedFieldProps) {
+  const tr = useSiteText();
   const accent = (content.accent as string) ?? "amber";
   return (
     <div className="app-native-settings space-y-5">
-      <NativeField label="タイトル">
+      <NativeField label={tr("タイトル")}>
         <AppFieldInput
           value={display("title")}
           onChange={(e) => updateLocalized("title", e.target.value)}
-          placeholder="重要なお知らせ"
+          placeholder={tr("重要なお知らせ")}
         />
       </NativeField>
-      <NativeField label="本文">
+      <NativeField label={tr("本文")}>
         <AppFieldTextarea
           value={display("body")}
           onChange={(e) => updateLocalized("body", e.target.value)}
-          placeholder="強調したい内容"
+          placeholder={tr("強調したい内容")}
           rows={3}
         />
       </NativeField>
       <div>
-        <AppSectionHeader title="アクセント" as="p" />
+        <AppSectionHeader title={tr("アクセント")} as="p" />
         <AppOptionCardRow className="mt-2 !grid-cols-3">
           <AppOptionCard
             selected={accent === "amber"}
             onClick={() => onUpdate("accent", "amber")}
-            label="アンバー"
+            label={tr("アンバー")}
           />
           <AppOptionCard
             selected={accent === "blue"}
             onClick={() => onUpdate("accent", "blue")}
-            label="ブルー"
+            label={tr("ブルー")}
           />
           <AppOptionCard
             selected={accent === "emerald"}
             onClick={() => onUpdate("accent", "emerald")}
-            label="エメラルド"
+            label={tr("エメラルド")}
           />
         </AppOptionCardRow>
       </div>
@@ -541,23 +553,24 @@ export function ContactHubNativeSettings({
   updateLocalized,
   onUpdate,
 }: Pick<LocalizedFieldProps, "display" | "updateLocalized" | "onUpdate">) {
+  const tr = useSiteText();
   return (
     <div className="app-native-settings space-y-5">
-      <NativeField label="タイトル">
+      <NativeField label={tr("タイトル")}>
         <AppFieldInput
           value={display("title")}
           onChange={(e) => updateLocalized("title", e.target.value)}
-          placeholder="お問い合わせ"
+          placeholder={tr("お問い合わせ")}
         />
       </NativeField>
-      <NativeField label="電話番号">
+      <NativeField label={tr("電話番号")}>
         <AppFieldInput
           value={display("phone")}
           onChange={(e) => onUpdate("phone", e.target.value)}
           placeholder="03-1234-5678"
         />
       </NativeField>
-      <NativeField label="メール">
+      <NativeField label={tr("メール")}>
         <AppFieldInput
           value={display("email")}
           onChange={(e) => onUpdate("email", e.target.value)}
@@ -571,14 +584,14 @@ export function ContactHubNativeSettings({
           placeholder="https://..."
         />
       </NativeField>
-      <NativeField label="地図URL">
+      <NativeField label={tr("地図URL")}>
         <AppFieldInput
           value={display("mapUrl")}
           onChange={(e) => onUpdate("mapUrl", e.target.value)}
           placeholder="https://..."
         />
       </NativeField>
-      <NativeField label="補足">
+      <NativeField label={tr("補足")}>
         <AppFieldTextarea
           value={display("note")}
           onChange={(e) => updateLocalized("note", e.target.value)}
@@ -596,17 +609,18 @@ export function ImageNativeSettings({
 }: Pick<LocalizedFieldProps, "display" | "updateLocalized"> & {
   children?: ReactNode;
 }) {
+  const tr = useSiteText();
   return (
     <div className="app-native-settings space-y-5">
       {children}
-      <NativeField label="キャプション（任意）">
+      <NativeField label={tr("キャプション（任意）")}>
         <AppFieldInput
           value={display("alt")}
           onChange={(e) => updateLocalized("alt", e.target.value)}
-          placeholder="空欄にすると表示しません"
+          placeholder={tr("空欄にすると表示しません")}
         />
       </NativeField>
-      <p className="text-[11px] leading-snug text-slate-400">空欄にするとページ上では非表示になります</p>
+      <p className="text-[11px] leading-snug text-slate-400">{tr("空欄にするとページ上では非表示になります")}</p>
     </div>
   );
 }
@@ -621,28 +635,29 @@ export function HeroNativeSettings({
   content?: Record<string, unknown>;
   children?: ReactNode;
 }) {
+  const tr = useSiteText();
   return (
     <div className="app-native-settings space-y-5">
-      <NativeField label="タイトル">
+      <NativeField label={tr("タイトル")}>
         <AppFieldInput
           value={display("title")}
           onChange={(e) => updateLocalized("title", e.target.value)}
           placeholder="Infomii Hotel"
         />
       </NativeField>
-      <NativeField label="サブタイトル（任意）">
+      <NativeField label={tr("サブタイトル（任意）")}>
         <AppFieldInput
           value={display("subtitle")}
           onChange={(e) => updateLocalized("subtitle", e.target.value)}
-          placeholder="空欄にすると表示しません"
+          placeholder={tr("空欄にすると表示しません")}
         />
       </NativeField>
-      <p className="text-[11px] leading-snug text-slate-400">空欄にするとページ上では非表示になります</p>
+      <p className="text-[11px] leading-snug text-slate-400">{tr("空欄にするとページ上では非表示になります")}</p>
       {readHeroLayout(content?.layout) === "split" ? (
       <AccentColorNativeField
         content={content}
         onUpdate={onUpdate}
-        hint="「帯付き」レイアウトの色帯に使われます。"
+        hint={tr("「帯付き」レイアウトの色帯に使われます。")}
       />
       ) : null}
       {children}
@@ -655,41 +670,42 @@ export function EmergencyNativeSettings({
   updateLocalized,
   onUpdate,
 }: Pick<LocalizedFieldProps, "display" | "updateLocalized" | "onUpdate">) {
+  const tr = useSiteText();
   return (
     <div className="app-native-settings space-y-5">
-      <NativeField label="タイトル">
+      <NativeField label={tr("タイトル")}>
         <AppFieldInput
           value={display("title")}
           onChange={(e) => updateLocalized("title", e.target.value)}
-          placeholder="緊急連絡先"
+          placeholder={tr("緊急連絡先")}
         />
       </NativeField>
-      <NativeField label="消防">
+      <NativeField label={tr("消防")}>
         <AppFieldInput
           value={display("fire")}
           onChange={(e) => onUpdate("fire", e.target.value)}
           placeholder="119"
         />
       </NativeField>
-      <NativeField label="警察">
+      <NativeField label={tr("警察")}>
         <AppFieldInput
           value={display("police")}
           onChange={(e) => onUpdate("police", e.target.value)}
           placeholder="110"
         />
       </NativeField>
-      <NativeField label="病院">
+      <NativeField label={tr("病院")}>
         <AppFieldInput
           value={display("hospital")}
           onChange={(e) => updateLocalized("hospital", e.target.value)}
-          placeholder="病院名・電話"
+          placeholder={tr("病院名・電話")}
         />
       </NativeField>
-      <NativeField label="補足">
+      <NativeField label={tr("補足")}>
         <AppFieldInput
           value={display("note")}
           onChange={(e) => updateLocalized("note", e.target.value)}
-          placeholder="任意"
+          placeholder={tr("任意")}
         />
       </NativeField>
     </div>
@@ -705,28 +721,29 @@ export function OpenStatusNativeSettings({
   display: (key: string) => string;
   updateLocalized: (key: string, value: string) => void;
 }) {
+  const tr = useSiteText();
   const mode = content.mode === "hours" ? "hours" : "manual";
   return (
     <div className="app-native-settings space-y-5">
-      <NativeField label="タイトル">
+      <NativeField label={tr("タイトル")}>
         <AppFieldInput
           value={display("title")}
           onChange={(e) => updateLocalized("title", e.target.value)}
-          placeholder="営業時間"
+          placeholder={tr("営業時間")}
         />
       </NativeField>
       <div>
-        <AppSectionHeader title="判定方法" as="p" />
+        <AppSectionHeader title={tr("判定方法")} as="p" />
         <AppOptionCardRow className="mt-2">
           <AppOptionCard
             selected={mode === "manual"}
             onClick={() => onUpdate("mode", "manual")}
-            label="手動"
+            label={tr("手動")}
           />
           <AppOptionCard
             selected={mode === "hours"}
             onClick={() => onUpdate("mode", "hours")}
-            label="時間帯"
+            label={tr("時間帯")}
           />
         </AppOptionCardRow>
       </div>
@@ -734,18 +751,18 @@ export function OpenStatusNativeSettings({
         <NativeToggle
           checked={content.openNow !== false}
           onChange={(v) => onUpdate("openNow", v)}
-          label="いま営業中"
+          label={tr("いま営業中")}
         />
       ) : (
         <>
-          <NativeField label="開始時">
+          <NativeField label={tr("開始時")}>
             <AppFieldInput
               type="number"
               value={String(content.startHour ?? 7)}
               onChange={(e) => onUpdate("startHour", Number(e.target.value) || 0)}
             />
           </NativeField>
-          <NativeField label="終了時">
+          <NativeField label={tr("終了時")}>
             <AppFieldInput
               type="number"
               value={String(content.endHour ?? 23)}
@@ -754,21 +771,21 @@ export function OpenStatusNativeSettings({
           </NativeField>
         </>
       )}
-      <NativeField label="営業中ラベル">
+      <NativeField label={tr("営業中ラベル")}>
         <AppFieldInput
           value={display("openLabel")}
           onChange={(e) => updateLocalized("openLabel", e.target.value)}
-          placeholder="営業中"
+          placeholder={tr("営業中")}
         />
       </NativeField>
-      <NativeField label="営業時間外ラベル">
+      <NativeField label={tr("営業時間外ラベル")}>
         <AppFieldInput
           value={display("closedLabel")}
           onChange={(e) => updateLocalized("closedLabel", e.target.value)}
-          placeholder="営業時間外"
+          placeholder={tr("営業時間外")}
         />
       </NativeField>
-      <NativeField label="営業時間テキスト">
+      <NativeField label={tr("営業時間テキスト")}>
         <AppFieldInput
           value={display("hoursText")}
           onChange={(e) => updateLocalized("hoursText", e.target.value)}
@@ -784,45 +801,46 @@ export function CouponNativeSettings({
   updateLocalized,
   onUpdate,
 }: Pick<LocalizedFieldProps, "display" | "updateLocalized" | "onUpdate">) {
+  const tr = useSiteText();
   return (
     <div className="app-native-settings space-y-5">
-      <NativeField label="タイトル">
+      <NativeField label={tr("タイトル")}>
         <AppFieldInput
           value={display("title")}
           onChange={(e) => updateLocalized("title", e.target.value)}
-          placeholder="ご宿泊者限定クーポン"
+          placeholder={tr("ご宿泊者限定クーポン")}
         />
       </NativeField>
-      <NativeField label="クーポンコード">
+      <NativeField label={tr("クーポンコード")}>
         <AppFieldInput
           value={display("code")}
           onChange={(e) => onUpdate("code", e.target.value)}
           placeholder="WELCOME10"
         />
       </NativeField>
-      <NativeField label="有効期限">
+      <NativeField label={tr("有効期限")}>
         <AppFieldInput
           value={display("expiryText")}
           onChange={(e) => onUpdate("expiryText", e.target.value)}
-          placeholder="有効期限: 2026/12/31"
+          placeholder={tr("有効期限: 2026/12/31")}
         />
       </NativeField>
-      <NativeField label="注意事項">
+      <NativeField label={tr("注意事項")}>
         <AppFieldTextarea
           value={display("notes")}
           onChange={(e) => onUpdate("notes", e.target.value)}
-          placeholder="利用条件や注意点"
+          placeholder={tr("利用条件や注意点")}
           rows={2}
         />
       </NativeField>
-      <NativeField label="CTAラベル（任意）">
+      <NativeField label={tr("CTAラベル（任意）")}>
         <AppFieldInput
           value={display("ctaLabel")}
           onChange={(e) => onUpdate("ctaLabel", e.target.value)}
-          placeholder="詳細を見る"
+          placeholder={tr("詳細を見る")}
         />
       </NativeField>
-      <NativeField label="CTAリンクURL（任意）">
+      <NativeField label={tr("CTAリンクURL（任意）")}>
         <AppFieldInput
           value={display("ctaUrl")}
           onChange={(e) => onUpdate("ctaUrl", e.target.value)}
@@ -844,31 +862,32 @@ export function CampaignTimerNativeSettings({
   isoToLocalInput: (value: unknown) => string;
   localInputToIso: (value: string) => string;
 }) {
+  const tr = useSiteText();
   return (
     <div className="app-native-settings space-y-5">
-      <NativeField label="タイトル">
+      <NativeField label={tr("タイトル")}>
         <AppFieldInput
           value={display("title")}
           onChange={(e) => updateLocalized("title", e.target.value)}
-          placeholder="キャンペーン名"
+          placeholder={tr("キャンペーン名")}
         />
       </NativeField>
-      <NativeField label="説明">
+      <NativeField label={tr("説明")}>
         <AppFieldTextarea
           value={display("description")}
           onChange={(e) => updateLocalized("description", e.target.value)}
-          placeholder="任意"
+          placeholder={tr("任意")}
           rows={3}
         />
       </NativeField>
-      <NativeField label="開始日時">
+      <NativeField label={tr("開始日時")}>
         <AppFieldInput
           type="datetime-local"
           value={isoToLocalInput(content.startAt)}
           onChange={(e) => onUpdate("startAt", localInputToIso(e.target.value))}
         />
       </NativeField>
-      <NativeField label="終了日時">
+      <NativeField label={tr("終了日時")}>
         <AppFieldInput
           type="datetime-local"
           value={isoToLocalInput(content.endAt)}
@@ -878,23 +897,23 @@ export function CampaignTimerNativeSettings({
       <NativeToggle
         checked={content.hideBeforeStart === true}
         onChange={(v) => onUpdate("hideBeforeStart", v)}
-        label="開始前は非表示"
+        label={tr("開始前は非表示")}
       />
       <NativeToggle
         checked={content.hideAfterEnd === true}
         onChange={(v) => onUpdate("hideAfterEnd", v)}
-        label="終了後は非表示"
+        label={tr("終了後は非表示")}
       />
       <NativeToggle
         checked={content.showSeconds !== false}
         onChange={(v) => onUpdate("showSeconds", v)}
-        label="秒を表示"
+        label={tr("秒を表示")}
       />
-      <NativeField label="CTAラベル">
+      <NativeField label={tr("CTAラベル")}>
         <AppFieldInput
           value={display("ctaLabel")}
           onChange={(e) => onUpdate("ctaLabel", e.target.value)}
-          placeholder="詳細を見る"
+          placeholder={tr("詳細を見る")}
         />
       </NativeField>
       <NativeField label="CTA URL">
@@ -920,9 +939,10 @@ export function MenuShellNativeSettings({
   titlePlaceholder: string;
   children: ReactNode;
 }) {
+  const tr = useSiteText();
   return (
     <div className="app-native-settings space-y-5">
-      <NativeField label="タイトル">
+      <NativeField label={tr("タイトル")}>
         <AppFieldInput value={title} onChange={(e) => onTitleChange(e.target.value)} placeholder={titlePlaceholder} />
       </NativeField>
       {children}

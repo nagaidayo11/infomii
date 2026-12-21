@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { APP_PAGES_TAB_LABEL } from "@/lib/app-branding";
@@ -32,6 +34,7 @@ const STEPS: { title: string; body: string; icon: ReactNode }[] = [
 ];
 
 export function AppOnboardingTour() {
+  const tr = useSiteText();
   const [visible, setVisible] = useState(() => {
     if (typeof window === "undefined") return false;
     return !localStorage.getItem(STORAGE_KEY);
@@ -87,7 +90,7 @@ export function AppOnboardingTour() {
           onClick={handleSkip}
           className="app-pressable ui-pop-tap absolute right-3 top-3 min-h-0 rounded-xl px-3 py-2 text-sm font-medium text-[var(--app-text-muted)]"
         >
-          スキップ
+          {tr("スキップ")}
         </button>
 
         <div className="app-onboarding-icon" aria-hidden>
@@ -127,7 +130,7 @@ export function AppOnboardingTour() {
             }}
             className="app-touch-btn app-pressable ui-pop-tap w-full bg-[var(--app-accent)] font-semibold text-white shadow-sm"
           >
-            {isLast ? "はじめる" : "次へ"}
+            {isLast ? tr("はじめる") : tr("次へ")}
           </button>
           {isLast ? (
             <AppShellLink
@@ -135,7 +138,7 @@ export function AppOnboardingTour() {
               onClick={handleComplete}
               className="app-touch-btn flex w-full items-center justify-center border border-[var(--app-border)] bg-[var(--app-surface)] font-semibold text-[var(--app-text)]"
             >
-              テンプレートを選ぶ
+              {tr("テンプレートを選ぶ")}
             </AppShellLink>
           ) : null}
         </div>

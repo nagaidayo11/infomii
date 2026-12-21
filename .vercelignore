@@ -1,0 +1,5 @@
+tools
+.vercel
+.cursor
+.playwright-browsers
+*.tsbuildinfo

@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
@@ -35,6 +37,7 @@ export function PagesListView() {
 }
 
 function PagesListViewWeb() {
+  const tr = useSiteText();
   const router = useRouter();
   const [sets, setSets] = useState<PageConnectionSet[]>([]);
   const [pageFilter, setPageFilter] = useState<"all" | "linked" | "single">("all");
@@ -119,7 +122,7 @@ function PagesListViewWeb() {
     if (deleteBusyRef.current) return;
     if (
       !window.confirm(
-        `${page.title?.trim() ? `「${page.title}」を` : "このページを"}削除しますか？\nページ連携に含まれている場合は構成が変わります。`
+        `${page.title || tr("無題")}\n${tr("ページを削除しますか？")}\n${tr("ページ連携に含まれている場合は構成が変わります。")}`
       )
     ) {
       return;
@@ -202,13 +205,13 @@ function PagesListViewWeb() {
     <div className="app-main-container space-y-6">
       <header className="app-page-header flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
-          <h1 className="app-page-title">ページ</h1>
+          <h1 className="app-page-title">{tr("ページ")}</h1>
           <p className="app-page-subtitle">
-            宿泊者向けの案内ページを、連携セットまたは単体ページとして管理します。
+            {tr("宿泊者向けの案内ページを、連携セットまたは単体ページとして管理します。")}
           </p>
           {subscription ? (
             <p className="mt-2 text-sm text-slate-500 tabular-nums">
-              公開中{" "}
+              {tr("公開中")}{" "}
               <span className="font-semibold text-slate-800">
                 {publishedCount}/{subscription.plan === "business" ? "∞" : subscription.maxPublishedPages}
               </span>
@@ -223,7 +226,7 @@ function PagesListViewWeb() {
             className="app-button-native inline-flex min-h-[40px] w-full shrink-0 items-center justify-center gap-2 rounded-md bg-slate-900 px-4 py-2 text-sm font-medium !text-white transition hover:bg-slate-800 disabled:opacity-60 sm:w-auto"
           >
             <span className="text-base leading-none">+</span>
-            案内ページを作成
+            {tr("案内ページを作成")}
           </button>
           <PageHelp
             className="shrink-0 self-center"
@@ -254,7 +257,7 @@ function PagesListViewWeb() {
                   : "text-slate-600 hover:bg-slate-50 font-medium")
               }
             >
-              {option.label}
+              {tr(option.label)}
             </button>
           ))}
         </div>
@@ -281,14 +284,14 @@ function PagesListViewWeb() {
             onClick={() => setCreationMode("text")}
             className={`app-button-native rounded px-4 py-2 text-sm font-medium transition ${creationMode === "text" ? "bg-slate-900 !text-white" : "text-slate-600 hover:bg-slate-50"}`}
           >
-            テキストで作る
+            {tr("テキストで作る")}
           </button>
           <button
             type="button"
             onClick={() => setCreationMode("import")}
             className={`app-button-native rounded px-4 py-2 text-sm font-medium transition ${creationMode === "import" ? "bg-slate-900 !text-white" : "text-slate-600 hover:bg-slate-50"}`}
           >
-            取り込みで作る
+            {tr("取り込みで作る")}
           </button>
         </div>
         {creationMode === "text" ? <GeneratePageFromDescription /> : <GeneratePageFromUrl />}
@@ -302,15 +305,15 @@ function PagesListViewWeb() {
         </div>
       ) : sets.length === 0 ? (
         <EmptyState
-          title="まだページがありません"
-          description="テンプレートから始めるか、空白ページを作成すると、ここに連携セットまたは単体ページとして並びます。"
+          title={tr("まだページがありません")}
+          description={tr("テンプレートから始めるか、空白ページを作成すると、ここに連携セットまたは単体ページとして並びます。")}
           action={
             <>
               <Link
                 href="/templates"
                 className="app-button-native inline-flex min-h-[40px] items-center justify-center rounded-md bg-slate-900 px-4 py-2 text-sm font-medium !text-white hover:bg-slate-800"
               >
-                テンプレートを選ぶ
+                {tr("テンプレートを選ぶ")}
               </Link>
               <button
                 type="button"
@@ -318,7 +321,7 @@ function PagesListViewWeb() {
                 disabled={creating}
                 className="app-button-native inline-flex min-h-[40px] items-center justify-center rounded-md border border-[#e6e8eb] bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-60"
               >
-                {creating ? "作成中…" : "空白ページを作成"}
+                {creating ? tr("作成中…") : tr("空白ページを作成")}
               </button>
             </>
           }
@@ -326,27 +329,27 @@ function PagesListViewWeb() {
       ) : visibleSets.length === 0 ? (
         <EmptyState
           compact
-          title="該当するページがありません"
-          description="フィルタを変えるか、新しいページを作成してください。"
+          title={tr("該当するページがありません")}
+          description={tr("フィルタを変えるか、新しいページを作成してください。")}
           action={
             <button
               type="button"
               onClick={() => setPageFilter("all")}
               className="app-button-native inline-flex min-h-[40px] items-center justify-center rounded-md border border-[#e6e8eb] bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
             >
-              すべてを表示
+              {tr("すべてを表示")}
             </button>
           }
         />
       ) : (
         <section className="space-y-4">
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="rounded-full bg-slate-100 px-3 py-1 font-medium text-slate-700">セット {visibleSets.length}</span>
+            <span className="rounded-full bg-slate-100 px-3 py-1 font-medium text-slate-700">{tr("セット")} {visibleSets.length}</span>
             <span className="rounded-md bg-slate-900 px-2.5 py-0.5 text-xs font-medium text-white">
-              宿泊者向け・連携 {linkedCount}
+              {tr("宿泊者向け・連携")} {linkedCount}
             </span>
-            <span className="rounded-full bg-slate-100 px-3 py-1 font-medium text-slate-600">単体 {singleCount}</span>
-            <span className="rounded-full bg-slate-100 px-3 py-1 font-medium text-slate-700">総ページ {pageCount}</span>
+            <span className="rounded-full bg-slate-100 px-3 py-1 font-medium text-slate-600">{tr("単体")} {singleCount}</span>
+            <span className="rounded-full bg-slate-100 px-3 py-1 font-medium text-slate-700">{tr("総ページ")} {pageCount}</span>
           </div>
           <div className="ui-stagger space-y-4">
             {visibleSets.map((set) => (
@@ -371,8 +374,8 @@ function PagesListViewWeb() {
         creating &&
         createPortal(
           <FullScreenLoadingOverlay
-            title="作成中…"
-            subtitle="新しい案内ページを用意しています"
+            title={tr("作成中…")}
+            subtitle={tr("新しい案内ページを用意しています")}
             classNameZ="z-[90]"
           />,
           document.body

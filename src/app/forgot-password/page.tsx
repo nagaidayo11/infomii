@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { getBrowserSupabaseClient } from "@/lib/supabase-browser";
@@ -16,6 +18,7 @@ function isRateLimitedError(message: string): boolean {
 }
 
 export default function ForgotPasswordPage() {
+  const tr = useSiteText();
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState("");
@@ -79,21 +82,21 @@ export default function ForgotPasswordPage() {
               <InfomiiWordmark />
             </span>
           </Link>
-          <p className="mt-2 text-sm text-slate-500">パスワードを再設定</p>
+          <p className="mt-2 text-sm text-slate-500">{tr("パスワードを再設定")}</p>
         </div>
 
         <form
           onSubmit={handleSubmit}
           className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
         >
-          <h1 className="text-lg font-semibold text-slate-900">再設定メールを送信</h1>
+          <h1 className="text-lg font-semibold text-slate-900">{tr("再設定メールを送信")}</h1>
           <p className="mt-2 text-sm text-slate-500">
-            ご登録メールアドレスに再設定用リンクをお送りします。
+            {tr("ご登録メールアドレスに再設定用リンクをお送りします。")}
           </p>
 
           <div className="mt-4">
             <label htmlFor="email" className="block text-sm font-medium text-slate-700">
-              メールアドレス
+              {tr("メールアドレス")}
             </label>
             <input
               id="email"
@@ -109,7 +112,7 @@ export default function ForgotPasswordPage() {
           </div>
 
           {message && (
-            <p className={`mt-4 text-sm ${sent ? "text-emerald-600" : "text-red-600"}`}>{message}</p>
+            <p className={`mt-4 text-sm ${sent ? "text-emerald-600" : "text-red-600"}`}>{tr(message)}</p>
           )}
 
           <div className="mt-6 space-y-2">
@@ -119,16 +122,16 @@ export default function ForgotPasswordPage() {
               className="app-button-native w-full rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold !text-white shadow-sm transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting
-                ? "送信中..."
+                ? tr("送信中...")
                 : cooldownSeconds > 0
                   ? `再送まで ${cooldownSeconds}秒`
-                  : "再設定メールを送信"}
+                  : tr("再設定メールを送信")}
             </button>
             <Link
               href="/login"
               className="app-button-native block w-full rounded-xl border border-slate-200 bg-white px-4 py-2 text-center text-sm font-medium text-slate-600 shadow-sm transition hover:bg-slate-50"
             >
-              ログインへ戻る
+              {tr("ログインへ戻る")}
             </Link>
           </div>
         </form>

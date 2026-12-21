@@ -4,8 +4,11 @@
  */
 
 import {
+  contentSourceLocale,
   getLocalizedContent,
   normalizeLocale,
+  readEditorText,
+  writeEditorSource,
   type LocalizedContent,
   type LocalizedString,
   type SupportedLocale,
@@ -264,12 +267,12 @@ export function guestShellLocaleTextIsStale(
   label: LocalizedString,
   translatedFrom?: string | null,
 ): boolean {
-  const ja = getLocalizedContent(label, "ja").trim();
-  if (!ja || typeof label !== "object" || !label) return false;
+  const source = guestShellLabelSource(label);
+  if (!source.text || typeof label !== "object" || !label) return false;
   const from = typeof translatedFrom === "string" ? translatedFrom.trim() : "";
-  if (from) return from !== ja;
+  if (from) return from !== source.text;
   const canned = cannedLabelMatchingLocales(label);
-  return Boolean(canned && canned.ja !== ja);
+  return Boolean(canned && canned.ja !== source.text);
 }
 
 export function getGuestShellTabLabel(
@@ -279,11 +282,10 @@ export function getGuestShellTabLabel(
   const preferred = normalizeLocale(String(locale));
   if (
     preferred &&
-    preferred !== "ja" &&
     guestShellLocaleTextIsStale(tab.label, tab.labelTranslatedFrom)
   ) {
-    const ja = getLocalizedContent(tab.label, "ja").trim();
-    if (ja) return ja;
+    const source = guestShellLabelSource(tab.label);
+    if (source.text) return source.text;
   }
   const text = getLocalizedContent(tab.label, locale);
   if (text) return text;
@@ -391,54 +393,71 @@ export function getGuestShellLabelJa(label: LocalizedString): string {
   return getLocalizedContent(label, "ja");
 }
 
+export function guestShellLabelSource(label: LocalizedString): { text: string; source: SupportedLocale } {
+  if (typeof label === "string") return { text: label.trim().slice(0, 20), source: "ja" };
+  const source = contentSourceLocale(label);
+  return { text: readEditorText(label, source).trim().slice(0, 20), source };
+}
+
+export function getGuestShellLabelForEditor(label: LocalizedString, locale: SupportedLocale): string {
+  return readEditorText(label, locale);
+}
+
 /**
- * Write the Japanese label.
- * Changing the text drops en/zh/ko so they are translated again from the new source,
- * the same way block fields are. Unchanged Japanese keeps existing translations.
+ * Write the editor-language label.
+ * Changing the text drops the other languages so they are translated again from the new source.
  */
+export function writeGuestShellLabel(
+  prev: LocalizedString | undefined,
+  text: string,
+  locale: SupportedLocale,
+): LocalizedString {
+  return writeEditorSource(prev, text.trim().slice(0, 20), locale);
+}
+
+/** @deprecated Use writeGuestShellLabel with the editor language. */
 export function writeGuestShellLabelJa(
   prev: LocalizedString | undefined,
   ja: string,
 ): LocalizedString {
-  const trimmed = ja.trim().slice(0, 20);
-  const prevJa = prev ? getLocalizedContent(prev, "ja").trim() : "";
-  if (typeof prev === "object" && prev && prevJa === trimmed) {
-    return { ...prev, ja: trimmed };
-  }
-  return { ja: trimmed };
+  return writeGuestShellLabel(prev, ja, "ja");
 }
 
-/** True when Business should fill en/zh/ko from the current Japanese label. */
+/** True when Business should fill the locales other than the editor source. */
 export function guestShellLabelNeedsTranslation(
   label: LocalizedString,
   translatedFrom?: string | null,
 ): boolean {
-  const ja = getLocalizedContent(label, "ja").trim();
-  if (ja.length < 2) return false;
+  const source = guestShellLabelSource(label);
+  if (source.text.length < 2) return false;
   if (typeof label === "string") return true;
   if (guestShellLocaleTextIsStale(label, translatedFrom)) return true;
-  const en = typeof label.en === "string" ? label.en.trim() : "";
-  const zh = typeof label.zh === "string" ? label.zh.trim() : "";
-  const ko = typeof label.ko === "string" ? label.ko.trim() : "";
-  return !en || !zh || !ko;
+  return (["ja", "en", "zh", "ko"] as const).some((locale) => {
+    if (locale === source.source) return false;
+    const value = label[locale];
+    return typeof value !== "string" || value.trim().length === 0;
+  });
 }
 
-/** Apply one JA → EN/ZH/KO result onto a footer tab (max 20 chars, same as the editor). */
+/** Apply translations onto a footer tab, keeping the editor source text. */
 export function withGuestShellLabelTranslation(
   tab: GuestShellTab,
-  translated: { en: string; zh: string; ko: string },
+  translated: { ja: string; en: string; zh: string; ko: string },
 ): GuestShellTab {
-  const ja = getGuestShellLabelJa(tab.label).trim().slice(0, 20);
-  if (!ja) return tab;
+  const source = guestShellLabelSource(tab.label);
+  if (!source.text) return tab;
+  const next = {
+    ja: translated.ja.trim().slice(0, 20),
+    en: translated.en.trim().slice(0, 20),
+    zh: translated.zh.trim().slice(0, 20),
+    ko: translated.ko.trim().slice(0, 20),
+    source: source.source,
+  };
+  next[source.source] = source.text;
   return {
     ...tab,
-    label: {
-      ja,
-      en: translated.en.trim().slice(0, 20),
-      zh: translated.zh.trim().slice(0, 20),
-      ko: translated.ko.trim().slice(0, 20),
-    },
-    labelTranslatedFrom: ja,
+    label: next,
+    labelTranslatedFrom: source.text,
   };
 }
 

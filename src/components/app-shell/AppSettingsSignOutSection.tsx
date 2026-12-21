@@ -1,9 +1,12 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useAuth } from "@/components/auth-provider";
 import { AppSettingsIconSignOut } from "./icons/AppSettingsIcons";
 
 export function AppSettingsSignOutSection() {
+  const tr = useSiteText();
   const { signOut } = useAuth();
 
   return (
@@ -14,7 +17,7 @@ export function AppSettingsSignOutSection() {
         onClick={() => void signOut()}
       >
         <AppSettingsIconSignOut size={22} />
-        <span>ログアウト</span>
+        <span>{tr("ログアウト")}</span>
       </button>
     </section>
   );

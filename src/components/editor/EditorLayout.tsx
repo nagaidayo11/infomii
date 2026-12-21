@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { AppBottomSheet } from "@/components/app-shell/primitives/AppBottomSheet";
 import { AppIcon } from "@/components/app-shell/icons/AppIconSet";
@@ -64,6 +66,7 @@ export function EditorLayout({
   closeLibraryNonce = 0,
   openSettingsNonce = 0,
 }: EditorLayoutProps) {
+  const tr = useSiteText();
   const isAppFooter = footerVariant === "app";
   const mobileSheetTopMap = isAppFooter ? MOBILE_SHEET_TOP_MAP_APP : MOBILE_SHEET_TOP_MAP_WEB;
   const libraryTabLabel = isAppFooter ? "追加" : "ブロック追加";
@@ -209,7 +212,7 @@ export function EditorLayout({
     <div
       className="app-ambient-bg flex h-[100dvh] max-lg:h-[100svh] w-full flex-col overflow-hidden bg-[#f6f8fa]"
       role="application"
-      aria-label="エディタ"
+      aria-label={tr("エディタ")}
       data-editor-layout
       style={{ ["--editor-mobile-nav-h" as string]: MOBILE_NAV_HEIGHT }}
     >
@@ -234,7 +237,7 @@ export function EditorLayout({
           <button
             type="button"
             className="absolute inset-0 z-40 bg-slate-900/50 backdrop-blur-[2px] transition-opacity lg:hidden"
-            aria-label="パネルを閉じる"
+            aria-label={tr("パネルを閉じる")}
             onClick={() => applySheet("none")}
           />
         ) : null}
@@ -263,7 +266,7 @@ export function EditorLayout({
                         : undefined,
                   }
             }
-            aria-label="ブロックライブラリ"
+            aria-label={tr("ブロックライブラリ")}
           >
             {!isAppFooter && sheet === "library" ? (
               <div
@@ -281,7 +284,7 @@ export function EditorLayout({
           <section
             data-editor-column="canvas"
             className="app-page-atmosphere app-page-enter flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden overscroll-contain bg-[#f6f8fa]"
-            aria-label="キャンバス"
+            aria-label={tr("キャンバス")}
             style={{ animationDelay: "90ms" }}
           >
             {canvas}
@@ -310,7 +313,7 @@ export function EditorLayout({
                         : undefined,
                   }
             }
-            aria-label="ブロック設定"
+            aria-label={tr("ブロック設定")}
           >
             {!isAppFooter && sheet === "settings" ? (
               <div
@@ -342,12 +345,12 @@ export function EditorLayout({
               : "flex border-t px-1 pt-1 shadow-[0_-4px_12px_rgba(15,23,42,0.1)] border-slate-200 bg-white")
           }
           style={{ paddingBottom: isAppFooter ? "max(0.18rem, env(safe-area-inset-bottom, 0px))" : "max(0.35rem, env(safe-area-inset-bottom, 0px))" }}
-          aria-label="エディタ操作"
+          aria-label={tr("エディタ操作")}
         >
           <button
             type="button"
             onClick={openLibrary}
-            aria-label="ブロックを追加"
+            aria-label={tr("ブロックを追加")}
             className={
               "ui-pop-tap flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 font-semibold transition-colors " +
               (isAppFooter ? "min-h-[48px] text-xs" : "min-h-[50px] text-[11px]") +
@@ -364,12 +367,12 @@ export function EditorLayout({
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
               </svg>
             )}
-            {libraryTabLabel}
+            {tr(libraryTabLabel)}
           </button>
           <button
             type="button"
             onClick={focusCanvas}
-            aria-label={isAppFooter ? "キャンパスを表示" : "キャンバスを表示"}
+            aria-label={isAppFooter ? tr("キャンパスを表示") : tr("キャンバスを表示")}
             className={
               "ui-pop-tap flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 font-semibold transition-colors " +
               (isAppFooter ? "min-h-[48px] text-xs" : "min-h-[50px] text-[11px]") +
@@ -386,12 +389,12 @@ export function EditorLayout({
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
               </svg>
             )}
-            {canvasTabLabel}
+            {tr(canvasTabLabel)}
           </button>
           <button
             type="button"
             onClick={openSettings}
-            aria-label="選択中ブロックを編集"
+            aria-label={tr("選択中ブロックを編集")}
             className={
               "ui-pop-tap flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 font-semibold transition-colors " +
               (isAppFooter ? "min-h-[48px] text-xs" : "min-h-[50px] text-[11px]") +
@@ -408,7 +411,7 @@ export function EditorLayout({
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 6V4m0 2a2 2 0 012 2v2a2 2 0 01-2 2H8a2 2 0 01-2-2V8a2 2 0 012-2m4 0V4a2 2 0 012-2h6a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16v-2a2 2 0 012-2h6a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2z" />
               </svg>
             )}
-            {settingsTabLabel}
+            {tr(settingsTabLabel)}
           </button>
         </nav>
       </div>
@@ -417,7 +420,7 @@ export function EditorLayout({
         <>
           <AppBottomSheet
             open={sheet === "library"}
-            title="ブロックを追加"
+            title={tr("ブロックを追加")}
             onClose={() => applySheet("none")}
             size={mobileSheetSize}
             panelClassName="app-bottom-sheet-panel--editor"
@@ -426,7 +429,7 @@ export function EditorLayout({
           </AppBottomSheet>
           <AppBottomSheet
             open={sheet === "settings"}
-            ariaLabel="選択中ブロックを編集"
+            ariaLabel={tr("選択中ブロックを編集")}
             onClose={() => applySheet("none")}
             size={mobileSheetSize}
             panelClassName="app-bottom-sheet-panel--editor"

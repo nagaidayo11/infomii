@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -82,6 +84,7 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
   const params = useParams();
   const router = useRouter();
   const pageId = typeof params.id === "string" ? params.id : "";
+  const tr = useSiteText();
   const [loading, setLoading] = useState(!demo);
   const [saving, setSaving] = useState(false);
   const [publishing, setPublishing] = useState(false);
@@ -111,7 +114,7 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
     setSlug(page.slug);
     const prog = await getStampProgramByPageId(pageId);
     if (!prog) {
-      setMessage("スタンプ設定が見つかりません");
+      setMessage(tr("スタンプ設定が見つかりません"));
       setLoading(false);
       return;
     }
@@ -141,7 +144,7 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
     });
     setPreviewFilled((prev) => Math.min(prev, STAMP_CAPACITY));
     setLoading(false);
-  }, [demo, pageId, router]);
+  }, [demo, pageId, router, tr]);
 
   useEffect(() => {
     void load();
@@ -157,7 +160,7 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
   );
 
   async function handleSave() {
-    if (demo) { setMessage("試作画面のため保存されません。右側で見え方を確認できます。"); return false; }
+    if (demo) { setMessage(tr("試作画面のため保存されません。右側で見え方を確認できます。")); return false; }
     if (!program || !pageId) return;
     setSaving(true);
     setMessage(null);
@@ -182,11 +185,11 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
         cooldown_hours: program.once_per_day ? 24 : 0,
       });
       await updatePageTitle(pageId, program.title.trim() || "スタンプカード");
-      setMessage("保存しました");
+      setMessage(tr("保存しました"));
       await load();
       return true;
     } catch (e) {
-      setMessage(e instanceof Error ? e.message : "保存に失敗しました");
+      setMessage(e instanceof Error ? e.message : tr("保存に失敗しました"));
       return false;
     } finally {
       setSaving(false);
@@ -200,28 +203,28 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
     try {
       if (!(await handleSave())) return;
       await publishStampProgram(pageId, next);
-      setMessage(next ? "公開しました" : "非公開にしました");
+      setMessage(next ? tr("公開しました") : tr("非公開にしました"));
       await load();
     } catch (e) {
-      setMessage(e instanceof Error ? e.message : "公開状態の更新に失敗しました");
+      setMessage(e instanceof Error ? e.message : tr("公開状態の更新に失敗しました"));
     } finally {
       setPublishing(false);
     }
   }
 
   async function runOps(action: "manual_stamp" | "confirm_redeem" | "reissue") {
-    if (demo) { setOpsResult("試作画面では実際のカードは変更しません。"); return; }
+    if (demo) { setOpsResult(tr("試作画面では実際のカードは変更しません。")); return; }
     setOpsResult(null);
     const token = opsToken.trim();
     if (!token) {
-      setOpsResult("お客様カードのトークン（URLの /s/ 以降）を入力してください");
+      setOpsResult(tr("お客様カードのトークン（URLの /s/ 以降）を入力してください"));
       return;
     }
     const supabase = getBrowserSupabaseClient();
     const access =
       (await supabase?.auth.getSession())?.data.session?.access_token ?? "";
     if (!access) {
-      setOpsResult("ログインが必要です");
+      setOpsResult(tr("ログインが必要です"));
       return;
     }
     const res = await fetch("/api/stamp/ops", {
@@ -238,19 +241,19 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
       token?: string;
     };
     if (!res.ok) {
-      setOpsResult(data.error ?? "操作に失敗しました");
+      setOpsResult(data.error ?? tr("操作に失敗しました"));
       return;
     }
     if (action === "reissue" && data.token) {
       setOpsResult(
-        `再発行しました（アカウント紐付けは引き継ぎ）。新しいURL: ${origin}${buildStampCardPath(data.token)}`,
+        tr("再発行しました（アカウント紐付けは引き継ぎ）。新しいURL: {url}").replace("{url}", `${origin}${buildStampCardPath(data.token)}`),
       );
       return;
     }
     setOpsResult(
       action === "confirm_redeem"
-        ? "提示中の交換を確定しました（余りスタンプは残ります）"
-        : `手動でスタンプを付与しました（現在 ${data.stampCount ?? "?"}／1日1回制限の対象外）`,
+        ? tr("提示中の交換を確定しました（余りスタンプは残ります）")
+        : tr("手動でスタンプを付与しました（現在 {count}／1日1回制限の対象外）").replace("{count}", String(data.stampCount ?? "?")),
     );
   }
 
@@ -262,7 +265,7 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
     );
   }
   if (!program) {
-    return <div className="p-8 text-sm text-rose-700">{message ?? "エラー"}</div>;
+    return <div className="p-8 text-sm text-rose-700">{tr(message ?? "エラー")}</div>;
   }
 
   const filledPreview = Math.min(previewFilled, STAMP_CAPACITY);
@@ -288,16 +291,16 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
     <div className="stamp-surface stamp-editor-studio text-[color:var(--stamp-ink)]">
       {demo ? (
         <p className="bg-stone-800 px-4 py-2 text-center text-xs text-white">
-          デザイン確認用の試作です。保存・公開・実際の押印は行いません。
+          {tr("デザイン確認用の試作です。保存・公開・実際の押印は行いません。")}
         </p>
       ) : null}
       <header className="sticky top-0 z-30 border-b border-black/[0.06] bg-[#f5f3ef]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5">
           <div>
             <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
-              スタンプカード
+              {tr("スタンプカード")}
             </p>
-            <h1 className="text-xl font-bold leading-tight tracking-tight">{program.title || "無題"}</h1>
+            <h1 className="text-xl font-bold leading-tight tracking-tight">{program.title || tr("無題")}</h1>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <span
@@ -307,13 +310,13 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
                   : "bg-black/5 text-slate-600"
               }`}
             >
-              {program.status === "published" ? "公開中" : "下書き"}
+              {program.status === "published" ? tr("公開中") : tr("下書き")}
             </span>
             <Link
               href="/dashboard/pages"
               className="inline-flex min-h-10 items-center rounded-xl border border-black/10 bg-white/70 px-3 text-sm font-medium"
             >
-              一覧
+              {tr("一覧")}
             </Link>
             <button
               type="button"
@@ -321,7 +324,7 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
               disabled={saving || publishing}
               className="inline-flex min-h-10 items-center rounded-xl border border-black/10 bg-white/70 px-3 text-sm font-medium disabled:opacity-60"
             >
-              {saving ? "保存中…" : "保存"}
+              {saving ? tr("保存中…") : tr("保存")}
             </button>
             <button
               type="button"
@@ -330,19 +333,19 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
               className="inline-flex min-h-10 items-center rounded-xl bg-[color:var(--stamp-ink)] px-3.5 text-sm font-semibold text-white disabled:opacity-60"
             >
               {publishing
-                ? "更新中…"
+                ? tr("更新中…")
                 : program.status === "published"
-                  ? "非公開にする"
-                  : "公開する"}
+                  ? tr("非公開にする")
+                  : tr("公開する")}
             </button>
           </div>
         </div>
       </header>
 
-      <nav aria-label="スタンプカードの編集" className="stamp-editor-tabs mx-auto flex max-w-6xl gap-6 px-4 pt-5">
+      <nav aria-label={tr("スタンプカードの編集")} className="stamp-editor-tabs mx-auto flex max-w-6xl gap-6 px-4 pt-5">
         {([{ id: "design", label: "カードをつくる" }, { id: "operate", label: "配布・運用" }] as const).map((tab) => (
           <button key={tab.id} type="button" aria-pressed={editorTab === tab.id} onClick={() => setEditorTab(tab.id)} className="min-h-11 border-b-2 border-transparent px-1 pb-3 text-sm font-medium aria-pressed:border-current">
-            {tab.label}
+            {tr(tab.label)}
           </button>
         ))}
       </nav>
@@ -356,11 +359,11 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
           ) : null}
 
           <section hidden={editorTab !== "design"} className="stamp-editor-panel p-5">
-            <h2 className="text-base font-bold tracking-tight">カードの名前</h2>
+            <h2 className="text-base font-bold tracking-tight">{tr("カードの名前")}</h2>
             <div className="mt-4 grid gap-4">
               <label className="block text-sm">
                 <span className="mb-1.5 block text-[11px] font-semibold tracking-wide text-slate-500">
-                  タイトル
+                  {tr("タイトル")}
                 </span>
                 <input
                   className="stamp-field"
@@ -370,7 +373,7 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
               </label>
               <label className="block text-sm">
                 <span className="mb-1.5 block text-[11px] font-semibold tracking-wide text-slate-500">
-                  説明
+                  {tr("説明")}
                 </span>
                 <textarea
                   className="stamp-field min-h-[76px]"
@@ -379,11 +382,11 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
                 />
               </label>
               <details className="stamp-advanced">
-                <summary className="cursor-pointer py-3 text-sm font-medium">ため方の設定</summary>
+                <summary className="cursor-pointer py-3 text-sm font-medium">{tr("ため方の設定")}</summary>
               <div className="grid gap-3 sm:grid-cols-2">
                 <label className="block text-sm">
                   <span className="mb-1.5 block text-[11px] font-semibold tracking-wide text-slate-500">
-                    押印ルール
+                    {tr("押印ルール")}
                   </span>
                   <select
                     className="stamp-field"
@@ -395,13 +398,13 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
                       })
                     }
                   >
-                    <option value="daily">1日1回（午前4時リセット）</option>
-                    <option value="off">制限なし</option>
+                    <option value="daily">{tr("1日1回（午前4時リセット）")}</option>
+                    <option value="off">{tr("制限なし")}</option>
                   </select>
                 </label>
                 <label className="block text-sm">
                   <span className="mb-1.5 block text-[11px] font-semibold tracking-wide text-slate-500">
-                    施設のタイムゾーン
+                    {tr("施設のタイムゾーン")}
                   </span>
                   <select
                     className="stamp-field"
@@ -423,7 +426,7 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
               </div>
               </details>
               <details className="stamp-advanced">
-              <summary className="cursor-pointer py-3 text-sm font-medium">QRの表示方法</summary>
+              <summary className="cursor-pointer py-3 text-sm font-medium">{tr("QRの表示方法")}</summary>
               <label className="flex items-start gap-2.5 rounded-xl border border-black/10 bg-white/70 px-3 py-2.5 text-sm">
                 <input
                   type="checkbox"
@@ -434,24 +437,22 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
                   }
                 />
                 <span>
-                  <span className="font-semibold">スタッフの画面にQRを表示する</span>
+                  <span className="font-semibold">{tr("スタッフの画面にQRを表示する")}</span>
                   <span className="mt-0.5 block text-[11px] leading-relaxed text-slate-500">
-                    スタッフ端末に約90秒ごとに変わるQRを表示。写真の使い回しを防げます。
-                    印刷して貼る運用の場合はオフのままにしてください。
+                    {tr("スタッフ端末に約90秒ごとに変わるQRを表示。写真の使い回しを防げます。印刷して貼る運用の場合はオフのままにしてください。")}
                   </span>
                 </span>
               </label>
               <p className="text-[12px] leading-relaxed text-slate-500">
-                カードは常に10枠。ゲストは5個特典と10個特典を好きなタイミングで選べます。
-                1日1回の場合、施設タイムゾーンの午前4時にリセットされます。
+                {tr("カードは常に10枠。ゲストは5個特典と10個特典を好きなタイミングで選べます。1日1回の場合、施設タイムゾーンの午前4時にリセットされます。")}
               </p>
               </details>
             </div>
           </section>
 
           <section hidden={editorTab !== "design"} className="stamp-editor-panel p-5">
-            <h2 className="text-base font-bold tracking-tight">集めたら、何をプレゼント？</h2>
-            <p className="mt-1 text-sm text-slate-500">特典を使うと、その個数のスタンプが引かれます。</p>
+            <h2 className="text-base font-bold tracking-tight">{tr("集めたら、何をプレゼント？")}</h2>
+            <p className="mt-1 text-sm text-slate-500">{tr("特典を使うと、その個数のスタンプが引かれます。")}</p>
             <div className="mt-4 grid gap-4 lg:grid-cols-2">
               {[
                 {
@@ -460,7 +461,7 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
                   desc: program.reward_description_5,
                   setTitle: (v: string) => setProgram({ ...program, reward_title_5: v }),
                   setDesc: (v: string) => setProgram({ ...program, reward_description_5: v }),
-                  label: "5個特典",
+                  label: tr("5個特典"),
                 },
                 {
                   key: "10" as const,
@@ -468,7 +469,7 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
                   desc: program.reward_description_10,
                   setTitle: (v: string) => setProgram({ ...program, reward_title_10: v }),
                   setDesc: (v: string) => setProgram({ ...program, reward_description_10: v }),
-                  label: "10個特典",
+                  label: tr("10個特典"),
                 },
               ].map((block) => (
                 <div
@@ -479,7 +480,7 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
                     {block.label}
                   </p>
                   <label className="mt-3 block text-sm">
-                    <span className="mb-1.5 block text-[11px] text-slate-500">タイトル</span>
+                    <span className="mb-1.5 block text-[11px] text-slate-500">{tr("タイトル")}</span>
                     <input
                       className="stamp-field"
                       value={block.title}
@@ -487,7 +488,7 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
                     />
                   </label>
                   <label className="mt-3 block text-sm">
-                    <span className="mb-1.5 block text-[11px] text-slate-500">説明</span>
+                    <span className="mb-1.5 block text-[11px] text-slate-500">{tr("説明")}</span>
                     <textarea
                       className="stamp-field min-h-[72px]"
                       value={block.desc}
@@ -500,8 +501,8 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
           </section>
 
           <section hidden={editorTab !== "design"} className="stamp-editor-panel p-5">
-            <h2 className="text-base font-bold tracking-tight">見た目</h2>
-            <p className="mt-1 text-sm text-slate-500">お店に似合う印と色を選んでください。</p>
+            <h2 className="text-base font-bold tracking-tight">{tr("見た目")}</h2>
+            <p className="mt-1 text-sm text-slate-500">{tr("お店に似合う印と色を選んでください。")}</p>
             <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {STAMP_STYLE_OPTIONS.map((opt) => {
                 const active = program.stamp_style === opt.id;
@@ -524,13 +525,13 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
               })}
             </div>
             <div className="mt-5">
-              <p className="mb-2 text-[11px] font-semibold tracking-wide text-slate-500">カラー</p>
+              <p className="mb-2 text-[11px] font-semibold tracking-wide text-slate-500">{tr("カラー")}</p>
               <div className="flex flex-wrap items-center gap-2">
                 {STAMP_ACCENT_PRESETS.map((color) => (
                   <button
                     key={color}
                     type="button"
-                    aria-label={`色 ${color}`}
+                    aria-label={`${tr("色")} ${color}`}
                     onClick={() => setProgram({ ...program, accent_color: color })}
                     className={`h-9 w-9 rounded-full transition ${
                       program.accent_color === color
@@ -551,20 +552,19 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
           </section>
 
           <section hidden={editorTab !== "operate"} className="stamp-editor-panel p-5">
-            <h2 className="text-base font-bold tracking-tight">お客さまに渡す・スタンプを押す</h2>
+            <h2 className="text-base font-bold tracking-tight">{tr("お客さまに渡す・スタンプを押す")}</h2>
             <p className="mt-1 text-[12px] leading-relaxed text-slate-500">
-              入口QRはカード発行用（客室・フロントなど）。押印QRは会計時にスタッフが提示します。
-              カメラが使えない場合のみ、押印コードを口頭で伝えてください。
+              {tr("入口QRはカード発行用（客室・フロントなど）。押印QRは会計時にスタッフが提示します。カメラが使えない場合のみ、押印コードを口頭で伝えてください。")}
             </p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div className="rounded-[1.15rem] border border-dashed border-black/15 bg-[#faf8f4] p-4">
-                <p className="text-sm font-semibold">入口QR</p>
-                <p className="text-[11px] text-slate-500">カードをはじめる</p>
+                <p className="text-sm font-semibold">{tr("入口QR")}</p>
+                <p className="text-[11px] text-slate-500">{tr("カードをはじめる")}</p>
                 {entryUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={qrCodeImageUrl(entryUrl, 188)}
-                    alt="入口QR"
+                    alt={tr("入口QR")}
                     className="mt-3 rounded-xl bg-white p-2 shadow-sm"
                   />
                 ) : null}
@@ -577,13 +577,13 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
                 <StampRotatingQr pageId={pageId} origin={origin} />
               ) : (
                 <div className="rounded-[1.15rem] border border-dashed border-black/15 bg-[#faf8f4] p-4">
-                  <p className="text-sm font-semibold">押印QR</p>
-                  <p className="text-[11px] text-slate-500">会計時（印刷して掲示）</p>
+                  <p className="text-sm font-semibold">{tr("押印QR")}</p>
+                  <p className="text-[11px] text-slate-500">{tr("会計時（印刷して掲示）")}</p>
                   {pressUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={qrCodeImageUrl(pressUrl, 188)}
-                      alt="押印QR"
+                      alt={tr("押印QR")}
                       className="mt-3 rounded-xl bg-white p-2 shadow-sm"
                     />
                   ) : null}
@@ -591,7 +591,7 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
                     {pressUrl}
                   </p>
                   <div className="mt-3 rounded-lg border border-slate-200 bg-white px-3 py-2.5">
-                    <p className="text-[10px] font-semibold text-slate-500">押印コード（手入力用）</p>
+                    <p className="text-[10px] font-semibold text-slate-500">{tr("押印コード（手入力用）")}</p>
                     <div className="mt-1 flex items-center gap-2">
                       <code className="min-w-0 flex-1 truncate text-[11px] text-slate-800">
                         {program.stamp_code}
@@ -606,11 +606,11 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
                           });
                         }}
                       >
-                        {copiedPressCode ? "コピー済み" : "コピー"}
+                        {copiedPressCode ? tr("コピー済み") : tr("コピー")}
                       </button>
                     </div>
                     <p className="mt-1.5 text-[10px] leading-relaxed text-slate-500">
-                      ゲスト画面の「コードで付与する」に入力します。通常はQRスキャンを使ってください。
+                      {tr("ゲスト画面の「コードで付与する」に入力します。通常はQRスキャンを使ってください。")}
                     </p>
                   </div>
                 </div>
@@ -620,30 +620,29 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
               <>
                 <StampRotatingQrGuide />
                 <p className="mt-3 text-[11px] leading-relaxed text-amber-700">
-                  回転式のため押印QRは印刷できません。下のQRを会計時にスタッフ端末で表示してください。
+                  {tr("回転式のため押印QRは印刷できません。下のQRを会計時にスタッフ端末で表示してください。")}
                 </p>
               </>
             ) : null}
           </section>
 
           <details hidden={editorTab !== "operate"} className="stamp-editor-panel p-5">
-            <summary className="cursor-pointer text-base font-bold tracking-tight">困ったときの個別対応</summary>
+            <summary className="cursor-pointer text-base font-bold tracking-tight">{tr("困ったときの個別対応")}</summary>
             <p className="mt-1 text-[12px] leading-relaxed text-slate-500">
-              通常の特典利用はゲストがカード上で確認ダイアログを進めて完了します。
-              ここはトラブル時の手動対応用です。再発行時はアカウント紐付けを引き継ぎます。
+              {tr("通常の特典利用はゲストがカード上で確認ダイアログを進めて完了します。ここはトラブル時の手動対応用です。再発行時はアカウント紐付けを引き継ぎます。")}
             </p>
             <input
               className="stamp-field mt-3 text-sm"
-              placeholder="カードトークン"
+              placeholder={tr("カードトークン")}
               value={opsToken}
               onChange={(e) => setOpsToken(e.target.value)}
             />
             <div className="mt-3 flex flex-wrap gap-2">
               {(
                 [
-                  ["manual_stamp", "手動＋1（制限対象外）"],
-                  ["confirm_redeem", "提示中の交換を確定"],
-                  ["reissue", "再発行（紐付け引き継ぎ）"],
+                  ["manual_stamp", tr("手動＋1（制限対象外）")],
+                  ["confirm_redeem", tr("提示中の交換を確定")],
+                  ["reissue", tr("再発行（紐付け引き継ぎ）")],
                 ] as const
               ).map(([action, label]) => (
                 <button
@@ -657,7 +656,7 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
               ))}
             </div>
             <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
-              「提示中の交換を確定」は旧フロー（pending_redeem）向けです。通常のゲスト自己利用では不要です。
+              {tr("「提示中の交換を確定」は旧フロー（pending_redeem）向けです。通常のゲスト自己利用では不要です。")}
             </p>
             {opsResult ? <p className="mt-3 text-sm text-slate-700">{opsResult}</p> : null}
           </details>
@@ -665,12 +664,12 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
 
         <aside className="lg:sticky lg:top-20 lg:self-start">
           <div className="mx-auto mb-4 max-w-[340px]">
-            <p className="text-sm font-semibold">お客さまにはこう見えます</p>
+            <p className="text-sm font-semibold">{tr("お客さまにはこう見えます")}</p>
             <div className="mt-3 flex gap-2">
-              {[0, 4, 5, 10].map((count) => <button key={count} type="button" aria-pressed={filledPreview === count} onClick={() => setPreviewFilled(count)} className="min-h-10 flex-1 rounded-md border border-black/10 bg-white text-xs aria-pressed:bg-stone-800 aria-pressed:text-white">{count}個</button>)}
+              {[0, 4, 5, 10].map((count) => <button key={count} type="button" aria-pressed={filledPreview === count} onClick={() => setPreviewFilled(count)} className="min-h-10 flex-1 rounded-md border border-black/10 bg-white text-xs aria-pressed:bg-stone-800 aria-pressed:text-white">{tr("{count}個").replace("{count}", String(count))}</button>)}
             </div>
           </div>
-          <StampPhoneFrame label="ゲスト画面プレビュー" width={340}>
+          <StampPhoneFrame label={tr("ゲスト画面プレビュー")} width={340}>
             <StampGuestScreen
               compact
               title={program.title}
@@ -694,9 +693,9 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
               onCancelUse={() => setPreviewUseTier(null)}
               onConfirmUse={demoConfirmUse}
               statusLabel={
-                program.status === "published" ? "公開中プレビュー" : "下書きプレビュー"
+                program.status === "published" ? tr("公開中プレビュー") : tr("下書きプレビュー")
               }
-              footerNote="お試し表示です。実際のスタンプは増えません。"
+              footerNote={tr("お試し表示です。実際のスタンプは増えません。")}
               primaryAction={
                 canPreviewStamp ? (
                   <button
@@ -704,7 +703,7 @@ export function StampProgramEditor({ demo = false }: { demo?: boolean }) {
                     onClick={demoEarnStamp}
                     className="stamp-cta stamp-cta-primary"
                   >
-                    スタンプを押してみる
+                    {tr("スタンプを押してみる")}
                   </button>
                 ) : null
               }

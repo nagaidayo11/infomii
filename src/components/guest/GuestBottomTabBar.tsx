@@ -170,7 +170,7 @@ export function GuestBottomTabBar({
         ref={navRef}
         className="guest-bottom-tabs shrink-0 border-t border-slate-200/90 bg-white/95 backdrop-blur-sm"
         style={{ paddingBottom: "max(0.35rem, env(safe-area-inset-bottom, 0px))" }}
-        aria-label="館内ナビ"
+        aria-label={locale === "ko" ? "시설 안내" : locale === "zh" ? "馆内导航" : locale === "en" ? "Hotel navigation" : "館内ナビ"}
       >
         <div className="mx-auto flex max-w-[420px] items-stretch justify-around gap-0.5 px-1 pt-1">
           {tabs.map((tab) => {

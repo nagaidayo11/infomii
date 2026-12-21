@@ -17,15 +17,57 @@ export type LocalizedContent = {
   en?: string;
   zh?: string;
   ko?: string;
+  /** Language the editor last wrote. Missing means Japanese, for older pages. */
+  source?: SupportedLocale;
 };
 
 export type LocalizedString = string | LocalizedContent;
 
-/** Changed source text must be picked up by the next preview/publish translation pass. */
+export function contentSourceLocale(value: unknown): SupportedLocale {
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    const source = (value as LocalizedContent).source;
+    if (source && SUPPORTED_LOCALES.includes(source)) return source;
+  }
+  return "ja";
+}
+
+/** Text the editor should show and later translate from. */
+export function readEditorText(value: unknown, locale: SupportedLocale): string {
+  if (value == null) return "";
+  if (typeof value === "string" || typeof value === "number") return String(value);
+  if (typeof value !== "object" || Array.isArray(value)) return "";
+  const localized = value as LocalizedContent;
+  const direct = localized[locale];
+  if (typeof direct === "string") return direct;
+  const source = contentSourceLocale(localized);
+  const sourceText = localized[source];
+  if (typeof sourceText === "string" && sourceText.trim()) return sourceText;
+  return getLocalizedContent(localized, locale);
+}
+
+/**
+ * Write the editor language as the source text.
+ * Changing that text drops the other languages so the next translation pass refills them.
+ */
+export function writeEditorSource(previous: unknown, text: string, locale: SupportedLocale): LocalizedString {
+  if (locale === "ja") {
+    if (!previous || typeof previous !== "object" || Array.isArray(previous)) {
+      return previous === text ? (previous as string) : text;
+    }
+    const prev = previous as LocalizedContent;
+    if (contentSourceLocale(prev) === "ja" && (prev.ja ?? "") === text) return prev;
+    return { ja: text, source: "ja" };
+  }
+  if (previous && typeof previous === "object" && !Array.isArray(previous)) {
+    const prev = previous as LocalizedContent;
+    if (contentSourceLocale(prev) === locale && (prev[locale] ?? "") === text) return prev;
+  }
+  return { [locale]: text, source: locale };
+}
+
+/** @deprecated Use writeEditorSource with the editor language. */
 export function writeEditorJapanese(previous: unknown, ja: string): LocalizedString {
-  if (!previous || typeof previous !== "object" || Array.isArray(previous)) return ja;
-  if (!SUPPORTED_LOCALES.some(locale => locale in previous)) return ja;
-  return (previous as LocalizedContent).ja === ja ? previous as LocalizedContent : { ja };
+  return writeEditorSource(previous, ja, "ja");
 }
 
 /** Fallback order when a value is missing: always prefer English, then ja, zh, ko. */

@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { User } from "@supabase/supabase-js";
@@ -60,6 +62,7 @@ function formatGoogleLinkError(message: string): string {
 }
 
 export function AccountAuthLinkSection() {
+  const tr = useSiteText();
   const { isAppShell } = useClientShell();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -254,9 +257,9 @@ export function AccountAuthLinkSection() {
       <AppSettingsCard className={isAppShell ? "app-settings-auth-card" : ""}>
         {isAppShell ? null : (
           <>
-            <h2 className="text-base font-semibold text-slate-900">アカウント連携</h2>
+            <h2 className="text-base font-semibold text-slate-900">{tr("アカウント連携")}</h2>
             <p className="app-settings-card-desc mt-1 text-sm text-slate-600">
-              Google連携を行うと、次回から Google でも同じアカウントにログインできます。
+              {tr("Google連携を行うと、次回から Google でも同じアカウントにログインできます。")}
             </p>
           </>
         )}
@@ -273,7 +276,7 @@ export function AccountAuthLinkSection() {
               <span className="app-settings-row-icon">
                 <AppSettingsIconEmail size={22} />
               </span>
-              <p className="text-sm font-medium text-slate-700">メールログイン</p>
+              <p className="text-sm font-medium text-slate-700">{tr("メールログイン")}</p>
             </div>
             <span
               className={
@@ -282,7 +285,7 @@ export function AccountAuthLinkSection() {
                   : "inline-flex rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200"
               }
             >
-              連携済み
+              {tr("連携済み")}
             </span>
           </div>
 
@@ -291,10 +294,10 @@ export function AccountAuthLinkSection() {
               <span className="app-settings-row-icon">
                 <AppSettingsIconGoogle size={22} />
               </span>
-              <p className="text-sm font-medium text-slate-700">Googleログイン</p>
+              <p className="text-sm font-medium text-slate-700">{tr("Googleログイン")}</p>
             </div>
             {checking ? (
-              <span className="text-xs text-slate-500">確認中...</span>
+              <span className="text-xs text-slate-500">{tr("確認中...")}</span>
             ) : googleLinked ? (
               <span
                 className={
@@ -303,7 +306,7 @@ export function AccountAuthLinkSection() {
                     : "inline-flex rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200"
                 }
               >
-                連携済み
+                {tr("連携済み")}
               </span>
             ) : (
               <span
@@ -313,7 +316,7 @@ export function AccountAuthLinkSection() {
                     : "inline-flex rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600"
                 }
               >
-                未連携
+                {tr("未連携")}
               </span>
             )}
           </div>
@@ -340,7 +343,7 @@ export function AccountAuthLinkSection() {
                 (isAppShell ? " w-full" : "")
               }
             >
-              Googleを連携
+              {tr("Googleを連携")}
             </button>
           </div>
         ) : isAppShell ? (
@@ -354,7 +357,7 @@ export function AccountAuthLinkSection() {
             disabled={!canUseSupabase || checking || !hasUserEmail}
             className="app-settings-auth-unlink app-pressable ui-pop-tap"
           >
-            Google連携を解除
+            {tr("Google連携を解除")}
           </button>
         ) : (
           <div className="app-settings-link-actions mt-4 flex flex-wrap gap-2">
@@ -363,7 +366,7 @@ export function AccountAuthLinkSection() {
               disabled
               className="app-button-native inline-flex min-h-[44px] items-center justify-center rounded-md border border-slate-900 bg-slate-900 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed"
             >
-              Google連携済み
+              {tr("Google連携済み")}
             </button>
             <button
               type="button"
@@ -375,14 +378,14 @@ export function AccountAuthLinkSection() {
               disabled={!canUseSupabase || checking || !hasUserEmail}
               className="app-button-native inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              Google連携を解除
+              {tr("Google連携を解除")}
             </button>
           </div>
         )}
 
         {message ? (
           <p className={`mt-3 text-sm ${messageTone === "success" ? "text-emerald-600" : "text-rose-600"}`}>
-            {message}
+            {tr(message)}
           </p>
         ) : null}
       </AppSettingsCard>
@@ -390,14 +393,14 @@ export function AccountAuthLinkSection() {
       {reauthModalOpen ? (
         <div className="app-settings-modal-overlay ui-overlay-fade fixed inset-0 z-[90] flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-4">
           <div className="app-settings-modal ui-pop-in w-full max-w-md rounded-t-lg border border-[#e6e8eb] bg-white p-6 shadow-md sm:rounded-lg">
-            <h3 className="text-lg font-semibold text-slate-900">本人確認</h3>
+            <h3 className="text-lg font-semibold text-slate-900">{tr("本人確認")}</h3>
             <p className="mt-2 text-sm text-slate-600">
-              セキュリティ保護のため、現在のパスワードを入力してください。
+              {tr("セキュリティ保護のため、現在のパスワードを入力してください。")}
             </p>
 
             <div className="mt-4">
               <label htmlFor="reauth-password" className="block text-sm font-medium text-slate-700">
-                現在のパスワード
+                {tr("現在のパスワード")}
               </label>
               <input
                 id="reauth-password"
@@ -408,7 +411,7 @@ export function AccountAuthLinkSection() {
                 value={currentPassword}
                 onChange={(event) => setCurrentPassword(event.target.value)}
                 className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-                placeholder="現在のパスワードを入力"
+                placeholder={tr("現在のパスワードを入力")}
               />
             </div>
 
@@ -425,7 +428,7 @@ export function AccountAuthLinkSection() {
                 }}
                 className="app-button-native rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
               >
-                キャンセル
+                {tr("キャンセル")}
               </button>
               <button
                 type="button"
@@ -433,7 +436,7 @@ export function AccountAuthLinkSection() {
                 disabled={reauthBusy || !currentPassword.trim()}
                 className="app-button-native rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold !text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {reauthBusy ? "確認中..." : "確認して続行"}
+                {reauthBusy ? tr("確認中...") : tr("確認して続行")}
               </button>
             </div>
           </div>
@@ -443,14 +446,14 @@ export function AccountAuthLinkSection() {
       {unlinkModalOpen ? (
         <div className="app-settings-modal-overlay ui-overlay-fade fixed inset-0 z-[90] flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-4">
           <div className="app-settings-modal ui-pop-in w-full max-w-md rounded-t-lg border border-[#e6e8eb] bg-white p-6 shadow-md sm:rounded-lg">
-            <h3 className="text-lg font-semibold text-slate-900">Google連携を解除</h3>
+            <h3 className="text-lg font-semibold text-slate-900">{tr("Google連携を解除")}</h3>
             <p className="mt-2 text-sm text-slate-600">
-              セキュリティ保護のため、現在のパスワードを入力して解除を確定してください。
+              {tr("セキュリティ保護のため、現在のパスワードを入力して解除を確定してください。")}
             </p>
 
             <div className="mt-4">
               <label htmlFor="unlink-password" className="block text-sm font-medium text-slate-700">
-                現在のパスワード
+                {tr("現在のパスワード")}
               </label>
               <input
                 id="unlink-password"
@@ -461,7 +464,7 @@ export function AccountAuthLinkSection() {
                 value={unlinkPassword}
                 onChange={(event) => setUnlinkPassword(event.target.value)}
                 className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-                placeholder="現在のパスワードを入力"
+                placeholder={tr("現在のパスワードを入力")}
               />
             </div>
 
@@ -478,7 +481,7 @@ export function AccountAuthLinkSection() {
                 }}
                 className="app-button-native rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
               >
-                キャンセル
+                {tr("キャンセル")}
               </button>
               <button
                 type="button"
@@ -486,7 +489,7 @@ export function AccountAuthLinkSection() {
                 disabled={unlinkBusy || !unlinkPassword.trim()}
                 className="app-button-native rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold !text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {unlinkBusy ? "解除中..." : "解除する"}
+                {unlinkBusy ? tr("解除中...") : tr("解除する")}
               </button>
             </div>
           </div>

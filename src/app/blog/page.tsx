@@ -1,3 +1,5 @@
+import { landingLanguage } from "@/lib/lp/language";
+import { siteText } from "@/lib/site/text";
 import s from "./journal.module.css";
 import { Articles, Topics, Cover } from "./Journal";
 import type { Metadata } from "next";
@@ -13,23 +15,28 @@ import {
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://infomii.com";
 
-export const metadata: Metadata = {
-  title: "ブログ",
-  description:
-    "ホテルの館内案内の作り方、QRコード化、ホテルDX、紙からの置き換えまで。宿泊施設の現場向け実践記事。",
-  alternates: { canonical: "/blog" },
-  openGraph: {
-    title: "Infomiiブログ | ホテル運営に効くQR案内ノウハウ",
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = siteText(await landingLanguage());
+  return {
+    title: tr("ブログ"),
     description:
-      "ホテルの館内案内の作り方、QR化、ホテルDX、紙からの置き換えまで。宿泊施設の現場向け実践記事。",
-    url: `${appUrl}/blog`,
-    type: "website",
-  },
-};
+      tr("ホテルの館内案内の作り方、QRコード化、ホテルDX、紙からの置き換えまで。宿泊施設の現場向け実践記事。"),
+    alternates: { canonical: "/blog" },
+    openGraph: {
+      title: tr("Infomiiブログ | ホテル運営に効くQR案内ノウハウ"),
+      description:
+        tr("ホテルの館内案内の作り方、QR化、ホテルDX、紙からの置き換えまで。宿泊施設の現場向け実践記事。"),
+      url: `${appUrl}/blog`,
+      type: "website",
+    },
+  };
+}
 
-export default function BlogIndexPage() {
-  const posts = getAllPosts();
-  const pillars = getPillarPosts();
+export default async function BlogIndexPage() {
+  const lang = await landingLanguage();
+  const tr = siteText(lang);
+  const posts = getAllPosts(lang);
+  const pillars = getPillarPosts(lang);
   const [feature] = pillars;
   const pillarSlugs = new Set(pillars.map((post) => post.slug));
   const rest = posts.filter((post) => !pillarSlugs.has(post.slug));
@@ -41,8 +48,8 @@ export default function BlogIndexPage() {
           organizationJsonLd(),
           websiteJsonLd(),
           breadcrumbJsonLd([
-            { name: "ホーム", path: "/lp/business" },
-            { name: "ブログ", path: "/blog" },
+            { name: tr("ホーム"), path: "/lp/business" },
+            { name: tr("ブログ"), path: "/blog" },
           ]),
           itemListJsonLd(
             "Infomiiブログの記事一覧",
@@ -53,25 +60,25 @@ export default function BlogIndexPage() {
           ),
         ]}
       />
-      <h1 className="sr-only">ホテル運営をラクにする実践記事</h1>
+      <h1 className="sr-only">{tr("ホテル運営をラクにする実践記事")}</h1>
       {feature && (
         <Link className={s.feature} href={`/blog/${feature.slug}`}>
           <Cover post={feature} large />
           <div>
-            <p className={s.kicker}>PICK UP　／　はじめての館内案内</p>
+            <p className={s.kicker}>{tr("PICK UP　／　はじめての館内案内")}</p>
             <h2>
               {feature.title.split("｜")[0]}
               <small>{feature.title.split("｜")[1]}</small>
             </h2>
             <p>
-              Wi-Fi、朝食、チェックアウト。ゲストが知りたい順に情報を並べ、客室のQRコードから読める案内を作ります。
+              {tr("Wi-Fi、朝食、チェックアウト。ゲストが知りたい順に情報を並べ、客室のQRコードから読める案内を作ります。")}
             </p>
-            <strong>記事を読む　→</strong>
+            <strong>{tr("記事を読む　→")}</strong>
           </div>
         </Link>
       )}
       <section id="articles" className={s.archive}>
-        <h2>ホテル運営の実践記事</h2>
+        <h2>{tr("ホテル運営の実践記事")}</h2>
         <Topics />
         <Articles posts={[...pillars, ...rest]} searchable featured />
       </section>

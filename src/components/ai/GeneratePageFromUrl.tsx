@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { getBrowserSupabaseClient } from "@/lib/supabase-browser";
@@ -8,6 +10,7 @@ type ApiResponse = { page_id?: string; pageId?: string; error?: string; details?
 type ImportSource = "pdf" | "website";
 
 export function GeneratePageFromUrl({ className = "" }: { className?: string }) {
+  const tr = useSiteText();
   const router = useRouter();
   const [source, setSource] = useState<ImportSource>("pdf");
   const [url, setUrl] = useState("");
@@ -76,9 +79,9 @@ export function GeneratePageFromUrl({ className = "" }: { className?: string }) 
   return (
     <section className={className}>
       <div className="mb-3">
-        <h2 className="text-base font-semibold text-slate-900">既存の案内からページを作る</h2>
+        <h2 className="text-base font-semibold text-slate-900">{tr("既存の案内からページを作る")}</h2>
         <p className="mt-1 text-sm text-slate-500">
-          PDFまたはホテル公式サイトを読み取り、内容に合う構成・ブロック・導線をAIが設計します。
+          {tr("PDFまたはホテル公式サイトを読み取り、内容に合う構成・ブロック・導線をAIが設計します。")}
         </p>
       </div>
       <form onSubmit={handleSubmit} className="rounded-lg border border-[#e6e8eb] bg-white p-4">
@@ -100,11 +103,11 @@ export function GeneratePageFromUrl({ className = "" }: { className?: string }) 
           ))}
         </div>
 
-        {error ? <div className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">{error}</div> : null}
+        {error ? <div className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">{tr(error)}</div> : null}
 
         {source === "pdf" ? (
           <div key="pdf">
-            <label htmlFor="ai-pdf" className="mb-1 block text-sm font-medium text-slate-700">案内PDF</label>
+            <label htmlFor="ai-pdf" className="mb-1 block text-sm font-medium text-slate-700">{tr("案内PDF")}</label>
             <input
               id="ai-pdf"
               type="file"
@@ -113,11 +116,11 @@ export function GeneratePageFromUrl({ className = "" }: { className?: string }) 
               disabled={loading}
               className="block w-full rounded-md border border-[#e6e8eb] bg-white px-3 py-2 text-sm text-slate-700 file:mr-3 file:rounded file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 file:text-xs file:font-medium"
             />
-            <p className="mt-2 text-xs text-slate-500">15MBまで。原本はInfomiiに保存せず、生成処理後に破棄します。</p>
+            <p className="mt-2 text-xs text-slate-500">{tr("15MBまで。原本はInfomiiに保存せず、生成処理後に破棄します。")}</p>
           </div>
         ) : (
           <div key="website">
-            <label htmlFor="ai-url" className="mb-1 block text-sm font-medium text-slate-700">ホテル公式サイトURL</label>
+            <label htmlFor="ai-url" className="mb-1 block text-sm font-medium text-slate-700">{tr("ホテル公式サイトURL")}</label>
             <input
               id="ai-url"
               type="url"
@@ -131,13 +134,13 @@ export function GeneratePageFromUrl({ className = "" }: { className?: string }) 
         )}
 
         <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-slate-500">写真・ロゴは著作権保護のため取り込みません。</p>
+          <p className="text-xs text-slate-500">{tr("写真・ロゴは著作権保護のため取り込みません。")}</p>
           <button
             type="submit"
             disabled={loading}
             className="app-button-native shrink-0 rounded-md bg-slate-900 px-5 py-2.5 text-sm font-semibold !text-white transition hover:bg-slate-800 disabled:opacity-60"
           >
-            {loading ? "内容と構成を解析中…" : "取り込んでページを作成"}
+            {loading ? tr("内容と構成を解析中…") : tr("取り込んでページを作成")}
           </button>
         </div>
       </form>

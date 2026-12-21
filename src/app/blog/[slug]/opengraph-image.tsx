@@ -1,3 +1,5 @@
+import { landingLanguage } from "@/lib/lp/language";
+import { siteText } from "@/lib/site/text";
 import { ImageResponse } from "next/og";
 import { getPostBySlug } from "@/lib/blog";
 
@@ -9,8 +11,10 @@ type ImageProps = { params: Promise<{ slug: string }> };
 
 /** Per-post OG image with the article title for higher social CTR. */
 export default async function BlogPostOgImage({ params }: ImageProps) {
+  const lang = await landingLanguage();
+  const tr = siteText(lang);
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = getPostBySlug(slug, lang);
   const title = post?.title?.trim() || "ホテル運営に効くQR案内ノウハウ";
 
   return new ImageResponse(
@@ -47,7 +51,7 @@ export default async function BlogPostOgImage({ params }: ImageProps) {
           {title}
         </div>
         <div style={{ display: "flex", fontSize: 26, opacity: 0.92 }}>
-          ホテル・宿泊施設のQR館内案内ノウハウ
+          {tr("ホテル・宿泊施設のQR館内案内ノウハウ")}
         </div>
       </div>
     ),

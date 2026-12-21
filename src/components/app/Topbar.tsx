@@ -1,5 +1,8 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+import { SiteLanguageSwitcher } from "@/components/SiteLanguageSwitcher";
+
 import { usePathname } from "next/navigation";
 import { useRef, useState, useEffect, useLayoutEffect } from "react";
 import { createPortal } from "react-dom";
@@ -40,6 +43,7 @@ function getSectionTitle(pathname: string | null): string {
 }
 
 export function Topbar({ title: _title, subtitle: _subtitle, actions, onOpenMobileNav }: TopbarProps) {
+  const tr = useSiteText();
   const pathname = usePathname();
   const { user, signOut } = useAuth();
   const { displayName } = useProfileDisplayName();
@@ -108,7 +112,7 @@ export function Topbar({ title: _title, subtitle: _subtitle, actions, onOpenMobi
           }}
         >
           <div className="border-b border-slate-100 px-3 py-2">
-            <p className="truncate text-xs font-medium text-slate-500">ログイン中</p>
+            <p className="truncate text-xs font-medium text-slate-500">{tr("ログイン中")}</p>
             {displayName ? (
               <>
                 <p className="truncate text-sm font-semibold text-slate-900">{displayName}</p>
@@ -124,7 +128,7 @@ export function Topbar({ title: _title, subtitle: _subtitle, actions, onOpenMobi
             role="menuitem"
             onClick={() => setMenuOpen(false)}
           >
-            設定
+            {tr("設定")}
           </Link>
           <button
             type="button"
@@ -135,7 +139,7 @@ export function Topbar({ title: _title, subtitle: _subtitle, actions, onOpenMobi
               void signOut();
             }}
           >
-            ログアウト
+            {tr("ログアウト")}
           </button>
         </div>,
         document.body
@@ -153,7 +157,7 @@ export function Topbar({ title: _title, subtitle: _subtitle, actions, onOpenMobi
             type="button"
             onClick={onOpenMobileNav}
             className="app-button-native flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#e6e8eb] bg-white text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-300 lg:hidden"
-            aria-label="メニューを開く"
+            aria-label={tr("メニューを開く")}
           >
             <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2} aria-hidden>
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -163,18 +167,19 @@ export function Topbar({ title: _title, subtitle: _subtitle, actions, onOpenMobi
         <div className="min-w-0 flex-1">
           <div className="hidden min-w-0 items-center gap-2 sm:flex">
             {sectionTitle ? (
-              <h1 className="truncate text-[13px] font-semibold tracking-tight text-slate-800">{sectionTitle}</h1>
+              <h1 className="truncate text-[13px] font-semibold tracking-tight text-slate-800">{tr(sectionTitle)}</h1>
             ) : null}
           </div>
           <div className="min-w-0 sm:hidden">
             {sectionTitle ? (
-              <h1 className="truncate text-sm font-medium leading-tight text-slate-900">{sectionTitle}</h1>
+              <h1 className="truncate text-sm font-medium leading-tight text-slate-900">{tr(sectionTitle)}</h1>
             ) : null}
           </div>
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
         {actions}
+        <SiteLanguageSwitcher />
         <button
           ref={triggerRef}
           type="button"
@@ -194,7 +199,7 @@ export function Topbar({ title: _title, subtitle: _subtitle, actions, onOpenMobi
           className="app-button-native flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[11px] font-semibold text-slate-700 ring-1 ring-slate-200/80 transition hover:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-300"
           aria-expanded={menuOpen}
           aria-haspopup="true"
-          aria-label={displayName ? `${displayName}のメニュー` : "ユーザーメニュー"}
+          aria-label={displayName ? `${displayName}${tr("のメニュー")}` : tr("ユーザーメニュー")}
         >
           {initials}
         </button>
