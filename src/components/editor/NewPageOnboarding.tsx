@@ -116,7 +116,7 @@ export function NewPageOnboarding({ pageId, pageTitle }: NewPageOnboardingProps)
             {loading
               ? tr("追加中…")
               : isAppShell
-                ? `基本セットを入れる（${starterAudienceLabel()}）`
+                ? tr("基本セットを入れる（{audience}）").replace("{audience}", tr(starterAudienceLabel() ?? ""))
                 : tr("基本ブロックを入れる")}
           </button>
           <Link

@@ -1,5 +1,6 @@
 "use client";
 
+import { localizeDemoText } from "@/lib/demo/localize-demo";
 import { useRef } from "react";
 import { GuestCardPageView } from "@/components/guest/GuestCardPageView";
 import type { EditorCard } from "@/components/editor/types";
@@ -31,7 +32,7 @@ export function ExampleScreen({ title, cards, shell, lang }: {
         jump(link.hash.slice(1));
       }}>
       <GuestCardPageView
-        title="ホテル青葉"
+        title={localizeDemoText("ホテル青葉", lang)}
         cards={cards}
         initialLocale={lang}
         localeLocked

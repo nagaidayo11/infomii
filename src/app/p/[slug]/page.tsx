@@ -1,3 +1,4 @@
+import { siteText } from "@/lib/site/text";
 import { cache } from "react";
 import type { Metadata } from "next";
 import { createClient } from "@supabase/supabase-js";
@@ -15,7 +16,7 @@ import { renderInformationIconVisual } from "@/components/information/Informatio
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/supabase-config";
 import { getSupabaseAdminServerClient } from "@/lib/server/supabase-server";
 import { resolveGuestNavLinkLimit } from "@/lib/plan-limits";
-import { getVisitorLocaleFromHeader } from "@/lib/localized-content";
+import { getVisitorLocaleFromHeader, normalizeLocale } from "@/lib/localized-content";
 import { buildGuestPagePath, parseGuestShellConfig } from "@/lib/guest-shell";
 import { resolveGuestChildBackTarget } from "@/lib/page-guest-shell";
 import { fetchResolvedGuestShellForPage } from "@/lib/server/guest-shell-resolve";
@@ -628,6 +629,9 @@ function getIconRowColumnsClass(iconCount: number): string {
 export default async function PublicInformationPage({ params, searchParams }: PublicPageProps) {
   const { slug } = await params;
   const query = await searchParams;
+  const requestHeaders = await headers();
+  const initialLocale = normalizeLocale(query.lang ?? "") ?? getVisitorLocaleFromHeader(requestHeaders.get("accept-language"));
+  const tr = siteText(initialLocale);
   const isEmbed = query.embed === "1";
 
   if (!isEmbed) {
@@ -647,9 +651,9 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
     return (
       <main className={`mx-auto w-full ${isEmbed ? "max-w-none p-0" : "max-w-[420px] min-h-screen overflow-x-hidden bg-[#fafafa] px-3 py-8 sm:px-6 sm:py-12"}`}>
-        <h1 className="mb-4 text-xl font-semibold">公開ページ</h1>
+        <h1 className="mb-4 text-xl font-semibold">{tr("公開ページ")}</h1>
         <p className="text-sm text-slate-600">
-          Supabase環境変数が未設定のため、公開ページを取得できません。
+          {tr("Supabase環境変数が未設定のため、公開ページを取得できません。")}
         </p>
       </main>
     );
@@ -682,9 +686,9 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
     }
     return (
       <main className={`mx-auto w-full ${isEmbed ? "max-w-none p-0" : "max-w-[420px] min-h-screen overflow-x-hidden bg-[#fafafa] px-3 py-8 sm:px-6 sm:py-12"}`}>
-        <h1 className="mb-4 text-xl font-semibold">ご案内</h1>
+        <h1 className="mb-4 text-xl font-semibold">{tr("ご案内")}</h1>
         <p className="text-sm text-slate-600">
-          {isDraft ? "このページは未公開です。公開後にご利用いただけます。" : "ページが見つかりませんでした。"}
+          {isDraft ? tr("このページは未公開です。公開後にご利用いただけます。") : tr("ページが見つかりませんでした。")}
         </p>
       </main>
     );
@@ -709,8 +713,6 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
   const nodeMap = theme.nodeMap;
 
   const source = query.src === "qr" ? "qr" : "direct";
-  const requestHeaders = await headers();
-  const initialLocale = getVisitorLocaleFromHeader(requestHeaders.get("accept-language"));
   const parentSlug =
     (typeof query.from === "string" && query.from.trim() ? query.from.trim() : null) ||
     guestParentSlugFromReferer(requestHeaders.get("referer"), slug);
@@ -879,7 +881,7 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
           >
             {nodeMap?.enabled && nodeMap.nodes.length > 0 && (
               <section className="mb-5 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:mb-6 sm:p-5">
-                <p className="mb-3 text-sm font-semibold text-slate-800">総合案内ナビゲーション</p>
+                <p className="mb-3 text-sm font-semibold text-slate-800">{tr("総合案内ナビゲーション")}</p>
                 <div className="relative h-[280px] overflow-hidden rounded-lg border border-slate-200 bg-white sm:h-[320px]">
                   <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
                     {nodeMap.edges.map((edge) => {
@@ -928,7 +930,7 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
                         className={`${getWeightClass(block.textWeight ?? "semibold")} ${getTitleSizeClass(block.textSize ?? "md")} ${getBlockAlignClass(block.textAlign)}`}
                         style={{ color: block.textColor ?? theme.textColor ?? "#0f172a" }}
                       >
-                        {block.text || "タイトル"}
+                        {block.text || tr("タイトル")}
                       </h2>
                     </div>
                   );
@@ -940,7 +942,7 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
                         className={`${getWeightClass(block.textWeight ?? "semibold")} ${getBlockTextSizeClass(block.textSize, theme.bodySize)} ${getBlockAlignClass(block.textAlign)}`}
                         style={{ color: block.textColor ?? theme.textColor ?? "#0f172a" }}
                       >
-                        {block.text || "見出し"}
+                        {block.text || tr("見出し")}
                       </h2>
                     </div>
                   );
@@ -988,7 +990,7 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
                             className={`${getWeightClass(block.textWeight ?? "semibold")} ${getBlockTextSizeClass(block.textSize, theme.bodySize)}`}
                             style={{ color: block.textColor ?? theme.textColor ?? "#0f172a" }}
                           >
-                            {block.label || "ラベル"}
+                            {block.label || tr("ラベル")}
                           </p>
                         </div>
                         <p
@@ -1033,7 +1035,7 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
                                     className={`text-center ${getWeightClass(block.textWeight ?? "medium")} ${getBlockTextSizeClass(block.textSize, theme.bodySize)}`}
                                     style={{ color: block.textColor ?? theme.textColor ?? "#0f172a" }}
                                   >
-                                    {entry.label || "項目"}
+                                    {entry.label || tr("項目")}
                                   </p>
                                 </a>
                               ) : (
@@ -1048,7 +1050,7 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
                                     className={`text-center ${getWeightClass(block.textWeight ?? "medium")} ${getBlockTextSizeClass(block.textSize, theme.bodySize)}`}
                                     style={{ color: block.textColor ?? theme.textColor ?? "#0f172a" }}
                                   >
-                                    {entry.label || "項目"}
+                                    {entry.label || tr("項目")}
                                   </p>
                                 </div>
                               )
@@ -1070,7 +1072,7 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
                                       className={`${getWeightClass(block.textWeight ?? "medium")} ${getBlockTextSizeClass(block.textSize, theme.bodySize)}`}
                                       style={{ color: block.textColor ?? theme.textColor ?? "#0f172a" }}
                                     >
-                                      {entry.label || "項目"}
+                                      {entry.label || tr("項目")}
                                     </p>
                                   </a>
                                 ) : (
@@ -1080,7 +1082,7 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
                                       className={`${getWeightClass(block.textWeight ?? "medium")} ${getBlockTextSizeClass(block.textSize, theme.bodySize)}`}
                                       style={{ color: block.textColor ?? theme.textColor ?? "#0f172a" }}
                                     >
-                                      {entry.label || "項目"}
+                                      {entry.label || tr("項目")}
                                     </p>
                                   </div>
                                 )}
@@ -1107,7 +1109,7 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
                           className={`${getWeightClass(block.textWeight ?? "semibold")} ${getBlockTextSizeClass(block.textSize, theme.bodySize)}`}
                           style={{ color: block.textColor ?? theme.textColor ?? "#0f172a" }}
                         >
-                          {block.sectionTitle || "セクションタイトル"}
+                          {block.sectionTitle || tr("セクションタイトル")}
                         </p>
                         <p
                           className={`mt-2 whitespace-pre-wrap ${getBlockTextSizeClass(block.textSize, theme.bodySize)}`}
@@ -1131,7 +1133,7 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
                             className={`mb-1 ${getWeightClass(block.textWeight ?? "semibold")} ${getBlockTextSizeClass(block.textSize, theme.bodySize)} ${getBlockAlignClass(block.textAlign)}`}
                             style={{ color: block.textColor ?? theme.textColor ?? "#0f172a" }}
                           >
-                            {block.leftTitle || "左タイトル"}
+                            {block.leftTitle || tr("左タイトル")}
                           </p>
                           <p
                             className={`whitespace-pre-wrap ${getWeightClass(block.textWeight)} ${getBlockTextSizeClass(block.textSize, theme.bodySize)} ${getBlockAlignClass(block.textAlign)}`}
@@ -1148,7 +1150,7 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
                             className={`mb-1 ${getWeightClass(block.textWeight ?? "semibold")} ${getBlockTextSizeClass(block.textSize, theme.bodySize)} ${getBlockAlignClass(block.textAlign)}`}
                             style={{ color: block.textColor ?? theme.textColor ?? "#0f172a" }}
                           >
-                            {block.rightTitle || "右タイトル"}
+                            {block.rightTitle || tr("右タイトル")}
                           </p>
                           <p
                             className={`whitespace-pre-wrap ${getWeightClass(block.textWeight)} ${getBlockTextSizeClass(block.textSize, theme.bodySize)} ${getBlockAlignClass(block.textAlign)}`}
@@ -1171,7 +1173,7 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
                         className={`inline-flex min-h-[48px] touch-manipulation items-center justify-center rounded-xl bg-emerald-600 px-5 py-3 text-base ${getWeightClass(block.textWeight ?? "semibold")} ${getBlockTextSizeClass(block.textSize, theme.bodySize)}`}
                         style={{ color: block.textColor ?? "#ffffff" }}
                       >
-                        {block.ctaLabel || "ボタン"}
+                        {block.ctaLabel || tr("ボタン")}
                       </a>
                     </div>
                   );
@@ -1186,7 +1188,7 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
                           color: block.textColor ?? block.badgeTextColor ?? "#065f46",
                         }}
                       >
-                        {block.badgeText || "バッジ"}
+                        {block.badgeText || tr("バッジ")}
                       </span>
                     </div>
                   );
@@ -1199,7 +1201,7 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
                           className={`mb-3 text-base ${getWeightClass(block.textWeight ?? "semibold")} ${getBlockTextSizeClass(block.textSize, theme.bodySize)}`}
                           style={{ color: block.textColor ?? theme.textColor ?? "#0f172a" }}
                         >
-                          営業時間
+                          {tr("営業時間")}
                         </p>
                         <div className="space-y-1.5">
                           {(block.hoursItems ?? []).map((entry) => (
@@ -1231,7 +1233,7 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
                           className={`mb-3 text-base ${getWeightClass(block.textWeight ?? "semibold")} ${getBlockTextSizeClass(block.textSize, theme.bodySize)}`}
                           style={{ color: block.textColor ?? theme.textColor ?? "#0f172a" }}
                         >
-                          料金表
+                          {tr("料金表")}
                         </p>
                         <div className="space-y-1.5">
                           {(block.pricingItems ?? []).map((entry) => (
@@ -1263,7 +1265,7 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
                           className={`whitespace-pre-wrap italic ${getWeightClass(block.textWeight ?? "medium")} ${getBlockTextSizeClass(block.textSize, theme.bodySize)}`}
                           style={{ color: block.textColor ?? theme.textColor ?? "#0f172a" }}
                         >
-                          {block.text || "引用文"}
+                          {block.text || tr("引用文")}
                         </p>
                         {(block.quoteAuthor ?? "").trim() && (
                           <p
@@ -1289,7 +1291,7 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
                                 className={`${getWeightClass(block.textWeight ?? "medium")} ${getBlockTextSizeClass(block.textSize, theme.bodySize)}`}
                                 style={{ color: block.textColor ?? theme.textColor ?? "#0f172a" }}
                               >
-                                {entry.text || "項目を入力"}
+                                {entry.text || tr("項目を入力")}
                               </span>
                             </li>
                           ))}
@@ -1343,7 +1345,7 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
                               className={`mb-1 ${getWeightClass(block.textWeight ?? "semibold")} ${getBlockTextSizeClass(block.textSize, theme.bodySize)} ${getBlockAlignClass(block.textAlign)}`}
                               style={{ color: block.textColor ?? theme.textColor ?? "#0f172a" }}
                             >
-                              {entry.title || "タイトル"}
+                              {entry.title || tr("タイトル")}
                             </p>
                             <p
                               className={`whitespace-pre-wrap ${getWeightClass(block.textWeight)} ${getBlockTextSizeClass(block.textSize, theme.bodySize)} ${getBlockAlignClass(block.textAlign)}`}
@@ -1386,7 +1388,7 @@ export default async function PublicInformationPage({ params, searchParams }: Pu
         <JsonLd
           data={breadcrumbJsonLd([
             ...(legacyHotelName ? [{ name: legacyHotelName, path: `/p/${slug}` }] : []),
-            { name: row.title?.trim() || "案内ページ", path: `/p/${slug}` },
+            { name: row.title?.trim() || tr("案内ページ"), path: `/p/${slug}` },
           ])}
         />
       ) : null}

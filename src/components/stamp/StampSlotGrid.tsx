@@ -1,5 +1,6 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
 import { StampMark } from "@/components/stamp/StampMark";
 import { STAMP_CAPACITY, type StampStyleId } from "@/lib/stamp/styles";
 
@@ -18,10 +19,11 @@ export function StampSlotGrid({
   size?: "sm" | "md" | "lg";
   capacity?: number;
 }) {
+  const tr = useSiteText();
   const latestIndex = animateLatest && filled > 0 ? filled - 1 : -1;
 
   return (
-    <div role="img" aria-label={`${capacity}個中${Math.min(capacity, Math.max(0, filled))}個のスタンプがたまっています`} className="grid grid-cols-5 justify-items-center gap-x-2 gap-y-5">
+    <div role="img" aria-label={tr("{capacity}個中{count}個のスタンプがたまっています").replace("{capacity}", String(capacity)).replace("{count}", String(Math.min(capacity, Math.max(0, filled))))} className="grid grid-cols-5 justify-items-center gap-x-2 gap-y-5">
       {Array.from({ length: capacity }).map((_, i) => (
         <StampMark
           key={i}

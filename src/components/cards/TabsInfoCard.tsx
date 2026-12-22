@@ -1,5 +1,7 @@
 "use client";
 
+import { useCardText } from "@/components/locale-context";
+
 import { BRAND_ACCENT } from "@/lib/brand-accent";
 
 import { useMemo, useState } from "react";
@@ -57,11 +59,12 @@ type TabItem = {
 };
 
 export function TabsInfoCard({ card }: TabsInfoCardProps) {
+  const tr = useCardText();
   const editor = useCardContentEditor(card);
   const resolveGuestHref = useGuestPageHref();
   const content = editor.content;
   const bind = { editable: editor.editable, onActivate: editor.onActivate };
-  const title = typeof content.title === "string" ? content.title : "案内";
+  const title = typeof content.title === "string" ? content.title : tr("案内");
   const accent =
     typeof content.accentColor === "string" && content.accentColor.trim()
       ? content.accentColor.trim()
@@ -112,14 +115,14 @@ export function TabsInfoCard({ card }: TabsInfoCardProps) {
 
       {tabs.length === 0 ? (
         <p className={"text-sm text-slate-500 " + textInsetClass}>
-          タブが未設定です。右パネルの設定から追加してください。
+          {tr("タブが未設定です。右パネルの設定から追加してください。")}
         </p>
       ) : (
         <>
           <div
             className={"pres-tabs__bar " + textInsetClass}
             role="tablist"
-            aria-label={title || "案内"}
+            aria-label={title || tr("案内")}
           >
             {tabs.map((tab, idx) => (
                 <button

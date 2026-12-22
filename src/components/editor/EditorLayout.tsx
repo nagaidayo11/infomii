@@ -273,7 +273,7 @@ export function EditorLayout({
                 className="shrink-0 border-b border-slate-100 bg-white px-3 py-1.5 lg:hidden touch-none"
                 onPointerDown={startHandleDrag}
                 role="presentation"
-                aria-label={`パネルハンドル（現在: ${MOBILE_SHEET_LABEL[mobileSheetSize]}）`}
+                aria-label={tr("パネルハンドル（現在: {size}）").replace("{size}", tr(MOBILE_SHEET_LABEL[mobileSheetSize]))}
               >
                 <div className="mx-auto h-1.5 w-12 rounded-full bg-slate-300" aria-hidden />
               </div>
@@ -320,7 +320,7 @@ export function EditorLayout({
                 className="shrink-0 border-b border-slate-100 bg-white px-3 py-1.5 lg:hidden touch-none"
                 onPointerDown={startHandleDrag}
                 role="presentation"
-                aria-label={`パネルハンドル（現在: ${MOBILE_SHEET_LABEL[mobileSheetSize]}）`}
+                aria-label={tr("パネルハンドル（現在: {size}）").replace("{size}", tr(MOBILE_SHEET_LABEL[mobileSheetSize]))}
               >
                 <div className="mx-auto h-1.5 w-12 rounded-full bg-slate-300" aria-hidden />
               </div>

@@ -461,7 +461,7 @@ export function MenuGridNativeSettings({
                   {row.map((cell, ci) => (
                     <div key={ci}>
                       <AppFieldLabel>
-                        {hasHeader && ri === 0 ? `列${ci + 1}（ヘッダー）` : `列${ci + 1}`}
+                        {hasHeader && ri === 0 ? tr("列{n}（ヘッダー）").replace("{n}", String(ci + 1)) : tr("列{n}").replace("{n}", String(ci + 1))}
                       </AppFieldLabel>
                       <AppFieldInput
                         value={cell}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
@@ -19,19 +20,20 @@ import "@/styles/stamp.css";
 
 function formatCooldownLabel(
   nextStampAt: string | null | undefined,
+  lang: string,
   timezone?: string,
 ): string | null {
   if (!nextStampAt) return null;
   const next = new Date(nextStampAt);
   if (Number.isNaN(next.getTime()) || next.getTime() <= Date.now()) return null;
-  const label = next.toLocaleString("ja-JP", {
+  const label = next.toLocaleString(lang, {
     timeZone: timezone || undefined,
     month: "numeric",
     day: "numeric",
     hour: "2-digit",
     minute: "2-digit",
   });
-  return `本日分は済み · 次は ${label} 以降`;
+  return label;
 }
 
 async function getAccessToken(): Promise<string | null> {
@@ -42,6 +44,8 @@ async function getAccessToken(): Promise<string | null> {
 }
 
 export function StampCardClient() {
+  const tr = useSiteText();
+  const lang = useSiteLanguage();
   const params = useParams();
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -261,17 +265,18 @@ export function StampCardClient() {
   if (!view) {
     return (
       <main className="stamp-surface mx-auto flex min-h-[100dvh] max-w-md items-center justify-center bg-[#f6f8fa] px-6">
-        {error ? <p className="text-sm text-slate-600">{error}</p> : <InfomiiLoader />}
+        {error ? <p className="text-sm text-slate-600">{tr(error)}</p> : <InfomiiLoader />}
       </main>
     );
   }
 
   const accent = view.program.accentColor || "#0f766e";
   const styleId = normalizeStampStyle(view.program.stampStyle);
-  const cooldownLabel = formatCooldownLabel(view.nextStampAt, view.program.timezone);
+  const time = formatCooldownLabel(view.nextStampAt, lang, view.program.timezone);
+  const cooldownLabel = time ? tr("本日分は済み · 次は {time} 以降").replace("{time}", time) : null;
   const entryHint = view.program.pageSlug
-    ? `なくした場合は入口QRから再開するか、アカウント保存済みなら同じアカウントで復元できます。`
-    : "なくした場合は入口QRから再開してください。";
+    ? tr("なくした場合は入口QRから再開するか、アカウント保存済みなら同じアカウントで復元できます。")
+    : tr("なくした場合は入口QRから再開してください。");
 
   return (
     <main className="mx-auto min-h-[100dvh] max-w-md bg-[#f6f8fa]">
@@ -298,7 +303,7 @@ export function StampCardClient() {
         onUseReward={(tier) => setUseConfirmTier(tier)}
         onCancelUse={() => setUseConfirmTier(null)}
         onConfirmUse={() => void confirmUse()}
-        footerNote={`ブックマークかホーム画面追加もおすすめです。${entryHint}`}
+        footerNote={`${tr("ブックマークかホーム画面追加もおすすめです。")} ${entryHint}`}
         primaryAction={
           !view.isFull ? (
             <button
@@ -307,7 +312,7 @@ export function StampCardClient() {
               onClick={openCameraScan}
               className="stamp-cta stamp-cta-primary"
             >
-              {cooldownLabel ? "今日のスタンプは受け取り済み" : "QRを読んでスタンプをためる"}
+              {cooldownLabel ? tr("今日のスタンプは受け取り済み") : tr("QRを読んでスタンプをためる")}
             </button>
           ) : null
         }
@@ -320,19 +325,19 @@ export function StampCardClient() {
                   className="w-full text-center text-[12px] text-slate-500 underline-offset-2 hover:text-slate-700 hover:underline"
                   onClick={() => setShowManual((v) => !v)}
                 >
-                  {showManual ? "コード入力を閉じる" : "カメラが使えない場合（コード入力）"}
+                  {showManual ? tr("コード入力を閉じる") : tr("カメラが使えない場合（コード入力）")}
                 </button>
                 {showManual ? (
                   <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
                     <p className="mb-2 text-[11px] leading-relaxed text-slate-500">
-                      スタッフから伝えられた押印コードを入力してください。
+                      {tr("スタッフから伝えられた押印コードを入力してください。")}
                     </p>
                     <div className="flex gap-2">
                       <input
                         className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-slate-400"
                         value={manualCode}
                         onChange={(e) => setManualCode(e.target.value)}
-                        placeholder="押印コード"
+                        placeholder={tr("押印コード")}
                         autoComplete="off"
                         spellCheck={false}
                       />
@@ -346,7 +351,7 @@ export function StampCardClient() {
                           if (code) void applyCode(code);
                         }}
                       >
-                        受け取る
+                        {tr("受け取る")}
                       </button>
                     </div>
                   </div>
@@ -358,12 +363,12 @@ export function StampCardClient() {
 
             {view.linkedToAccount ? (
               <p className="rounded-xl bg-emerald-50 px-3 py-2 text-center text-[12px] font-medium text-emerald-800">
-                アカウントに保存済み · 別端末でも復元できます
+                {tr("アカウントに保存済み · 別端末でも復元できます")}
               </p>
             ) : (
               <div className="rounded-[1.15rem] border border-slate-200 bg-white p-3.5">
                 <p className="text-center text-[12px] leading-relaxed text-slate-600">
-                  任意：Google / Appleで保存すると、機種変更後もカードを復元できます
+                  {tr("任意：Google / Appleで保存すると、機種変更後もカードを復元できます")}
                 </p>
                 <div className="mt-2.5 grid grid-cols-2 gap-2">
                   <button
@@ -384,30 +389,30 @@ export function StampCardClient() {
                   </button>
                 </div>
                 {saveNote ? (
-                  <p className="mt-2 text-center text-[11px] text-slate-500">{saveNote}</p>
+                  <p className="mt-2 text-center text-[11px] text-slate-500">{tr(saveNote)}</p>
                 ) : null}
               </div>
             )}
           </div>
         }
       />
-      {error ? <p className="px-4 pb-6 text-center text-sm text-rose-600">{error}</p> : null}
+      {error ? <p className="px-4 pb-6 text-center text-sm text-rose-600">{tr(error)}</p> : null}
 
       {conflict ? (
         <div className="fixed inset-0 z-[60] flex items-center justify-center px-5">
           <button
             type="button"
-            aria-label="閉じる"
+            aria-label={tr("閉じる")}
             className="absolute inset-0 bg-slate-900/45 backdrop-blur-[2px]"
             onClick={() => setConflict(null)}
             disabled={saveBusy}
           />
           <div className="relative w-full max-w-[320px] rounded-[1.35rem] bg-white px-5 py-6 shadow-[0_28px_56px_-24px_rgba(15,23,42,0.5)]">
             <p className="text-center text-lg font-bold tracking-tight text-slate-900">
-              どちらのカードを使いますか？
+              {tr("どちらのカードを使いますか？")}
             </p>
             <p className="mt-2 text-center text-[12px] leading-relaxed text-slate-500">
-              このアカウントには保存済みのカードがあります。統合はされません。使う方を選んでください。
+              {tr("このアカウントには保存済みのカードがあります。統合はされません。使う方を選んでください。")}
             </p>
             <div className="mt-4 grid gap-2">
               <button
@@ -417,10 +422,10 @@ export function StampCardClient() {
                 className="rounded-xl border border-slate-200 px-4 py-3 text-left hover:bg-slate-50"
               >
                 <span className="block text-sm font-bold text-slate-900">
-                  今の端末のカードを使う
+                  {tr("今の端末のカードを使う")}
                 </span>
                 <span className="block text-[12px] text-slate-500">
-                  スタンプ {conflict.current.stampCount} 個 · 保存済みカードは無効化されます
+                  {tr("スタンプ {count} 個 · 保存済みカードは無効化されます").replace("{count}", String(conflict.current.stampCount))}
                 </span>
               </button>
               <button
@@ -430,10 +435,10 @@ export function StampCardClient() {
                 className="rounded-xl border border-slate-200 px-4 py-3 text-left hover:bg-slate-50"
               >
                 <span className="block text-sm font-bold text-slate-900">
-                  保存済みのカードを使う
+                  {tr("保存済みのカードを使う")}
                 </span>
                 <span className="block text-[12px] text-slate-500">
-                  スタンプ {conflict.existing.stampCount} 個 · こちらを開きます
+                  {tr("スタンプ {count} 個 · こちらを開きます").replace("{count}", String(conflict.existing.stampCount))}
                 </span>
               </button>
               <button
@@ -442,7 +447,7 @@ export function StampCardClient() {
                 onClick={() => setConflict(null)}
                 className="mt-1 text-center text-[12px] text-slate-500 underline-offset-2 hover:underline"
               >
-                あとで決める
+                {tr("あとで決める")}
               </button>
             </div>
           </div>

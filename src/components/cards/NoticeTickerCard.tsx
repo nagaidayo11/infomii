@@ -1,5 +1,7 @@
 "use client";
 
+import { useCardText } from "@/components/locale-context";
+
 import { useMemo } from "react";
 import type { EditorCard } from "@/components/editor/types";
 import { getTitleFontSizeStyle, getBodyFontSizeStyle } from "@/components/editor/types";
@@ -23,10 +25,11 @@ const DURATION_BY_SPEED: Record<Speed, number> = {
 };
 
 export function NoticeTickerCard({ card }: NoticeTickerCardProps) {
+  const tr = useCardText();
   const editor = useCardContentEditor(card);
   const content = editor.content;
   const bind = { editable: editor.editable, onActivate: editor.onActivate };
-  const title = typeof content.title === "string" ? content.title : "お知らせ";
+  const title = typeof content.title === "string" ? content.title : tr("お知らせ");
   const speed = content.speed === "slow" || content.speed === "fast" ? content.speed : "normal";
   const pauseOnHover = content.pauseOnHover !== false;
   const items = useMemo(
@@ -55,7 +58,7 @@ export function NoticeTickerCard({ card }: NoticeTickerCardProps) {
         {bind.editable ? (
           <div className="space-y-2">
             {items.length === 0 ? (
-              <p className="text-slate-500">表示するお知らせを追加してください（設定パネル）。</p>
+              <p className="text-slate-500">{tr("表示するお知らせを追加してください（設定パネル）。")}</p>
             ) : (
               items.map((text, idx) => (
                 <p key={idx} className="text-slate-700">
@@ -64,7 +67,7 @@ export function NoticeTickerCard({ card }: NoticeTickerCardProps) {
                     onSave={(v) => editor.setStringArrayItem("items", idx, v)}
                     bind={bind}
                     className="block w-full text-slate-700"
-                    placeholder={`お知らせ ${idx + 1}`}
+                    placeholder={`${tr("お知らせ")} ${idx + 1}`}
                   />
                 </p>
               ))
@@ -85,7 +88,7 @@ export function NoticeTickerCard({ card }: NoticeTickerCardProps) {
             </div>
           </div>
         ) : (
-          <p className="text-slate-500">表示するお知らせを追加してください。</p>
+          <p className="text-slate-500">{tr("表示するお知らせを追加してください。")}</p>
         )}
       </div>
     </Card>

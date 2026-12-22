@@ -1,6 +1,6 @@
 "use client";
 
-import { useSiteText } from "@/components/SiteLanguage";
+import { useCardText } from "@/components/locale-context";
 
 import { useEffect, useMemo, useState } from "react";
 import type { EditorCard } from "@/components/editor/types";
@@ -17,7 +17,7 @@ type CsvResponse = { ok?: boolean; rows?: string[][]; error?: string };
 const cache = new Map<string, { at: number; rows: string[][] }>();
 
 export function MenuSheetSyncCard({ card, locale = "ja" }: { card: EditorCard; isSelected?: boolean; locale?: string }) {
-  const tr = useSiteText();
+  const tr = useCardText();
   const editor = useCardContentEditor(card);
   const c = editor.content;
   const bind = { editable: editor.editable, onActivate: editor.onActivate };
@@ -31,7 +31,7 @@ export function MenuSheetSyncCard({ card, locale = "ja" }: { card: EditorCard; i
   const tagCol = Number(c?.tagColumn ?? -1);
   const fallbackText =
     getLocalizedContent(c?.fallbackText as LocalizedString | undefined, locale) ||
-    "メニューを読み込めませんでした。";
+    tr("メニューを読み込めませんでした。");
   const ttlMs = Math.min(600_000, Math.max(30_000, (Number(c?.cacheTtlSec ?? 120) || 120) * 1000));
 
   const [rows, setRows] = useState<string[][] | null>(null);
@@ -124,7 +124,7 @@ export function MenuSheetSyncCard({ card, locale = "ja" }: { card: EditorCard; i
       ) : null}
       {!loading && !failed && csvUrl && displayRows.length === 0 ? (
         <p className="mt-3 text-sm text-slate-500" style={getBodyFontSizeStyle()}>
-          CSVにデータ行がありません（列番号・ヘッダー設定を確認してください）。
+          {tr("CSVにデータ行がありません（列番号・ヘッダー設定を確認してください）。")}
         </p>
       ) : null}
       <div className="mt-2 space-y-1.5">

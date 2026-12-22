@@ -1,3 +1,6 @@
+"use client";
+
+import { useSiteText } from "@/components/SiteLanguage";
 import Image from "next/image";
 import type { ImageBlockData } from "./types";
 
@@ -16,6 +19,7 @@ export function ImageBlock({
   className = "",
   hideWhenEmpty = true,
 }: ImageBlockProps) {
+  const tr = useSiteText();
   const src = data.src?.trim() ?? "";
   if (!src && hideWhenEmpty) return null;
 
@@ -25,7 +29,7 @@ export function ImageBlock({
         className={`flex aspect-video items-center justify-center rounded-xl bg-slate-100 text-sm text-slate-500 ${className}`.trim()}
         data-block-type="image"
       >
-        画像未設定
+        {tr("画像未設定")}
       </div>
     );
   }

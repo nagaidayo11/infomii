@@ -6,7 +6,7 @@ import { moveCardInStack } from "@/lib/freeform-stack";
 import type { PageStyleForSave } from "@/lib/storage";
 import type { CardStyle, EditorCard, CardType } from "./types";
 import type { SupportedLocale } from "@/lib/localized-content";
-import { localizeCardDefaults } from "@/lib/editor/localize-card-defaults";
+import { localizeCardDefaults, preserveEditorTranslations } from "@/lib/editor/localize-card-defaults";
 import { getEditorContentLocale } from "./editor-content-locale";
 import { CARD_TYPE_LABELS, createEmptyCard } from "./types";
 
@@ -292,7 +292,12 @@ export const useEditor2Store = create<Editor2State>((set, get) => ({
         c.id === id
           ? {
               ...c,
-              ...(patch.content !== undefined ? { content: { ...c.content, ...patch.content } } : {}),
+              ...(patch.content !== undefined ? {
+                content: {
+                  ...c.content,
+                  ...(preserveEditorTranslations(c.content, patch.content, getEditorContentLocale()) as Record<string, unknown>),
+                },
+              } : {}),
               ...(patch.style !== undefined ? { style: patch.style as CardStyle } : {}),
             }
           : c

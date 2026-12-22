@@ -73,7 +73,7 @@ export function StampRotatingQr({ pageId, origin }: { pageId: string; origin: st
 
   return (
     <div className="rounded-[1.15rem] border border-black/15 bg-white p-4 text-center">
-      <p className="text-sm font-semibold">押印QR（回転式）</p>
+      <p className="text-sm font-semibold">{tr("押印QR（回転式）")}</p>
       <p className="text-[11px] text-slate-500">{tr("スタッフ端末に表示してお客様に読み取ってもらいます")}</p>
       {error ? (
         <p className="mt-3 text-sm text-rose-600">{tr(error)}</p>

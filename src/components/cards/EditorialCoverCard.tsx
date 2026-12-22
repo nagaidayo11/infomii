@@ -30,7 +30,7 @@ export function EditorialCoverCard({ card, locale = "ja" }: EditorialCoverCardPr
   const title = getLocalizedContent(c?.title as LocalizedString | undefined, locale);
   const fact = optionalText(getLocalizedContent(c?.fact as LocalizedString | undefined, locale));
   const image = typeof c?.image === "string" ? c.image : "";
-  const imageAlt = typeof c?.imageAlt === "string" ? c.imageAlt : title || "カバー";
+  const imageAlt = typeof c?.imageAlt === "string" ? c.imageAlt : title || "";
   const href = typeof c?.href === "string" ? c.href.trim() : "";
   const size = c?.size === "chapter" ? "chapter" : "cover";
 

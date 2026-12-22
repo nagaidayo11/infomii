@@ -1,3 +1,6 @@
+"use client";
+
+import { useSiteText } from "@/components/SiteLanguage";
 import Image from "next/image";
 import type { InformationBlock, InformationTheme } from "@/types/information";
 import { renderInformationIconVisual } from "@/components/information/InformationIconVisual";
@@ -95,6 +98,7 @@ type MobileTemplatePreviewProps = {
 };
 
 export default function MobileTemplatePreview({ blocks, theme, className }: MobileTemplatePreviewProps) {
+  const tr = useSiteText();
   const mergedTheme: InformationTheme = { ...DEFAULT_THEME, ...(theme ?? {}) };
   const safeBlocks = blocks ?? [];
 
@@ -116,7 +120,7 @@ export default function MobileTemplatePreview({ blocks, theme, className }: Mobi
                   className={`${getWeightClass(block.textWeight ?? mergedTheme.titleWeight ?? "semibold")} ${getTitleSizeClass(block.textSize ?? "md")} ${getBlockAlignClass(block.textAlign ?? mergedTheme.titleAlign)}`}
                   style={{ color: block.textColor ?? mergedTheme.titleColor ?? mergedTheme.textColor ?? "#0f172a" }}
                 >
-                  {block.text || "タイトル"}
+                  {block.text || tr("タイトル")}
                 </h3>
               </div>
             );
@@ -128,7 +132,7 @@ export default function MobileTemplatePreview({ blocks, theme, className }: Mobi
                   className={`${getWeightClass(block.textWeight ?? "semibold")} ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)} ${getBlockAlignClass(block.textAlign)}`}
                   style={{ color: block.textColor ?? mergedTheme.textColor ?? "#0f172a" }}
                 >
-                  {block.text || "見出し"}
+                  {block.text || tr("見出し")}
                 </h3>
               </div>
             );
@@ -163,7 +167,7 @@ export default function MobileTemplatePreview({ blocks, theme, className }: Mobi
                   <div className={`flex items-center gap-2 ${getBlockJustifyClass(block.textAlign)}`}>
                     {renderInformationIconVisual(block.icon, block.iconSize)}
                     <p className={`${getWeightClass(block.textWeight ?? "semibold")} ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)}`} style={{ color: block.textColor ?? mergedTheme.textColor ?? "#0f172a" }}>
-                      {block.label || "ラベル"}
+                      {block.label || tr("ラベル")}
                     </p>
                   </div>
                   <p className={`mt-1 whitespace-pre-wrap ${getWeightClass(block.textWeight)} ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)}`} style={{ color: block.textColor ?? mergedTheme.textColor ?? "#0f172a" }}>
@@ -189,7 +193,7 @@ export default function MobileTemplatePreview({ blocks, theme, className }: Mobi
                             {renderInformationIconVisual(entry.icon, block.iconSize)}
                           </span>
                           <p className={`text-center ${getWeightClass(block.textWeight ?? "medium")} ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)}`} style={{ color: block.textColor ?? mergedTheme.textColor ?? "#0f172a" }}>
-                            {entry.label || "項目"}
+                            {entry.label || tr("項目")}
                           </p>
                         </div>
                       ) : (
@@ -197,7 +201,7 @@ export default function MobileTemplatePreview({ blocks, theme, className }: Mobi
                           <div className="flex w-full flex-col items-center justify-center gap-1 px-2 py-2.5 min-h-[76px]">
                             {renderInformationIconVisual(entry.icon, block.iconSize)}
                             <p className={`${getWeightClass(block.textWeight ?? "medium")} ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)}`} style={{ color: block.textColor ?? mergedTheme.textColor ?? "#0f172a" }}>
-                              {entry.label || "項目"}
+                              {entry.label || tr("項目")}
                             </p>
                           </div>
                         </div>
@@ -217,7 +221,7 @@ export default function MobileTemplatePreview({ blocks, theme, className }: Mobi
               <div key={block.id} style={getBlockContainerStyle(block, mergedTheme)}>
                 <div className={`rounded-xl border border-slate-200 px-4 py-4 ${getBlockAlignClass(block.textAlign)}`} style={{ backgroundColor: block.sectionBackgroundColor ?? "#f8fafc" }}>
                   <p className={`${getWeightClass(block.textWeight ?? "semibold")} ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)}`} style={{ color: block.textColor ?? mergedTheme.textColor ?? "#0f172a" }}>
-                    {block.sectionTitle || "セクションタイトル"}
+                    {block.sectionTitle || tr("セクションタイトル")}
                   </p>
                   <p className={`mt-2 whitespace-pre-wrap ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)}`} style={{ color: block.textColor ?? mergedTheme.textColor ?? "#0f172a" }}>
                     {block.sectionBody || ""}
@@ -231,11 +235,11 @@ export default function MobileTemplatePreview({ blocks, theme, className }: Mobi
               <div key={block.id} style={getBlockContainerStyle(block, mergedTheme)}>
                 <div className="grid gap-2 sm:grid-cols-2">
                   <div className={`${getCardRadiusClass(block.cardRadius)} border border-slate-200 p-3`} style={{ backgroundColor: block.columnsBackgroundColor ?? "#f8fafc" }}>
-                    <p className={`mb-1 ${getWeightClass(block.textWeight ?? "semibold")} ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)} ${getBlockAlignClass(block.textAlign)}`} style={{ color: block.textColor ?? mergedTheme.textColor ?? "#0f172a" }}>{block.leftTitle || "左タイトル"}</p>
+                    <p className={`mb-1 ${getWeightClass(block.textWeight ?? "semibold")} ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)} ${getBlockAlignClass(block.textAlign)}`} style={{ color: block.textColor ?? mergedTheme.textColor ?? "#0f172a" }}>{block.leftTitle || tr("左タイトル")}</p>
                     <p className={`whitespace-pre-wrap ${getWeightClass(block.textWeight)} ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)} ${getBlockAlignClass(block.textAlign)}`} style={{ color: block.textColor ?? mergedTheme.textColor ?? "#0f172a" }}>{block.leftText || ""}</p>
                   </div>
                   <div className={`${getCardRadiusClass(block.cardRadius)} border border-slate-200 p-3`} style={{ backgroundColor: block.columnsBackgroundColor ?? "#f8fafc" }}>
-                    <p className={`mb-1 ${getWeightClass(block.textWeight ?? "semibold")} ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)} ${getBlockAlignClass(block.textAlign)}`} style={{ color: block.textColor ?? mergedTheme.textColor ?? "#0f172a" }}>{block.rightTitle || "右タイトル"}</p>
+                    <p className={`mb-1 ${getWeightClass(block.textWeight ?? "semibold")} ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)} ${getBlockAlignClass(block.textAlign)}`} style={{ color: block.textColor ?? mergedTheme.textColor ?? "#0f172a" }}>{block.rightTitle || tr("右タイトル")}</p>
                     <p className={`whitespace-pre-wrap ${getWeightClass(block.textWeight)} ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)} ${getBlockAlignClass(block.textAlign)}`} style={{ color: block.textColor ?? mergedTheme.textColor ?? "#0f172a" }}>{block.rightText || ""}</p>
                   </div>
                 </div>
@@ -246,7 +250,7 @@ export default function MobileTemplatePreview({ blocks, theme, className }: Mobi
             return (
               <div key={block.id} style={getBlockContainerStyle(block, mergedTheme)} className={getBlockAlignClass(block.textAlign)}>
                 <span className={`inline-flex rounded-lg bg-emerald-600 px-4 py-2 ${getWeightClass(block.textWeight ?? "semibold")} ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)}`} style={{ color: block.textColor ?? "#ffffff" }}>
-                  {block.ctaLabel || "ボタン"}
+                  {block.ctaLabel || tr("ボタン")}
                 </span>
               </div>
             );
@@ -255,7 +259,7 @@ export default function MobileTemplatePreview({ blocks, theme, className }: Mobi
             return (
               <div key={block.id} style={getBlockContainerStyle(block, mergedTheme)} className={getBlockAlignClass(block.textAlign)}>
                 <span className={`inline-flex rounded-full px-3 py-1 ${getWeightClass(block.textWeight ?? "semibold")} ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)}`} style={{ backgroundColor: block.badgeColor ?? "#dcfce7", color: block.textColor ?? block.badgeTextColor ?? "#065f46" }}>
-                  {block.badgeText || "バッジ"}
+                  {block.badgeText || tr("バッジ")}
                 </span>
               </div>
             );
@@ -264,7 +268,7 @@ export default function MobileTemplatePreview({ blocks, theme, className }: Mobi
             return (
               <div key={block.id} style={getBlockContainerStyle(block, mergedTheme)}>
                 <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3">
-                  <p className={`mb-2 ${getWeightClass(block.textWeight ?? "semibold")} ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)}`} style={{ color: block.textColor ?? mergedTheme.textColor ?? "#0f172a" }}>営業時間</p>
+                  <p className={`mb-2 ${getWeightClass(block.textWeight ?? "semibold")} ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)}`} style={{ color: block.textColor ?? mergedTheme.textColor ?? "#0f172a" }}>{tr("営業時間")}</p>
                   <div className="space-y-1.5">
                     {(block.hoursItems ?? []).map((entry) => (
                       <div key={entry.id} className="flex items-center justify-between gap-3">
@@ -281,7 +285,7 @@ export default function MobileTemplatePreview({ blocks, theme, className }: Mobi
             return (
               <div key={block.id} style={getBlockContainerStyle(block, mergedTheme)}>
                 <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3">
-                  <p className={`mb-2 ${getWeightClass(block.textWeight ?? "semibold")} ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)}`} style={{ color: block.textColor ?? mergedTheme.textColor ?? "#0f172a" }}>料金表</p>
+                  <p className={`mb-2 ${getWeightClass(block.textWeight ?? "semibold")} ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)}`} style={{ color: block.textColor ?? mergedTheme.textColor ?? "#0f172a" }}>{tr("料金表")}</p>
                   <div className="space-y-1.5">
                     {(block.pricingItems ?? []).map((entry) => (
                       <div key={entry.id} className="flex items-center justify-between gap-3">
@@ -299,7 +303,7 @@ export default function MobileTemplatePreview({ blocks, theme, className }: Mobi
               <div key={block.id} style={getBlockContainerStyle(block, mergedTheme)}>
                 <blockquote className={`rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 px-4 py-3 ${getBlockAlignClass(block.textAlign)}`}>
                   <p className={`whitespace-pre-wrap italic ${getWeightClass(block.textWeight ?? "medium")} ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)}`} style={{ color: block.textColor ?? mergedTheme.textColor ?? "#0f172a" }}>
-                    {block.text || "引用文"}
+                    {block.text || tr("引用文")}
                   </p>
                   {block.quoteAuthor ? <p className={`mt-2 ${getWeightClass(block.textWeight)} ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)} ${getBlockAlignClass(block.textAlign)} text-slate-500`} style={{ color: block.textColor ?? mergedTheme.textColor ?? "#475569" }}>{block.quoteAuthor}</p> : null}
                 </blockquote>
@@ -314,7 +318,7 @@ export default function MobileTemplatePreview({ blocks, theme, className }: Mobi
                     {(block.checklistItems ?? []).map((entry) => (
                       <li key={entry.id} className="flex gap-2">
                         <span className="mt-[3px] inline-block h-2 w-2 rounded-full bg-emerald-500" />
-                        <p className={`${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)}`} style={{ color: block.textColor ?? mergedTheme.textColor ?? "#0f172a" }}>{entry.text || "項目"}</p>
+                        <p className={`${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)}`} style={{ color: block.textColor ?? mergedTheme.textColor ?? "#0f172a" }}>{entry.text || tr("項目")}</p>
                       </li>
                     ))}
                   </ul>
@@ -348,8 +352,8 @@ export default function MobileTemplatePreview({ blocks, theme, className }: Mobi
                 <div className={`grid gap-2 ${columnsClass}`}>
                   {columns.map((entry) => (
                     <div key={entry.id} className={`${getCardRadiusClass(block.cardRadius)} border border-slate-200 bg-slate-50/70 p-3`}>
-                      <p className={`mb-1 ${getWeightClass(block.textWeight ?? "semibold")} ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)} ${getBlockAlignClass(block.textAlign)}`} style={{ color: block.textColor ?? mergedTheme.textColor ?? "#0f172a" }}>{entry.title || "見出し"}</p>
-                      <p className={`whitespace-pre-wrap ${getWeightClass(block.textWeight)} ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)} ${getBlockAlignClass(block.textAlign)}`} style={{ color: block.textColor ?? mergedTheme.textColor ?? "#0f172a" }}>{entry.body || "本文"}</p>
+                      <p className={`mb-1 ${getWeightClass(block.textWeight ?? "semibold")} ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)} ${getBlockAlignClass(block.textAlign)}`} style={{ color: block.textColor ?? mergedTheme.textColor ?? "#0f172a" }}>{entry.title || tr("見出し")}</p>
+                      <p className={`whitespace-pre-wrap ${getWeightClass(block.textWeight)} ${getBlockTextSizeClass(block.textSize, mergedTheme.bodySize)} ${getBlockAlignClass(block.textAlign)}`} style={{ color: block.textColor ?? mergedTheme.textColor ?? "#0f172a" }}>{entry.body || tr("本文")}</p>
                     </div>
                   ))}
                 </div>

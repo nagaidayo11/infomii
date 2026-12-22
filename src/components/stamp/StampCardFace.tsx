@@ -1,5 +1,6 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
 import { StampSlotGrid } from "@/components/stamp/StampSlotGrid";
 import { STAMP_CAPACITY, type StampRewardTier, type StampStyleId } from "@/lib/stamp/styles";
 import "@/styles/stamp.css";
@@ -38,6 +39,7 @@ export function StampCardFace({
   onUseReward,
   useBusy = false,
 }: StampCardFaceProps) {
+  const tr = useSiteText();
   const nextGoal = stampCount < 5 ? 5 : STAMP_CAPACITY;
   const shortDescription =
     description.length > 72 ? `${description.slice(0, 70).trimEnd()}…` : description;
@@ -55,7 +57,7 @@ export function StampCardFace({
           <div className="min-w-0">
             <p className="mb-3 text-[10px] font-medium tracking-[0.22em] text-stone-500">MEMBERS CARD</p>
             <h2 className="relative z-[1] text-[1.35rem] font-bold leading-snug tracking-tight text-stone-900">
-              {title || "スタンプカード"}
+              {title || tr("スタンプカード")}
             </h2>
             {shortDescription ? (
               <p className="mt-2 text-[13px] leading-relaxed text-stone-600">{shortDescription}</p>
@@ -66,7 +68,7 @@ export function StampCardFace({
             <span className="ml-1 text-xs text-stone-500">/ {STAMP_CAPACITY}</span>
           </div>
         </div>
-        <p className="mt-5 text-sm font-medium" style={{ color: accent }}>{stampCount >= STAMP_CAPACITY ? "10個たまりました。特典を選べます。" : `次の特典まで、あと${nextGoal - stampCount}個。`}</p>
+        <p className="mt-5 text-sm font-medium" style={{ color: accent }}>{stampCount >= STAMP_CAPACITY ? tr("10個たまりました。特典を選べます。") : tr("次の特典まであと{count}個").replace("{count}", String(nextGoal - stampCount))}</p>
         {cooldownLabel ? (
           <p className="relative z-[1] mt-2 text-xs text-stone-500">
             {cooldownLabel}
@@ -129,14 +131,15 @@ function RewardRow({
   onUse?: () => void;
   useBusy?: boolean;
 }) {
+  const tr = useSiteText();
   const reached = stampCount >= tier;
   const remain = Math.max(0, tier - stampCount);
   const hint = !reached
     ? remain > 0
-      ? `あと${remain}個`
+      ? tr("あと{count}個").replace("{count}", String(remain))
       : null
     : tier === 5 && stampCount < 10
-      ? `10個特典まであと${10 - stampCount}個`
+      ? tr("10個特典まであと{count}個").replace("{count}", String(10 - stampCount))
       : null;
 
   return (
@@ -147,10 +150,10 @@ function RewardRow({
       style={{ ["--stamp-accent" as string]: accent }}
     >
       <div className="flex items-baseline justify-between gap-2">
-        <p className="text-[11px] font-semibold text-[color:var(--stamp-muted)]">{tier}個特典</p>
+        <p className="text-[11px] font-semibold text-[color:var(--stamp-muted)]">{tr("{count}個特典").replace("{count}", String(tier))}</p>
         {reached ? (
           <span className="text-[10px] font-semibold" style={{ color: accent }}>
-            利用可
+            {tr("利用可")}
           </span>
         ) : hint ? (
           <span className="text-[10px] font-semibold text-[color:var(--stamp-muted)]">{hint}</span>
@@ -160,7 +163,7 @@ function RewardRow({
         className="mt-0.5 text-[15px] font-bold leading-snug"
         style={{ color: reached ? accent : "var(--stamp-ink)" }}
       >
-        {copy.title || `${tier}個特典`}
+        {copy.title || tr("{count}個特典").replace("{count}", String(tier))}
       </p>
       {reached && copy.description ? (
         <p className="mt-1 text-[12px] leading-relaxed text-[color:var(--stamp-muted)]">
@@ -178,7 +181,7 @@ function RewardRow({
           className="mt-2.5 flex min-h-10 w-full items-center justify-center rounded-xl text-sm font-bold text-white disabled:opacity-60"
           style={{ background: accent }}
         >
-          この特典を使う
+          {tr("この特典を使う")}
         </button>
       ) : null}
     </div>

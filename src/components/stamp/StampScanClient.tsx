@@ -1,5 +1,6 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
 import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
@@ -15,6 +16,7 @@ import "@/styles/stamp.css";
  * Opens the device camera immediately, applies the stamp, then returns to the card.
  */
 export function StampScanClient() {
+  const tr = useSiteText();
   const params = useParams();
   const router = useRouter();
   const token = typeof params.token === "string" ? decodeURIComponent(params.token) : "";
@@ -169,10 +171,10 @@ export function StampScanClient() {
           onClick={() => goBack()}
           className="pointer-events-auto rounded-full bg-black/45 px-3.5 py-2 text-sm font-semibold backdrop-blur-sm"
         >
-          閉じる
+          {tr("閉じる")}
         </button>
         <p className="max-w-[12rem] rounded-full bg-black/45 px-3 py-2 text-[11px] font-medium leading-snug backdrop-blur-sm">
-          枠内に押印QRを合わせてください
+          {tr("枠内に押印QRを合わせてください")}
         </p>
       </div>
 
@@ -182,20 +184,20 @@ export function StampScanClient() {
 
       <div className="absolute inset-x-0 bottom-0 z-10 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-6">
         {status === "starting" ? (
-          <p className="text-center text-sm text-white/85">カメラを起動しています…</p>
+          <p className="text-center text-sm text-white/85">{tr("カメラを起動しています…")}</p>
         ) : null}
         {status === "scanning" ? (
-          <p className="text-center text-sm text-white/85">読み取ると自動でカードに戻ります</p>
+          <p className="text-center text-sm text-white/85">{tr("読み取ると自動でカードに戻ります")}</p>
         ) : null}
         {status === "applying" ? (
           <p className="text-center text-sm font-semibold text-emerald-200">
-            {message ?? "スタンプを付けています…"}
+            {tr(message ?? "スタンプを付けています…")}
           </p>
         ) : null}
         {status === "error" ? (
           <div className="rounded-2xl bg-white px-4 py-4 text-slate-900">
             <p className="text-center text-sm font-semibold text-rose-600">
-              {message ?? "読み取りに失敗しました"}
+              {tr(message ?? "読み取りに失敗しました")}
             </p>
             <button
               type="button"
@@ -205,14 +207,14 @@ export function StampScanClient() {
               }}
               className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white"
             >
-              もう一度カメラを開く
+              {tr("もう一度カメラを開く")}
             </button>
             <button
               type="button"
               onClick={() => goBack("?manual=1")}
               className="mt-2 w-full text-center text-[12px] text-slate-500 underline-offset-2 hover:underline"
             >
-              カードに戻ってコード入力する
+              {tr("カードに戻ってコード入力する")}
             </button>
           </div>
         ) : null}

@@ -1,5 +1,7 @@
 "use client";
 
+import { useCardText } from "@/components/locale-context";
+
 import type { EditorCard } from "@/components/editor/types";
 import {
   CARD_BLOCK_BODY_CLASS,
@@ -63,6 +65,7 @@ export function LiveOpsCrowdCard({
   isSelected?: boolean;
   locale?: string;
 }) {
+  const tr = useCardText();
   const { isNativeUi } = useClientShell();
   const def = LIVE_OPS_DEFINITIONS[opsKey];
   const editor = useCardContentEditor(card);
@@ -71,7 +74,7 @@ export function LiveOpsCrowdCard({
   const c = editor.content;
   const bind = { editable: editor.editable, onActivate: editor.onActivate };
   const title =
-    getLocalizedContent(c.title as LocalizedString | undefined, locale).trim() || def.defaultTitle;
+    getLocalizedContent(c.title as LocalizedString | undefined, locale).trim() || tr(def.defaultTitle);
   const note = getLocalizedContent(c.note as LocalizedString | undefined, locale);
   const level = coerceLiveOpsLevel(c.level);
   const statusText =

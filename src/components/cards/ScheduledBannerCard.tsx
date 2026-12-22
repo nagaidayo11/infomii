@@ -1,5 +1,7 @@
 "use client";
 
+import { useCardText } from "@/components/locale-context";
+
 import { useEffect, useState } from "react";
 import type { EditorCard } from "@/components/editor/types";
 import { getTitleFontSizeStyle, getBodyFontSizeStyle } from "@/components/editor/types";
@@ -10,10 +12,11 @@ import { useCardContentEditor } from "./card-content-edit";
 import { PlainInline } from "./card-inline-fields";
 
 export function ScheduledBannerCard({ card }: { card: EditorCard; isSelected?: boolean; locale?: string }) {
+  const tr = useCardText();
   const editor = useCardContentEditor(card);
   const bind = { editable: editor.editable, onActivate: editor.onActivate };
   const c = editor.content;
-  const title = typeof c.title === "string" ? c.title : "期間限定のお知らせ";
+  const title = typeof c.title === "string" ? c.title : tr("期間限定のお知らせ");
   const message = typeof c.message === "string" ? c.message : "";
   const [now, setNow] = useState(() => Date.now()); // immediate paint fallback
   const serverNow = useServerNow();

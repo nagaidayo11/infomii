@@ -1,6 +1,6 @@
 "use client";
 
-import { useSiteText } from "@/components/SiteLanguage";
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 
 import { motion } from "framer-motion";
 
@@ -20,10 +20,11 @@ export function SaasEditorTopBar({
   onPreview,
 }: SaasEditorTopBarProps) {
   const tr = useSiteText();
+  const lang = useSiteLanguage();
   const savedText =
     lastSavedAt != null
-      ? new Date(lastSavedAt).toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" }) + " に保存"
-      : "未保存";
+      ? tr("{time} に保存").replace("{time}", new Date(lastSavedAt).toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit" }))
+      : tr("未保存");
 
   return (
     <header className="shrink-0 border-b border-slate-200/60 bg-white/95 backdrop-blur-sm" style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}>

@@ -140,7 +140,7 @@ export function PublishModal({
       try {
         await navigator.share({
           title: pageTitle,
-          text: isAppShell ? buildAppSharePageLabel(pageTitle) : `${pageTitle}のしおり`,
+          text: isAppShell ? buildAppSharePageLabel(pageTitle) : tr("{title}のしおり").replace("{title}", pageTitle),
           url: publicUrl,
         });
         return;

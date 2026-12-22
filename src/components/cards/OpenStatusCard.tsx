@@ -1,5 +1,7 @@
 "use client";
 
+import { useCardText } from "@/components/locale-context";
+
 import type { EditorCard } from "@/components/editor/types";
 import { CARD_BLOCK_TITLE_CLASS, getTitleFontSizeStyle, getBodyFontSizeStyle } from "@/components/editor/types";
 import { Card } from "@/components/ui/Card";
@@ -11,11 +13,12 @@ import { PlainInline } from "./card-inline-fields";
 import { NativeStatusIcon } from "./native-guest-icons";
 
 export function OpenStatusCard({ card }: { card: EditorCard; isSelected?: boolean; locale?: string }) {
+  const tr = useCardText();
   const { isNativeUi } = useClientShell();
   const editor = useCardContentEditor(card);
   const c = editor.content;
   const bind = { editable: editor.editable, onActivate: editor.onActivate };
-  const title = typeof c.title === "string" ? c.title : "営業時間";
+  const title = typeof c.title === "string" ? c.title : tr("営業時間");
   const mode = c.mode === "hours" ? "hours" : "manual";
   const openNow = c.openNow !== false;
   const startHour = Number(c.startHour ?? 7);
@@ -23,8 +26,8 @@ export function OpenStatusCard({ card }: { card: EditorCard; isSelected?: boolea
   const nowHour = new Date().getHours();
   const byHour = nowHour >= startHour && nowHour < endHour;
   const isOpen = mode === "hours" ? byHour : openNow;
-  const openLabel = typeof c.openLabel === "string" ? c.openLabel : "営業中";
-  const closedLabel = typeof c.closedLabel === "string" ? c.closedLabel : "営業時間外";
+  const openLabel = typeof c.openLabel === "string" ? c.openLabel : tr("営業中");
+  const closedLabel = typeof c.closedLabel === "string" ? c.closedLabel : tr("営業時間外");
   const hoursText = typeof c.hoursText === "string" ? c.hoursText : `${startHour}:00-${endHour}:00`;
 
   if (isNativeUi) {

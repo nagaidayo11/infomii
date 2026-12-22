@@ -1,12 +1,16 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useSiteText } from "@/components/SiteLanguage";
+
+import { SiteLanguageSwitcher } from "@/components/SiteLanguageSwitcher";
+import { type ReactNode } from "react";
 import { InfomiiWordmark } from "@/components/brand/InfomiiWordmark";
 import { motion, useReducedMotion } from "framer-motion";
 
 const ease = [0.25, 0.1, 0.25, 1] as const;
 
 export default function SaasMobileDemoPage() {
+  const tr = useSiteText();
   const reduceMotion = useReducedMotion();
 
   const fadeUp = reduceMotion
@@ -67,10 +71,10 @@ export default function SaasMobileDemoPage() {
                     <InfomiiWordmark />
                   </span>
                   <p className="mt-1 max-w-[200px] text-[11px] font-medium leading-snug tracking-wide text-[var(--demo-muted)]">
-                    館内インフォメーション
+                    {tr("館内インフォメーション")}
                   </p>
                 </div>
-                <LanguageSwitch compact />
+                <SiteLanguageSwitcher />
               </motion.div>
 
               {/* Hero */}
@@ -91,15 +95,15 @@ export default function SaasMobileDemoPage() {
                     <span className="absolute inset-0 rounded-full bg-emerald-500 opacity-65" />
                     <span className="absolute inset-0 rounded-full bg-emerald-400 motion-safe:animate-ping opacity-35" />
                   </motion.span>
-                  <span className="text-[10px] font-semibold tracking-[0.2em] text-slate-500">QR読み込み済み</span>
+                  <span className="text-[10px] font-semibold tracking-[0.2em] text-slate-500">{tr("QR読み込み済み")}</span>
                 </div>
                 <h1 className="text-[34px] font-semibold leading-[1.08] tracking-[-0.045em] text-[var(--demo-fg)]">
-                  はじめまして。
+                  {tr("はじめまして。")}
                   <br />
-                  <span className="text-slate-400">滞在が、少し軽やかになります。</span>
+                  <span className="text-slate-400">{tr("滞在が、少し軽やかになります。")}</span>
                 </h1>
                 <p className="max-w-[300px] text-[15px] font-normal leading-relaxed tracking-tight text-slate-500">
-                  Wi-Fiや朝食、館内設備まで、ひとつのページに。
+                  {tr("Wi-Fiや朝食、館内設備まで、ひとつのページに。")}
                 </p>
               </motion.section>
 
@@ -124,41 +128,41 @@ export default function SaasMobileDemoPage() {
                       reduceMotion ? undefined : { y: -1, transition: { duration: 0.22, ease } }
                     }
                   >
-                    パスコードをコピー
+                    {tr("パスコードをコピー")}
                   </motion.button>
                 </PremiumCard>
 
                 <PremiumCard delay={reduceMotion ? 0 : 0.04}>
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-400">朝食</p>
-                      <p className="mt-4 text-xl font-semibold tracking-[-0.03em] text-slate-900">グランドビュッフェ</p>
-                      <p className="mt-2 text-[14px] font-medium tracking-tight text-slate-500">6:00 — 10:30 · B1 メインダイニング</p>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-400">{tr("朝食")}</p>
+                      <p className="mt-4 text-xl font-semibold tracking-[-0.03em] text-slate-900">{tr("グランドビュッフェ")}</p>
+                      <p className="mt-2 text-[14px] font-medium tracking-tight text-slate-500">{tr("6:00 — 10:30 · B1 メインダイニング")}</p>
                     </div>
                     <IconBreakfast />
                   </div>
                   <div className="mt-10 flex gap-3">
-                    <Badge>和洋ラインナップ</Badge>
-                    <Badge>アレルギー相談可</Badge>
+                    <Badge>{tr("和洋ラインナップ")}</Badge>
+                    <Badge>{tr("アレルギー相談可")}</Badge>
                   </div>
                 </PremiumCard>
 
                 <PremiumCard delay={reduceMotion ? 0 : 0.08}>
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-400">館内案内</p>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-400">{tr("館内案内")}</p>
                       <p className="mt-4 text-xl font-semibold tracking-[-0.03em] text-slate-900">Comfort & flow</p>
                       <p className="mt-2 text-[14px] font-medium tracking-tight text-slate-500">
-                        のんびり、迷わず。よくある導線をまとめています。
+                        {tr("のんびり、迷わず。よくある導線をまとめています。")}
                       </p>
                     </div>
                     <IconFacility />
                   </div>
                   <ul className="mt-12 space-y-6 border-t border-slate-100/90 pt-10">
                     {[
-                      { t: "大浴場", s: "1F rear · 24h／清掃3:30 — 5:00" },
-                      { t: "フィットネス", s: "2F · カードキー連動 · 換気オン" },
-                      { t: "コンシェルジュ", s: "フロント横 · チェックイン前後は混雑しやすいです" },
+                      { t: tr("大浴場"), s: tr("1F rear · 24h／清掃3:30 — 5:00") },
+                      { t: tr("フィットネス"), s: tr("2F · カードキー連動 · 換気オン") },
+                      { t: tr("コンシェルジュ"), s: tr("フロント横 · チェックイン前後は混雑しやすいです") },
                     ].map((row) => (
                       <li key={row.t} className="flex items-baseline justify-between gap-6">
                         <span className="text-[14px] font-semibold tracking-tight text-slate-800">{row.t}</span>
@@ -182,14 +186,14 @@ export default function SaasMobileDemoPage() {
                     reduceMotion ? undefined : { y: -2, transition: { duration: 0.24, ease } }
                   }
                 >
-                  アプリで開く
+                  {tr("アプリで開く")}
                 </motion.button>
                 <motion.button
                   type="button"
                   className="w-full rounded-2xl border border-slate-200/95 bg-white/70 px-6 py-[16px] text-[15px] font-semibold tracking-tight text-slate-700 shadow-[0_4px_12px_-4px_rgba(15,23,42,0.06)] outline-none backdrop-blur-sm hover:bg-white focus-visible:ring-2 focus-visible:ring-slate-300/70"
                   whileTap={reduceMotion ? undefined : { scale: 0.985 }}
                 >
-                  フロントに連絡
+                  {tr("フロントに連絡")}
                 </motion.button>
               </motion.div>
 
@@ -206,7 +210,7 @@ export default function SaasMobileDemoPage() {
         </motion.div>
 
         <p className="mt-8 max-w-[360px] text-center text-[12px] font-medium tracking-tight text-slate-400">
-          `/demo/saas-mobile` — 収録時はブラウザ幅を約 420px で中央表示すると映えます。
+          {tr("収録時の推奨幅は420pxです。")}
         </p>
       </main>
 
@@ -221,40 +225,6 @@ export default function SaasMobileDemoPage() {
           }
         }
       `}</style>
-    </div>
-  );
-}
-
-function LanguageSwitch({ compact }: { compact?: boolean }) {
-  const reduceMotion = useReducedMotion();
-  const [locale, setLocale] = useState<"ja" | "en">("ja");
-
-  return (
-    <div className={`flex ${compact ? "scale-95" : ""}`}>
-      <div className="relative flex rounded-full border border-[var(--demo-border)] bg-white/85 p-[3px] shadow-[var(--shadow-ds-xs)] backdrop-blur-sm">
-        {(["ja", "en"] as const).map((code) => {
-          const active = locale === code;
-          return (
-            <button
-              key={code}
-              type="button"
-              onClick={() => setLocale(code)}
-              className="relative z-10 min-w-[40px] rounded-full px-[11px] py-[6px] text-[11px] font-semibold tracking-[0.12em] text-slate-500 transition-colors hover:text-slate-700"
-              style={{ WebkitTapHighlightColor: "transparent" }}
-            >
-              {active ? (
-                <motion.span
-                  layoutId={reduceMotion ? undefined : "lang-pill"}
-                  className="absolute inset-0 -z-10 rounded-full bg-slate-900 shadow-sm"
-                  transition={{ type: "spring", stiffness: 520, damping: 34 }}
-                  style={{ margin: "-1px" }}
-                />
-              ) : null}
-              <span className={`relative z-10 ${active ? "text-white" : ""}`}>{code.toUpperCase()}</span>
-            </button>
-          );
-        })}
-      </div>
     </div>
   );
 }

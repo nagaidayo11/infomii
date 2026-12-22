@@ -1,6 +1,6 @@
 "use client";
 
-import { useSiteText } from "@/components/SiteLanguage";
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -23,6 +23,7 @@ import { useClientShell } from "@/components/app-shell/useClientShell";
 
 export function LiveOpsQuickOps({ opsKey }: { opsKey: LiveOpsKey }) {
   const tr = useSiteText();
+  const lang = useSiteLanguage();
   const def = LIVE_OPS_DEFINITIONS[opsKey];
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -134,7 +135,7 @@ export function LiveOpsQuickOps({ opsKey }: { opsKey: LiveOpsKey }) {
       setHotelTargets((prev) =>
         prev.map((t) => (t.page.id === activeTarget.page.id ? { ...t, status: next } : t)),
       );
-      const msg = def.saveSuccessMessage;
+      const msg = tr(def.saveSuccessMessage);
       setSaveNotice(msg);
       if (isAppShell) showToast(msg, "success");
     } catch (e) {
@@ -152,7 +153,7 @@ export function LiveOpsQuickOps({ opsKey }: { opsKey: LiveOpsKey }) {
     router.push(buildLiveOpsHref(opsKey, nextPageId));
   }
 
-  const updatedLabel = formatLiveOpsUpdatedAt(updatedAt) ?? "最終更新 —";
+  const updatedLabel = formatLiveOpsUpdatedAt(updatedAt, lang) ?? tr("最終更新 —");
   const pagesWithOps = useMemo(() => {
     const seen = new Map<string, string>();
     for (const t of hotelTargets) {
@@ -204,7 +205,7 @@ export function LiveOpsQuickOps({ opsKey }: { opsKey: LiveOpsKey }) {
       ) : pageMissing ? (
         <EmptyBlock
           title={tr("ページが見つかりません")}
-          body="指定のページにアクセスできないか、削除されている可能性があります。"
+          body={tr("指定のページにアクセスできないか、削除されている可能性があります。")}
           actionHref="/dashboard/pages"
           actionLabel={tr("ページ一覧へ")}
         />
@@ -243,8 +244,8 @@ export function LiveOpsQuickOps({ opsKey }: { opsKey: LiveOpsKey }) {
 
           {pageTargets.length === 0 ? (
             <EmptyBlock
-              title={def.emptyPageNoBlocksTitle}
-              body={def.emptyPageNoBlocksBody}
+              title={tr(def.emptyPageNoBlocksTitle)}
+              body={tr(def.emptyPageNoBlocksBody)}
               actionHref={`/editor/${pageIdParam}`}
               actionLabel={tr("編集画面を開く")}
             />
@@ -267,7 +268,7 @@ export function LiveOpsQuickOps({ opsKey }: { opsKey: LiveOpsKey }) {
                   >
                     {pageTargets.map((t, i) => (
                       <option key={t.cardId} value={t.cardId}>
-                        {t.title || `${def.defaultTitle} ${i + 1}`}
+                        {t.title || `${tr(def.defaultTitle)} ${i + 1}`}
                       </option>
                     ))}
                   </select>
@@ -302,7 +303,7 @@ export function LiveOpsQuickOps({ opsKey }: { opsKey: LiveOpsKey }) {
                           aria-hidden
                         />
                         <span className="block pl-2 text-lg font-semibold leading-snug sm:text-xl">
-                          {def.editorLabels[lv]}
+                          {tr(def.editorLabels[lv])}
                         </span>
                       </button>
                     );

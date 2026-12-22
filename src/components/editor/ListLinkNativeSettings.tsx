@@ -390,7 +390,7 @@ export function InfoNativeSettings({
           ) : (
             rows.map((row, i) => {
               const expanded = expandedIndex === i;
-              const label = readJaText(row.label) || `行 ${i + 1}`;
+              const label = readJaText(row.label) || `${tr("行")} ${i + 1}`;
               return (
                 <NativeCollapsibleItemSection
                   key={i}

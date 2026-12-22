@@ -1,6 +1,6 @@
 "use client";
 
-import { useSiteText } from "@/components/SiteLanguage";
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 
 import { triggerAnalyticsCsvDownload } from "@/lib/analytics-csv-export";
 import { AnalyticsProGate } from "@/components/dashboard/AnalyticsProGate";
@@ -76,6 +76,7 @@ export function AppAnalyticsView({
   maxLanguage,
 }: AppAnalyticsViewProps) {
   const tr = useSiteText();
+  const lang = useSiteLanguage();
 
   const headerAction =
     plan === "business" && !loading ? (
@@ -114,25 +115,25 @@ export function AppAnalyticsView({
             <AppMetricTile
               icon={<AppFeatureIconViewsTotal size={28} />}
               label={tr("総ビュー")}
-              value={loading ? "—" : totalViews.toLocaleString("ja-JP")}
+              value={loading ? "—" : totalViews.toLocaleString(lang)}
               sub={tr("直近30日")}
             />
             <AppMetricTile
               icon={<AppFeatureIconViewsToday size={28} />}
               label={tr("本日")}
-              value={loading ? "—" : todayViews.toLocaleString("ja-JP")}
+              value={loading ? "—" : todayViews.toLocaleString(lang)}
               sub={tr("今日")}
             />
             <AppMetricTile
               icon={<AppFeatureIconViewsWeek size={28} />}
               label={tr("7日間")}
-              value={loading ? "—" : (metrics?.totalViews7d ?? 0).toLocaleString("ja-JP")}
+              value={loading ? "—" : (metrics?.totalViews7d ?? 0).toLocaleString(lang)}
               sub={tr("直近7日")}
             />
             <AppMetricTile
               icon={<AppFeatureIconQr size={28} />}
               label={tr("QR経由")}
-              value={loading ? "—" : (metrics?.qrViews7d ?? 0).toLocaleString("ja-JP")}
+              value={loading ? "—" : (metrics?.qrViews7d ?? 0).toLocaleString(lang)}
               sub={tr("7日間")}
             />
           </div>
@@ -244,7 +245,7 @@ export function AppAnalyticsView({
                   key={page.informationId}
                   href={`/editor/${page.informationId}`}
                   title={page.title}
-                  subtitle={`${page.views.toLocaleString("ja-JP")} 回 · ${index + 1}位`}
+                  subtitle={tr("{views} 回 · {rank}位").replace("{views}", page.views.toLocaleString(lang)).replace("{rank}", String(index + 1))}
                   leading={<AppIconPages size={22} />}
                 />
               ))}

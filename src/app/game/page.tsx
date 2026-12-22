@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   AD_BOOST_MS,
@@ -125,6 +127,7 @@ function withAchievementUpdate(state: GameState): GameState {
 }
 
 export default function GamePage() {
+  const tr = useSiteText();
   const [state, setState] = useState<GameState>(initialState);
   const [hydrated, setHydrated] = useState(false);
   const [nowTs, setNowTs] = useState(0);
@@ -384,7 +387,7 @@ export default function GamePage() {
   if (!hydrated) {
     return (
       <main className="min-h-screen bg-slate-950 text-slate-100 p-6">
-        <div className="mx-auto max-w-4xl text-sm text-slate-300">ロード中...</div>
+        <div className="mx-auto max-w-4xl text-sm text-slate-300">{tr("ロード中...")}</div>
       </main>
     );
   }
@@ -394,11 +397,11 @@ export default function GamePage() {
       <div className="mx-auto max-w-4xl space-y-4">
         <header className="rounded-xl border border-cyan-900/70 bg-slate-900/80 backdrop-blur p-4">
           <h1 className="text-lg font-bold tracking-wide">HOTEL IDLE (WEB MVP)</h1>
-          <p className="text-sm text-slate-300 mt-1">見た目成長つきのホテル経営インクリメンタル</p>
+          <p className="text-sm text-slate-300 mt-1">{tr("見た目成長つきのホテル経営インクリメンタル")}</p>
           <div className="mt-3 grid grid-cols-1 gap-2 text-xs text-cyan-100/90 md:grid-cols-3">
-            <div className="rounded-md border border-cyan-900/70 bg-cyan-950/30 px-2 py-1.5">地区ランク: Seaside District</div>
-            <div className="rounded-md border border-cyan-900/70 bg-cyan-950/30 px-2 py-1.5">評判: {Math.min(99, 40 + Math.floor(state.occupancy * 60))}/100</div>
-            <div className="rounded-md border border-cyan-900/70 bg-cyan-950/30 px-2 py-1.5">稼働フロア: {floors}F</div>
+            <div className="rounded-md border border-cyan-900/70 bg-cyan-950/30 px-2 py-1.5">{tr("地区ランク: Seaside District")}</div>
+            <div className="rounded-md border border-cyan-900/70 bg-cyan-950/30 px-2 py-1.5">{tr("評判:")} {Math.min(99, 40 + Math.floor(state.occupancy * 60))}/100</div>
+            <div className="rounded-md border border-cyan-900/70 bg-cyan-950/30 px-2 py-1.5">{tr("稼働フロア:")} {floors}F</div>
           </div>
         </header>
 
@@ -474,16 +477,16 @@ export default function GamePage() {
         </section>
 
         <section className="grid grid-cols-1 gap-3 md:grid-cols-3">
-          <StatCard label="所持金" value={`¥ ${formatNumber(state.money)}`} />
+          <StatCard label={tr("所持金")} value={`¥ ${formatNumber(state.money)}`} />
           <StatCard
-            label="収益/秒"
+            label={tr("収益/秒")}
             value={`¥ ${formatNumber(currentIncome * simSpeed * adMultiplier(state.adBoostUntil, nowTs))}`}
           />
-          <StatCard label="稼働率" value={`${Math.floor(state.occupancy * 100)}%`} />
+          <StatCard label={tr("稼働率")} value={`${Math.floor(state.occupancy * 100)}%`} />
         </section>
         <section className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          <StatCard label="累計収益" value={`¥ ${formatNumber(state.totalEarned)}`} />
-          <StatCard label="接客回数" value={formatNumber(state.totalCheckIns)} />
+          <StatCard label={tr("累計収益")} value={`¥ ${formatNumber(state.totalEarned)}`} />
+          <StatCard label={tr("接客回数")} value={formatNumber(state.totalCheckIns)} />
         </section>
 
         <section className="rounded-xl border border-indigo-700/70 bg-slate-900/80 p-4 relative overflow-hidden">
@@ -492,8 +495,8 @@ export default function GamePage() {
             onClick={onCheckIn}
             className="w-full rounded-lg border border-cyan-500/80 bg-gradient-to-r from-cyan-700/30 via-cyan-600/20 to-teal-700/30 px-4 py-3 text-left transition hover:brightness-110 active:scale-[0.99]"
           >
-            <div className="text-base font-bold">チェックイン対応（タップ）</div>
-            <div className="mt-1 text-sm text-slate-300">即時収益 + 稼働率が少し上昇</div>
+            <div className="text-base font-bold">{tr("チェックイン対応（タップ）")}</div>
+            <div className="mt-1 text-sm text-slate-300">{tr("即時収益 + 稼働率が少し上昇")}</div>
           </button>
           {coins.map((coin) => (
             <span
@@ -507,7 +510,7 @@ export default function GamePage() {
         </section>
 
         <section className="rounded-xl border border-slate-700/90 bg-slate-900/80 p-4 space-y-3">
-          <h2 className="text-sm font-bold tracking-wide text-slate-200">アップグレード</h2>
+          <h2 className="text-sm font-bold tracking-wide text-slate-200">{tr("アップグレード")}</h2>
           <button
             type="button"
             onClick={onBuyRooms}
@@ -515,8 +518,8 @@ export default function GamePage() {
             className="flex w-full items-center justify-between gap-2 rounded-lg border border-slate-700 bg-gradient-to-br from-slate-800 to-slate-900 px-3 py-3 text-left disabled:opacity-50"
           >
             <div>
-              <p className="font-semibold text-slate-100">客室を増築（+6部屋）</p>
-              <p className="text-xs text-slate-400">収益/秒アップ。購入時は稼働率が少し下がる。</p>
+              <p className="font-semibold text-slate-100">{tr("客室を増築（+6部屋）")}</p>
+              <p className="text-xs text-slate-400">{tr("収益/秒アップ。購入時は稼働率が少し下がる。")}</p>
             </div>
             <div className="text-right">
               <p className="font-bold text-slate-100">¥ {formatNumber(currentRoomCost)}</p>
@@ -529,21 +532,21 @@ export default function GamePage() {
               onClick={raiseAdr}
               className="rounded-lg border border-slate-700 bg-gradient-to-br from-slate-800 to-slate-900 px-3 py-2 text-sm font-semibold"
             >
-              単価UP（ADR +5%）
+              {tr("単価UP（ADR +5%）")}
             </button>
             <button
               type="button"
               onClick={raiseOccupancy}
               className="rounded-lg border border-slate-700 bg-gradient-to-br from-slate-800 to-slate-900 px-3 py-2 text-sm font-semibold"
             >
-              口コミ改善（稼働率 +3%）
+              {tr("口コミ改善（稼働率 +3%）")}
             </button>
           </div>
         </section>
 
         <section className="rounded-xl border border-slate-700 bg-slate-900/80 p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold tracking-wide text-slate-200">実績 / 称号</h2>
+            <h2 className="text-sm font-bold tracking-wide text-slate-200">{tr("実績 / 称号")}</h2>
             <span className="text-xs text-slate-400">
               {state.unlockedAchievements.length} / {achievementCatalog.length}
             </span>
@@ -561,9 +564,9 @@ export default function GamePage() {
                 >
                   <p className={["text-sm font-semibold", unlocked ? "text-emerald-100" : "text-slate-200"].join(" ")}>
                     {unlocked ? "🏅 " : "🔒 "}
-                    {achievement.title}
+                    {tr(achievement.title)}
                   </p>
-                  <p className="mt-1 text-xs text-slate-400">{achievement.description}</p>
+                  <p className="mt-1 text-xs text-slate-400">{tr(achievement.description)}</p>
                 </div>
               );
             })}
@@ -572,13 +575,13 @@ export default function GamePage() {
 
         <section className="rounded-xl border border-cyan-700/60 bg-cyan-950/20 p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold tracking-wide text-cyan-100">広告報酬（モック）</h2>
+            <h2 className="text-sm font-bold tracking-wide text-cyan-100">{tr("広告報酬（モック）")}</h2>
             <span className="text-xs text-cyan-200/90">
-              {adBoostActive ? `2x残り ${Math.floor(adBoostSec / 60)}:${`${adBoostSec % 60}`.padStart(2, "0")}` : "ブーストなし"}
+              {adBoostActive ? `${tr("2x残り")} ${Math.floor(adBoostSec / 60)}:${`${adBoostSec % 60}`.padStart(2, "0")}` : tr("ブーストなし")}
             </span>
           </div>
           <p className="text-xs text-cyan-100/80">
-            本番ではAdMob等に置き換える前提。今は視聴シミュレーション（2.5秒）で報酬検証できます。
+            {tr("本番ではAdMob等に置き換える前提。今は視聴シミュレーション（2.5秒）で報酬検証できます。")}
           </p>
           <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
             <button
@@ -587,7 +590,7 @@ export default function GamePage() {
               disabled={isAdLoading || adCooldownSec > 0}
               className="rounded-lg border border-cyan-700 bg-cyan-900/30 px-3 py-2 text-sm font-semibold disabled:opacity-50"
             >
-              広告視聴: 30分 2x ブースト
+              {tr("広告視聴: 30分 2x ブースト")}
             </button>
             <button
               type="button"
@@ -595,27 +598,27 @@ export default function GamePage() {
               disabled={isAdLoading || adCooldownSec > 0}
               className="rounded-lg border border-cyan-700 bg-cyan-900/30 px-3 py-2 text-sm font-semibold disabled:opacity-50"
             >
-              広告視聴: 10分分の即時収益
+              {tr("広告視聴: 10分分の即時収益")}
             </button>
           </div>
           <div className="text-xs text-cyan-100/80">
             {isAdLoading
-              ? "広告再生中..."
+              ? tr("広告再生中...")
               : adCooldownSec > 0
-                ? `次の広告まで ${adCooldownSec} 秒`
-                : "視聴可能"}
+                ? tr("次の広告まで {n} 秒").replace("{n}", String(adCooldownSec))
+                : tr("視聴可能")}
           </div>
         </section>
 
         <section className="rounded-xl border border-amber-700/60 bg-amber-950/20 p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold tracking-wide text-amber-200">バランス調整パネル</h2>
+            <h2 className="text-sm font-bold tracking-wide text-amber-200">{tr("バランス調整パネル")}</h2>
             <button
               type="button"
               onClick={() => setDebugOpen((v) => !v)}
               className="rounded-md border border-amber-600 px-2 py-1 text-xs font-semibold text-amber-200"
             >
-              {debugOpen ? "閉じる" : "開く"}
+              {debugOpen ? tr("閉じる") : tr("開く")}
             </button>
           </div>
 
@@ -629,10 +632,10 @@ export default function GamePage() {
                   -¥5,000
                 </button>
                 <button type="button" onClick={() => setRoomsDelta(6)} className="rounded-md border border-amber-700 bg-amber-900/40 px-2 py-2 text-xs font-semibold">
-                  部屋 +6
+                  {tr("部屋 +6")}
                 </button>
                 <button type="button" onClick={() => setRoomsDelta(-6)} className="rounded-md border border-amber-700 bg-amber-900/40 px-2 py-2 text-xs font-semibold">
-                  部屋 -6
+                  {tr("部屋 -6")}
                 </button>
                 <button type="button" onClick={() => setAdrDelta(500)} className="rounded-md border border-amber-700 bg-amber-900/40 px-2 py-2 text-xs font-semibold">
                   ADR +500
@@ -641,15 +644,15 @@ export default function GamePage() {
                   ADR -500
                 </button>
                 <button type="button" onClick={() => setOccupancyDelta(0.05)} className="rounded-md border border-amber-700 bg-amber-900/40 px-2 py-2 text-xs font-semibold">
-                  稼働率 +5%
+                  {tr("稼働率 +5%")}
                 </button>
                 <button type="button" onClick={() => setOccupancyDelta(-0.05)} className="rounded-md border border-amber-700 bg-amber-900/40 px-2 py-2 text-xs font-semibold">
-                  稼働率 -5%
+                  {tr("稼働率 -5%")}
                 </button>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs text-amber-200">時間倍率:</span>
+                <span className="text-xs text-amber-200">{tr("時間倍率:")}</span>
                 {[1, 2, 5, 10].map((speed) => (
                   <button
                     key={speed}
@@ -670,7 +673,7 @@ export default function GamePage() {
                   onClick={resetProgress}
                   className="ml-auto rounded-md border border-rose-500 bg-rose-900/30 px-2 py-1 text-xs font-semibold text-rose-100"
                 >
-                  進行リセット
+                  {tr("進行リセット")}
                 </button>
               </div>
             </div>

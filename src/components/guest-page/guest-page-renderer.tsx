@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import Image from "next/image";
 import type { PageBlock } from "@/components/page-editor/types";
 import { LineIcon, normalizeIconToken } from "@/components/cards/LineIcon";
@@ -17,9 +19,10 @@ type GuestPageRendererProps = {
  */
 export function GuestPageRenderer({
   blocks,
-  brandLabel = "案内",
+  brandLabel,
   className = "",
 }: GuestPageRendererProps) {
+  const tr = useSiteText();
   // First image with src = hero; first text = title; rest text = sections
   let heroUsed = false;
   let titleUsed = false;
@@ -33,14 +36,14 @@ export function GuestPageRenderer({
       {/* Soft top bar — guest sees this after QR scan */}
       <header className="sticky top-0 z-10 border-b border-stone-200/80 bg-white/95 px-4 py-3 backdrop-blur-md">
         <p className="text-center text-[13px] font-semibold tracking-wide text-stone-600">
-          {brandLabel}
+          {brandLabel ?? tr("案内")}
         </p>
       </header>
 
       <main className="pb-10 pt-0">
         {blocks.length === 0 && (
           <div className="px-5 py-16 text-center">
-            <p className="text-lg text-stone-400">コンテンツを追加するとここに表示されます</p>
+            <p className="text-lg text-stone-400">{tr("コンテンツを追加するとここに表示されます")}</p>
           </div>
         )}
 
@@ -115,7 +118,7 @@ export function GuestPageRenderer({
 
             case "button": {
               const href = block.href && block.href !== "#" ? block.href : undefined;
-              const label = block.label || "タップ";
+              const label = block.label || tr("タップ");
               const Btn = (
                 <span className="flex w-full items-center justify-center rounded-2xl bg-ds-primary px-5 py-4 text-[1.0625rem] font-semibold text-white shadow-md active:scale-[0.98]">
                   {label}
@@ -189,14 +192,14 @@ export function GuestPageRenderer({
                         📍
                       </span>
                       <p className="mt-2 text-sm font-medium text-stone-500">
-                        地図
+                        {tr("地図")}
                       </p>
                     </div>
                   </div>
                   {address && (
                     <div className="border-t border-stone-100 px-4 py-4">
                       <p className="text-[0.8125rem] font-medium uppercase tracking-wider text-stone-400">
-                        住所
+                        {tr("住所")}
                       </p>
                       <p className="mt-1 text-[1.0625rem] leading-relaxed text-stone-800">
                         {address}
@@ -256,12 +259,12 @@ export function GuestPageRenderer({
                     )}
                     {password && (
                       <div>
-                        <p className="text-[0.75rem] font-medium uppercase tracking-wider text-stone-400">パスワード</p>
+                        <p className="text-[0.75rem] font-medium uppercase tracking-wider text-stone-400">{tr("パスワード")}</p>
                         <p className="mt-0.5 text-[1rem] font-mono text-stone-800">{password}</p>
                       </div>
                     )}
                     {!ssid && !password && (
-                      <p className="text-sm text-stone-400">WiFi情報を設定してください</p>
+                      <p className="text-sm text-stone-400">{tr("WiFi情報を設定してください")}</p>
                     )}
                   </div>
                 </section>
@@ -269,7 +272,7 @@ export function GuestPageRenderer({
             }
 
             case "schedule": {
-              const title = block.title?.trim() || "営業時間";
+              const title = block.title?.trim() || tr("営業時間");
               const items = block.items?.filter((i) => (i.day ?? i.time ?? i.label)) ?? [];
               return (
                 <section
@@ -281,7 +284,7 @@ export function GuestPageRenderer({
                   </div>
                   <ul className="divide-y divide-stone-100">
                     {items.length === 0 ? (
-                      <li className="px-4 py-4 text-sm text-stone-400">スケジュールを追加</li>
+                      <li className="px-4 py-4 text-sm text-stone-400">{tr("スケジュールを追加")}</li>
                     ) : (
                       items.map((item, i) => (
                         <li key={item.id ?? i} className="flex items-center justify-between gap-4 px-4 py-3">
@@ -296,7 +299,7 @@ export function GuestPageRenderer({
             }
 
             case "menu": {
-              const title = block.title?.trim() || "メニュー";
+              const title = block.title?.trim() || tr("メニュー");
               const items = block.items?.filter((i) => (i.name ?? i.price)) ?? [];
               return (
                 <section
@@ -308,7 +311,7 @@ export function GuestPageRenderer({
                   </div>
                   <ul className="divide-y divide-stone-100">
                     {items.length === 0 ? (
-                      <li className="px-4 py-4 text-sm text-stone-400">メニューを追加</li>
+                      <li className="px-4 py-4 text-sm text-stone-400">{tr("メニューを追加")}</li>
                     ) : (
                       items.map((item, i) => (
                         <li key={item.id ?? i} className="px-4 py-3">
@@ -330,7 +333,7 @@ export function GuestPageRenderer({
             }
 
             case "breakfast": {
-              const title = block.title?.trim() || "朝食";
+              const title = block.title?.trim() || tr("朝食");
               const time = block.time?.trim();
               const place = block.place?.trim();
               const note = block.note?.trim();
@@ -346,13 +349,13 @@ export function GuestPageRenderer({
                   <div className="space-y-2 px-4 py-4">
                     {time && (
                       <p className="text-[1rem] text-stone-800">
-                        <span className="text-[0.75rem] font-medium uppercase tracking-wider text-stone-400">時間</span>
+                        <span className="text-[0.75rem] font-medium uppercase tracking-wider text-stone-400">{tr("時間")}</span>
                         <span className="ml-2">{time}</span>
                       </p>
                     )}
                     {place && (
                       <p className="text-[1rem] text-stone-800">
-                        <span className="text-[0.75rem] font-medium uppercase tracking-wider text-stone-400">会場</span>
+                        <span className="text-[0.75rem] font-medium uppercase tracking-wider text-stone-400">{tr("会場")}</span>
                         <span className="ml-2">{place}</span>
                       </p>
                     )}
@@ -363,11 +366,11 @@ export function GuestPageRenderer({
             }
 
             case "checkout": {
-              const title = block.title?.trim() || "チェックアウト";
+              const title = block.title?.trim() || tr("チェックアウト");
               const time = block.time?.trim();
               const note = block.note?.trim();
               const linkUrl = block.linkUrl?.trim();
-              const linkLabel = block.linkLabel?.trim() || "詳細";
+              const linkLabel = block.linkLabel?.trim() || tr("詳細");
               return (
                 <section
                   key={block.id}
@@ -396,7 +399,7 @@ export function GuestPageRenderer({
             }
 
             case "notice": {
-              const title = block.title?.trim() || "お知らせ";
+              const title = block.title?.trim() || tr("お知らせ");
               const body = block.body?.trim();
               const isWarning = block.variant === "warning";
               return (

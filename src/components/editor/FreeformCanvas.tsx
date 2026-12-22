@@ -1,5 +1,7 @@
 "use client";
 
+import { editorDisplayContent } from "@/lib/editor/localize-card-defaults";
+
 import { useSiteText } from "@/components/SiteLanguage";
 
 import {
@@ -1316,7 +1318,7 @@ export function FreeformCanvas({
                 : {};
             const cardRenderer = (
               <CardRenderer
-                card={card}
+                card={{ ...card, content: editorDisplayContent(card.content, previewLocale) }}
                 isSelected={isSelected}
                 showSpaceLabel
                 businessFeaturesEnabled={isBusinessPlan}

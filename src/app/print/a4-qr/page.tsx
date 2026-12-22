@@ -189,7 +189,7 @@ export default function PrintA4QrPage({ searchParams }: PrintA4QrPageProps) {
               type="text"
               value={customText}
               onChange={(e) => setCustomText(e.target.value.slice(0, 80))}
-              placeholder="例: Free Wi-Fi / Front Desk"
+              placeholder={tr("例: Free Wi-Fi / Front Desk")}
               className="mt-1 w-full rounded-md border border-slate-200 bg-white px-2 py-2 text-sm text-slate-800"
             />
           </label>

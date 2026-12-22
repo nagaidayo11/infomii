@@ -1,5 +1,7 @@
 "use client";
 
+import { useCardText } from "@/components/locale-context";
+
 import { useState } from "react";
 import type {EditorCard} from "@/components/editor/types";
 import { getTitleFontSizeStyle, getBodyFontSizeStyle } from "@/components/editor/types";
@@ -17,6 +19,7 @@ function ChevronDown({ className }: { className?: string }) {
 }
 
 export function AccordionInfoCard({ card }: { card: EditorCard; isSelected?: boolean; locale?: string }) {
+  const tr = useCardText();
   const editor = useCardContentEditor(card);
   const c = editor.content;
   const bind = { editable: editor.editable, onActivate: editor.onActivate };
@@ -62,7 +65,7 @@ export function AccordionInfoCard({ card }: { card: EditorCard; isSelected?: boo
                     onSave={(v) => editor.setArrayItemField("items", idx, "title", v, false)}
                     bind={bind}
                     className="text-inherit"
-                    placeholder={`項目 ${idx + 1}`}
+                    placeholder={`${tr("項目")} ${idx + 1}`}
                     required={bind.editable}
                   />
                 </span>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useCardText } from "@/components/locale-context";
+
 import type { EditorCard } from "@/components/editor/types";
 import { getBodyFontSizeStyle } from "@/components/editor/types";
 import { Card } from "@/components/ui/Card";
@@ -8,10 +10,11 @@ import { useCardContentEditor } from "./card-content-edit";
 import { CardTitleInline, PlainInline } from "./card-inline-fields";
 
 export function ProgressStepsCard({ card }: { card: EditorCard; isSelected?: boolean; locale?: string }) {
+  const tr = useCardText();
   const editor = useCardContentEditor(card);
   const c = editor.content;
   const bind = { editable: editor.editable, onActivate: editor.onActivate };
-  const title = typeof c.title === "string" ? c.title : "進捗";
+  const title = typeof c.title === "string" ? c.title : tr("進捗");
   const currentStep = Number(c.currentStep ?? 1);
   const items = (Array.isArray(c.items) ? c.items : []) as Array<{ label?: string; done?: boolean }>;
 
@@ -40,11 +43,11 @@ export function ProgressStepsCard({ card }: { card: EditorCard; isSelected?: boo
               </span>
               <span className="min-w-0 flex-1 text-sm text-slate-700">
                 <PlainInline
-                  value={item.label ?? `ステップ ${idx + 1}`}
+                  value={item.label ?? `${tr("ステップ")} ${idx + 1}`}
                   onSave={(v) => editor.setArrayItemField("items", idx, "label", v, false)}
                   bind={bind}
                   className="text-sm text-slate-700"
-                  placeholder={`ステップ ${idx + 1}`}
+                  placeholder={`${tr("ステップ")} ${idx + 1}`}
                 />
               </span>
             </li>

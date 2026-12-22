@@ -1,5 +1,7 @@
 "use client";
 
+import { useCardText } from "@/components/locale-context";
+
 import type { EditorCard } from "@/components/editor/types";
 import { InlineEditable } from "@/components/editor/InlineEditable";
 import { getBodyFontSizeStyle } from "@/components/editor/types";
@@ -46,6 +48,7 @@ function getCellPaddingClass(value: unknown): string {
 }
 
 export function MenuGridCard({ card, locale = "ja" }: MenuGridCardProps) {
+  const tr = useCardText();
   const editor = useCardContentEditor(card);
   const { isNativeUi } = useClientShell();
   const c = editor.content;
@@ -76,7 +79,7 @@ export function MenuGridCard({ card, locale = "ja" }: MenuGridCardProps) {
     if (!rows.length) {
       return (
         <NativeMenuShell title={titleNode} icon={<NativeDiningIcon />} onActivate={bind.onActivate}>
-          <p className="text-sm text-[var(--app-text-muted)]">メニュー表の行データがありません。</p>
+          <p className="text-sm text-[var(--app-text-muted)]">{tr("メニュー表の行データがありません。")}</p>
         </NativeMenuShell>
       );
     }
@@ -132,7 +135,7 @@ export function MenuGridCard({ card, locale = "ja" }: MenuGridCardProps) {
       <Card padding="md">
         <CardTitleInline title={title} onSave={(v) => editor.setField("title", v)} placeholder="メニュー表" bind={bind} />
         <p className="mt-3 text-sm text-slate-500" style={getBodyFontSizeStyle()}>
-          メニュー表の行データがありません。
+          {tr("メニュー表の行データがありません。")}
         </p>
       </Card>
     );

@@ -1,5 +1,7 @@
 "use client";
 
+import { useCardText } from "@/components/locale-context";
+
 import { useMemo } from "react";
 import type { EditorCard } from "@/components/editor/types";
 import { InlineEditable } from "@/components/editor/InlineEditable";
@@ -26,16 +28,17 @@ type Slot = {
 const EMPTY_SLOTS: Slot[] = [];
 
 export function MenuTimeBandCard({ card, locale = "ja" }: { card: EditorCard; isSelected?: boolean; locale?: string }) {
+  const tr = useCardText();
   const editor = useCardContentEditor(card);
   const { isNativeUi } = useClientShell();
   const c = editor.content;
   const bind = { editable: editor.editable, onActivate: editor.onActivate };
   const title = getLocalizedContent(c?.title as LocalizedString | undefined, locale);
   const bandLabel =
-    getLocalizedContent(c?.currentBandLabel as LocalizedString | undefined, locale) || "ただいまのメニュー";
+    getLocalizedContent(c?.currentBandLabel as LocalizedString | undefined, locale) || tr("ただいまのメニュー");
   const outsideMessage =
     getLocalizedContent(c?.outsideMessage as LocalizedString | undefined, locale) ||
-    "現在この時間帯の提供メニューはありません。";
+    tr("現在この時間帯の提供メニューはありません。");
   const tz = typeof c?.timezone === "string" && c.timezone.trim() ? c.timezone.trim() : "Asia/Tokyo";
   const heroSrc = typeof c?.heroSrc === "string" ? c.heroSrc : "";
   const heroAlt = c?.heroAlt as LocalizedString | undefined;
@@ -132,7 +135,7 @@ export function MenuTimeBandCard({ card, locale = "ja" }: { card: EditorCard; is
           ))}
         </div>
         <p className="mt-3 text-sm text-[var(--app-text-muted)]">
-          <span className="text-xs">時間外メッセージ: </span>
+          <span className="text-xs">{tr("時間外メッセージ:")} </span>
           <PlainInline
             value={outsideMessage}
             onSave={(v) => editor.setField("outsideMessage", v)}
@@ -222,7 +225,7 @@ export function MenuTimeBandCard({ card, locale = "ja" }: { card: EditorCard; is
         ))}
       </div>
       <p className="mt-3 text-sm text-slate-600" style={getBodyFontSizeStyle()}>
-        <span className="text-xs text-slate-500">時間外メッセージ: </span>
+        <span className="text-xs text-slate-500">{tr("時間外メッセージ:")} </span>
         <PlainInline
           value={outsideMessage}
           onSave={(v) => editor.setField("outsideMessage", v)}

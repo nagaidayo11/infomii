@@ -1,5 +1,7 @@
 "use client";
 
+import { editorDisplayContent } from "@/lib/editor/localize-card-defaults";
+
 import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 import { setEditorContentLocale } from "@/components/editor/editor-content-locale";
 
@@ -199,7 +201,7 @@ export function Editor2({
   const [bulkFontOpen, setBulkFontOpen] = useState(false);
   const [bulkFontFamily, setBulkFontFamily] = useState<string>("");
   const [bulkFontAnchor, setBulkFontAnchor] = useState<{ top: number; left: number } | null>(null);
-  const editorLocale: SupportedLocale = isDemoMode ? siteLang : "ja";
+  const editorLocale: SupportedLocale = siteLang;
   const [localeTranslating, setLocaleTranslating] = useState(false);
   const { planTier: effectivePlanTier, storedPlanTier } = useHotelPlanAccess(isDemoMode);
   const planTier = effectivePlanTier as EditorPlanTier;
@@ -689,8 +691,11 @@ export function Editor2({
   }, [isDemoMode, pageId]);
 
   const selectedCard = useMemo(
-    () => cards.find((c) => c.id === selectedCardId) ?? null,
-    [cards, selectedCardId]
+    () => {
+      const card = cards.find((c) => c.id === selectedCardId);
+      return card ? { ...card, content: editorDisplayContent(card.content, siteLang) } : null;
+    },
+    [cards, selectedCardId, siteLang]
   );
   const sortedCardsForReorder = useMemo(
     () => [...cards].sort((a, b) => a.order - b.order),

@@ -1,6 +1,6 @@
 "use client";
 
-import { useSiteText } from "@/components/SiteLanguage";
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -13,9 +13,9 @@ import {
 } from "@/lib/storage";
 import { useRouteProgressLoading } from "@/components/app/RouteProgressContext";
 
-function formatDayLabel(isoDate: string): string {
+function formatDayLabel(isoDate: string, lang: string): string {
   const d = new Date(isoDate + "T12:00:00");
-  return new Intl.DateTimeFormat("ja-JP", { month: "short", day: "numeric" }).format(d);
+  return new Intl.DateTimeFormat(lang, { month: "short", day: "numeric" }).format(d);
 }
 
 /**
@@ -24,6 +24,7 @@ function formatDayLabel(isoDate: string): string {
  */
 export function SimpleAnalyticsDashboard() {
   const tr = useSiteText();
+  const lang = useSiteLanguage();
   const [metrics, setMetrics] = useState<HotelViewMetrics | null>(null);
   const [dailyQr, setDailyQr] = useState<QrScanDayBucket[]>([]);
   const [loading, setLoading] = useState(true);
@@ -155,7 +156,7 @@ export function SimpleAnalyticsDashboard() {
                           />
                         </div>
                         <span className="truncate text-[10px] text-slate-400">
-                          {formatDayLabel(bucket.date)}
+                          {formatDayLabel(bucket.date, lang)}
                         </span>
                       </div>
                     );
@@ -187,7 +188,7 @@ export function SimpleAnalyticsDashboard() {
                       style={{
                         width: `${100 - Math.round((qrWeek / viewsWeek) * 100)}%`,
                       }}
-                      title={`その他 ${viewsWeek - qrWeek}`}
+                      title={`${tr("その他")} ${viewsWeek - qrWeek}`}
                     />
                   </div>
                   <div className="mt-3 flex justify-between text-xs text-slate-600">

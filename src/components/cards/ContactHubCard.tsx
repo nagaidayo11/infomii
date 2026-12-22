@@ -17,8 +17,7 @@ const CONTACT_LABELS = {
   zh: { title: "联系我们", phone: "电话", email: "邮箱", map: "地图", note: "备注" },
 } as const;
 
-function contactLabels(locale: string | undefined, editable: boolean) {
-  if (editable) return CONTACT_LABELS.ja;
+function contactLabels(locale: string | undefined) {
   if (locale === "en" || locale === "ko" || locale === "zh") return CONTACT_LABELS[locale];
   return CONTACT_LABELS.ja;
 }
@@ -28,7 +27,7 @@ export function ContactHubCard({ card, locale = "ja" }: { card: EditorCard; isSe
   const { isNativeUi } = useClientShell();
   const c = editor.content;
   const bind = { editable: editor.editable, onActivate: editor.onActivate };
-  const labels = contactLabels(locale, editor.editable);
+  const labels = contactLabels(locale);
   const title = typeof c.title === "string" ? c.title : labels.title;
   const phone = typeof c.phone === "string" ? c.phone : "";
   const email = typeof c.email === "string" ? c.email : "";

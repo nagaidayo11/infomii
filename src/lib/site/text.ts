@@ -1,4 +1,5 @@
 import { normalizeLocale, type SupportedLocale } from "@/lib/localized-content";
+import { SITE_LANGUAGE_COOKIE } from "@/lib/lp/language-cookie";
 import messages from "./messages.json";
 
 const dictionary: Record<string, string[]> = messages;
@@ -9,5 +10,8 @@ export function siteText(lang: SupportedLocale) {
 
 // App-shell dialogs and toasts mount outside the route language provider.
 export function browserSiteText() {
-  return siteText(typeof navigator === "undefined" ? "en" : normalizeLocale(navigator.language) ?? "en");
+  if (typeof document === "undefined") return siteText("en");
+  const stored = document.cookie.split("; ").find(item => item.startsWith(SITE_LANGUAGE_COOKIE + "="));
+  return siteText(normalizeLocale(stored?.split("=")[1] ?? "") ??
+    normalizeLocale(document.documentElement.lang) ?? normalizeLocale(navigator.language) ?? "en");
 }

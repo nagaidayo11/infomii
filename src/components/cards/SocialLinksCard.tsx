@@ -1,5 +1,7 @@
 "use client";
 
+import { useCardText } from "@/components/locale-context";
+
 import type { EditorCard } from "@/components/editor/types";
 import { getBodyFontSizeStyle } from "@/components/editor/types";
 import { Card } from "@/components/ui/Card";
@@ -26,6 +28,7 @@ type SocialItem = {
 };
 
 export function SocialLinksCard({ card }: { card: EditorCard; isSelected?: boolean; locale?: string }) {
+  const tr = useCardText();
   const editor = useCardContentEditor(card);
   const { isNativeUi } = useClientShell();
   const c = editor.content;
@@ -58,7 +61,7 @@ export function SocialLinksCard({ card }: { card: EditorCard; isSelected?: boole
           />
         ) : null}
         {items.length === 0 ? (
-          <p className="text-sm text-[var(--app-text-muted)]">SNSリンクを追加</p>
+          <p className="text-sm text-[var(--app-text-muted)]">{tr("SNSリンクを追加")}</p>
         ) : (
           <div className="app-native-social-list">
             {items.map((item, idx) => {

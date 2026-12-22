@@ -1,6 +1,6 @@
 "use client";
 
-import { useSiteText } from "@/components/SiteLanguage";
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 
 import type { ChangeEvent, ComponentType } from "react";
 import {
@@ -12,6 +12,7 @@ import {
   optionalFieldFlagKey,
   readFacilityFieldValue,
 } from "@/lib/editor/facility-info-presets";
+import { editorDisplayContent } from "@/lib/editor/localize-card-defaults";
 import { IconTokenSelect } from "./IconTokenSelect";
 
 type FacilityInfoSettingsFieldsProps = {
@@ -47,6 +48,7 @@ export function FacilityInfoSettingsFields({
   Input,
 }: FacilityInfoSettingsFieldsProps) {
   const tr = useSiteText();
+  const lang = useSiteLanguage();
   const preset = getFacilityInfoPreset(type);
   if (!preset) return null;
 
@@ -58,7 +60,7 @@ export function FacilityInfoSettingsFields({
         label={tr("タイトル")}
         value={display("title")}
         onChange={(e) => updateLocalized("title", e.target.value)}
-        placeholder={facilityTitlePlaceholder(preset, "ja")}
+        placeholder={facilityTitlePlaceholder(preset, lang)}
       />
       <IconTokenSelect
         label={tr("アイコン")}
@@ -69,13 +71,14 @@ export function FacilityInfoSettingsFields({
         labelClassName={labelClass}
       />
       {preset.fields.map((field) => {
-        const visible = isFacilityFieldVisible(content, field, "ja");
+        const visible = isFacilityFieldVisible(content, field, lang);
+        const placeholder = field.placeholder ? tr(editorDisplayContent(field.placeholder, lang)) : undefined;
         const flagKey = optionalFieldFlagKey(field.key);
-        const label = facilityFieldLabel(field, "ja");
+        const label = facilityFieldLabel(field, lang);
         const value =
           field.key === "phone" || field.key === "contact"
             ? String(content[field.key] ?? "")
-            : readFacilityFieldValue(content, field.key, "ja");
+            : readFacilityFieldValue(content, field.key, lang);
 
         return (
           <div key={field.key} className="space-y-2 rounded-lg border border-slate-100 bg-slate-50/40 px-2.5 py-2">
@@ -86,7 +89,7 @@ export function FacilityInfoSettingsFields({
                 onChange={(e) => patchContent({ [flagKey]: e.target.checked })}
                 className="h-4 w-4 rounded border-slate-300 text-ds-primary focus:ring-ds-primary"
               />
-              <span>{label}{tr("を表示")}</span>
+              <span>{tr("{label}を表示").replace("{label}", label)}</span>
             </label>
             {visible ? (
               <>
@@ -110,7 +113,7 @@ export function FacilityInfoSettingsFields({
                     <textarea
                       value={value}
                       onChange={(e) => updateLocalized(field.key, e.target.value)}
-                      placeholder={field.placeholder || tr("任意")}
+                      placeholder={placeholder || tr("任意")}
                       rows={2}
                       className={inputClass}
                     />
@@ -123,7 +126,7 @@ export function FacilityInfoSettingsFields({
                       if (field.key === "phone" || field.key === "contact") update(field.key, e.target.value);
                       else updateLocalized(field.key, e.target.value);
                     }}
-                    placeholder={field.placeholder}
+                    placeholder={placeholder}
                   />
                 )}
               </>

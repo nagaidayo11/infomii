@@ -24,7 +24,7 @@ export function MobilePreview() {
         </p>
       </div>
       <div className="flex flex-1 items-start justify-center overflow-hidden p-4">
-        <MobileQrPreview blocks={blocks} brandLabel="インフォミー" />
+        <MobileQrPreview blocks={blocks} brandLabel="Infomii" />
       </div>
     </aside>
   );

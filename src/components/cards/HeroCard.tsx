@@ -78,7 +78,7 @@ export function HeroCard({ card, locale = "ja" }: HeroCardProps) {
       {image ? (
         <EditorCoverImage
           src={image}
-          alt={title || "ヒーロー"}
+          alt={title || ""}
           priority
           sizes="420px"
           className={framingClass}

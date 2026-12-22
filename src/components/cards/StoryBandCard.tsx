@@ -25,7 +25,7 @@ export function StoryBandCard({ card, locale = "ja" }: StoryBandCardProps) {
   const title = getLocalizedContent(c?.title as LocalizedString | undefined, locale);
   const caption = optionalText(getLocalizedContent(c?.caption as LocalizedString | undefined, locale));
   const image = typeof c?.image === "string" ? c.image : "";
-  const imageAlt = typeof c?.imageAlt === "string" ? c.imageAlt : title || "イメージ";
+  const imageAlt = typeof c?.imageAlt === "string" ? c.imageAlt : title || "";
   const overlay = c?.overlay !== false;
   const tall = c?.size === "tall";
   const accent =

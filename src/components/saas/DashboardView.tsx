@@ -1,6 +1,6 @@
 "use client";
 
-import { useSiteText } from "@/components/SiteLanguage";
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { readAndClearDashboardInviteError, readAndClearDashboardInviteSuccess } from "@/lib/invite-pending";
@@ -54,6 +54,7 @@ export function DashboardView() {
 
 function DashboardViewWeb() {
   const tr = useSiteText();
+  const lang = useSiteLanguage();
   const router = useRouter();
   const { displayName, loaded: profileLoaded } = useProfileDisplayName();
   const greetingName = displayName ? formatDisplayNameWithSan(displayName) : null;
@@ -348,7 +349,7 @@ function DashboardViewWeb() {
                 <span className="flex justify-between gap-1 text-xs font-medium">
                   {label}<span aria-hidden="true" className={primary ? "text-emerald-700" : undefined}>↗</span>
                 </span>
-                <span className="mt-3 block text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">{value?.toLocaleString("ja-JP") ?? "—"}</span>
+                <span className="mt-3 block text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">{value?.toLocaleString(lang) ?? "—"}</span>
               </Link>
             ))}
           </div>
@@ -358,7 +359,7 @@ function DashboardViewWeb() {
                 <div>
                   <h2 className="text-sm font-semibold text-slate-700">{tr("閲覧の推移")}</h2>
                   <p className="mt-1 text-3xl font-semibold tabular-nums text-slate-950">
-                    {pageViewAnalytics ? chartTotal.toLocaleString("ja-JP") : "—"}
+                    {pageViewAnalytics ? chartTotal.toLocaleString(lang) : "—"}
                     <span className="ml-2 text-xs font-medium text-slate-500">{tr("閲覧")}</span>
                   </p>
                 </div>
@@ -403,7 +404,7 @@ function DashboardViewWeb() {
                     <li key={page.informationId}>
                       <div className="flex justify-between gap-3 text-sm">
                         <span className="truncate text-slate-700" title={page.title}>{page.title}</span>
-                        <span className="shrink-0 font-semibold tabular-nums text-slate-900">{page.views.toLocaleString("ja-JP")}</span>
+                        <span className="shrink-0 font-semibold tabular-nums text-slate-900">{page.views.toLocaleString(lang)}</span>
                       </div>
                       <div className="mt-1.5 h-1.5 rounded-full bg-slate-100" aria-hidden="true">
                         <div className="h-full rounded-full bg-emerald-500" style={{ width: `${page.views / topPageMax * 100}%` }} />

@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
+
 import { useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -23,6 +25,7 @@ function resolveState(raw: string | null): DemoState {
  * `/demo/dashboard-onboarding?state=empty|draft|partial`
  */
 export default function DemoDashboardOnboardingPage() {
+  const tr = useSiteText();
   const searchParams = useSearchParams();
   const state = resolveState(searchParams.get("state"));
 
@@ -34,7 +37,7 @@ export default function DemoDashboardOnboardingPage() {
     }
   }, [state]);
 
-  const hotelName = state === "empty" ? "nagai Store" : "Infomii デモホテル";
+  const hotelName = state === "empty" ? "nagai Store" : tr("Infomii デモホテル");
   const pageCount = state === "empty" ? 0 : 1;
   const publishedCount = state === "partial" ? 1 : 0;
   const qrViews7d = state === "partial" ? 12 : 0;
@@ -43,24 +46,24 @@ export default function DemoDashboardOnboardingPage() {
     <AppLayout>
       <div className="app-main-container space-y-6" data-demo-onboarding={state}>
         <header className="app-page-header">
-          <p className="text-xs font-medium text-amber-700">デモ — 初回オンボーディング UI（`state={state}`）</p>
-          <h1 className="app-page-title">ダッシュボード</h1>
-          <p className="app-page-subtitle">案内ページの作成・公開・QR運用をここから進めます</p>
+          <p className="text-xs font-medium text-amber-700">{tr("初回セットアップのデモ")} · {state}</p>
+          <h1 className="app-page-title">{tr("ダッシュボード")}</h1>
+          <p className="app-page-subtitle">{tr("案内ページの作成・公開・QR運用をここから進めます")}</p>
           <div className="mt-3 flex flex-wrap gap-2 text-xs">
             <Link href="/demo/dashboard-onboarding?state=empty" className="app-button-native rounded-md bg-slate-900 px-2.5 py-1 !text-white hover:!text-white">
-              0ページ
+              {tr("0ページ")}
             </Link>
             <Link
               href="/demo/dashboard-onboarding?state=draft"
               className="rounded-md border border-[#e6e8eb] bg-white px-2.5 py-1 text-slate-700"
             >
-              下書き1件
+              {tr("下書き1件")}
             </Link>
             <Link
               href="/demo/dashboard-onboarding?state=partial"
               className="rounded-md border border-[#e6e8eb] bg-white px-2.5 py-1 text-slate-700"
             >
-              公開済み
+              {tr("公開済み")}
             </Link>
           </div>
         </header>
@@ -80,7 +83,7 @@ export default function DemoDashboardOnboardingPage() {
         {state === "draft" ? (
           <DashboardContinueCard
             pageId="demo-page"
-            title="館内案内（下書き）"
+            title={tr("館内案内（下書き）")}
             status="draft"
             updatedAt={new Date(Date.now() - 1000 * 60 * 18).toISOString()}
           />
@@ -89,19 +92,19 @@ export default function DemoDashboardOnboardingPage() {
         {state === "partial" ? (
           <DashboardContinueCard
             pageId="demo-page"
-            title="館内案内"
+            title={tr("館内案内")}
             status="published"
             updatedAt={new Date(Date.now() - 1000 * 60 * 60 * 5).toISOString()}
           />
         ) : null}
 
         <section>
-          <h2 className="app-section-title">概要</h2>
+          <h2 className="app-section-title">{tr("概要")}</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <AnalyticsSummaryCard label="閲覧（7日）" value={state === "partial" ? 48 : 0} />
-            <AnalyticsSummaryCard label="本日" value={state === "partial" ? 6 : 0} />
-            <AnalyticsSummaryCard label="公開中" value={publishedCount} sub="上限 2" />
-            <AnalyticsSummaryCard label="下書き" value={Math.max(0, pageCount - publishedCount)} />
+            <AnalyticsSummaryCard label={tr("閲覧（7日）")} value={state === "partial" ? 48 : 0} />
+            <AnalyticsSummaryCard label={tr("本日")} value={state === "partial" ? 6 : 0} />
+            <AnalyticsSummaryCard label={tr("公開中")} value={publishedCount} sub={tr("上限 2")} />
+            <AnalyticsSummaryCard label={tr("下書き")} value={Math.max(0, pageCount - publishedCount)} />
           </div>
         </section>
       </div>

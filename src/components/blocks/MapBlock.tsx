@@ -1,3 +1,6 @@
+"use client";
+
+import { useSiteText } from "@/components/SiteLanguage";
 import type { MapBlockData } from "./types";
 
 export type MapBlockProps = {
@@ -10,6 +13,7 @@ export type MapBlockProps = {
  * { "type": "map", "address": "..." } or { "type": "map", "embedUrl": "..." }
  */
 export function MapBlock({ data, className = "" }: MapBlockProps) {
+  const tr = useSiteText();
   const address = data.address?.trim();
   const embedUrl = data.embedUrl?.trim();
 
@@ -20,7 +24,7 @@ export function MapBlock({ data, className = "" }: MapBlockProps) {
         data-block-type="map"
       >
         <iframe
-          title="地図"
+          title={tr("地図")}
           src={embedUrl}
           className="h-40 w-full border-0"
           loading="lazy"
@@ -35,7 +39,7 @@ export function MapBlock({ data, className = "" }: MapBlockProps) {
       className={`my-2 rounded-xl bg-slate-100 py-8 text-center text-sm text-slate-600 ${className}`.trim()}
       data-block-type="map"
     >
-      {address || "地図"}
+      {address || tr("地図")}
     </div>
   );
 }

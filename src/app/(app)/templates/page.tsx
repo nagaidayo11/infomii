@@ -889,7 +889,7 @@ export default function TemplatesPage() {
                     <TemplateRail
                       items={caseStudyTemplates}
                       variant="app"
-                      groupLabel="導入事例テンプレ"
+                      groupLabel={tr("導入事例テンプレ")}
                       highlightSlug={highlightSlug}
                       usingId={usingId}
                       onUse={handleUseTemplate}
@@ -1010,7 +1010,7 @@ export default function TemplatesPage() {
                 <TemplateRail
                   items={caseStudyTemplates}
                   variant="default"
-                  groupLabel="導入事例テンプレ"
+                  groupLabel={tr("導入事例テンプレ")}
                   highlightSlug={highlightSlug}
                   usingId={usingId}
                   onUse={handleUseTemplate}

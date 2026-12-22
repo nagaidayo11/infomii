@@ -46,9 +46,9 @@ function StepRow({ step, isNext }: { step: SetupStep; isNext: boolean }) {
       </span>
       <div className="min-w-0 flex-1">
         <p className={"text-sm font-medium " + (step.done ? "text-slate-500 line-through" : "text-slate-900")}>
-          {step.label}
+          {tr(step.label)}
         </p>
-        {!step.done ? <p className="mt-0.5 text-xs text-slate-500">{step.description}</p> : null}
+        {!step.done ? <p className="mt-0.5 text-xs text-slate-500">{tr(step.description)}</p> : null}
       </div>
       {!step.done ? (
         <Link
@@ -110,7 +110,7 @@ export function DashboardSetupChecklist({
         <div className="min-w-0">
           <h2 className="text-sm font-semibold text-slate-900">{tr("はじめのセットアップ")}</h2>
           <p className="mt-0.5 text-xs text-slate-500">
-            {nextStep ? `次は「${nextStep.label}」` : tr("あと少しで完了です")}
+            {nextStep ? tr("次は「{step}」").replace("{step}", tr(nextStep.label)) : tr("あと少しで完了です")}
           </p>
         </div>
         <div className="flex items-center gap-3">

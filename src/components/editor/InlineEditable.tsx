@@ -29,7 +29,7 @@ type InlineEditableProps = {
 export function InlineEditable({
   value,
   onSave,
-  placeholder = "",
+  placeholder: hint = "",
   className = "",
   multiline = false,
   editable = true,
@@ -38,6 +38,7 @@ export function InlineEditable({
   scrollOverflow = false,
 }: InlineEditableProps) {
   const tr = useSiteText();
+  const placeholder = tr(hint);
   const [editing, setEditing] = useState(false);
   const [local, setLocal] = useState(value);
   const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement>(null);

@@ -65,7 +65,7 @@ export function ChecklistNativeSettings({
             return (
               <NativeCollapsibleItemSection
                 key={i}
-                label={readJaText(item.text) || `項目 ${i + 1}`}
+                label={readJaText(item.text) || `${tr("項目")} ${i + 1}`}
                 expanded={expanded}
                 onToggle={() => setExpandedIndex(expanded ? null : i)}
                 index={i}
@@ -152,7 +152,7 @@ export function FaqNativeSettings({
         <div className="mt-2 overflow-hidden rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-surface)]">
           {items.map((item, i) => {
             const expanded = expandedIndex === i;
-            const q = readJaText(item.q) || `質問 ${i + 1}`;
+            const q = readJaText(item.q) || `${tr("質問")} ${i + 1}`;
             return (
               <NativeCollapsibleItemSection
                 key={i}

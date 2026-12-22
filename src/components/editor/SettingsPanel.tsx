@@ -347,6 +347,7 @@ function LiveOpsCrowdOpsFields({
   onUpdate: (next: Record<string, unknown>) => void;
 }) {
   const tr = useSiteText();
+  const lang = useSiteLanguage();
   const def = LIVE_OPS_DEFINITIONS[opsKey];
   const pageId = useEditor2Store((s) => s.pageMeta.pageId);
   const noteJa = readEditorText(content.note, getEditorContentLocale());
@@ -396,7 +397,7 @@ function LiveOpsCrowdOpsFields({
                   (selected ? tone.opsSelected : tone.opsIdle)
                 }
               >
-                {readLiveOpsCustomLabel(content.levelLabels, level, "ja").trim() || def.editorLabels[level]}
+                {readLiveOpsCustomLabel(content.levelLabels, level, lang).trim() || tr(def.editorLabels[level])}
               </button>
             );
           })}
@@ -408,9 +409,9 @@ function LiveOpsCrowdOpsFields({
           <Input
             key={level}
             id={`live-ops-label-${cardId}-${level}`}
-            label={def.editorLabels[level]}
-            value={readLiveOpsCustomLabel(content.levelLabels, level, "ja")}
-            placeholder={def.statusLabels[level].ja}
+            label={tr(def.editorLabels[level])}
+            value={readLiveOpsCustomLabel(content.levelLabels, level, lang)}
+            placeholder={def.statusLabels[level][lang]}
             onChange={(event) => {
               const levelLabels = { ...readLiveOpsLevelLabels(content.levelLabels) };
               const text = event.target.value;
@@ -442,7 +443,7 @@ function LiveOpsCrowdOpsFields({
       </div>
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs text-slate-500">
-          {formatLiveOpsUpdatedAt(content.updatedAt) ?? tr("最終更新 —")}
+          {formatLiveOpsUpdatedAt(content.updatedAt, lang) ?? tr("最終更新 —")}
         </p>
         <button
           type="button"
@@ -3695,7 +3696,7 @@ function MenuCategoriesGroupsEditor({
               setCategories(categories.filter((_, idx) => idx !== ci));
               afterRemove(ci, categories.length - 1);
             }}
-            removeLabel="カテゴリを削除"
+            removeLabel={tr("カテゴリを削除")}
           >
             <Input
             label={tr("カテゴリ名")}
@@ -3968,7 +3969,7 @@ function MenuTimeBandSlotsEditor({
               setSlots(slots.filter((_, idx) => idx !== si));
               afterRemove(si, slots.length - 1);
             }}
-            removeLabel="スロット削除"
+            removeLabel={tr("スロット削除")}
           >
             <Input label={tr("表示名")} value={slot.label ?? ""} onChange={(e) => updateSlot(si, { label: e.target.value })} />
           <div className="mt-2 grid grid-cols-2 gap-2">

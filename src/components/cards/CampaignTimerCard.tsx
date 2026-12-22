@@ -30,7 +30,7 @@ export function CampaignTimerCard({ card, locale = "ja" }: { card: EditorCard; i
   const resolveGuestHref = useGuestPageHref();
   const bind = { editable: editor.editable, onActivate: editor.onActivate };
   const content = editor.content;
-  const title = typeof content.title === "string" ? content.title : "キャンペーン";
+  const title = typeof content.title === "string" ? content.title : tr("キャンペーン");
   const description = typeof content.description === "string" ? content.description : "";
   const startAt = toDate(content.startAt);
   const endAt = toDate(content.endAt);

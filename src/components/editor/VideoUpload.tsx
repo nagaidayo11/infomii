@@ -50,7 +50,7 @@ export function VideoUpload({
         return;
       }
       if (file.size > MAX_SIZE_MB * 1024 * 1024) {
-        setError(`最大 ${MAX_SIZE_MB}MB まで`);
+        setError(tr("最大 {size}MB まで").replace("{size}", String(MAX_SIZE_MB)));
         return;
       }
       const supabase = getBrowserSupabaseClient();
@@ -85,7 +85,7 @@ export function VideoUpload({
         setUploading(false);
       }
     },
-    [pageId, onUploaded]
+    [pageId, onUploaded, tr]
   );
 
   const onInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {

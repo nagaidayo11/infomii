@@ -1,5 +1,7 @@
 "use client";
 
+import { useCardText } from "@/components/locale-context";
+
 import type { EditorCard } from "@/components/editor/types";
 import { getTitleFontSizeStyle, getBodyFontSizeStyle } from "@/components/editor/types";
 import { Card } from "@/components/ui/Card";
@@ -8,10 +10,11 @@ import { useCardContentEditor } from "./card-content-edit";
 import { PlainInline } from "./card-inline-fields";
 
 export function EmergencyBannerCard({ card }: { card: EditorCard; isSelected?: boolean; locale?: string }) {
+  const tr = useCardText();
   const editor = useCardContentEditor(card);
   const c = editor.content;
   const bind = { editable: editor.editable, onActivate: editor.onActivate };
-  const title = typeof c.title === "string" ? c.title : "緊急のお知らせ";
+  const title = typeof c.title === "string" ? c.title : tr("緊急のお知らせ");
   const message = typeof c.message === "string" ? c.message : "";
   const level = c.level === "medium" || c.level === "low" ? c.level : "high";
   const tone =

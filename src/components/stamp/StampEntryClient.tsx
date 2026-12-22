@@ -1,5 +1,6 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
 import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -68,6 +69,7 @@ export function StampEntryClient({
   accentColor: string;
   published: boolean;
 }) {
+  const tr = useSiteText();
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -173,8 +175,8 @@ export function StampEntryClient({
   if (!published) {
     return (
       <main className="stamp-surface mx-auto flex min-h-[100dvh] max-w-md flex-col justify-center bg-[#f6f8fa] px-6 py-10 text-center">
-        <h1 className="text-xl font-bold text-slate-900">準備中です</h1>
-        <p className="mt-2 text-sm text-slate-600">このスタンプカードはまだ公開されていません。</p>
+        <h1 className="text-xl font-bold text-slate-900">{tr("準備中です")}</h1>
+        <p className="mt-2 text-sm text-slate-600">{tr("このスタンプカードはまだ公開されていません。")}</p>
       </main>
     );
   }
@@ -182,14 +184,14 @@ export function StampEntryClient({
   if (checkingRestore) {
     return (
       <main className="flex min-h-[100dvh] items-center justify-center bg-[#f6f8fa] text-sm text-slate-600">
-        確認中…
+        {tr("確認中…")}
       </main>
     );
   }
 
   const shortDescription =
     description.length > 90 ? `${description.slice(0, 88).trimEnd()}…` : description;
-  const heading = title.trim() || "スタンプカード";
+  const heading = title.trim() || tr("スタンプカード");
 
   return (
     <main
@@ -208,7 +210,7 @@ export function StampEntryClient({
           </p>
         ) : (
           <p className="mx-auto mt-2 max-w-sm text-center text-[14px] leading-relaxed text-slate-600">
-            会計時にスタンプを貯めて、特典と交換できます。
+            {tr("会計時にスタンプを貯めて、特典と交換できます。")}
           </p>
         )}
 
@@ -221,7 +223,7 @@ export function StampEntryClient({
               >
                 {index + 1}
               </span>
-              <span className="pt-0.5">{step}</span>
+              <span className="pt-0.5">{tr(step)}</span>
             </li>
           ))}
         </ol>
@@ -236,12 +238,12 @@ export function StampEntryClient({
           onClick={() => void startCard()}
           className="stamp-cta stamp-cta-primary mt-6"
         >
-          {busy ? "準備中…" : "カードをはじめる"}
+          {busy ? tr("準備中…") : tr("カードをはじめる")}
         </button>
 
         <div className="mt-4 rounded-xl border border-slate-100 bg-slate-50 px-3 py-3">
           <p className="text-center text-[12px] leading-relaxed text-slate-500">
-            以前保存したカードがありますか？
+            {tr("以前保存したカードがありますか？")}
           </p>
           <div className="mt-2 grid grid-cols-2 gap-2">
             <button
@@ -250,7 +252,7 @@ export function StampEntryClient({
               onClick={() => void restoreWithOAuth("google")}
               className="stamp-cta stamp-cta-secondary text-[12px]"
             >
-              Googleで復元
+              {tr("Googleで復元")}
             </button>
             <button
               type="button"
@@ -258,15 +260,15 @@ export function StampEntryClient({
               onClick={() => void restoreWithOAuth("apple")}
               className="stamp-cta stamp-cta-secondary text-[12px]"
             >
-              Appleで復元
+              {tr("Appleで復元")}
             </button>
           </div>
         </div>
 
         <p className="mt-3 text-center text-[11px] leading-relaxed text-slate-500">
-          認証は任意です。カード画面からいつでも保存できます。
+          {tr("認証は任意です。カード画面からいつでも保存できます。")}
         </p>
-        {error ? <p className="mt-3 text-center text-sm text-rose-600">{error}</p> : null}
+        {error ? <p className="mt-3 text-center text-sm text-rose-600">{tr(error)}</p> : null}
       </div>
     </main>
   );
@@ -302,7 +304,7 @@ export function StampEntryPage() {
       };
       setState({
         loading: false,
-        title: data.title ?? "スタンプカード",
+        title: data.title ?? "",
         description: data.description ?? "",
         accentColor: data.accentColor ?? "#0f766e",
         published: Boolean(data.published),

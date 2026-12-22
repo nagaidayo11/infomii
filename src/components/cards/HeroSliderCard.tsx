@@ -1,5 +1,7 @@
 "use client";
 
+import { useCardText } from "@/components/locale-context";
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { EditorCard } from "@/components/editor/types";
 import { EditorCoverImage } from "@/components/editor/EditorCoverImage";
@@ -67,6 +69,7 @@ function decodeImageUrl(src: string): Promise<void> {
 }
 
 export function HeroSliderCard({ card }: { card: EditorCard; isSelected?: boolean; locale?: string }) {
+  const tr = useCardText();
   const editor = useCardContentEditor(card);
   const resolveGuestHref = useGuestPageHref();
   const bind = { editable: editor.editable, onActivate: editor.onActivate };
@@ -108,14 +111,14 @@ export function HeroSliderCard({ card }: { card: EditorCard; isSelected?: boolea
         .slice(0, HERO_SLIDER_MAX_ITEMS)
         .map((s) => ({
           src: (s.src as string).trim(),
-          alt: typeof s.alt === "string" && s.alt.trim() ? s.alt : "スライド画像",
+          alt: typeof s.alt === "string" && s.alt.trim() ? s.alt : tr("スライド画像"),
           caption: typeof s.caption === "string" ? s.caption : "",
           linkEnabled: s.linkEnabled === true,
           linkType: s.linkType === "external" ? ("external" as const) : ("internal" as const),
           href: typeof s.href === "string" ? s.href : "",
           openInNewTab: s.openInNewTab === true,
         })),
-    [rawSlides]
+    [rawSlides, tr]
   );
 
   useEffect(() => {
@@ -365,7 +368,7 @@ export function HeroSliderCard({ card }: { card: EditorCard; isSelected?: boolea
             {title}
           </p>
         ) : null}
-        スライド画像が未設定です。設定パネルから画像を追加してください。
+        {tr("スライド画像が未設定です。設定パネルから画像を追加してください。")}
       </section>
     );
   }
@@ -427,7 +430,7 @@ export function HeroSliderCard({ card }: { card: EditorCard; isSelected?: boolea
             href={currentLink.href}
             target={currentLink.external && currentLink.newTab ? "_blank" : undefined}
             rel={currentLink.external && currentLink.newTab ? "noopener noreferrer" : undefined}
-            aria-label="スライドのリンクを開く"
+            aria-label={tr("スライドのリンクを開く")}
             className="absolute inset-0 z-10"
             onClick={(e) => {
               if (Date.now() < suppressTapUntil) e.preventDefault();
@@ -460,7 +463,7 @@ export function HeroSliderCard({ card }: { card: EditorCard; isSelected?: boolea
           <>
             <button
               type="button"
-              aria-label="前のスライド"
+              aria-label={tr("前のスライド")}
               onClick={() => void moveTo((currentIndex - 1 + normalizedSlides.length) % normalizedSlides.length, -1)}
               className={`hero-slider-nav-btn absolute left-2 top-1/2 z-20 -translate-y-1/2 ${editorInnerRadiusClassName} bg-black/45 px-2 py-1 text-xs text-white hover:bg-black/60`}
             >
@@ -468,7 +471,7 @@ export function HeroSliderCard({ card }: { card: EditorCard; isSelected?: boolea
             </button>
             <button
               type="button"
-              aria-label="次のスライド"
+              aria-label={tr("次のスライド")}
               onClick={() => void moveTo((currentIndex + 1) % normalizedSlides.length, 1)}
               className={`hero-slider-nav-btn absolute right-2 top-1/2 z-20 -translate-y-1/2 ${editorInnerRadiusClassName} bg-black/45 px-2 py-1 text-xs text-white hover:bg-black/60`}
             >
@@ -479,7 +482,7 @@ export function HeroSliderCard({ card }: { card: EditorCard; isSelected?: boolea
                 <button
                   key={`dot-${i}`}
                   type="button"
-                  aria-label={`スライド ${i + 1}`}
+                  aria-label={`${tr("スライド")} ${i + 1}`}
                   aria-current={i === currentIndex ? "true" : "false"}
                   className={`hero-slider-dot h-2.5 w-2.5 min-h-0 min-w-0 p-0 ${editorInnerRadiusClassName} ${i === currentIndex ? "bg-white" : "bg-white/55"}`}
                   onClick={() => void moveTo(i, i > currentIndex ? 1 : -1)}

@@ -1,5 +1,7 @@
 "use client";
 
+import { useCardText } from "@/components/locale-context";
+
 import { useState } from "react";
 import { useClientShell } from "@/components/app-shell/useClientShell";
 import { appTapHaptic, shareViaNativeApp } from "@/lib/native-app-bridge";
@@ -33,6 +35,7 @@ export function GuestShareButton({
   className = "",
   disabled = false,
 }: GuestShareButtonProps) {
+  const tr = useCardText();
   const { isNativeUi } = useClientShell();
   const [feedback, setFeedback] = useState<"idle" | "copied" | "shared">("idle");
 
@@ -82,7 +85,7 @@ export function GuestShareButton({
   };
 
   const label =
-    feedback === "copied" ? "コピー済み" : feedback === "shared" ? "共有済み" : "共有";
+    feedback === "copied" ? tr("コピー済み") : feedback === "shared" ? tr("共有済み") : tr("共有");
 
   return (
     <button
@@ -93,7 +96,7 @@ export function GuestShareButton({
         "ui-pop-tap inline-flex items-center gap-1.5 rounded-md px-1 py-1 text-[12px] font-medium text-[var(--app-text-muted)] transition hover:text-[var(--app-text)] disabled:opacity-50 " +
         className
       }
-      aria-label="ページを共有"
+      aria-label={tr("ページを共有")}
     >
       <ShareIcon className="h-4 w-4" />
       <span>{label}</span>

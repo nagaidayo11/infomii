@@ -1,5 +1,6 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { StampMark } from "@/components/stamp/StampMark";
 import type { StampStyleId } from "@/lib/stamp/styles";
@@ -17,6 +18,7 @@ export function StampEarnPop({
   stampCount: number;
   onClose: () => void;
 }) {
+  const tr = useSiteText();
   const reduceMotion = useReducedMotion();
   return (
     <AnimatePresence>
@@ -30,13 +32,13 @@ export function StampEarnPop({
         >
           <button
             type="button"
-            aria-label="閉じる"
+            aria-label={tr("閉じる")}
             className="absolute inset-0 bg-slate-900/45 backdrop-blur-[2px]"
             onClick={onClose}
           />
           <motion.div
             role="dialog"
-            aria-label="スタンプを受け取りました"
+            aria-label={tr("スタンプを受け取りました")}
             className="relative w-full max-w-[280px] overflow-hidden rounded-xl bg-[#fffdf8] px-5 pb-5 pt-7 text-center shadow-lg"
             initial={{ opacity: 0, scale: reduceMotion ? 1 : 0.96, y: reduceMotion ? 0 : 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -66,10 +68,10 @@ export function StampEarnPop({
               </motion.div>
             </div>
             <p className="relative mt-4 text-xl font-bold tracking-tight text-slate-900">
-              ひとつ、たまりました。
+              {tr("ひとつ、たまりました。")}
             </p>
             <p className="relative mt-1 text-sm text-slate-600">
-              {stampCount >= 10 ? "10個達成。特典を選べます。" : stampCount === 5 ? "5個達成。最初の特典を使えます。" : `次の特典まであと${(stampCount < 5 ? 5 : 10) - stampCount}個`}
+              {stampCount >= 10 ? tr("10個達成。特典を選べます。") : stampCount === 5 ? tr("5個達成。最初の特典を使えます。") : tr("次の特典まであと{count}個").replace("{count}", String((stampCount < 5 ? 5 : 10) - stampCount))}
             </p>
             <button
               type="button"
@@ -77,7 +79,7 @@ export function StampEarnPop({
               className="stamp-cta stamp-cta-primary relative mt-5"
               style={{ ["--stamp-accent" as string]: accent }}
             >
-              カードを見る
+              {tr("カードを見る")}
             </button>
           </motion.div>
         </motion.div>

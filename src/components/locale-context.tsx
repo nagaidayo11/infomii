@@ -1,5 +1,6 @@
 "use client";
 
+import { siteText } from "@/lib/site/text";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { normalizeLocale, type SupportedLocale } from "@/lib/localized-content";
 
@@ -21,6 +22,11 @@ export function LocaleProvider({ value, children }: LocaleProviderProps) {
 
 export function useLocale(): string {
   return useContext(LocaleContext);
+}
+
+const cardTranslations = { ja: siteText("ja"), en: siteText("en"), ko: siteText("ko"), zh: siteText("zh") };
+export function useCardText() {
+  return cardTranslations[normalizeLocale(useLocale()) ?? "en"];
 }
 
 type VisitorLocaleProviderProps = {

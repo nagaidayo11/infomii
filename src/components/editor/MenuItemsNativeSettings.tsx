@@ -63,13 +63,13 @@ export function MenuItemsNativeSettings({
   return (
     <div>
       <AppSectionHeader
-        title={sectionTitle}
+        title={tr(sectionTitle)}
         trailing={
           <button
             type="button"
             className="app-native-add-btn ui-pop-tap"
             onClick={() => {
-              const next = [...items, { name: addLabel, price: "", description: "" }];
+              const next = [...items, { name: tr(addLabel), price: "", description: "" }];
               setItems(next);
               setExpandedIndex(next.length - 1);
             }}
@@ -84,7 +84,7 @@ export function MenuItemsNativeSettings({
         ) : (
           items.map((item, i) => {
             const expanded = expandedIndex === i;
-            const name = readJaText(item.name) || `項目 ${i + 1}`;
+            const name = readJaText(item.name) || `${tr("項目")} ${i + 1}`;
             return (
               <NativeCollapsibleItemSection
                 key={i}

@@ -254,7 +254,7 @@ export function PageConnectionSetCard({
                     type="button"
                     onClick={() => setSharePage(row.page)}
                     className="rounded-md px-2 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100"
-                    aria-label={`${row.page.title || "無題のページ"}のQRコードと公開URLを表示`}
+                    aria-label={tr("{title}のQRコードと公開URLを表示").replace("{title}", row.page.title || tr("無題のページ"))}
                   >
                     QR / URL
                   </button>
@@ -272,7 +272,7 @@ export function PageConnectionSetCard({
                 >
                   <summary
                     className="flex size-8 cursor-pointer list-none items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 [&::-webkit-details-marker]:hidden"
-                    aria-label={`${row.page.title || "無題のページ"}のその他の操作`}
+                    aria-label={tr("{title}のその他の操作").replace("{title}", row.page.title || tr("無題のページ"))}
                     title={tr("その他の操作")}
                   >
                     <span aria-hidden="true">•••</span>

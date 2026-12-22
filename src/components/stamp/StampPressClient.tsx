@@ -1,5 +1,6 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -15,6 +16,7 @@ import "@/styles/stamp.css";
  * Applies the stamp to the pending / stored card and returns to the card page.
  */
 export function StampPressClient() {
+  const tr = useSiteText();
   const params = useParams();
   const router = useRouter();
   const rawCode = typeof params.code === "string" ? decodeURIComponent(params.code) : "";
@@ -87,12 +89,12 @@ export function StampPressClient() {
         className="stamp-surface mx-auto flex min-h-[100dvh] max-w-md flex-col items-center justify-center bg-[#f6f8fa] px-6 py-10 text-center"
         style={{ ["--stamp-accent" as string]: "#0f766e" }}
       >
-        <p className="text-[11px] font-semibold text-slate-500">押印中</p>
+        <p className="text-[11px] font-semibold text-slate-500">{tr("押印中")}</p>
         <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900">
-          スタンプを付けています…
+          {tr("スタンプを付けています…")}
         </h1>
         <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-slate-600">
-          そのままお待ちください。カード画面に戻ります。
+          {tr("そのままお待ちください。カード画面に戻ります。")}
         </p>
       </main>
     );
@@ -104,14 +106,14 @@ export function StampPressClient() {
         className="stamp-surface mx-auto flex min-h-[100dvh] max-w-md flex-col items-center justify-center bg-[#f6f8fa] px-6 py-10 text-center"
         style={{ ["--stamp-accent" as string]: "#0f766e" }}
       >
-        <p className="text-[11px] font-semibold text-slate-500">押印QR</p>
+        <p className="text-[11px] font-semibold text-slate-500">{tr("押印QR")}</p>
         <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900">
-          先にカードを開いてください
+          {tr("先にカードを開いてください")}
         </h1>
         <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-slate-600">
-          スタンプはマイカードを開いてから、端末のカメラでこの押印QRを読み取ってください。カードをなくした場合は、入口QRを同じ端末で読み直すと再開できます。
+          {tr("スタンプはマイカードを開いてから、端末のカメラでこの押印QRを読み取ってください。カードをなくした場合は、入口QRを同じ端末で読み直すと再開できます。")}
         </p>
-        <p className="mt-8 text-sm text-slate-500">まずは入口QRからカードをはじめてください。</p>
+        <p className="mt-8 text-sm text-slate-500">{tr("まずは入口QRからカードをはじめてください。")}</p>
       </main>
     );
   }
@@ -121,14 +123,14 @@ export function StampPressClient() {
       className="stamp-surface mx-auto flex min-h-[100dvh] max-w-md flex-col items-center justify-center bg-[#f6f8fa] px-6 py-10 text-center"
       style={{ ["--stamp-accent" as string]: "#0f766e" }}
     >
-      <p className="text-[11px] font-semibold text-slate-500">押印QR</p>
-      <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900">付与できませんでした</h1>
+      <p className="text-[11px] font-semibold text-slate-500">{tr("押印QR")}</p>
+      <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900">{tr("付与できませんでした")}</h1>
       <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-slate-600">
-        {message ?? "スタンプを付けられませんでした"}
+        {tr(message ?? "スタンプを付けられませんでした")}
       </p>
       {cardPath ? (
         <Link href={cardPath} className="stamp-cta stamp-cta-primary mt-8 max-w-xs">
-          マイカードに戻る
+          {tr("マイカードに戻る")}
         </Link>
       ) : null}
     </main>

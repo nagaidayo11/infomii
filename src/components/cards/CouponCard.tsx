@@ -29,7 +29,7 @@ export function CouponCard({ card, locale = "ja" }: CouponCardProps) {
   const resolveGuestHref = useGuestPageHref();
   const content = editor.content;
   const bind = { editable: editor.editable, onActivate: editor.onActivate };
-  const title = typeof content.title === "string" ? content.title : "クーポン";
+  const title = typeof content.title === "string" ? content.title : tr("クーポン");
   const code = typeof content.code === "string" ? content.code : "";
   const expiryText = typeof content.expiryText === "string" ? content.expiryText : "";
   const notes = typeof content.notes === "string" ? content.notes : "";
