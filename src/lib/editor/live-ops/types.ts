@@ -30,7 +30,7 @@ export type LiveOpsLevelTones = {
 export type LiveOpsStatusLabels = {
   ja: string;
   en: string;
-  zh: string;
+  zh: string; "zh-TW": string;
   ko: string;
 };
 

@@ -28,12 +28,7 @@ export function useHotelPlanAccess(disabled = false): HotelPlanAccess {
   const [resolved, setResolved] = useState(disabled);
 
   useEffect(() => {
-    if (disabled) {
-      setPlanTier("free");
-      setStoredPlanTier("free");
-      setResolved(true);
-      return;
-    }
+    if (disabled) return;
 
     let cancelled = false;
 
@@ -74,6 +69,7 @@ export function useHotelPlanAccess(disabled = false): HotelPlanAccess {
     };
   }, [disabled]);
 
+  if (disabled) return { planTier: "free", storedPlanTier: "free", isBusiness: false, resolved: true };
   return {
     planTier,
     storedPlanTier,

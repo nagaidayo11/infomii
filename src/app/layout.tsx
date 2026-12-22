@@ -36,7 +36,11 @@ const siteMetadata = {
     description: "몇 분 만에 호텔 이용 안내서를 만들고 QR 코드로 공유하세요. 변경 사항은 바로 반영할 수 있습니다.",
     locale: "ko_KR",
   },
-  zh: {
+  "zh-TW": {
+    title: "Infomii | 飯店電子指南",
+    description: "幾分鐘即可製作飯店電子指南，住客掃描 QR Code就能檢視，飯店可隨時更新內容。",
+    locale: "zh_TW",
+  }, zh: {
     title: "Infomii | 酒店电子指南",
     description: "几分钟即可制作酒店电子指南，住客扫码就能查看，酒店可随时更新内容。",
     locale: "zh_CN",

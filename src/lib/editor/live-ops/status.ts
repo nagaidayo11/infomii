@@ -49,13 +49,14 @@ export function formatLiveOpsUpdatedAt(iso: unknown, locale = "ja"): string | nu
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return null;
   const timeLocale =
-    locale === "en" ? "en-US" : locale === "zh" ? "zh-CN" : locale === "ko" ? "ko-KR" : "ja-JP";
+    locale === "en" ? "en-US" : locale === "zh-TW" ? "zh-TW" : locale === "zh" ? "zh-CN" : locale === "ko" ? "ko-KR" : "ja-JP";
   const time = d.toLocaleTimeString(timeLocale, {
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
   });
   if (locale === "en") return `Updated ${time}`;
+  if (locale === "zh-TW") return `最後更新 ${time}`;
   if (locale === "zh") return `最后更新 ${time}`;
   if (locale === "ko") return `최종 갱신 ${time}`;
   return `最終更新 ${time}`;
@@ -66,7 +67,7 @@ function isLocalizedNoteObject(v: unknown): v is Record<string, string> {
     typeof v === "object" &&
     v !== null &&
     !Array.isArray(v) &&
-    ("ja" in v || "en" in v || "zh" in v || "ko" in v)
+    ("ja" in v || "en" in v || "zh" in v || "zh-TW" in v || "ko" in v)
   );
 }
 

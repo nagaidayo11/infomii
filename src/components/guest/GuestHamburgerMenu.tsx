@@ -58,6 +58,15 @@ function getPhoneSheetCopy(locale: SupportedLocale, title: string) {
       close: "닫기",
     };
   }
+  if (locale === "zh-TW") {
+    return {
+      title,
+      canCall: "可撥打已設定的聯絡電話",
+      call: "撥打電話",
+      missing: "尚未設定電話號碼。",
+      close: "關閉",
+    };
+  }
   if (locale === "zh") {
     return {
       title,
@@ -139,18 +148,6 @@ export function GuestHamburgerMenu({
   }
 
   useEffect(() => {
-    if (!containOverlays) {
-      setOverlayHost(null);
-      return;
-    }
-    const host =
-      triggerRef.current?.closest<HTMLElement>("[data-phone-screen]") ??
-      triggerRef.current?.closest<HTMLElement>("[data-guest-page-shell]") ??
-      null;
-    setOverlayHost(host);
-  }, [containOverlays]);
-
-  useEffect(() => {
     if (!menuOpen && !phoneOpen) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -206,7 +203,7 @@ export function GuestHamburgerMenu({
   const menuCopy =
     locale === "ko"
       ? { menu: "메뉴", open: "메뉴 열기", close: "닫기" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { menu: "選單", open: "開啟選單", close: "關閉" } : locale === "zh"
         ? { menu: "菜单", open: "打开菜单", close: "关闭" }
         : locale === "en"
           ? { menu: "Menu", open: "Open menu", close: "Close" }
@@ -287,7 +284,7 @@ export function GuestHamburgerMenu({
             <h2 id={titleId} className="sr-only">
               {menuCopy.menu}
             </h2>
-            <nav className="px-2 py-2" aria-label={locale === "ko" ? "시설 안내" : locale === "zh" ? "馆内导航" : locale === "en" ? "Hotel navigation" : "館内ナビ"}>
+            <nav className="px-2 py-2" aria-label={locale === "ko" ? "시설 안내" : locale === "zh-TW" ? "館內導航" : locale === "zh" ? "馆内导航" : locale === "en" ? "Hotel navigation" : "館内ナビ"}>
               <ul className="space-y-0.5">
                 {navTabs.map((tab) => {
                   const active = isGuestShellTabCurrent(tab, currentSlug, navTabs);

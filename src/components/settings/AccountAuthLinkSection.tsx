@@ -96,37 +96,20 @@ export function AccountAuthLinkSection() {
   }, []);
 
   useEffect(() => {
-    void refreshLinkState();
-  }, [refreshLinkState]);
-
-  useEffect(() => {
-    const oauthError = searchParams.get("error_description") ?? searchParams.get("error");
-    if (!oauthError) return;
-    if (typeof window !== "undefined") {
+    // Process a callback once, after the router has settled (including Strict Mode remounts).
+    const task = window.setTimeout(() => {
+      void refreshLinkState();
+      const error = searchParams.get("error_description") ?? searchParams.get("error");
+      if (!error && searchParams.get("link") !== "google") return;
+      const linked = !error && window.localStorage.getItem(GOOGLE_LINK_INTENT_KEY) === "google_link";
       window.localStorage.removeItem(GOOGLE_LINK_INTENT_KEY);
-    }
-    setMessageTone("error");
-    setMessage(formatGoogleLinkError(oauthError));
-    router.replace("/settings");
-  }, [router, searchParams]);
-
-  useEffect(() => {
-    if (searchParams.get("link") !== "google") return;
-    if (typeof window === "undefined") return;
-
-    const intent = window.localStorage.getItem(GOOGLE_LINK_INTENT_KEY);
-    if (intent !== "google_link") {
-      setMessageTone("error");
-      setMessage("Google連携の状態を確認できませんでした。もう一度お試しください。");
+      setMessageTone(linked ? "success" : "error");
+      setMessage(error ? formatGoogleLinkError(error) : linked
+        ? "Google連携が完了しました。"
+        : "Google連携の状態を確認できませんでした。もう一度お試しください。");
       router.replace("/settings");
-      return;
-    }
-
-    window.localStorage.removeItem(GOOGLE_LINK_INTENT_KEY);
-    setMessageTone("success");
-    setMessage("Google連携が完了しました。");
-    void refreshLinkState();
-    router.replace("/settings");
+    }, 0);
+    return () => window.clearTimeout(task);
   }, [router, searchParams, refreshLinkState]);
 
   async function startGoogleLink() {

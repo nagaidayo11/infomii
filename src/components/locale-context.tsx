@@ -1,7 +1,8 @@
 "use client";
+import { useHydrated } from "@/lib/use-hydrated";
 
 import { siteText } from "@/lib/site/text";
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import { normalizeLocale, type SupportedLocale } from "@/lib/localized-content";
 
 type LocaleContextValue = string;
@@ -24,7 +25,7 @@ export function useLocale(): string {
   return useContext(LocaleContext);
 }
 
-const cardTranslations = { ja: siteText("ja"), en: siteText("en"), ko: siteText("ko"), zh: siteText("zh") };
+const cardTranslations = { ja: siteText("ja"), en: siteText("en"), ko: siteText("ko"), zh: siteText("zh"), "zh-TW": siteText("zh-TW") };
 export function useCardText() {
   return cardTranslations[normalizeLocale(useLocale()) ?? "en"];
 }
@@ -41,14 +42,8 @@ type VisitorLocaleProviderProps = {
  * getVisitorLocaleFromHeader(acceptLanguage) for SSR to avoid flash.
  */
 export function VisitorLocaleProvider({ children, initialLocale = "en" }: VisitorLocaleProviderProps) {
-  const [locale, setLocale] = useState<string>(initialLocale);
-
-  useEffect(() => {
-    const raw = typeof navigator !== "undefined" ? navigator.language : "";
-    const normalized = normalizeLocale(raw);
-    setLocale(normalized ?? "en");
-  }, []);
-
+  const hydrated = useHydrated();
+  const locale = hydrated ? normalizeLocale(navigator.language) ?? "en" : initialLocale;
   return (
     <LocaleContext.Provider value={locale}>{children}</LocaleContext.Provider>
   );

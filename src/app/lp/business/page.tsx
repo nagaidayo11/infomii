@@ -1,3 +1,4 @@
+import { languagePath, alternatesFor, ogLocale } from "@/lib/seo/locales";
 import { landingLanguage } from "@/lib/lp/language";
 import { localizeLp, lpText } from "@/lib/lp/lp-text";
 import type { Metadata } from "next";
@@ -37,14 +38,17 @@ const japaneseMetadata: Metadata = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await landingLanguage();
-  if (lang === "ja") return japaneseMetadata;
+  const alternates = alternatesFor(`${appUrl}/lp/business`, lang);
+  if (lang === "ja") return { ...japaneseMetadata, alternates, openGraph: {
+    ...japaneseMetadata.openGraph, locale: ogLocale.ja, url: alternates.canonical,
+  } };
   const tr = lpText(lang);
   const title = tr("Infomii｜ホテル館内案内をスマホ化・ペーパーレス — 無料ではじめる");
   const description = tr("ホテルの館内案内をQRとスマホページで運用。紙の差し替えを減らし、Wi-Fi・朝食・設備案内を現場が自分で更新。テンプレから数分で公開、クレジットカード不要で無料開始。");
   return {
-    title: { absolute: title }, description, alternates: japaneseMetadata.alternates,
+    title: { absolute: title }, description, alternates,
     openGraph: {
-      ...japaneseMetadata.openGraph,
+      ...japaneseMetadata.openGraph, locale: ogLocale[lang], url: alternates.canonical,
       title: tr("Infomii｜ホテル館内案内をスマホ化・ペーパーレス"),
       description: tr("館内案内の作成から公開・現場更新・多言語まで。紙運用を減らし、ITなしでも案内を回せます。"),
     },
@@ -63,12 +67,12 @@ export default async function LpBusinessPage() {
     <>
       <JsonLd
         data={[
-          organizationJsonLd(),
-          websiteJsonLd(),
-          softwareApplicationJsonLd(),
+          organizationJsonLd(lang),
+          websiteJsonLd(lang),
+          softwareApplicationJsonLd(lang),
           breadcrumbJsonLd([
-            { name: tr("ホーム"), path: "/lp/business" },
-            { name: tr("ホテル向け"), path: "/lp/business" },
+            { name: tr("ホーム"), path: languagePath("/lp/business", lang) },
+            { name: tr("ホテル向け"), path: languagePath("/lp/business", lang) },
           ]),
           faqJsonLd(localizeLp(HOTEL_LP_FAQ, lang)),
         ]}

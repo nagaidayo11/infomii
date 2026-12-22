@@ -40,7 +40,7 @@ export function demoStorageKey(lang: SupportedLocale): string {
 
 export function localizeDemoText(source: string, lang: SupportedLocale): string {
   if (lang === "ja" || !source) return source;
-  const index = lang === "en" ? 0 : lang === "ko" ? 1 : 2;
+  const index = lang === "en" ? 0 : lang === "ko" ? 1 : lang === "zh-TW" ? 3 : 2;
   return dictionary[source]?.[index] ?? source;
 }
 
@@ -55,7 +55,7 @@ export function localizeDemoValue<T>(value: T, lang: SupportedLocale, key?: stri
   }
   if (value && typeof value === "object") {
     const record = value as Record<string, unknown>;
-    if ("ja" in record || "en" in record || "zh" in record || "ko" in record || "source" in record) {
+    if ("ja" in record || "en" in record || "zh" in record || "zh-TW" in record || "ko" in record || "source" in record) {
       return value;
     }
     const next: Record<string, unknown> = {};

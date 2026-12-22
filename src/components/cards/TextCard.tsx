@@ -31,7 +31,7 @@ export function TextCard({ card, isSelected, locale = "ja" }: TextCardProps) {
   const labels =
     locale === "ko"
       ? { placeholder: "텍스트 입력" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { placeholder: "輸入文本" } : locale === "zh"
         ? { placeholder: "输入文本" }
         : locale === "en"
           ? { placeholder: "Enter text" }

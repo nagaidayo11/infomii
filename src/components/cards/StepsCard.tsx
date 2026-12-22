@@ -30,7 +30,7 @@ export function StepsCard({ card, isSelected = false, locale = "ja" }: StepsCard
   const labels =
     locale === "ko"
       ? { empty: "단계를 추가하세요", titlePlaceholder: "단계" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { empty: "請新增步驟", titlePlaceholder: "步驟" } : locale === "zh"
         ? { empty: "请添加步骤", titlePlaceholder: "步骤" }
         : locale === "en"
           ? { empty: "Add steps", titlePlaceholder: "Steps" }

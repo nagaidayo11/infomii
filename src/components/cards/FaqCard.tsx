@@ -39,7 +39,7 @@ export function FaqCard({ card, isSelected, locale = "ja" }: FaqCardProps) {
   const labels =
     locale === "ko"
       ? { title: "자주 묻는 질문", empty: "설정에서 Q&A를 추가하세요", q: "질문", a: "답변" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { title: "常見問題", empty: "請在設定中新增問答", q: "問題", a: "回答" } : locale === "zh"
         ? { title: "常见问题", empty: "请在设置中添加问答", q: "问题", a: "回答" }
         : locale === "en"
           ? { title: "FAQ", empty: "Add Q&A in settings", q: "Question", a: "Answer" }

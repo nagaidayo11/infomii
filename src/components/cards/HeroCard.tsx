@@ -47,7 +47,7 @@ export function HeroCard({ card, locale = "ja" }: HeroCardProps) {
   const labels =
     locale === "ko"
       ? { titlePlaceholder: "제목", subtitlePlaceholder: "부제" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { titlePlaceholder: "標題", subtitlePlaceholder: "副標題" } : locale === "zh"
         ? { titlePlaceholder: "标题", subtitlePlaceholder: "副标题" }
         : locale === "en"
           ? { titlePlaceholder: "Title", subtitlePlaceholder: "Subtitle" }

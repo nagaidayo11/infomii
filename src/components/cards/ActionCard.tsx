@@ -18,7 +18,7 @@ export function ActionCard({ card, locale = "ja" }: ActionCardProps) {
   const labels =
     locale === "ko"
       ? { button: "자세히 보기", placeholder: "버튼" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { button: "檢視詳情", placeholder: "按鈕" } : locale === "zh"
         ? { button: "查看详情", placeholder: "按钮" }
         : locale === "en"
           ? { button: "Learn more", placeholder: "Button" }

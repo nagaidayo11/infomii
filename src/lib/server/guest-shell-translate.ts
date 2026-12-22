@@ -12,7 +12,7 @@ import { getConnectionRootPageIdForPage } from "@/lib/page-guest-shell";
 const OPENAI_API_URL = "https://api.openai.com/v1/chat/completions";
 const MODEL_CANDIDATES = ["gpt-4o-mini", "gpt-4.1-mini", "gpt-4.1-nano"] as const;
 
-type Translation = { ja: string; en: string; zh: string; ko: string };
+type Translation = { ja: string; en: string; zh: string; "zh-TW": string; ko: string };
 
 function tabsNeedingTranslation(config: GuestShellConfig): GuestShellTab[] {
   return config.tabs.filter((tab) => guestShellLabelNeedsTranslation(tab.label, tab.labelTranslatedFrom));
@@ -23,7 +23,7 @@ async function translateFooterLabels(
 ): Promise<Map<string, Translation> | null> {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey || texts.length === 0) return null;
-  const prompt = `次のフッター用の短いメニュー名を、日本語・英語・中国語（簡体字）・韓国語に翻訳してください。
+  const prompt = `次のフッター用の短いメニュー名を、日本語・英語・中国語（簡体字）・中国語（台湾繁体字）・韓国語に翻訳してください。
 各項目の source が原文の言語です。原文はそのまま残し、ほかの言語だけ自然で短い表現にしてください。必ずJSONのみを返し、説明やマークダウンは出力しないでください。
 入力のiをそのまま維持し、件数を減らしたり並びを変えたりしないでください。
 
@@ -33,7 +33,7 @@ ${JSON.stringify(texts.map((item, i) => ({ i, source: item.source, text: item.te
 出力形式（このJSONのみ）:
 {
   "items": [
-    { "i": 0, "ja": "日本語", "en": "English", "zh": "中文", "ko": "한국어" }
+    { "i": 0, "ja": "日本語", "en": "English", "zh": "简体中文", "zh-TW": "繁體中文（台灣）", "ko": "한국어" }
   ]
 }`;
 
@@ -58,17 +58,17 @@ ${JSON.stringify(texts.map((item, i) => ({ i, source: item.source, text: item.te
       const trimmed = raw.trim();
       const codeBlock = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/);
       const parsed = JSON.parse(codeBlock ? codeBlock[1].trim() : trimmed) as {
-        items?: Array<{ i?: number; ja?: string; en?: string; zh?: string; ko?: string }>;
+        items?: Array<{ i?: number; ja?: string; en?: string; zh?: string; "zh-TW"?: string; ko?: string }>;
       };
       const items = Array.isArray(parsed.items) ? parsed.items : [];
       const map = new Map<string, Translation>();
       for (const item of items) {
         if (typeof item.i !== "number") continue;
         const source = texts[item.i];
-        if (!source || typeof item.ja !== "string" || typeof item.en !== "string" || typeof item.zh !== "string" || typeof item.ko !== "string") {
+        if (!source || typeof item.ja !== "string" || typeof item.en !== "string" || typeof item["zh-TW"] !== "string" || typeof item.zh !== "string" || typeof item.ko !== "string") {
           continue;
         }
-        const bundle = { ja: item.ja.trim(), en: item.en.trim(), zh: item.zh.trim(), ko: item.ko.trim() };
+        const bundle = { ja: item.ja.trim(), en: item.en.trim(), "zh-TW": item["zh-TW"].trim(), zh: item.zh.trim(), ko: item.ko.trim() };
         bundle[source.source] = source.text;
         map.set(`${source.source}\n${source.text}`, bundle);
       }

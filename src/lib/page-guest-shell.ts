@@ -43,7 +43,7 @@ function readPageLinkSlug(value: unknown): string {
   if (typeof value === "string") return value.trim();
   if (!value || typeof value !== "object" || Array.isArray(value)) return "";
   const record = value as Record<string, unknown>;
-  for (const key of ["ja", "en", "zh", "ko"]) {
+  for (const key of ["ja", "en", "zh", "ko", "zh-TW"]) {
     const text = record[key];
     if (typeof text === "string" && text.trim()) return text.trim();
   }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { SaasEditorLayout } from "./SaasEditorLayout";
 import { SaasEditorTopBar } from "./SaasEditorTopBar";
@@ -16,7 +16,7 @@ type SaasEditorProps = { pageId?: string | null };
 
 export function SaasEditor({ pageId: initialPageId }: SaasEditorProps) {
   const router = useRouter();
-  const [pageId, setPageId] = useState<string | null>(initialPageId ?? null);
+  const pageId = initialPageId ?? null;
   const setPage = useSaasEditorStore((s) => s.setPage);
   const setBlocks = useSaasEditorStore((s) => s.setBlocks);
   const pageTitle = useSaasEditorStore((s) => s.pageTitle);
@@ -29,16 +29,17 @@ export function SaasEditor({ pageId: initialPageId }: SaasEditorProps) {
     if (!initialPageId) {
       setPage(null, "");
       setBlocks([]);
-      setPageId(null);
+
       return;
     }
-    setPageId(initialPageId);
+    let cancelled = false;
     loadSaasPage(initialPageId).then((page) => {
-      if (page) {
+      if (page && !cancelled) {
         setPage(page.id, page.title);
         setBlocks((page.blocks as SaasBlock[]) ?? []);
       }
     });
+    return () => { cancelled = true; };
   }, [initialPageId, setPage, setBlocks]);
 
   const handleNewPage = async () => {

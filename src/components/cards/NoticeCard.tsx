@@ -43,6 +43,8 @@ export function NoticeCard({ card, locale = "ja" }: NoticeCardProps) {
   const labels =
     labelLanguage === "ko"
       ? { eyebrow: isWarning ? "주의" : "안내", bodyPlaceholder: "본문", titlePlaceholder: "제목" }
+      : labelLanguage === "zh-TW"
+        ? { eyebrow: isWarning ? "注意" : "通知", bodyPlaceholder: "內文", titlePlaceholder: "標題" }
       : labelLanguage === "zh"
         ? { eyebrow: isWarning ? "注意" : "通知", bodyPlaceholder: "正文", titlePlaceholder: "标题" }
         : labelLanguage === "en"
@@ -90,7 +92,7 @@ export function NoticeCard({ card, locale = "ja" }: NoticeCardProps) {
           <p className="mt-2 text-xs text-[var(--app-text-muted)]">
             {labelLanguage === "en"
               ? "Please follow hotel guidelines."
-              : labelLanguage === "zh"
+              : labelLanguage === "zh-TW" ? "請遵守館內規定。" : labelLanguage === "zh"
                 ? "请遵守馆内规定。"
                 : labelLanguage === "ko"
                   ? "호텔 안내를 확인해 주세요."
@@ -136,7 +138,7 @@ export function NoticeCard({ card, locale = "ja" }: NoticeCardProps) {
         <p className={`mt-2 ${CARD_BLOCK_CAPTION_CLASS} ${tone.label}`}>
           {labelLanguage === "en"
             ? "Please follow hotel guidelines."
-            : labelLanguage === "zh"
+            : labelLanguage === "zh-TW" ? "請遵守館內規定。" : labelLanguage === "zh"
               ? "请遵守馆内规定。"
               : labelLanguage === "ko"
                 ? "호텔 안내를 확인해 주세요."

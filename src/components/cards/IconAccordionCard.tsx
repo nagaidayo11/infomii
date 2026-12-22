@@ -107,13 +107,13 @@ export function IconAccordionCard({ card, locale = "ja" }: IconAccordionCardProp
   };
 
   const emptyLabel =
-    locale === "en" ? "Add items" : locale === "zh" ? "请添加项目" : locale === "ko" ? "항목을 추가" : "項目を追加";
+    locale === "en" ? "Add items" : locale === "zh-TW" ? "請新增專案" : locale === "zh" ? "请添加项目" : locale === "ko" ? "항목을 추가" : "項目を追加";
   const titlePlaceholder =
-    locale === "en" ? "Title" : locale === "zh" ? "标题" : locale === "ko" ? "제목" : "タイトル";
+    locale === "en" ? "Title" : locale === "zh-TW" ? "標題" : locale === "zh" ? "标题" : locale === "ko" ? "제목" : "タイトル";
   const labelPlaceholder =
-    locale === "en" ? "Label" : locale === "zh" ? "标签" : locale === "ko" ? "라벨" : "ラベル";
+    locale === "en" ? "Label" : locale === "zh-TW" ? "標籤" : locale === "zh" ? "标签" : locale === "ko" ? "라벨" : "ラベル";
   const descPlaceholder =
-    locale === "en" ? "Subtitle" : locale === "zh" ? "说明" : locale === "ko" ? "설명" : "説明";
+    locale === "en" ? "Subtitle" : locale === "zh-TW" ? "說明" : locale === "zh" ? "说明" : locale === "ko" ? "설명" : "説明";
 
   const openItem =
     openIndex >= 0 && openIndex < items.length ? items[openIndex] : null;

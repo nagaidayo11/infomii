@@ -65,10 +65,6 @@ function PageTitleEditButton({
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!open) setDraft(pageTitle ?? "");
-  }, [open, pageTitle]);
-
-  useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target as Node | null;
@@ -101,7 +97,7 @@ function PageTitleEditButton({
         aria-label={tr("ページ名、フォント、フォントサイズを変更")}
         aria-expanded={open}
         aria-haspopup="dialog"
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => { if (!open) setDraft(pageTitle ?? ""); setOpen(!open); }}
         className="grid size-7 place-items-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800"
       >
         <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden>
@@ -163,6 +159,12 @@ function AutosaveStatus({
   onRetry?: () => void;
 }) {
   const tr = useSiteText();
+  const [expiredSave, setExpiredSave] = useState<number | null>(null);
+  useEffect(() => {
+    if (!lastSavedAt) return;
+    const timer = setTimeout(() => setExpiredSave(lastSavedAt), Math.max(0, lastSavedAt + 4000 - Date.now()));
+    return () => clearTimeout(timer);
+  }, [lastSavedAt]);
   if (saveError) {
     return (
       <span className="flex items-center gap-2 text-xs">
@@ -188,8 +190,7 @@ function AutosaveStatus({
     );
   }
   if (lastSavedAt != null) {
-    const savedAgoMs = Date.now() - lastSavedAt;
-    const justSaved = savedAgoMs >= 0 && savedAgoMs < 4000;
+    const justSaved = expiredSave !== lastSavedAt;
     return (
       <span className="ui-pop-badge flex items-center gap-1.5 text-xs text-slate-500">
         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-slate-700" />

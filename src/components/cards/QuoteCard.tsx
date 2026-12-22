@@ -28,7 +28,7 @@ export function QuoteCard({ card, isSelected = false, locale = "ja" }: QuoteCard
   const labels =
     locale === "ko"
       ? { quote: "인용", quotePlaceholder: "인용문 입력", authorPlaceholder: "출처·저자" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { quote: "引用", quotePlaceholder: "輸入引文", authorPlaceholder: "出處 / 作者" } : locale === "zh"
         ? { quote: "引用", quotePlaceholder: "输入引文", authorPlaceholder: "出处 / 作者" }
         : locale === "en"
           ? { quote: "Quote", quotePlaceholder: "Enter quote", authorPlaceholder: "Source / Author" }

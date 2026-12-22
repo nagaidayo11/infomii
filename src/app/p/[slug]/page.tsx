@@ -120,6 +120,7 @@ function hasLocalizedPayload(value: unknown): boolean {
   const hasLocaleShape =
     typeof obj.ja === "string" &&
     ((typeof obj.en === "string" && obj.en.trim().length > 0) ||
+      (typeof obj["zh-TW"] === "string" && obj["zh-TW"].trim().length > 0) ||
       (typeof obj.zh === "string" && obj.zh.trim().length > 0) ||
       (typeof obj.ko === "string" && obj.ko.trim().length > 0));
   if (hasLocaleShape) return true;

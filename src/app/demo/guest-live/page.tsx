@@ -122,7 +122,7 @@ const LP_HOTEL_SHELL: GuestShellConfig = {
     {
       id: "home",
       type: "home",
-      label: { ja: "ホーム", en: "Home", zh: "首页", ko: "홈" },
+      label: { ja: "ホーム", en: "Home", "zh-TW": "首頁", zh: "首页", ko: "홈" },
       enabled: true,
       pageSlug: "home",
       icon: "home",
@@ -130,7 +130,7 @@ const LP_HOTEL_SHELL: GuestShellConfig = {
     {
       id: "front",
       type: "phone",
-      label: { ja: "フロント", en: "Front", zh: "前台", ko: "프론트" },
+      label: { ja: "フロント", en: "Front", "zh-TW": "櫃檯", zh: "前台", ko: "프론트" },
       enabled: true,
       phone: "0334125678",
       icon: "phone",
@@ -138,7 +138,7 @@ const LP_HOTEL_SHELL: GuestShellConfig = {
     {
       id: "wifi",
       type: "page",
-      label: { ja: "Wi-Fi", en: "Wi-Fi", zh: "Wi-Fi", ko: "Wi-Fi" },
+      label: { ja: "Wi-Fi", en: "Wi-Fi", "zh-TW": "Wi-Fi", zh: "Wi-Fi", ko: "Wi-Fi" },
       enabled: true,
       pageSlug: "home",
       icon: "wifi",
@@ -797,7 +797,7 @@ export default function DemoGuestLivePage() {
     } catch {
       // ignore malformed demo data
     }
-  }, [lang]);
+  }, [lang, setLiveCards, setLivePageBackground]);
 
   useEffect(() => {
     if (variantPreset) return;

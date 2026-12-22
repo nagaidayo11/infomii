@@ -119,13 +119,13 @@ export function buildGuestPreviewBackLink(opts: {
     const qs = q.toString();
     const lang = opts.lang ?? "ja";
     const label =
-      lang === "ko" ? "← 뒤로" : lang === "zh" ? "← 返回" : lang === "en" ? "← Back" : "← 戻る";
+      lang === "ko" ? "← 뒤로" : lang === "zh-TW" ? "← 返回" : lang === "zh" ? "← 返回" : lang === "en" ? "← Back" : "← 戻る";
     return { href: `/v/${opts.fromSlug}${qs ? `?${qs}` : ""}`, label };
   }
   if (opts.returnEditorPageId) {
     const lang = opts.lang ?? "ja";
     const label =
-      lang === "ko" ? "← 편집으로" : lang === "zh" ? "← 返回编辑" : lang === "en" ? "← Back to editor" : "← 編集に戻る";
+      lang === "ko" ? "← 편집으로" : lang === "zh-TW" ? "← 返回編輯" : lang === "zh" ? "← 返回编辑" : lang === "en" ? "← Back to editor" : "← 編集に戻る";
     return {
       href: withAppClientQuery(`/editor/${opts.returnEditorPageId}`),
       label,

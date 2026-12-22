@@ -7,7 +7,7 @@ import type { SupportedLocale } from "@/lib/localized-content";
 import { siteText } from "@/lib/site/text";
 import { LandingDocumentLanguage } from "./lp/LandingDocumentLanguage";
 
-const translations = { ja: siteText("ja"), en: siteText("en"), ko: siteText("ko"), zh: siteText("zh") };
+const translations = { ja: siteText("ja"), en: siteText("en"), ko: siteText("ko"), zh: siteText("zh"), "zh-TW": siteText("zh-TW") };
 export function useSiteText() {
   return translations[useSiteLanguage()];
 }

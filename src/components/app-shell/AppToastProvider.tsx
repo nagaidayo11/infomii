@@ -1,18 +1,10 @@
 "use client";
+import { useHydrated } from "@/lib/use-hydrated";
 
 import { browserSiteText } from "@/lib/site/text";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
 export type AppToastTone = "success" | "error" | "info";
@@ -76,11 +68,9 @@ function AppToastViewport({
 }) {
   const tr = browserSiteText();
   const reduceMotion = useReducedMotion();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useHydrated();
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+
 
   if (!mounted) return null;
 

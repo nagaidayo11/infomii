@@ -43,7 +43,14 @@ export function NearbyCard({ card, locale = "ja" }: NearbyCardProps) {
           descriptionPlaceholder: "설명",
           linkPlaceholder: "https://",
         }
-      : locale === "zh"
+      : locale === "zh-TW" ? {
+            title: "周邊資訊",
+            detail: "詳情",
+            empty: "可新增周邊景點",
+            namePlaceholder: "景點名稱",
+            descriptionPlaceholder: "說明",
+            linkPlaceholder: "https://",
+          } : locale === "zh"
         ? {
             title: "周边信息",
             detail: "详情",

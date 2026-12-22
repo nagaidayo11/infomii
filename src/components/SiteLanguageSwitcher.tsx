@@ -4,6 +4,7 @@ import { useLayoutEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useSiteLanguage } from "@/components/site-language-context";
+import { isLocalizedPath } from "@/lib/seo/locales";
 import { SITE_LANGUAGE_COOKIE } from "@/lib/lp/language-cookie";
 import type { SupportedLocale } from "@/lib/localized-content";
 
@@ -11,21 +12,28 @@ const OPTIONS: Array<{ code: SupportedLocale; label: string }> = [
   { code: "ja", label: "日本語" },
   { code: "en", label: "English" },
   { code: "ko", label: "한국어" },
-  { code: "zh", label: "中文" },
+  { code: "zh", label: "简体中文" },
+  { code: "zh-TW", label: "繁體中文" },
 ];
 
 const CHOOSE_LABEL: Record<SupportedLocale, string> = {
   ja: "言語を選ぶ",
   en: "Choose language",
   ko: "언어 선택",
-  zh: "选择语言",
+  "zh-TW": "選擇語言", zh: "选择语言",
 };
 
 const MENU_EASE = [0.22, 1, 0.36, 1] as const;
 
 function applyLanguage(next: SupportedLocale) {
   document.cookie = `${SITE_LANGUAGE_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
-  window.location.reload();
+  const url = new URL(window.location.href);
+  if (isLocalizedPath(url.pathname)) {
+    url.searchParams.set("lang", next);
+    window.location.assign(url);
+  } else {
+    window.location.reload();
+  }
 }
 
 function GlobeIcon({ className }: { className?: string }) {

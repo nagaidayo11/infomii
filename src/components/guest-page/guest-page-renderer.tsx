@@ -24,8 +24,8 @@ export function GuestPageRenderer({
 }: GuestPageRendererProps) {
   const tr = useSiteText();
   // First image with src = hero; first text = title; rest text = sections
-  let heroUsed = false;
-  let titleUsed = false;
+  const hero = blocks.find(block => block.type === "image" && block.src);
+  const title = blocks.find(block => block.type === "text" && block.content?.trim());
 
   return (
     <div
@@ -51,8 +51,7 @@ export function GuestPageRenderer({
           switch (block.type) {
             case "image": {
               if (!block.src) return null;
-              if (!heroUsed) {
-                heroUsed = true;
+              if (block === hero) {
                 return (
                   <section key={block.id} className="w-full">
                     <div className="relative aspect-[4/3] w-full overflow-hidden bg-stone-200">
@@ -91,8 +90,7 @@ export function GuestPageRenderer({
             case "text": {
               const content = (block.content ?? "").trim();
               if (!content) return null;
-              if (!titleUsed) {
-                titleUsed = true;
+              if (block === title) {
                 return (
                   <section
                     key={block.id}

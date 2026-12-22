@@ -66,7 +66,14 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
           labelPlaceholder: "라벨",
           descPlaceholder: "설명",
         }
-      : locale === "zh"
+      : locale === "zh-TW" ? {
+            title: "選單",
+            empty: "請新增連結",
+            item: "專案",
+            titlePlaceholder: "標題",
+            labelPlaceholder: "標籤",
+            descPlaceholder: "說明",
+          } : locale === "zh"
         ? {
             title: "菜单",
             empty: "请添加链接",

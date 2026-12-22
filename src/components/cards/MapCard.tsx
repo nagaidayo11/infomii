@@ -84,7 +84,7 @@ export function MapCard({ card, locale = "ja" }: MapCardProps) {
   const labels =
     locale === "ko"
       ? { titlePlaceholder: "지도", addressPlaceholder: "주소" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { titlePlaceholder: "地圖", addressPlaceholder: "地址" } : locale === "zh"
         ? { titlePlaceholder: "地图", addressPlaceholder: "地址" }
         : locale === "en"
           ? { titlePlaceholder: "Map", addressPlaceholder: "Address" }

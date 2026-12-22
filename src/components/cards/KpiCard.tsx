@@ -25,7 +25,7 @@ export function KpiCard({ card, isSelected = false, locale = "ja" }: KpiCardProp
   const labels =
     locale === "ko"
       ? { empty: "수치 항목을 추가하세요", titlePlaceholder: "KPI" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { empty: "請新增數值項", titlePlaceholder: "KPI" } : locale === "zh"
         ? { empty: "请添加数值项", titlePlaceholder: "KPI" }
         : locale === "en"
           ? { empty: "Add metric items", titlePlaceholder: "KPI" }

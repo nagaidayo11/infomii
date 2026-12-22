@@ -42,7 +42,7 @@ export function WifiCard({ card, isSelected, locale = "ja" }: WifiCardProps) {
   const labels =
     locale === "ko"
       ? { title: "와이파이", ssid: "SSID", password: "비밀번호", desc: "설명(선택)" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { title: "Wi-Fi", ssid: "SSID", password: "密碼", desc: "說明（可選）" } : locale === "zh"
         ? { title: "Wi-Fi", ssid: "SSID", password: "密码", desc: "说明（可选）" }
         : locale === "en"
           ? { title: "Wi-Fi", ssid: "SSID", password: "Password", desc: "Description (optional)" }

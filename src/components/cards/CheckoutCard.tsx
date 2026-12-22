@@ -43,7 +43,7 @@ export function CheckoutCard({ card, locale = "ja" }: CheckoutCardProps) {
   const labels =
     locale === "ko"
       ? { time: "시간", note: "보충", notePlaceholder: "보충", detailPlaceholder: "상세", defaultLinkLabel: "상세", titlePlaceholder: "체크아웃" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { time: "時間", note: "補充", notePlaceholder: "補充", detailPlaceholder: "詳情", defaultLinkLabel: "詳情", titlePlaceholder: "退房" } : locale === "zh"
         ? { time: "时间", note: "补充", notePlaceholder: "补充", detailPlaceholder: "详情", defaultLinkLabel: "详情", titlePlaceholder: "退房" }
         : locale === "en"
           ? { time: "Time", note: "Note", notePlaceholder: "Note", detailPlaceholder: "Details", defaultLinkLabel: "Details", titlePlaceholder: "Checkout" }

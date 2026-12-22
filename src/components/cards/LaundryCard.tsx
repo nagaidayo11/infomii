@@ -34,7 +34,7 @@ export function LaundryCard({ card, isSelected, locale = "ja" }: LaundryCardProp
   const labels =
     locale === "ko"
       ? { hours: "운영 시간", contact: "연락처", titlePlaceholder: "세탁", priceNotePlaceholder: "요금 · 비고", contactPlaceholder: "내선" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { hours: "營業時間", contact: "聯絡方式", titlePlaceholder: "洗衣", priceNotePlaceholder: "費用 / 備註", contactPlaceholder: "分機" } : locale === "zh"
         ? { hours: "营业时间", contact: "联系方式", titlePlaceholder: "洗衣", priceNotePlaceholder: "费用 / 备注", contactPlaceholder: "分机" }
         : locale === "en"
           ? { hours: "Hours", contact: "Contact", titlePlaceholder: "Laundry", priceNotePlaceholder: "Price / Note", contactPlaceholder: "Extension" }

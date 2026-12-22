@@ -60,7 +60,7 @@ export function ImageTilesCard({ card, locale = "ja" }: ImageTilesCardProps) {
   const labels =
     locale === "ko"
       ? { emptyImage: "이미지", titlePlaceholder: "시설 안내", labelPlaceholder: "라벨" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { emptyImage: "圖片", titlePlaceholder: "設施介紹", labelPlaceholder: "標籤" } : locale === "zh"
         ? { emptyImage: "图片", titlePlaceholder: "设施介绍", labelPlaceholder: "标签" }
         : locale === "en"
           ? { emptyImage: "Image", titlePlaceholder: "Facilities", labelPlaceholder: "Label" }

@@ -45,6 +45,7 @@ export function coerceBreakfastCrowdLevel(value: unknown): BreakfastCrowdLevel {
 export function breakfastCrowdStatusLabel(level: BreakfastCrowdLevel, locale = "ja"): string {
   const labels = BREAKFAST_CROWD_STATUS_LABELS[level];
   if (locale === "en") return labels.en;
+  if (locale === "zh-TW") return labels["zh-TW"];
   if (locale === "zh") return labels.zh;
   if (locale === "ko") return labels.ko;
   return labels.ja;

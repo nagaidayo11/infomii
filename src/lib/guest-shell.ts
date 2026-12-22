@@ -4,6 +4,7 @@
  */
 
 import {
+  SUPPORTED_LOCALES,
   contentSourceLocale,
   getLocalizedContent,
   normalizeLocale,
@@ -98,14 +99,14 @@ export type GuestShellConfig = {
 };
 
 const DEFAULT_LABELS: Record<GuestShellTabType, LocalizedContent> = {
-  home: { ja: "ホーム", en: "Home", zh: "首页", ko: "홈" },
-  phone: { ja: "フロント", en: "Front desk", zh: "前台", ko: "프론트" },
-  page: { ja: "FAQ", en: "FAQ", zh: "FAQ", ko: "FAQ" },
-  locale: { ja: "言語", en: "Language", zh: "语言", ko: "언어" },
+  home: { ja: "ホーム", en: "Home", "zh-TW": "首頁", zh: "首页", ko: "홈" },
+  phone: { ja: "フロント", en: "Front desk", "zh-TW": "櫃檯", zh: "前台", ko: "프론트" },
+  page: { ja: "FAQ", en: "FAQ", "zh-TW": "FAQ", zh: "FAQ", ko: "FAQ" },
+  locale: { ja: "言語", en: "Language", "zh-TW": "語言", zh: "语言", ko: "언어" },
 };
 
 /** Label seeded by "add link" before the user renames it. */
-const NEW_LINK_LABEL: LocalizedContent = { ja: "新規", en: "New", zh: "新", ko: "신규" };
+const NEW_LINK_LABEL: LocalizedContent = { ja: "新規", en: "New", "zh-TW": "新", zh: "新", ko: "신규" };
 
 /**
  * Built-in footer copy. If Japanese was edited but en/zh/ko still match one of
@@ -231,17 +232,19 @@ export function normalizeGuestShellLabel(
   const ja = pick("ja");
   const en = pick("en");
   const zh = pick("zh");
+  const tw = pick("zh-TW");
   const ko = pick("ko");
-  if (!ja && !en && !zh && !ko) return defaultLabelForType(type);
+  if (!ja && !en && !zh && !tw && !ko) return defaultLabelForType(type);
 
   const localized: LocalizedContent = {};
   if (ja) localized.ja = ja;
   if (en) localized.en = en;
   if (zh) localized.zh = zh;
+  if (tw) localized["zh-TW"] = tw;
   if (ko) localized.ko = ko;
 
   // Upgrade bare default JA-only to full defaults when other langs missing.
-  if (ja && ja === DEFAULT_LABELS[type].ja && !en && !zh && !ko) {
+  if (ja && ja === DEFAULT_LABELS[type].ja && !en && !zh && !tw && !ko) {
     return { ...DEFAULT_LABELS[type] };
   }
   return localized;
@@ -304,13 +307,13 @@ export const GUEST_SHELL_PAGE_PRESETS = [
     label: {
       ja: "アクセス・地図",
       en: "Access / Map",
-      zh: "交通・地图",
+      "zh-TW": "交通・地圖", zh: "交通・地图",
       ko: "오시는 길",
     },
     appLabel: {
       ja: "地図",
       en: "Map",
-      zh: "地图",
+      "zh-TW": "地圖", zh: "地图",
       ko: "지도",
     },
   },
@@ -320,13 +323,13 @@ export const GUEST_SHELL_PAGE_PRESETS = [
     label: {
       ja: "チェックアウト・荷物預かり",
       en: "Checkout / Luggage",
-      zh: "退房・行李寄存",
+      "zh-TW": "退房・行李寄存", zh: "退房・行李寄存",
       ko: "체크아웃·짐",
     },
     appLabel: {
       ja: "荷物",
       en: "Luggage",
-      zh: "行李",
+      "zh-TW": "行李", zh: "行李",
       ko: "짐",
     },
   },
@@ -381,7 +384,8 @@ export function getGuestShellTabLabelForDisplay(
   for (const preset of GUEST_SHELL_PAGE_PRESETS) {
     if (!guestShellLabelMatchesPreset(label, preset)) continue;
     if (locale === "en") return preset.appLabel.en;
-    if (locale === "zh") return preset.appLabel.zh;
+    if (locale === "zh-TW") return preset.appLabel["zh-TW"];
+  if (locale === "zh") return preset.appLabel.zh;
     if (locale === "ko") return preset.appLabel.ko;
     return preset.appLabel.ja;
   }
@@ -432,7 +436,7 @@ export function guestShellLabelNeedsTranslation(
   if (source.text.length < 2) return false;
   if (typeof label === "string") return true;
   if (guestShellLocaleTextIsStale(label, translatedFrom)) return true;
-  return (["ja", "en", "zh", "ko"] as const).some((locale) => {
+  return (["ja", "en", "zh", "ko", "zh-TW"] as const).some((locale) => {
     if (locale === source.source) return false;
     const value = label[locale];
     return typeof value !== "string" || value.trim().length === 0;
@@ -442,17 +446,24 @@ export function guestShellLabelNeedsTranslation(
 /** Apply translations onto a footer tab, keeping the editor source text. */
 export function withGuestShellLabelTranslation(
   tab: GuestShellTab,
-  translated: { ja: string; en: string; zh: string; ko: string },
+  translated: { ja: string; en: string; zh: string; "zh-TW": string; ko: string },
 ): GuestShellTab {
   const source = guestShellLabelSource(tab.label);
   if (!source.text) return tab;
   const next = {
     ja: translated.ja.trim().slice(0, 20),
     en: translated.en.trim().slice(0, 20),
+    "zh-TW": translated["zh-TW"].trim().slice(0, 20),
     zh: translated.zh.trim().slice(0, 20),
     ko: translated.ko.trim().slice(0, 20),
     source: source.source,
   };
+  if (tab.label && typeof tab.label === "object" && !guestShellLocaleTextIsStale(tab.label, tab.labelTranslatedFrom)) {
+    for (const locale of SUPPORTED_LOCALES) {
+      const existing = tab.label[locale];
+      if (existing?.trim()) next[locale] = existing;
+    }
+  }
   next[source.source] = source.text;
   return {
     ...tab,

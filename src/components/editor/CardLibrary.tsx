@@ -178,7 +178,6 @@ function LiveCardPreview({ card: source, expandInner = false }: { card: EditorCa
     const scaled = scaledRef.current;
     if (!scaled) return;
 
-    setClipBox(null);
 
     const fit = () => {
       const r = scaled.getBoundingClientRect();
@@ -189,7 +188,6 @@ function LiveCardPreview({ card: source, expandInner = false }: { card: EditorCa
       setClipBox({ w: Math.ceil(w), h: Math.ceil(h) });
     };
 
-    fit();
     const ro = new ResizeObserver(fit);
     ro.observe(scaled);
     // Nested images / fonts can settle after the first layout pass.
@@ -298,12 +296,14 @@ function LibraryTooltipPortal({
         window.clearTimeout(exitTimerRef.current);
         exitTimerRef.current = null;
       }
-      setMounted(true);
-      return;
+      const frame = requestAnimationFrame(() => setMounted(true));
+      return () => cancelAnimationFrame(frame);
     }
     const delay = wasPlacedRef.current ? TOOLTIP_FADE_MS : 0;
     exitTimerRef.current = window.setTimeout(() => {
       setMounted(false);
+      setPlaced(false);
+      setEntered(false);
       wasPlacedRef.current = false;
       exitTimerRef.current = null;
     }, delay);
@@ -317,7 +317,6 @@ function LibraryTooltipPortal({
 
   useEffect(() => {
     if (!mounted || !placed || !open) {
-      setEntered(false);
       return;
     }
     let rafIn = 0;
@@ -329,7 +328,6 @@ function LibraryTooltipPortal({
 
   useLayoutEffect(() => {
     if (!mounted) {
-      setPlaced(false);
       return;
     }
 
@@ -408,7 +406,7 @@ function LibraryTooltipPortal({
       role="tooltip"
       className={
         "pointer-events-none fixed z-[9999] box-border w-max max-w-[min(calc(100vw-20px),588px)] min-w-[min(232px,calc(100vw-28px))] rounded-xl border border-slate-200 bg-white p-2.5 text-[11px] leading-snug text-slate-700 shadow-[0_10px_28px_rgba(15,23,42,0.2)] transition-opacity duration-200 ease-out will-change-[opacity] motion-reduce:transition-none " +
-        (entered ? "opacity-100" : "opacity-0")
+        (entered && open ? "opacity-100" : "opacity-0")
       }
       style={{
         left: position.left,
@@ -1335,7 +1333,8 @@ function LabelRowPresetPopover({
   useEffect(() => {
     if (!open) {
       clearHoverTimers();
-      setHoverKey(null);
+      const frame = requestAnimationFrame(() => { setHoverKey(null); setPlaced(false); });
+      return () => cancelAnimationFrame(frame);
     }
     return () => clearHoverTimers();
   }, [open]);
@@ -1354,7 +1353,6 @@ function LabelRowPresetPopover({
 
   useLayoutEffect(() => {
     if (!open || !anchor) {
-      setPlaced(false);
       return;
     }
     let raf = 0;
@@ -1679,12 +1677,14 @@ function QuickPresetPreviewPortal({
         window.clearTimeout(exitTimerRef.current);
         exitTimerRef.current = null;
       }
-      setMounted(true);
-      return;
+      const frame = requestAnimationFrame(() => setMounted(true));
+      return () => cancelAnimationFrame(frame);
     }
     const delay = wasPlacedRef.current ? TOOLTIP_FADE_MS : 0;
     exitTimerRef.current = window.setTimeout(() => {
       setMounted(false);
+      setPlaced(false);
+      setEntered(false);
       wasPlacedRef.current = false;
       exitTimerRef.current = null;
     }, delay);
@@ -1698,7 +1698,6 @@ function QuickPresetPreviewPortal({
 
   useEffect(() => {
     if (!mounted || !placed || !open) {
-      setEntered(false);
       return;
     }
     let rafIn = 0;
@@ -1708,7 +1707,6 @@ function QuickPresetPreviewPortal({
 
   useLayoutEffect(() => {
     if (!mounted) {
-      setPlaced(false);
       return;
     }
     let raf = 0;
@@ -1777,7 +1775,7 @@ function QuickPresetPreviewPortal({
       role="tooltip"
       className={
         "pointer-events-none fixed z-[9999] box-border w-max max-w-[min(calc(100vw-20px),360px)] min-w-[min(240px,calc(100vw-28px))] rounded-xl border border-slate-200 bg-white p-2.5 text-[11px] leading-snug text-slate-700 shadow-[0_10px_28px_rgba(15,23,42,0.2)] transition-opacity duration-200 ease-out will-change-[opacity] motion-reduce:transition-none " +
-        (entered ? "opacity-100" : "opacity-0")
+        (entered && open ? "opacity-100" : "opacity-0")
       }
       style={{ left: position.left, top: position.top }}
     >
@@ -2090,7 +2088,9 @@ export function CardLibrary({
   );
 
   useEffect(() => {
-    if (libraryAudience !== "hotel") closeLabelRowPicker();
+    if (libraryAudience === "hotel") return;
+    const frame = requestAnimationFrame(closeLabelRowPicker);
+    return () => cancelAnimationFrame(frame);
   }, [libraryAudience, closeLabelRowPicker]);
 
   useEffect(
@@ -2103,10 +2103,8 @@ export function CardLibrary({
   const activeSectionId = librarySections.some((section) => section.id === sectionId)
     ? sectionId
     : (librarySections[0]?.id ?? "");
-  const visibleSections = useMemo(() => {
-    const section = librarySections.find((item) => item.id === activeSectionId) ?? librarySections[0];
-    return section ? [section] : [];
-  }, [activeSectionId, librarySections]);
+  const activeSection = librarySections.find((item) => item.id === activeSectionId) ?? librarySections[0];
+  const visibleSections = activeSection ? [activeSection] : [];
 
   useEffect(() => {
     libraryScrollRef.current?.scrollTo({ top: 0 });

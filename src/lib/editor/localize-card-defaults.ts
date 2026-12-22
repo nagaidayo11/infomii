@@ -57,14 +57,14 @@ const SKIP_KEYS = new Set([
   "type",
 ]);
 
-type DefaultCopy = { en: string; zh: string; ko: string };
+type DefaultCopy = { en: string; zh: string; "zh-TW": string; ko: string };
 
 const dictionary = copy as Record<string, DefaultCopy>;
 
 function isLocalizedObject(value: unknown): boolean {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const record = value as Record<string, unknown>;
-  return "ja" in record || "en" in record || "zh" in record || "ko" in record || "source" in record;
+  return "ja" in record || "en" in record || "zh" in record || "zh-TW" in record || "ko" in record || "source" in record;
 }
 
 function localizeString(value: string, lang: SupportedLocale): unknown {
@@ -111,7 +111,7 @@ export function editorDisplayContent<T>(value: T, lang: SupportedLocale, key?: s
   if (Array.isArray(value)) return value.map(item => editorDisplayContent(item, lang)) as T;
   if (!value || typeof value !== "object") return value;
   const fields = value as Record<string, unknown>;
-  if ("ja" in fields || "en" in fields || "ko" in fields || "zh" in fields) {
+  if ("ja" in fields || "en" in fields || "ko" in fields || "zh" in fields || "zh-TW" in fields) {
     if (typeof fields[lang] === "string") return value;
     const source = contentSourceLocale(fields);
     const original = fields[source];
@@ -144,7 +144,7 @@ export function preserveEditorTranslations(
   }
   if (typeof previous !== "object") return next;
   const fields = previous as Record<string, unknown>;
-  if ("ja" in fields || "en" in fields || "ko" in fields || "zh" in fields) {
+  if ("ja" in fields || "en" in fields || "ko" in fields || "zh" in fields || "zh-TW" in fields) {
     const display = editorDisplayContent(fields, lang);
     if (typeof next === "string") {
       return next === getLocalizedContent(display, lang) ? previous : next;

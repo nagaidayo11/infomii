@@ -42,7 +42,7 @@ export function ImageCard({ card, isSelected, locale = "ja" }: ImageCardProps) {
   const labels =
     locale === "ko"
       ? { altPlaceholder: "설명(선택)" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { altPlaceholder: "說明（可選）" } : locale === "zh"
         ? { altPlaceholder: "说明（可选）" }
         : locale === "en"
           ? { altPlaceholder: "Description (optional)" }

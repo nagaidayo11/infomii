@@ -84,7 +84,7 @@ export function LpFinalCtaSection({
               {tr("ログイン")}
             </Link>
             {tr("。")}
-            {lang === "zh" ? null : " "}
+            {lang === "zh-TW" ? null : lang === "zh" ? null : " "}
             {tr("導入や使い方の相談は")}{" "}
             <Link href="/contact?topic=consult" className="font-medium text-emerald-200 underline hover:no-underline">
               {tr("気軽にどうぞ")}

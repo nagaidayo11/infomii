@@ -8,7 +8,7 @@
  * Visitor language is detected automatically; fallback is always English (en).
  */
 
-export const SUPPORTED_LOCALES = ["ja", "en", "zh", "ko"] as const;
+export const SUPPORTED_LOCALES = ["ja", "en", "zh", "ko", "zh-TW"] as const;
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
 
 /** Canonical multilingual content: one key per supported language. */
@@ -16,6 +16,7 @@ export type LocalizedContent = {
   ja?: string;
   en?: string;
   zh?: string;
+  "zh-TW"?: string;
   ko?: string;
   /** Language the editor last wrote. Missing means Japanese, for older pages. */
   source?: SupportedLocale;
@@ -71,14 +72,16 @@ export function writeEditorJapanese(previous: unknown, ja: string): LocalizedStr
 }
 
 /** Fallback order when a value is missing: always prefer English, then ja, zh, ko. */
-const FALLBACK_ORDER: SupportedLocale[] = ["en", "ja", "zh", "ko"];
+const FALLBACK_ORDER: SupportedLocale[] = ["en", "ja", "zh", "ko", "zh-TW"];
 
 /**
  * 言語コードを正規化（例: "en-US" → "en"）。
  * 対応外の場合は null を返す。
  */
 export function normalizeLocale(lang: string): SupportedLocale | null {
-  const code = lang.split("-")[0].toLowerCase();
+  const tag = lang.trim().replaceAll("_", "-").toLowerCase();
+  if (/^zh-(?:hant|tw|hk|mo)(?:-|$)/.test(tag)) return "zh-TW";
+  const code = tag.split("-")[0];
   if (SUPPORTED_LOCALES.includes(code as SupportedLocale)) {
     return code as SupportedLocale;
   }
@@ -89,14 +92,13 @@ export function normalizeLocale(lang: string): SupportedLocale | null {
  * Detect visitor locale from Accept-Language header (server-side).
  * Returns supported locale or "en" as fallback.
  */
-export function getVisitorLocaleFromHeader(acceptLanguage: string | null): SupportedLocale {
-  if (!acceptLanguage || typeof acceptLanguage !== "string") return "en";
-  const parts = acceptLanguage.split(",").map((p) => p.split(";")[0].trim());
-  for (const part of parts) {
-    const normalized = normalizeLocale(part);
-    if (normalized) return normalized;
-  }
-  return "en";
+export function getVisitorLocaleFromHeader(header: string | null): SupportedLocale {
+  const first = header?.split(",").map(entry => {
+    const [tag, quality] = entry.trim().split(/\s*;\s*q=/i);
+    return { tag, weight: Number(quality ?? 1) };
+  }).filter(({ weight }) => weight > 0 && weight <= 1)
+    .sort((a, b) => b.weight - a.weight)[0];
+  return normalizeLocale(first?.tag ?? "") ?? "en";
 }
 
 function readLocaleRaw(value: LocalizedContent, locale: SupportedLocale): string | undefined {

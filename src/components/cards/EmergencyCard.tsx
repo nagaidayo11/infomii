@@ -95,7 +95,7 @@ export function EmergencyCard({ card, isSelected, locale = "ja" }: EmergencyCard
   const labels =
     locale === "ko"
       ? { title: "긴급 연락처", fire: "화재", police: "경찰", hospital: "병원", note: "비고", hospitalPlaceholder: "병원명・전화" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { title: "緊急聯絡方式", fire: "火災", police: "警察", hospital: "醫院", note: "備註", hospitalPlaceholder: "醫院名・電話" } : locale === "zh"
         ? { title: "紧急联系方式", fire: "火灾", police: "警察", hospital: "医院", note: "备注", hospitalPlaceholder: "医院名・电话" }
         : locale === "en"
           ? {

@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/components/auth-provider";
 import { useClientShell } from "@/components/app-shell/useClientShell";
@@ -47,19 +47,17 @@ export function ContactForm() {
     isContactTopicId(topicFromUrl) ? topicFromUrl : "consult",
   );
   const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
+  const [emailInput, setEmail] = useState<string | null>(null);
+  const email = emailInput ?? user?.email ?? "";
   const [message, setMessage] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [opened, setOpened] = useState(false);
 
-  useEffect(() => {
-    if (!user?.email) return;
-    setEmail((current) => current || user.email || "");
-  }, [user?.email]);
-
-  useEffect(() => {
+  const [previousTopic, setPreviousTopic] = useState(topicFromUrl);
+  if (previousTopic !== topicFromUrl) {
+    setPreviousTopic(topicFromUrl);
     if (isContactTopicId(topicFromUrl)) setTopic(topicFromUrl);
-  }, [topicFromUrl]);
+  }
 
   const parsed = useMemo(
     () => validateContactPayload({ topic, message, email, name }),

@@ -1,3 +1,4 @@
+import { isLocalizedPath } from "@/lib/seo/locales";
 import { NextResponse, type NextRequest } from "next/server";
 import { AUTH_PRESENCE_COOKIE, AUTH_PRESENCE_VALUE } from "@/lib/auth-presence-constants";
 import { isInfomiiAppUserAgent } from "@/lib/client-shell";
@@ -19,12 +20,18 @@ function isLpPublicAssetPath(pathname: string): boolean {
 }
 
 /** iOS/WebView: marketing LP is not used for billing — redirect to Plan tab. */
-function isLpAllowedForAppClient(_pathname: string): boolean {
+function isLpAllowedForAppClient(): boolean {
   return false;
 }
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const forwarded = new Headers(request.headers);
+  forwarded.delete("x-infomii-language");
+  const requested = request.nextUrl.searchParams.get("lang");
+  if (requested && isLocalizedPath(pathname.replace(/\/(?:opengraph|twitter)-image$/, "")) && /^(ja|en|ko|zh|zh-TW)$/.test(requested)) {
+    forwarded.set("x-infomii-language", requested);
+  }
 
   // `/` must resolve with an HTTP redirect for crawlers (not client JS only).
   // Auth session lives in localStorage; presence cookie is set by AuthProvider.
@@ -39,15 +46,15 @@ export function proxy(request: NextRequest) {
   }
 
   if (!isAppClient(request)) {
-    return NextResponse.next();
+    return NextResponse.next({ request: { headers: forwarded } });
   }
 
   if (pathname === "/lp" || pathname.startsWith("/lp/")) {
     if (isLpPublicAssetPath(pathname)) {
-      return NextResponse.next();
+      return NextResponse.next({ request: { headers: forwarded } });
     }
-    if (isLpAllowedForAppClient(pathname)) {
-      return NextResponse.next();
+    if (isLpAllowedForAppClient()) {
+      return NextResponse.next({ request: { headers: forwarded } });
     }
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard";
@@ -55,9 +62,9 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  return NextResponse.next();
+  return NextResponse.next({ request: { headers: forwarded } });
 }
 
 export const config = {
-  matcher: ["/", "/lp", "/lp/:path*"],
+  matcher: ["/blog/:path*", "/", "/lp", "/lp/:path*"],
 };

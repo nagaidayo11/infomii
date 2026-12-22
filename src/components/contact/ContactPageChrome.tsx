@@ -1,7 +1,8 @@
 "use client";
+import { useHydrated } from "@/lib/use-hydrated";
 
 import type { ReactNode } from "react";
-import { useEffect, useState } from "react";
+
 import { AppShellLink } from "@/components/app-shell/AppShellLink";
 import { useClientShell } from "@/components/app-shell/useClientShell";
 import { useAuth } from "@/components/auth-provider";
@@ -12,11 +13,9 @@ export function ContactPageChrome({ children }: { children: ReactNode }) {
   const { isAppShell } = useClientShell();
   const { user } = useAuth();
   const tr = useSiteText();
-  const [ready, setReady] = useState(false);
+  const ready = useHydrated();
 
-  useEffect(() => {
-    setReady(true);
-  }, []);
+
 
   const native = ready && isAppShell;
   const backHref = user ? "/settings" : "/lp/business";

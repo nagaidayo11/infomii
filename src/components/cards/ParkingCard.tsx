@@ -31,7 +31,7 @@ export function ParkingCard({ card, isSelected, locale = "ja" }: ParkingCardProp
   const labels =
     locale === "ko"
       ? { title: "주차장", capacity: "수용 대수", fee: "요금", location: "위치", note: "비고", titlePlaceholder: "주차장", capacityPlaceholder: "50대", feePlaceholder: "무료", locationPlaceholder: "부지 내" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { title: "停車場", capacity: "車位數", fee: "費用", location: "位置", note: "備註", titlePlaceholder: "停車場", capacityPlaceholder: "50個車位", feePlaceholder: "免費", locationPlaceholder: "院內" } : locale === "zh"
         ? { title: "停车场", capacity: "车位数", fee: "费用", location: "位置", note: "备注", titlePlaceholder: "停车场", capacityPlaceholder: "50个车位", feePlaceholder: "免费", locationPlaceholder: "院内" }
         : locale === "en"
           ? { title: "Parking", capacity: "Capacity", fee: "Fee", location: "Location", note: "Note", titlePlaceholder: "Parking", capacityPlaceholder: "50 spaces", feePlaceholder: "Free", locationPlaceholder: "On-site" }

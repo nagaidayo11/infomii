@@ -18,7 +18,7 @@ export function SpaceCard({ card, isSelected = false, showLabel = false }: Space
   const height = Number.isFinite(rawHeight) ? Math.max(24, Math.min(480, rawHeight)) : 48;
 
   const label =
-    locale === "ko" ? "여백" : locale === "zh" ? "间距" : locale === "en" ? "Space" : "スペース";
+    locale === "ko" ? "여백" : locale === "zh-TW" ? "間距" : locale === "zh" ? "间距" : locale === "en" ? "Space" : "スペース";
 
   return (
     <div

@@ -9,7 +9,7 @@ export type LegalVariant = "web" | "app";
 function confirmLinkedPage(lang: SupportedLocale, linkedLabel: string) {
   if (lang === "ja") return "をご確認ください。";
   if (lang === "en") return ".";
-  if (lang === "zh") return "。";
+  if (lang === "zh" || lang === "zh-TW") return "。";
   const last = linkedLabel.charCodeAt(linkedLabel.length - 1);
   const hasBatchim = last >= 0xac00 && last <= 0xd7a3 && (last - 0xac00) % 28 !== 0;
   return hasBatchim ? "을 확인해 주세요." : "를 확인해 주세요.";

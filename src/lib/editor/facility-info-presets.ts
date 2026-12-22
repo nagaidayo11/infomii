@@ -5,7 +5,7 @@ import { getLocalizedContent, type LocalizedString } from "@/lib/localized-conte
 export type FacilityFieldDef = {
   key: string;
   /** Locale → item heading shown above the value. */
-  label: { ja: string; en: string; zh: string; ko: string };
+  label: { ja: string; en: string; zh: string; "zh-TW": string; ko: string };
   placeholder?: string;
   multiline?: boolean;
   /** Guest view: wrap value in tel: when it looks like a phone number. */
@@ -20,12 +20,12 @@ export type FacilityFieldDef = {
 export type FacilityInfoPreset = {
   type: CardType;
   tone: DeskTone;
-  titlePlaceholder: { ja: string; en: string; zh: string; ko: string };
+  titlePlaceholder: { ja: string; en: string; zh: string; "zh-TW": string; ko: string };
   fields: FacilityFieldDef[];
 };
 
-function L(ja: string, en: string, zh: string, ko: string) {
-  return { ja, en, zh, ko };
+function L(ja: string, en: string, zh: string, ko: string, tw: string) {
+  return { ja, en, zh, ko, "zh-TW": tw };
 }
 
 /** Facility / guide cards that share the label-row desk layout. */
@@ -33,13 +33,13 @@ export const FACILITY_INFO_PRESETS: FacilityInfoPreset[] = [
   {
     type: "wifi",
     tone: "slate",
-    titlePlaceholder: L("Wi-Fi案内", "Wi-Fi", "Wi-Fi", "Wi-Fi 안내"),
+    titlePlaceholder: L("Wi-Fi案内", "Wi-Fi", "Wi-Fi", "Wi-Fi 안내", "Wi-Fi"),
     fields: [
-      { key: "ssid", label: L("ネットワーク名", "Network", "网络名称", "네트워크"), placeholder: "Hotel-Guest" },
-      { key: "password", label: L("パスワード", "Password", "密码", "비밀번호"), placeholder: "welcome2024" },
+      { key: "ssid", label: L("ネットワーク名", "Network", "网络名称", "네트워크", "網路名稱"), placeholder: "Hotel-Guest" },
+      { key: "password", label: L("パスワード", "Password", "密码", "비밀번호", "密碼"), placeholder: "welcome2024" },
       {
         key: "description",
-        label: L("補足", "Note", "备注", "비고"),
+        label: L("補足", "Note", "备注", "비고", "備註"),
         placeholder: "客室・ロビーでご利用いただけます",
         multiline: true,
         optional: true,
@@ -49,13 +49,13 @@ export const FACILITY_INFO_PRESETS: FacilityInfoPreset[] = [
   {
     type: "taxi",
     tone: "slate",
-    titlePlaceholder: L("タクシー", "Taxi", "出租车", "택시"),
+    titlePlaceholder: L("タクシー", "Taxi", "出租车", "택시", "計程車"),
     fields: [
-      { key: "companyName", label: L("会社名", "Company", "公司", "회사명"), placeholder: "駅前タクシー" },
-      { key: "phone", label: L("電話", "Phone", "电话", "전화"), placeholder: "03-1234-5678", tel: true },
+      { key: "companyName", label: L("会社名", "Company", "公司", "회사명", "公司"), placeholder: "駅前タクシー" },
+      { key: "phone", label: L("電話", "Phone", "电话", "전화", "電話"), placeholder: "03-1234-5678", tel: true },
       {
         key: "note",
-        label: L("備考", "Note", "备注", "비고"),
+        label: L("備考", "Note", "备注", "비고", "備註"),
         placeholder: "フロントで手配できます",
         multiline: true,
         optional: true,
@@ -65,24 +65,24 @@ export const FACILITY_INFO_PRESETS: FacilityInfoPreset[] = [
   {
     type: "laundry",
     tone: "slate",
-    titlePlaceholder: L("ランドリー", "Laundry", "洗衣房", "세탁실"),
+    titlePlaceholder: L("ランドリー", "Laundry", "洗衣房", "세탁실", "洗衣房"),
     fields: [
-      { key: "hours", label: L("時間", "Hours", "时间", "시간"), placeholder: "6:00–24:00" },
-      { key: "priceNote", label: L("料金", "Price", "费用", "요금"), placeholder: "洗濯 300円 / 乾燥 100円" },
-      { key: "contact", label: L("連絡先", "Contact", "联系方式", "연락처"), placeholder: "内線9", tel: true },
+      { key: "hours", label: L("時間", "Hours", "时间", "시간", "時間"), placeholder: "6:00–24:00" },
+      { key: "priceNote", label: L("料金", "Price", "费用", "요금", "費用"), placeholder: "洗濯 300円 / 乾燥 100円" },
+      { key: "contact", label: L("連絡先", "Contact", "联系方式", "연락처", "聯絡方式"), placeholder: "内線9", tel: true },
     ],
   },
   {
     type: "parking",
     tone: "slate",
-    titlePlaceholder: L("駐車場", "Parking", "停车场", "주차장"),
+    titlePlaceholder: L("駐車場", "Parking", "停车场", "주차장", "停車場"),
     fields: [
-      { key: "capacity", label: L("台数", "Capacity", "车位数", "수용 대수"), placeholder: "50台" },
-      { key: "fee", label: L("料金", "Fee", "费用", "요금"), placeholder: "宿泊者無料" },
-      { key: "address", label: L("場所", "Location", "地点", "위치"), placeholder: "ホテル敷地内" },
+      { key: "capacity", label: L("台数", "Capacity", "车位数", "수용 대수", "車位數"), placeholder: "50台" },
+      { key: "fee", label: L("料金", "Fee", "费用", "요금", "費用"), placeholder: "宿泊者無料" },
+      { key: "address", label: L("場所", "Location", "地点", "위치", "地點"), placeholder: "ホテル敷地内" },
       {
         key: "note",
-        label: L("備考", "Note", "备注", "비고"),
+        label: L("備考", "Note", "备注", "비고", "備註"),
         placeholder: "満車時はフロントへ",
         multiline: true,
         optional: true,
@@ -92,13 +92,13 @@ export const FACILITY_INFO_PRESETS: FacilityInfoPreset[] = [
   {
     type: "breakfast",
     tone: "amber",
-    titlePlaceholder: L("朝食", "Breakfast", "早餐", "조식"),
+    titlePlaceholder: L("朝食", "Breakfast", "早餐", "조식", "早餐"),
     fields: [
-      { key: "time", label: L("時間", "Hours", "时间", "시간"), placeholder: "6:30–9:30" },
-      { key: "location", label: L("会場", "Venue", "地点", "장소"), placeholder: "1F レストラン" },
+      { key: "time", label: L("時間", "Hours", "时间", "시간", "時間"), placeholder: "6:30–9:30" },
+      { key: "location", label: L("会場", "Venue", "地点", "장소", "地點"), placeholder: "1F レストラン" },
       {
         key: "menu",
-        label: L("メニュー", "Menu", "菜单", "메뉴"),
+        label: L("メニュー", "Menu", "菜单", "메뉴", "選單"),
         placeholder: "和洋ビュッフェ",
         multiline: true,
         optional: true,
@@ -108,20 +108,20 @@ export const FACILITY_INFO_PRESETS: FacilityInfoPreset[] = [
   {
     type: "spa",
     tone: "sky",
-    titlePlaceholder: L("スパ・温泉", "Spa / Onsen", "SPA / 温泉", "스파 · 온천"),
+    titlePlaceholder: L("スパ・温泉", "Spa / Onsen", "SPA / 温泉", "스파 · 온천", "SPA / 溫泉"),
     fields: [
-      { key: "hours", label: L("時間", "Hours", "时间", "시간"), placeholder: "15:00–24:00 / 6:00–10:00" },
-      { key: "location", label: L("場所", "Floor", "地点", "장소"), placeholder: "2F" },
+      { key: "hours", label: L("時間", "Hours", "时间", "시간", "時間"), placeholder: "15:00–24:00 / 6:00–10:00" },
+      { key: "location", label: L("場所", "Floor", "地点", "장소", "地點"), placeholder: "2F" },
       {
         key: "description",
-        label: L("ご案内", "Details", "说明", "안내"),
+        label: L("ご案内", "Details", "说明", "안내", "說明"),
         placeholder: "タオルは客室からご持参ください",
         multiline: true,
         optional: true,
       },
       {
         key: "note",
-        label: L("備考", "Note", "备注", "비고"),
+        label: L("備考", "Note", "备注", "비고", "備註"),
         placeholder: "補足があれば入力",
         multiline: true,
         optional: true,
@@ -131,13 +131,13 @@ export const FACILITY_INFO_PRESETS: FacilityInfoPreset[] = [
   {
     type: "restaurant",
     tone: "amber",
-    titlePlaceholder: L("レストラン", "Restaurant", "餐厅", "레스토랑"),
+    titlePlaceholder: L("レストラン", "Restaurant", "餐厅", "레스토랑", "餐廳"),
     fields: [
-      { key: "time", label: L("時間", "Hours", "时间", "시간"), placeholder: "7:00–22:00" },
-      { key: "location", label: L("場所", "Location", "地点", "장소"), placeholder: "1F" },
+      { key: "time", label: L("時間", "Hours", "时间", "시간", "時間"), placeholder: "7:00–22:00" },
+      { key: "location", label: L("場所", "Location", "地点", "장소", "地點"), placeholder: "1F" },
       {
         key: "menu",
-        label: L("内容", "Details", "内容", "내용"),
+        label: L("内容", "Details", "内容", "내용", "內容"),
         placeholder: "朝食ビュッフェ / ディナー",
         multiline: true,
         optional: true,
@@ -184,6 +184,7 @@ export function facilityDefaultIcon(type: string): string {
 
 export function facilityFieldLabel(field: FacilityFieldDef, locale: string): string {
   if (locale === "en") return field.label.en;
+  if (locale === "zh-TW") return field.label["zh-TW"];
   if (locale === "zh") return field.label.zh;
   if (locale === "ko") return field.label.ko;
   return field.label.ja;
@@ -191,6 +192,7 @@ export function facilityFieldLabel(field: FacilityFieldDef, locale: string): str
 
 export function facilityTitlePlaceholder(preset: FacilityInfoPreset, locale: string): string {
   if (locale === "en") return preset.titlePlaceholder.en;
+  if (locale === "zh-TW") return preset.titlePlaceholder["zh-TW"];
   if (locale === "zh") return preset.titlePlaceholder.zh;
   if (locale === "ko") return preset.titlePlaceholder.ko;
   return preset.titlePlaceholder.ja;

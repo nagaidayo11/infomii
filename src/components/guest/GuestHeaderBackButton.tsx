@@ -9,6 +9,7 @@ type GuestHeaderBackButtonProps = {
 
 function backLabel(locale: string): string {
   if (locale === "ko") return "뒤로";
+  if (locale === "zh-TW") return "返回";
   if (locale === "zh") return "返回";
   if (locale === "en") return "Back";
   return "戻る";

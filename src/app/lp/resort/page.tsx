@@ -1,3 +1,4 @@
+import { languagePath, alternatesFor, ogLocale } from "@/lib/seo/locales";
 import { landingLanguage } from "@/lib/lp/language";
 import { localizeLp, lpText } from "@/lib/lp/lp-text";
 import type { Metadata } from "next";
@@ -41,14 +42,17 @@ const japaneseMetadata: Metadata = {
 /** Vertical keyword LP: resort-specific copy + shared product/pricing. */
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await landingLanguage();
-  if (lang === "ja") return japaneseMetadata;
+  const alternates = alternatesFor(`${appUrl}/lp/resort`, lang);
+  if (lang === "ja") return { ...japaneseMetadata, alternates, openGraph: {
+    ...japaneseMetadata.openGraph, locale: ogLocale.ja, url: alternates.canonical,
+  } };
   const tr = lpText(lang);
   const title = tr("リゾートホテル向けインフォメーション｜スマホ案内を無料ではじめる | Infomii");
   const description = tr("リゾートホテルの滞在案内・体験導線・食事時間を、ゲストのスマホで見せる。紙の差し替え不要。無料で1ページから公開。");
   return {
-    title: { absolute: title }, description, alternates: japaneseMetadata.alternates,
+    title: { absolute: title }, description, alternates,
     openGraph: {
-      ...japaneseMetadata.openGraph,
+      ...japaneseMetadata.openGraph, locale: ogLocale[lang], url: alternates.canonical,
       title: tr("リゾートホテル向けインフォメーション | Infomii"),
       description: tr("滞在中の案内をスマホに。送迎・アクティビティ・食事時間をQRで統一。"),
     },
@@ -67,12 +71,12 @@ export default async function LpResortPage() {
     <>
       <JsonLd
         data={[
-          organizationJsonLd(),
-          websiteJsonLd(),
-          softwareApplicationJsonLd(),
+          organizationJsonLd(lang),
+          websiteJsonLd(lang),
+          softwareApplicationJsonLd(lang),
           breadcrumbJsonLd([
-            { name: tr("ホーム"), path: "/lp/business" },
-            { name: tr("リゾート向け"), path: "/lp/resort" },
+            { name: tr("ホーム"), path: languagePath("/lp/business", lang) },
+            { name: tr("リゾート向け"), path: languagePath("/lp/resort", lang) },
           ]),
           faqJsonLd(localizeLp(RESORT_LP_CONTENT.faq, lang)),
         ]}

@@ -1,3 +1,4 @@
+import { languagePath, alternatesFor, ogLocale } from "@/lib/seo/locales";
 import { landingLanguage } from "@/lib/lp/language";
 import { siteText } from "@/lib/site/text";
 import s from "../../journal.module.css";
@@ -38,14 +39,15 @@ export async function generateMetadata({
     };
   }
   const title = tr(category.label);
+  const alternates = alternatesFor(`${appUrl}/blog/category/${category.id}`, lang);
   return {
     title,
     description: tr(category.description),
-    alternates: { canonical: `/blog/category/${category.id}` },
+    alternates,
     openGraph: {
       title: `${title} | Infomii Blog`,
       description: tr(category.description),
-      url: `${appUrl}/blog/category/${category.id}`,
+      url: alternates.canonical, locale: ogLocale[lang],
       type: "website",
     },
   };
@@ -66,18 +68,18 @@ export default async function BlogCategoryPage({
     <main className={s.wrap}>
       <JsonLd
         data={[
-          organizationJsonLd(),
-          websiteJsonLd(),
+          organizationJsonLd(lang),
+          websiteJsonLd(lang),
           breadcrumbJsonLd([
-            { name: tr("ホーム"), path: "/lp/business" },
-            { name: tr("ブログ"), path: "/blog" },
-            { name: tr(category.label), path: `/blog/category/${category.id}` },
+            { name: tr("ホーム"), path: languagePath("/lp/business", lang) },
+            { name: tr("ブログ"), path: languagePath("/blog", lang) },
+            { name: tr(category.label), path: languagePath(`/blog/category/${category.id}`, lang) },
           ]),
           itemListJsonLd(
             `${tr(category.label)}`,
             posts.map((post) => ({
               name: post.title,
-              path: `/blog/${post.slug}`,
+              path: languagePath(`/blog/${post.slug}`, lang),
             })),
           ),
         ]}

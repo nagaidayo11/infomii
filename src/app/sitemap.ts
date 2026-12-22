@@ -1,3 +1,5 @@
+import { alternatesFor, isLocalizedPath } from "@/lib/seo/locales";
+import { SUPPORTED_LOCALES } from "@/lib/localized-content";
 import type { MetadataRoute } from "next";
 import { BLOG_CATEGORIES, getAllPosts, getPostCategoryIds } from "@/lib/blog";
 import {
@@ -63,7 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "1970-01-01",
   );
 
-  return [
+  const entries: MetadataRoute.Sitemap = [
     { url: `${appUrl}/lp/business`, lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: `${appUrl}/lp/resort`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${appUrl}/lp/spa`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
@@ -108,4 +110,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${appUrl}/commerce`, lastModified: now, changeFrequency: "monthly", priority: 0.3 },
     { url: `${appUrl}/refund`, lastModified: now, changeFrequency: "monthly", priority: 0.3 },
   ];
+  return entries.flatMap(entry => {
+    if (!isLocalizedPath(new URL(entry.url).pathname)) return [entry];
+    const { languages } = alternatesFor(entry.url, "ja");
+    return [entry.url, ...SUPPORTED_LOCALES.map(lang => alternatesFor(entry.url, lang).canonical)]
+      .map(url => ({ ...entry, url, alternates: { languages } }));
+  });
 }

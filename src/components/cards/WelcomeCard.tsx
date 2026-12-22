@@ -44,7 +44,7 @@ export function WelcomeCard({ card, locale = "ja" }: WelcomeCardProps) {
   const labels =
     locale === "ko"
       ? { messagePlaceholder: "환영 메시지" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { messagePlaceholder: "歡迎資訊" } : locale === "zh"
         ? { messagePlaceholder: "欢迎信息" }
         : locale === "en"
           ? { messagePlaceholder: "Welcome message" }

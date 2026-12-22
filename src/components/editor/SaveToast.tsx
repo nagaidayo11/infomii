@@ -9,16 +9,15 @@ import { useEffect, useState } from "react";
  */
 export function SaveToast({ lastSavedAt }: { lastSavedAt: number | null }) {
   const tr = useSiteText();
-  const [show, setShow] = useState(false);
+  const [expired, setExpired] = useState<number | null>(null);
 
   useEffect(() => {
     if (lastSavedAt == null) return;
-    setShow(true);
-    const t = setTimeout(() => setShow(false), 2000);
+    const t = setTimeout(() => setExpired(lastSavedAt), 2000);
     return () => clearTimeout(t);
   }, [lastSavedAt]);
 
-  if (!show) return null;
+  if (lastSavedAt == null || lastSavedAt === expired) return null;
 
   return (
     <div

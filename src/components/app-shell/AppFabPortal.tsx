@@ -1,7 +1,8 @@
 "use client";
+import { useHydrated } from "@/lib/use-hydrated";
 import { useSiteText } from "@/components/SiteLanguage";
 
-import { useEffect, useState } from "react";
+
 import { createPortal } from "react-dom";
 import { AppIconCompose } from "./icons/AppIconSet";
 import { APP_FAB_BOTTOM_OFFSET } from "./app-tab-metrics";
@@ -19,11 +20,9 @@ export function AppFabPortal({
   ariaLabel = "新規ページを作成",
 }: AppFabPortalProps) {
   const tr = useSiteText();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useHydrated();
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+
 
   if (!mounted) return null;
 

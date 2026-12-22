@@ -13,7 +13,7 @@ export const copy = {
     compare: "What changes for your team?",
     rows: [["Replace printed notices","Update one page and keep the same QR code."],["Repeat directions at reception","Share maps and directions before guests ask."],["Maintain separate translations","Business translates your guide when you publish."]],
     month: "/month", year: "/year", plans: [[`Up to ${pages.free} pages`,"Templates and QR sharing","Draft and publish controls"],[`Up to ${pages.pro} published pages`,"Page analytics","Coupons and announcements"],["Unlimited published pages","Automatic translation","Team roles and CSV reports"]],
-    faq: [["Do guests need an app?","No. Scanning the QR code opens the guide in a browser."],["Can I start for free?","Yes. Sign up without a credit card and publish your first guide."],["Which languages are available?","Business supports Japanese, English, Korean and Simplified Chinese for guest guides."]],
+    faq: [["Do guests need an app?","No. Scanning the QR code opens the guide in a browser."],["Can I start for free?","Yes. Sign up without a credit card and publish your first guide."],["Which languages are available?","Business supports Japanese, English, Korean, Simplified Chinese and Traditional Chinese for guest guides."]],
     end: "Start with one guide today", links:["Blog","Contact","Terms","Privacy"], note:"Contact, terms, and privacy are available in this language."
   },
   ko: {
@@ -28,10 +28,24 @@ export const copy = {
     compare:"현장 업무가 어떻게 달라지나요?",
     rows:[["인쇄물 교체","QR 코드는 그대로 두고 페이지만 수정하세요."],["반복되는 길 안내","지도와 이동 경로를 미리 공유하세요."],["언어별 안내문 관리","Business에서는 공개할 때 자동으로 번역됩니다."]],
     month:"/월",year:"/년",plans:[[`최대 ${pages.free}페이지`,"템플릿 및 QR 코드 공유","임시 저장 및 공개"],[`최대 ${pages.pro}페이지 공개`,"조회 분석","쿠폰과 공지사항"],["공개 페이지 무제한","자동 번역","팀 권한 관리 및 CSV 보고서"]],
-    faq:[["고객이 앱을 설치해야 하나요?","아니요. QR 코드를 스캔하면 브라우저에서 안내 페이지가 열립니다."],["무료로 시작할 수 있나요?","네. 신용카드 없이 가입하고 첫 안내 페이지를 공개할 수 있습니다."],["어떤 언어를 지원하나요?","Business의 고객 안내는 일본어, 영어, 한국어, 중국어 간체를 지원합니다."]],
+    faq:[["고객이 앱을 설치해야 하나요?","아니요. QR 코드를 스캔하면 브라우저에서 안내 페이지가 열립니다."],["무료로 시작할 수 있나요?","네. 신용카드 없이 가입하고 첫 안내 페이지를 공개할 수 있습니다."],["어떤 언어를 지원하나요?","Business의 고객 안내는 일본어, 영어, 한국어, 중국어 간체와 번체를 지원합니다."]],
     end:"첫 안내 페이지를 만들어 보세요",links:["블로그","문의","이용약관","개인정보 처리방침"],note:"문의, 이용약관, 개인정보 처리방침도 이 언어로 볼 수 있습니다."
   },
-  zh: {
+  "zh-TW": {
+    business:["飯店與民宿","讓員工隨時更新住客指南","住客掃描 QR Code 即可檢視 Wi-Fi、早餐時間和退房流程。櫃檯可直接更新內容，無需重新印刷客房指南。","早餐","花園餐廳 · 早上 7 點至 10 點","退房","請在上午 11 點前將鑰匙交還櫃檯。"],
+    spa:["溫泉與水療","掃描 QR Code檢視開放時間和泡湯須知","集中介紹營業時間、毛巾租借方式和入浴規則。清潔期間臨時關閉浴池，也能隨時更新通知。","公共浴池","每天 06:00–10:00、15:00–23:00 開放","毛巾","請到櫃檯領取。"],
+    resort:["度假村","讓住客隨時掌握最新行程","集中展示接駁車時刻表、體驗活動和餐飲資訊。天氣變化時，只需更新一次，所有住客都能看到。","機場接駁車","上午 9 點在正門集合。","皮划艇","請在下午 5 點前到活動服務檯預約。"],
+    nav:["主要優勢","演示","價格","登入","免費開始"],
+    trust:["無需信用卡","幾分鐘即可發佈","隨時修改"],
+    how:"從選擇模板到分享QR Code",
+    steps:[["選擇模板","先整理客人最常問的問題。"],["新增照片和說明","安排文字、地圖和連結，預覽手機上的顯示效果。"],["分享QR Code","將QR Code放在客房或櫃檯，客人掃描 QR Code 即可在瀏覽器中檢視。"]],
+    sample:"住客指南示例",demo:"體驗編輯器",more:"檢視示例頁面",
+    compare:"日常工作會有哪些變化？",
+    rows:[["更換紙質通知","直接更新頁面，QR Code保持不變。"],["反覆為客人指路","提前分享地圖和路線。"],["分別維護各語言版本","Business 方案可在發佈時自動翻譯。"]],
+    month:"/月",year:"/年",plans:[[`最多 ${pages.free} 個頁面`,"模板和QR Code分享","儲存草稿和發佈"],[`最多發佈 ${pages.pro} 個頁面`,"瀏覽量分析","優惠券和公告"],["發佈頁面數量不限","自動翻譯","團隊許可權管理和 CSV 報表"]],
+    faq:[["客人需要安裝應用嗎？","無需安裝。掃描 QR Code 後即可在瀏覽器中檢視指南。"],["可以免費使用嗎？","可以。註冊時無需信用卡，即可發佈第一份指南。"],["支援哪些語言？","Business 方案的住客指南支援日語、英語、韓語、簡體中文與繁體中文。"]],
+    end:"今天就建立第一份指南",links:["部落格","聯絡我們","使用條款","隱私政策"],note:"聯絡我們、使用條款和隱私政策也可以用當前語言檢視。"
+  }, zh: {
     business:["酒店与民宿","让员工随时更新住客指南","住客扫码即可查看 Wi-Fi、早餐时间和退房流程。前台可直接更新内容，无需重新印刷客房指南。","早餐","花园餐厅 · 早上 7 点至 10 点","退房","请在上午 11 点前将钥匙交还前台。"],
     spa:["温泉与水疗","扫码查看开放时间和泡汤须知","集中介绍营业时间、毛巾租借方式和入浴规则。清洁期间临时关闭浴池，也能随时更新通知。","公共浴池","每天 06:00–10:00、15:00–23:00 开放","毛巾","请到前台领取。"],
     resort:["度假村","让住客随时掌握最新行程","集中展示接驳车时刻表、体验活动和餐饮信息。天气变化时，只需更新一次，所有住客都能看到。","机场接驳车","上午 9 点在正门集合。","皮划艇","请在下午 5 点前到活动服务台预约。"],
@@ -43,7 +57,7 @@ export const copy = {
     compare:"日常工作会有哪些变化？",
     rows:[["更换纸质通知","直接更新页面，二维码保持不变。"],["反复为客人指路","提前分享地图和路线。"],["分别维护各语言版本","Business 方案可在发布时自动翻译。"]],
     month:"/月",year:"/年",plans:[[`最多 ${pages.free} 个页面`,"模板和二维码分享","保存草稿和发布"],[`最多发布 ${pages.pro} 个页面`,"浏览量分析","优惠券和公告"],["发布页面数量不限","自动翻译","团队权限管理和 CSV 报表"]],
-    faq:[["客人需要安装应用吗？","无需安装。扫码后即可在浏览器中查看指南。"],["可以免费使用吗？","可以。注册时无需信用卡，即可发布第一份指南。"],["支持哪些语言？","Business 方案的住客指南支持日语、英语、韩语和简体中文。"]],
+    faq:[["客人需要安装应用吗？","无需安装。扫码后即可在浏览器中查看指南。"],["可以免费使用吗？","可以。注册时无需信用卡，即可发布第一份指南。"],["支持哪些语言？","Business 方案的住客指南支持日语、英语、韩语、简体中文和繁体中文。"]],
     end:"今天就创建第一份指南",links:["博客","联系我们","使用条款","隐私政策"],note:"联系我们、使用条款和隐私政策也可以用当前语言查看。"
   }
 } as const;

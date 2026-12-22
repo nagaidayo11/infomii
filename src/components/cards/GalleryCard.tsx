@@ -37,7 +37,7 @@ export function GalleryCard({ card, locale = "ja" }: GalleryCardProps) {
   const labels =
     locale === "ko"
       ? { emptyImage: "이미지", titlePlaceholder: "갤러리", captionPlaceholder: "캡션" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { emptyImage: "圖片", titlePlaceholder: "相簿", captionPlaceholder: "說明" } : locale === "zh"
         ? { emptyImage: "图片", titlePlaceholder: "图库", captionPlaceholder: "说明" }
         : locale === "en"
           ? { emptyImage: "Image", titlePlaceholder: "Gallery", captionPlaceholder: "Caption" }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   createStripeCheckoutSession,
   createStripePortalSession,
@@ -76,14 +76,14 @@ export function CheckoutButton({
   const isPaidPlan = subscription?.plan === "pro" || subscription?.plan === "business";
   const isActive = subscription?.status === "active" || subscription?.status === "trialing";
   const shouldOpenPortal = isPaidPlan && isActive;
-  const buttonLabel = useMemo(() => {
+  const buttonLabel = (() => {
     if (!adaptiveBusinessCta || plan !== "business") {
       return children;
     }
     if (!shouldOpenPortal) return tr("Businessプランを申し込む");
     if (subscription?.plan === "business") return tr("請求情報を管理");
     return tr("Businessプランへアップグレード");
-  }, [adaptiveBusinessCta, plan, shouldOpenPortal, subscription?.plan, children, lang]);
+  })();
 
   const handleClick = async () => {
     if (loading) return;
@@ -97,11 +97,11 @@ export function CheckoutButton({
     if (supabase) {
       const { data: { session }, error: sessionError } = await supabase.auth.getSession();
       if (sessionError && isLoginRequiredMessage(String(sessionError.message ?? ""))) {
-        window.location.href = buildBillingLoginHref();
+        window.location.assign(buildBillingLoginHref());
         return;
       }
       if (!session?.access_token) {
-        window.location.href = buildBillingLoginHref();
+        window.location.assign(buildBillingLoginHref());
         return;
       }
     }
@@ -112,12 +112,12 @@ export function CheckoutButton({
 
       if (shouldUseAppleIapBilling() && isNativeIapAvailable()) {
         if (shouldOpenPortal && subscription?.billingProvider === "apple") {
-          window.location.href = "/settings/billing";
+          window.location.assign("/settings/billing");
           return;
         }
         if (!shouldOpenPortal) {
           await purchaseAppleSubscription(plan, interval === "yearly" ? "yearly" : "monthly");
-          window.location.href = "/settings/billing?billing=success";
+          window.location.assign("/settings/billing?billing=success");
           return;
         }
       }
@@ -130,22 +130,22 @@ export function CheckoutButton({
           successPath: "/dashboard?billing=success",
           cancelPath: "/lp/business#pricing-plans",
         });
-      window.location.href = url;
+      window.location.assign(url);
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
       if (isLoginRequiredMessage(msg)) {
-        window.location.href = buildBillingLoginHref();
+        window.location.assign(buildBillingLoginHref());
         return;
       }
       if (msg.includes("すでに有料プランです")) {
         try {
           const portalUrl = await createStripePortalSession();
-          window.location.href = portalUrl;
+          window.location.assign(portalUrl);
           return;
         } catch (portalError) {
           const portalMsg = portalError instanceof Error ? portalError.message : String(portalError);
           if (isLoginRequiredMessage(portalMsg)) {
-            window.location.href = buildBillingLoginHref();
+            window.location.assign(buildBillingLoginHref());
             return;
           }
           setLoading(false);

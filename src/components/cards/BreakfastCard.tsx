@@ -43,7 +43,7 @@ export function BreakfastCard({ card, locale = "ja" }: BreakfastCardProps) {
   const labels =
     locale === "ko"
       ? { time: "시간", location: "장소", titlePlaceholder: "조식", menuPlaceholder: "메뉴", locationPlaceholder: "1층 다이닝" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { time: "時間", location: "地點", titlePlaceholder: "早餐", menuPlaceholder: "選單", locationPlaceholder: "1層餐廳" } : locale === "zh"
         ? { time: "时间", location: "地点", titlePlaceholder: "早餐", menuPlaceholder: "菜单", locationPlaceholder: "1层餐厅" }
         : locale === "en"
           ? { time: "Hours", location: "Venue", titlePlaceholder: "Breakfast", menuPlaceholder: "Menu", locationPlaceholder: "1F Dining" }

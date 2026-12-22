@@ -60,7 +60,13 @@ export function SpaCard({ card, locale = "ja" }: SpaCardProps) {
           descPlaceholder: "안내（수건 등）",
           notePlaceholder: "비고",
         }
-      : locale === "zh"
+      : locale === "zh-TW" ? {
+            time: "時間",
+            location: "地點",
+            titlePlaceholder: "SPA / 溫泉",
+            descPlaceholder: "說明（毛巾等）",
+            notePlaceholder: "備註",
+          } : locale === "zh"
         ? {
             time: "时间",
             location: "地点",

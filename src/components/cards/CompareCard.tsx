@@ -36,7 +36,7 @@ export function CompareCard({ card, isSelected = false, locale = "ja" }: Compare
   const labels =
     locale === "ko"
       ? { title: "비교", left: "왼쪽", right: "오른쪽", placeholder: "비교", corner: "항목" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { title: "比較", left: "左側", right: "右側", placeholder: "比較", corner: "專案" } : locale === "zh"
         ? { title: "比较", left: "左侧", right: "右侧", placeholder: "比较", corner: "项目" }
         : locale === "en"
           ? { title: "Compare", left: "Left", right: "Right", placeholder: "Compare", corner: "Details" }

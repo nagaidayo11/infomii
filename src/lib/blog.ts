@@ -1,3 +1,4 @@
+import { isLocalizedPath, languagePath } from "./seo/locales";
 import type { SupportedLocale } from "@/lib/localized-content";
 import articles from "./site/articles.json";
 import fs from "node:fs";
@@ -156,7 +157,7 @@ const headingLabels = new Map([
 
 const TOC_SKIP_HEADINGS = /^(内部リンク候補|内部リンク|⑤ CTA)/;
 
-function extractFaqFromMarkdown(markdown: string): BlogFaqItem[] {
+function extractFaqFromMarkdown(markdown: string, original: string): BlogFaqItem[] {
   const lines = markdown.split(/\r?\n/);
   const items: BlogFaqItem[] = [];
   let inFaq = false;
@@ -175,11 +176,12 @@ function extractFaqFromMarkdown(markdown: string): BlogFaqItem[] {
     current = null;
   };
 
-  for (const raw of lines) {
+  const sourceLines = original.split(/\r?\n/);
+  for (const [index, raw] of lines.entries()) {
     const line = raw.trim();
     const h2 = line.match(/^##\s+(.+)$/);
     if (h2) {
-      if (/よくある質問/.test(h2[1])) {
+      if (/よくある質問/.test(sourceLines[index])) {
         inFaq = true;
         flush();
         continue;
@@ -308,9 +310,9 @@ function readMarkdownFile(filePath: string, lang: SupportedLocale): BlogPost {
   const raw = fs.readFileSync(filePath, "utf8");
   const { frontmatter, body: original } = parseFrontmatter(raw);
   const translations: Record<string, string[]> = articles;
-  const index = ["en", "ko", "zh"].indexOf(lang);
+  const index = ["en", "ko", "zh", "zh-TW"].indexOf(lang);
   // Keep Markdown structure, links and frontmatter identifiers in the original file.
-  const translate = (line: string) => line.split(/(^#{1,5} |^\d+\. |^- |\||\*\*|\[|\]\([^)]+\)|｜|^> )/).map((part, i) => {
+  const translate = (line: string) => translations[line]?.[index] ?? line.split(/(^#{1,5} |^\d+\. |^- |\||\*\*|\[|\]\([^)]+\)|｜|^> )/).map((part, i) => {
     if (i % 2) return part;
     const translated = translations[part.trim()]?.[index];
     return translated ? part.replace(/\S.*\S|\S/, () => translated) : part;
@@ -336,9 +338,10 @@ function readMarkdownFile(filePath: string, lang: SupportedLocale): BlogPost {
     description,
     relatedSlugs: frontmatter.related?.split(/,\s*/),
     content: body,
-    contentHtml: rendered.html,
+    contentHtml: rendered.html.replace(/href="(\/[^"?]+)"/g, (match, href: string) =>
+      isLocalizedPath(href.split("#")[0]) ? `href="${languagePath(href, lang)}"` : match),
     headings: rendered.headings,
-    faq: extractFaqFromMarkdown(body),
+    faq: extractFaqFromMarkdown(body, original),
   };
 }
 

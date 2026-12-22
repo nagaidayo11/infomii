@@ -34,7 +34,7 @@ export function RestaurantCard({ card, isSelected, locale = "ja" }: RestaurantCa
   const labels =
     locale === "ko"
       ? { time: "시간", location: "장소", titlePlaceholder: "레스토랑", menuPlaceholder: "메뉴" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { time: "時間", location: "地點", titlePlaceholder: "餐廳", menuPlaceholder: "選單" } : locale === "zh"
         ? { time: "时间", location: "地点", titlePlaceholder: "餐厅", menuPlaceholder: "菜单" }
         : locale === "en"
           ? { time: "Time", location: "Location", titlePlaceholder: "Restaurant", menuPlaceholder: "Menu" }

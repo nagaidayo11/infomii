@@ -32,7 +32,7 @@ export function ButtonCard({ card, locale = "ja" }: ButtonCardProps) {
   const href = editable ? rawHref : resolveGuestHref(rawHref);
   const labels =
     locale === "ko" ? { buttonPlaceholder: "버튼" } :
-    locale === "zh" ? { buttonPlaceholder: "按钮" } :
+    locale === "zh-TW" ? { buttonPlaceholder: "按鈕" } : locale === "zh" ? { buttonPlaceholder: "按钮" } :
     locale === "en" ? { buttonPlaceholder: "Button" } :
     { buttonPlaceholder: "ボタン" };
   const label =

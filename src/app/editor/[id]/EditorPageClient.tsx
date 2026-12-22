@@ -47,22 +47,25 @@ export function EditorPageClient({ pageId, fromTemplate }: EditorPageClientProps
 
   useEffect(() => {
     if (!pageId) return;
-    if (loadedPageIdRef.current === pageId && !fromTemplate) {
-      // A cancelled resume used to leave this set while the screen stayed blank.
+    let cancelled = false;
+    const resume = () => queueMicrotask(() => {
+      if (cancelled) return;
       setPageFound(true);
       setLoaded(true);
-      return;
+    });
+    if (loadedPageIdRef.current === pageId && !fromTemplate) {
+      // A cancelled resume used to leave this set while the screen stayed blank.
+      resume();
+      return () => { cancelled = true; };
     }
     if (canResumeEditorPage(pageId)) {
       loadedPageIdRef.current = pageId;
-      setPageFound(true);
-      setLoaded(true);
+      resume();
       // SPA return from Quick Ops (or any other route): store is warm but may be stale.
       void syncLiveOpsIntoEditorStore(pageId);
-      return;
+      return () => { cancelled = true; };
     }
-    let cancelled = false;
-    setLoaded(false);
+    queueMicrotask(() => { if (!cancelled) setLoaded(false); });
     void Promise.all([getPage(pageId), getPageCards(pageId)]).then(async ([page, rows]) => {
       if (cancelled) return;
       if (page?.kind === "stamp") {

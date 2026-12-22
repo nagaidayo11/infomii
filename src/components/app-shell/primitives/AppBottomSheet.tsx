@@ -1,4 +1,5 @@
 "use client";
+import { useHydrated } from "@/lib/use-hydrated";
 
 import { useSiteText } from "@/components/SiteLanguage";
 
@@ -51,11 +52,9 @@ export function AppBottomSheet({
   const panelRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{ startY: number; startHeight: number } | null>(null);
   const [customHeight, setCustomHeight] = useState<{ height: number; size: AppBottomSheetSize } | null>(null);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useHydrated();
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+
 
   const startHandleDrag = useCallback(
     (event: ReactPointerEvent<HTMLButtonElement>) => {

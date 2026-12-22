@@ -1,6 +1,7 @@
 "use client";
+import { useHydrated } from "@/lib/use-hydrated";
 
-import { createContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useEffect, useMemo, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   detectClientShell,
@@ -39,16 +40,8 @@ export function ClientShellProvider({ children }: { children: ReactNode }) {
 
   /** SSR と初回 hydration で同じ値にする（UA / document はマウント後に反映） */
   const queryClient = useMemo(() => detectClientShellFromSearch(search), [search]);
-  const [client, setClient] = useState<ClientShell>(queryClient);
-
-  useEffect(() => {
-    setClient(
-      detectClientShell({
-        search,
-        userAgent: typeof navigator !== "undefined" ? navigator.userAgent : undefined,
-      }),
-    );
-  }, [search]);
+  const hydrated = useHydrated();
+  const client = hydrated ? detectClientShell({ search, userAgent: navigator.userAgent }) : queryClient;
 
   useEffect(() => {
     const ua = typeof navigator !== "undefined" ? navigator.userAgent : undefined;

@@ -50,7 +50,15 @@ export function TaxiCard({ card, isSelected, locale = "ja" }: TaxiCardProps) {
           notePlaceholder: "비고",
           titlePlaceholder: "택시",
         }
-      : locale === "zh"
+      : locale === "zh-TW" ? {
+            company: "公司",
+            phone: "電話",
+            note: "備註",
+            companyPlaceholder: "公司名稱",
+            phonePlaceholder: "電話號碼",
+            notePlaceholder: "備註",
+            titlePlaceholder: "計程車",
+          } : locale === "zh"
         ? {
             company: "公司",
             phone: "电话",

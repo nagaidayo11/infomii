@@ -173,7 +173,7 @@ export function GuestShellEditorForm({
     const nextTab: GuestShellTab = {
       id,
       type: "page",
-      label: { ja: "新規", en: "New", zh: "新", ko: "신규" },
+      label: { ja: "新規", en: "New", "zh-TW": "新", zh: "新", ko: "신규" },
       enabled: enabledCount < maxEnabledTabs,
       pageSlug: null,
       phone: null,

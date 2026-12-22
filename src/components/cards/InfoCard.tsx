@@ -160,7 +160,7 @@ export function InfoCard({ card, locale = "ja" }: InfoCardProps) {
   const localeLabels: LocaleLabels =
     locale === "ko"
       ? { empty: "라벨과 값을 추가", title: "제목", value: "값", label: "라벨", add: "+ 행 추가" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { empty: "請新增標籤和值", title: "標題", value: "值", label: "標籤", add: "+ 新增一行" } : locale === "zh"
         ? { empty: "请添加标签和值", title: "标题", value: "值", label: "标签", add: "+ 添加一行" }
         : locale === "en"
           ? { empty: "Add label and value", title: "Title", value: "Value", label: "Label", add: "+ Add row" }

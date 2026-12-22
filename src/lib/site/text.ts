@@ -4,7 +4,7 @@ import messages from "./messages.json";
 
 const dictionary: Record<string, string[]> = messages;
 export function siteText(lang: SupportedLocale) {
-  const index = ["en", "ko", "zh"].indexOf(lang);
+  const index = ["en", "ko", "zh", "zh-TW"].indexOf(lang);
   return (source: string) => index < 0 ? source : dictionary[source]?.[index] ?? source;
 }
 

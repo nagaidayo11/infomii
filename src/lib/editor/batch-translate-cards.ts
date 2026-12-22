@@ -78,7 +78,7 @@ function sourceTextOf(value: unknown): TranslationTarget | null {
   }
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
   const localized = value as Record<string, unknown>;
-  if (!("ja" in localized || "en" in localized || "zh" in localized || "ko" in localized || "source" in localized)) {
+  if (!("ja" in localized || "en" in localized || "zh" in localized || "zh-TW" in localized || "ko" in localized || "source" in localized)) {
     return null;
   }
   const source = contentSourceLocale(localized);
@@ -143,7 +143,7 @@ async function translateBatch(
     });
     if (!res.ok) throw new Error("batch translate failed");
     const data = (await res.json()) as {
-      items?: Array<{ i: number; ja?: string; en?: string; zh?: string; ko?: string }>;
+      items?: Array<{ i: number; ja?: string; en?: string; zh?: string; "zh-TW"?: string; ko?: string }>;
     };
     for (const item of Array.isArray(data.items) ? data.items : []) {
       const source = slice[item.i];
@@ -151,6 +151,7 @@ async function translateBatch(
       const bundle = {
         ja: typeof item.ja === "string" ? item.ja : "",
         en: typeof item.en === "string" ? item.en : "",
+        "zh-TW": item["zh-TW"] ?? "",
         zh: typeof item.zh === "string" ? item.zh : "",
         ko: typeof item.ko === "string" ? item.ko : "",
       };
@@ -172,16 +173,16 @@ function applyTranslations(
   if (direct) {
     const translated = cache.get(targetKey(direct));
     if (!translated) return { value, count: 0 };
-    return {
-      value: {
-        ja: translated.ja,
-        en: translated.en,
-        zh: translated.zh,
-        ko: translated.ko,
-        source: direct.source,
-      },
-      count: 1,
-    };
+    if (!missingLocales(value, direct.source, true)) return { value, count: 0 };
+    const next: Record<string, unknown> = typeof value === "string"
+      ? { [direct.source]: value }
+      : { ...(value as Record<string, unknown>) };
+    for (const locale of SUPPORTED_LOCALES) {
+      const existing = next[locale];
+      if (typeof existing !== "string" || !existing.trim()) next[locale] = translated[locale];
+    }
+    next.source = direct.source;
+    return { value: next, count: 1 };
   }
   if (value && typeof value === "object" && !Array.isArray(value)) {
     const next: Record<string, unknown> = {};

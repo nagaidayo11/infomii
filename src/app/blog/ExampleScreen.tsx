@@ -42,7 +42,7 @@ export function ExampleScreen({ title, cards, shell, lang }: {
         currentSlug={cards[0].id}
         guestShell={shell}
         onPreviewTab={(tab) => jump(tab.id)}
-        localizedTitles={{ en: "Hotel Aoba", ko: "호텔 아오바", zh: "青叶酒店" }}
+        localizedTitles={{ en: "Hotel Aoba", ko: "호텔 아오바", "zh-TW": "青葉飯店", zh: "青叶酒店" }}
       />
     </div>
   );

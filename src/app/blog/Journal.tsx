@@ -1,3 +1,4 @@
+import { languagePath } from "@/lib/seo/locales";
 import { landingLanguage } from "@/lib/lp/language";
 import { siteText } from "@/lib/site/text";
 import { ArticleSearch } from "./ArticleSearch";
@@ -46,14 +47,14 @@ export async function Topics({ active }: { active?: string }) {
   const tr = siteText(lang);
   return (
     <nav aria-label={tr("記事のカテゴリー")} className={s.topics}>
-      <Link aria-current={!active ? "page" : undefined} href="/blog">
+      <Link aria-current={!active ? "page" : undefined} href={languagePath("/blog", lang)}>
         {tr("すべて")}
       </Link>
       {BLOG_CATEGORIES.map((c) => (
         <Link
           key={c.id}
           aria-current={active === c.id ? "page" : undefined}
-          href={`/blog/category/${c.id}`}
+          href={languagePath(`/blog/category/${c.id}`, lang)}
         >
           {tr(c.label)}
         </Link>
@@ -75,7 +76,7 @@ export async function Articles({
   const tr = siteText(lang);
   const cards = posts.map((post) => (
     <li key={post.slug}>
-      <Link href={`/blog/${post.slug}`}>
+      <Link href={languagePath(`/blog/${post.slug}`, lang)}>
         <Cover post={post} />
         <span className={s.meta}>
           {tr(getPostCategories(post.slug)[0]?.label ?? "館内案内")}
@@ -97,14 +98,14 @@ export async function Articles({
   );
 }
 
-type Localized = { ja: string; en: string; ko: string; zh: string };
+type Localized = { ja: string; en: string; ko: string; zh: string; "zh-TW": string };
 type ExampleRow = { label: Localized; value: Localized };
 
-const home = { ja: "ホーム", en: "Home", ko: "홈", zh: "首页" };
-const details = { ja: "ご案内", en: "Details", ko: "안내", zh: "指南" };
-const more = { ja: "ご利用の前に", en: "Before you go", ko: "이용 전 안내", zh: "使用须知" };
-const steps = { ja: "手順", en: "Steps", ko: "이용 절차", zh: "步骤" };
-const gallery = { ja: "館内写真", en: "Photos", ko: "시설 사진", zh: "设施照片" };
+const home = { ja: "ホーム", en: "Home", ko: "홈", "zh-TW": "首頁", zh: "首页" };
+const details = { ja: "ご案内", en: "Details", ko: "안내", "zh-TW": "指南", zh: "指南" };
+const more = { ja: "ご利用の前に", en: "Before you go", ko: "이용 전 안내", "zh-TW": "使用須知", zh: "使用须知" };
+const steps = { ja: "手順", en: "Steps", ko: "이용 절차", "zh-TW": "步驟", zh: "步骤" };
+const gallery = { ja: "館内写真", en: "Photos", ko: "시설 사진", "zh-TW": "設施照片", zh: "设施照片" };
 
 type Icon = NonNullable<GuestShellConfig["tabs"][number]["icon"]>;
 type Section = {
@@ -141,7 +142,7 @@ function sectionsFor(slug: string, layout: ReturnType<typeof topicFor>["layout"]
     title: steps, items: items.map(row => ({ title: row.label, description: row.value })),
   });
   if (["hotel-qr-guide", "business-hotel-guide-minimum", "guest-info-mobile-ux"].includes(slug)) {
-    const wifi = { ja: "Wi-Fi", en: "Wi-Fi", ko: "Wi-Fi", zh: "Wi-Fi" };
+    const wifi = { ja: "Wi-Fi", en: "Wi-Fi", ko: "Wi-Fi", "zh-TW": "Wi-Fi", zh: "Wi-Fi" };
     return [
       section("info", "Wi-Fi接続案内", wifi, "wifi", {
         title: wifi, rows: [a, c], layout: "cards", tone: "emerald",

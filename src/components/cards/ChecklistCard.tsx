@@ -29,7 +29,7 @@ export function ChecklistCard({ card, isSelected = false, locale = "ja" }: Check
   const labels =
     locale === "ko"
       ? { empty: "항목을 추가하세요", titlePlaceholder: "체크리스트" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { empty: "請新增專案", titlePlaceholder: "清單" } : locale === "zh"
         ? { empty: "请添加项目", titlePlaceholder: "清单" }
         : locale === "en"
           ? { empty: "Add items", titlePlaceholder: "Checklist" }

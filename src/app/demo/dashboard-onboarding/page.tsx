@@ -2,7 +2,7 @@
 
 import { useSiteText } from "@/components/SiteLanguage";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { AppLayout } from "@/components/app";
@@ -26,6 +26,7 @@ function resolveState(raw: string | null): DemoState {
  */
 export default function DemoDashboardOnboardingPage() {
   const tr = useSiteText();
+  const [demoTime] = useState(() => Date.now());
   const searchParams = useSearchParams();
   const state = resolveState(searchParams.get("state"));
 
@@ -85,7 +86,7 @@ export default function DemoDashboardOnboardingPage() {
             pageId="demo-page"
             title={tr("館内案内（下書き）")}
             status="draft"
-            updatedAt={new Date(Date.now() - 1000 * 60 * 18).toISOString()}
+            updatedAt={new Date(demoTime - 1000 * 60 * 18).toISOString()}
           />
         ) : null}
 
@@ -94,7 +95,7 @@ export default function DemoDashboardOnboardingPage() {
             pageId="demo-page"
             title={tr("館内案内")}
             status="published"
-            updatedAt={new Date(Date.now() - 1000 * 60 * 60 * 5).toISOString()}
+            updatedAt={new Date(demoTime - 1000 * 60 * 60 * 5).toISOString()}
           />
         ) : null}
 

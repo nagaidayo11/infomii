@@ -1422,7 +1422,7 @@ export async function getCurrentHotelTranslationUsage(): Promise<TranslationUsag
 }
 
 export async function trackCurrentHotelTranslationRun(metadata?: {
-  locale?: "en" | "zh" | "ko";
+  locale?: "en" | "zh" | "zh-TW" | "ko";
   translatedItems?: number;
   /** editor の言語トグルからか、公開前の自動補完からか、プレビュー前の自動補完からか */
   source?: "editor_locale" | "pre_publish" | "preview";

@@ -1,4 +1,5 @@
 "use client";
+import { useHydrated } from "@/lib/use-hydrated";
 
 import { useSiteText } from "@/components/SiteLanguage";
 
@@ -70,11 +71,9 @@ export function DashboardSetupChecklist({
   canEdit,
 }: DashboardSetupChecklistProps) {
   const tr = useSiteText();
-  const [dismissed, setDismissed] = useState(true);
-
-  useEffect(() => {
-    setDismissed(readSetupChecklistDismissed());
-  }, []);
+  const hydrated = useHydrated();
+  const [closed, setDismissed] = useState(false);
+  const dismissed = !hydrated || closed || readSetupChecklistDismissed();
 
   const steps = useMemo(
     () =>
@@ -93,7 +92,6 @@ export function DashboardSetupChecklist({
   useEffect(() => {
     if (allDone && !dismissed) {
       writeSetupChecklistDismissed();
-      setDismissed(true);
     }
   }, [allDone, dismissed]);
 

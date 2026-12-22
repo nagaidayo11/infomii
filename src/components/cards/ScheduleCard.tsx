@@ -119,7 +119,7 @@ export function ScheduleCard({
   const labels =
     locale === "ko"
       ? { title: "운영 시간", day: "구분", time: "시간", label: "메모", titlePh: "제목" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { title: "營業時間", day: "分類", time: "時間", label: "備註", titlePh: "標題" } : locale === "zh"
         ? { title: "营业时间", day: "分类", time: "时间", label: "备注", titlePh: "标题" }
         : locale === "en"
           ? { title: "Opening Hours", day: "Category", time: "Time", label: "Note", titlePh: "Title" }

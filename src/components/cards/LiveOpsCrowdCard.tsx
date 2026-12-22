@@ -35,6 +35,7 @@ function statusLabelForLocale(
 ): string {
   const labels = LIVE_OPS_DEFINITIONS[opsKey].statusLabels[level];
   if (locale === "en") return labels.en;
+  if (locale === "zh-TW") return labels["zh-TW"];
   if (locale === "zh") return labels.zh;
   if (locale === "ko") return labels.ko;
   return labels.ja;
@@ -83,7 +84,7 @@ export function LiveOpsCrowdCard({
   const pillClass = STATUS_PILL[level] ?? STATUS_PILL.open;
   const tone = DESK_TONE[LEVEL_TONE[level] ?? "emerald"];
   const nowLabel =
-    locale === "en" ? "Now" : locale === "zh" ? "现在" : locale === "ko" ? "지금" : "いま";
+    locale === "en" ? "Now" : locale === "zh-TW" ? "現在" : locale === "zh" ? "现在" : locale === "ko" ? "지금" : "いま";
 
   async function saveNote(nextNote: string) {
     const nextContent = {

@@ -31,7 +31,7 @@ export function IconCard({ card, isSelected, locale = "ja" }: IconCardProps) {
   const labels =
     locale === "ko"
       ? { labelPlaceholder: "라벨", descriptionPlaceholder: "보충 설명" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { labelPlaceholder: "標籤", descriptionPlaceholder: "補充說明" } : locale === "zh"
         ? { labelPlaceholder: "标签", descriptionPlaceholder: "补充说明" }
         : locale === "en"
           ? { labelPlaceholder: "Label", descriptionPlaceholder: "Description" }

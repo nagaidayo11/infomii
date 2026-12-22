@@ -44,25 +44,14 @@ export function InlineEditable({
   const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement>(null);
 
   useEffect(() => {
-    if (!editing) setLocal(value);
-  }, [value, editing]);
-
-  useEffect(() => {
     if (editing) inputRef.current?.focus();
   }, [editing]);
 
-  const prevEditableRef = useRef(editable);
-  useEffect(() => {
-    if (prevEditableRef.current && !editable && editing) {
-      setEditing(false);
-      setLocal((prev) => {
-        const trimmed = prev.trim();
-        if (trimmed !== value) onSave(trimmed);
-        return value;
-      });
-    }
-    prevEditableRef.current = editable;
-  }, [editable, editing, value, onSave]);
+  const [wasEditable, setWasEditable] = useState(editable);
+  if (wasEditable !== editable) {
+    setWasEditable(editable);
+    if (!editable && editing) setEditing(false);
+  }
 
   const handleChange = (next: string) => {
     setLocal(next);
@@ -86,12 +75,14 @@ export function InlineEditable({
     if (!canInlineEdit) return;
     e.stopPropagation();
     onActivate?.();
+    if (!editing) setLocal(value);
     setEditing(true);
   };
 
   const handleFocus = () => {
     if (!canInlineEdit) return;
     onActivate?.();
+    if (!editing) setLocal(value);
     setEditing(true);
   };
 

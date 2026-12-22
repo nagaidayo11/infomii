@@ -1,6 +1,7 @@
 "use client";
+import { useHydrated } from "@/lib/use-hydrated";
 
-import { useEffect, useState } from "react";
+
 import Link from "next/link";
 
 const INSTAGRAM_SOURCES = new Set(["instagram", "ig", "insta"]);
@@ -9,13 +10,9 @@ const INSTAGRAM_SOURCES = new Set(["instagram", "ig", "insta"]);
  * Instagram等の流入向け。静かな1行バナー（?utm_source=instagram 等で表示）
  */
 export function LpInstagramBanner() {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const source = (params.get("utm_source") ?? params.get("ref") ?? "").toLowerCase();
-    if (INSTAGRAM_SOURCES.has(source)) setVisible(true);
-  }, []);
+  const hydrated = useHydrated();
+  const params = new URLSearchParams(hydrated ? window.location.search : "");
+  const visible = INSTAGRAM_SOURCES.has((params.get("utm_source") ?? params.get("ref") ?? "").toLowerCase());
 
   if (!visible) return null;
 

@@ -42,7 +42,12 @@ export function VideoCard({ card, isSelected = false, locale = "ja" }: VideoCard
           empty: "파일을 업로드하거나 설정에서 URL을 입력하세요.",
           badUrl: "지원하는 동영상 URL이 아닙니다.",
         }
-      : locale === "zh"
+      : locale === "zh-TW" ? {
+            titlePh: "影片",
+            capPh: "說明（可選）",
+            empty: "請上傳檔案或在設定中填寫連結。",
+            badUrl: "無法識別的影片連結。",
+          } : locale === "zh"
         ? {
             titlePh: "视频",
             capPh: "说明（可选）",

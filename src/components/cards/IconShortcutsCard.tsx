@@ -76,7 +76,7 @@ export function IconShortcutsCard({ card, locale = "ja" }: IconShortcutsCardProp
   const labels =
     locale === "ko"
       ? { empty: "바로가기를 추가", titlePlaceholder: "제목", labelPlaceholder: "라벨" }
-      : locale === "zh"
+      : locale === "zh-TW" ? { empty: "請新增快捷入口", titlePlaceholder: "標題", labelPlaceholder: "標籤" } : locale === "zh"
         ? { empty: "请添加快捷入口", titlePlaceholder: "标题", labelPlaceholder: "标签" }
         : locale === "en"
           ? { empty: "Add shortcuts", titlePlaceholder: "Title", labelPlaceholder: "Label" }

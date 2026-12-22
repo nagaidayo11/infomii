@@ -56,7 +56,7 @@ export function LpHero({
     const variant = params.get("variant");
     if (variant) {
       const idx = PERSONAL_HERO_TEMPLATES.findIndex((t) => t.id === variant);
-      if (idx >= 0) setActiveTemplateIndex(idx);
+      if (idx >= 0) requestAnimationFrame(() => setActiveTemplateIndex(idx));
     }
     if (params.get("focus") === "use-cases") {
       document.getElementById("use-cases")?.scrollIntoView({ behavior: "smooth", block: "start" });

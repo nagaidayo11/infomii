@@ -35,7 +35,10 @@ export function HighlightCard({ card, isSelected = false, locale = "ja" }: Highl
           titlePlaceholder: "제목",
           bodyPlaceholder: "내용",
         }
-      : locale === "zh"
+      : locale === "zh-TW" ? {
+            titlePlaceholder: "標題",
+            bodyPlaceholder: "內容",
+          } : locale === "zh"
         ? {
             titlePlaceholder: "标题",
             bodyPlaceholder: "内容",

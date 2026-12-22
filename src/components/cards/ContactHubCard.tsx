@@ -14,11 +14,11 @@ const CONTACT_LABELS = {
   ja: { title: "お問い合わせ", phone: "電話", email: "メール", map: "地図", note: "補足" },
   en: { title: "Contact", phone: "Phone", email: "Email", map: "Map", note: "Note" },
   ko: { title: "문의", phone: "전화", email: "이메일", map: "지도", note: "메모" },
-  zh: { title: "联系我们", phone: "电话", email: "邮箱", map: "地图", note: "备注" },
+  "zh-TW": { title: "聯絡我們", phone: "電話", email: "電子信箱", map: "地圖", note: "備註" }, zh: { title: "联系我们", phone: "电话", email: "邮箱", map: "地图", note: "备注" },
 } as const;
 
 function contactLabels(locale: string | undefined) {
-  if (locale === "en" || locale === "ko" || locale === "zh") return CONTACT_LABELS[locale];
+  if (locale === "en" || locale === "ko" || locale === "zh" || locale === "zh-TW") return CONTACT_LABELS[locale];
   return CONTACT_LABELS.ja;
 }
 

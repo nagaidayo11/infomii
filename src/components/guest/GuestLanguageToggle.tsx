@@ -23,7 +23,8 @@ type GuestLanguageToggleProps = {
 const LOCALES: Array<{ code: SupportedLocale; label: string }> = [
   { code: "ja", label: "日本語" },
   { code: "en", label: "English" },
-  { code: "zh", label: "中文" },
+  { code: "zh", label: "简体中文" },
+  { code: "zh-TW", label: "繁體中文" },
   { code: "ko", label: "한국어" },
 ];
 
@@ -43,6 +44,7 @@ function GlobeIcon({ className }: { className?: string }) {
 
 function menuCopy(locale: SupportedLocale) {
   if (locale === "ko") return { list: "언어", close: "닫기" };
+  if (locale === "zh-TW") return { list: "語言", close: "關閉" };
   if (locale === "zh") return { list: "语言", close: "关闭" };
   if (locale === "en") return { list: "Language", close: "Close" };
   return { list: "言語", close: "閉じる" };
@@ -51,6 +53,9 @@ function menuCopy(locale: SupportedLocale) {
 function editorHintCopy(locale: SupportedLocale) {
   if (locale === "ko") {
     return "편집 중에는 선택한 언어로 표시합니다. 미리보기, 공개, 공개 업데이트 때 다른 언어로 자동 번역됩니다. 번역 결과는 미리보기 또는 공개 페이지의 「Language」에서 확인할 수 있습니다.";
+  }
+  if (locale === "zh-TW") {
+    return "編輯時按所選語言顯示。預覽、發佈和更新已發佈頁面時會自動翻譯。翻譯結果可在預覽或公開頁面的「Language」中確認。";
   }
   if (locale === "zh") {
     return "编辑时按所选语言显示。预览、发布和更新已发布页面时会自动翻译。翻译结果可在预览或公开页面的「Language」中确认。";

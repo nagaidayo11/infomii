@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { useRef, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { appTabIndex, resolveAppTabId, type AppTabId } from "./app-tab-config";
 
 type AppTabTransitionProps = {
@@ -19,26 +19,19 @@ export function AppTabTransition({ children }: AppTabTransitionProps) {
   const tabId = resolveAppTabId(pathname);
   const key = transitionKey(pathname, tabId);
 
-  const prevKeyRef = useRef(key);
-  const tabIdRef = useRef(tabId);
-  const directionRef = useRef(0);
-
-  if (prevKeyRef.current !== key) {
-    const prevIdx = appTabIndex(tabIdRef.current);
-    const nextIdx = appTabIndex(tabId);
-    if (tabIdRef.current && tabId && prevIdx >= 0 && nextIdx >= 0) {
-      directionRef.current = nextIdx > prevIdx ? 1 : -1;
-    } else {
-      directionRef.current = 0;
-    }
-    prevKeyRef.current = key;
-    tabIdRef.current = tabId;
+  const [previous, setPrevious] = useState({ key, tabId, direction: 0 });
+  let direction = previous.direction;
+  if (previous.key !== key) {
+    const from = appTabIndex(previous.tabId);
+    const to = appTabIndex(tabId);
+    direction = previous.tabId && tabId && from >= 0 && to >= 0 ? Math.sign(to - from) : 0;
+    setPrevious({ key, tabId, direction });
   }
 
   const slide = reduceMotion ? 0 : 10;
   const floatY = reduceMotion ? 0 : 6;
   const duration = reduceMotion ? 0.1 : 0.2;
-  const direction = directionRef.current;
+
 
   const variants = {
     enter: (d: number) => ({

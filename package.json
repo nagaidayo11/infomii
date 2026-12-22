@@ -9,6 +9,7 @@
     "dev:local": "bash -lc 'ulimit -n 65536; HOSTNAME=127.0.0.1 next dev --hostname 127.0.0.1 --port 3000'",
     "build": "next build",
     "start": "next start",
+    "audit:i18n": "node scripts/audit-i18n.mjs",
     "lint": "eslint",
     "templates:previews:from-pool": "node scripts/generate-template-preview-files.mjs",
     "templates:previews:prompts": "node scripts/rewrite-template-preview-prompts.mjs",

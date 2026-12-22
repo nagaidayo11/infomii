@@ -2,7 +2,7 @@
 
 import { useSiteText } from "@/components/SiteLanguage";
 
-import { useCallback } from "react";
+
 import { IconTokenSelect } from "@/components/editor/IconTokenSelect";
 import { ImageUpload } from "@/components/editor/ImageUpload";
 import { useSaasEditorStore } from "./store";
@@ -39,19 +39,13 @@ export function StylePanel() {
   const style = selected.style || {};
   const content = selected.content || {};
 
-  const updateStyle = useCallback(
-    (patch: Record<string, unknown>) => {
+  const updateStyle = (patch: Record<string, unknown>) => {
       updateBlock(selected.id, { style: { ...selected.style, ...patch } });
-    },
-    [selected.id, selected.style, updateBlock]
-  );
+    };
 
-  const updateContent = useCallback(
-    (patch: Record<string, unknown>) => {
+  const updateContent = (patch: Record<string, unknown>) => {
       updateBlock(selected.id, { content: { ...selected.content, ...patch } });
-    },
-    [selected.id, selected.content, updateBlock]
-  );
+    };
 
   const labelClass = "mb-2 block text-xs font-medium text-slate-600";
   const inputClass = "w-full rounded-[16px] border border-slate-200 px-4 py-3 text-sm focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-400/20";

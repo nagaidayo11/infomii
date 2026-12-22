@@ -1,4 +1,5 @@
 "use client";
+import { useHydrated } from "@/lib/use-hydrated";
 import { useSiteText } from "@/components/SiteLanguage";
 
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
@@ -44,7 +45,7 @@ export function PageHelp({
   size = "md",
 }: PageHelpProps) {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useHydrated();
   const [coords, setCoords] = useState<PanelCoords | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -95,16 +96,13 @@ export function PageHelp({
   }, [align, panelWidth]);
 
   useEffect(() => {
-    setMounted(true);
     return () => clearHoverTimer();
   }, []);
 
   useLayoutEffect(() => {
     if (!open) {
-      setCoords(null);
       return;
     }
-    updatePosition();
     const frame = requestAnimationFrame(updatePosition);
     return () => cancelAnimationFrame(frame);
   }, [open, title, description, items, children, updatePosition]);

@@ -1,3 +1,4 @@
+import { languagePath, alternatesFor, ogLocale } from "@/lib/seo/locales";
 import { landingLanguage } from "@/lib/lp/language";
 import { siteText } from "@/lib/site/text";
 import { exampleFor } from "../examples";
@@ -44,16 +45,18 @@ export async function generateMetadata({
       robots: { index: false, follow: false },
     };
   }
+  const alternates = alternatesFor(`${appUrl}/blog/${post.slug}`, lang);
   return {
     title: post.title,
     description: post.description,
-    alternates: { canonical: `/blog/${post.slug}` },
+    alternates,
     openGraph: {
       siteName: "Infomii",
       title: post.title,
       description: post.description,
+      images: [{ url: languagePath(`${appUrl}/blog/${slug}/opengraph-image`, lang), alt: post.title }],
       type: "article",
-      url: `${appUrl}/blog/${post.slug}`,
+      url: alternates.canonical, locale: ogLocale[lang],
       publishedTime: `${post.date}T00:00:00.000Z`,
       ...(post.updated
         ? { modifiedTime: `${post.updated}T00:00:00.000Z` }
@@ -61,10 +64,15 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
+      images: [languagePath(`${appUrl}/blog/${slug}/twitter-image`, lang)],
       title: post.title,
       description: post.description,
     },
   };
+}
+
+function displayDate(iso: string, lang: string) {
+  return lang === "ja" ? iso : new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(iso));
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
@@ -84,8 +92,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   );
   const tocHeadings = post.headings.filter((heading) => heading.level === 2);
   const jsonLd = [
-    organizationJsonLd(),
+    organizationJsonLd(lang),
     articleJsonLd({
+      lang,
       title: post.title,
       description: post.description,
       slug: post.slug,
@@ -95,17 +104,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         : {}),
     }),
     breadcrumbJsonLd([
-      { name: tr("ホーム"), path: "/lp/business" },
-      { name: tr("ブログ"), path: "/blog" },
+      { name: tr("ホーム"), path: languagePath("/lp/business", lang) },
+      { name: tr("ブログ"), path: languagePath("/blog", lang) },
       ...(primaryCategory
         ? [
             {
-              name: primaryCategory.label,
-              path: `/blog/category/${primaryCategory.id}`,
+              name: tr(primaryCategory.label),
+              path: languagePath(`/blog/category/${primaryCategory.id}`, lang),
             },
           ]
         : []),
-      { name: post.title, path: `/blog/${post.slug}` },
+      { name: post.title, path: languagePath(`/blog/${post.slug}`, lang) },
     ]),
     ...(post.faq.length >= 2 ? [faqJsonLd(post.faq)] : []),
   ];
@@ -146,9 +155,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <JsonLd data={jsonLd} />
       <article data-format={layout}>
         <nav aria-label={tr("パンくず")} className={s.crumb}>
-          <Link href="/blog">{tr("ブログ")}</Link>
+          <Link href={languagePath("/blog", lang)}>{tr("ブログ")}</Link>
           {categories.map((c) => (
-            <Link key={c.id} href={`/blog/category/${c.id}`}>
+            <Link key={c.id} href={languagePath(`/blog/category/${c.id}`, lang)}>
               {tr(c.label)}
             </Link>
           ))}
@@ -156,7 +165,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <header className={s.lead}>
           <div>
             <p className={s.meta}>
-              {lang === "ja" ? "公開" : tr("公開日")} {post.date} {post.updated && `　${tr("更新")} ${post.updated}`}
+              {lang === "ja" ? "公開" : tr("公開日")} {displayDate(post.date, lang)} {post.updated && `　${tr("更新")} ${displayDate(post.updated, lang)}`}
             </p>
             <h1>
               {post.title.split("｜")[0]}
@@ -215,7 +224,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       >
         <Link
           className="font-semibold underline underline-offset-4"
-          href="/blog#articles"
+          href={languagePath("/blog#articles", lang)}
         >
           {tr("← 記事一覧へ")}
         </Link>

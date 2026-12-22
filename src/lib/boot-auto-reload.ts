@@ -37,9 +37,9 @@ export function useBootAutoReload(active: boolean, isAppShell: boolean): boolean
   const pathname = usePathname();
   const [showRecovery, setShowRecovery] = useState(false);
 
+  if (!active && showRecovery) setShowRecovery(false);
   useEffect(() => {
     if (!active) {
-      setShowRecovery(false);
       return;
     }
     if (!isAppShell) {

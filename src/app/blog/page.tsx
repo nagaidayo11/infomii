@@ -1,3 +1,4 @@
+import { languagePath, alternatesFor, ogLocale } from "@/lib/seo/locales";
 import { landingLanguage } from "@/lib/lp/language";
 import { siteText } from "@/lib/site/text";
 import s from "./journal.module.css";
@@ -16,17 +17,19 @@ import {
 const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://infomii.com";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const tr = siteText(await landingLanguage());
+  const lang = await landingLanguage();
+  const tr = siteText(lang);
+  const alternates = alternatesFor(`${appUrl}/blog`, lang);
   return {
     title: tr("ブログ"),
     description:
       tr("ホテルの館内案内の作り方、QRコード化、ホテルDX、紙からの置き換えまで。宿泊施設の現場向け実践記事。"),
-    alternates: { canonical: "/blog" },
+    alternates,
     openGraph: {
       title: tr("Infomiiブログ | ホテル運営に効くQR案内ノウハウ"),
       description:
         tr("ホテルの館内案内の作り方、QR化、ホテルDX、紙からの置き換えまで。宿泊施設の現場向け実践記事。"),
-      url: `${appUrl}/blog`,
+      url: alternates.canonical, locale: ogLocale[lang],
       type: "website",
     },
   };
@@ -45,24 +48,24 @@ export default async function BlogIndexPage() {
     <main className={s.wrap}>
       <JsonLd
         data={[
-          organizationJsonLd(),
-          websiteJsonLd(),
+          organizationJsonLd(lang),
+          websiteJsonLd(lang),
           breadcrumbJsonLd([
-            { name: tr("ホーム"), path: "/lp/business" },
-            { name: tr("ブログ"), path: "/blog" },
+            { name: tr("ホーム"), path: languagePath("/lp/business", lang) },
+            { name: tr("ブログ"), path: languagePath("/blog", lang) },
           ]),
           itemListJsonLd(
-            "Infomiiブログの記事一覧",
+            lang === "ja" ? "Infomiiブログの記事一覧" : tr("記事一覧"),
             posts.map((post) => ({
               name: post.title,
-              path: `/blog/${post.slug}`,
+              path: languagePath(`/blog/${post.slug}`, lang),
             })),
           ),
         ]}
       />
       <h1 className="sr-only">{tr("ホテル運営をラクにする実践記事")}</h1>
       {feature && (
-        <Link className={s.feature} href={`/blog/${feature.slug}`}>
+        <Link className={s.feature} href={languagePath(`/blog/${feature.slug}`, lang)}>
           <Cover post={feature} large />
           <div>
             <p className={s.kicker}>{tr("PICK UP　／　はじめての館内案内")}</p>

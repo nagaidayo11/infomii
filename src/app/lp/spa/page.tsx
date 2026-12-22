@@ -1,3 +1,4 @@
+import { languagePath, alternatesFor, ogLocale } from "@/lib/seo/locales";
 import { landingLanguage } from "@/lib/lp/language";
 import { localizeLp, lpText } from "@/lib/lp/lp-text";
 import type { Metadata } from "next";
@@ -40,14 +41,17 @@ const japaneseMetadata: Metadata = {
 /** Vertical keyword LP: spa-specific copy + shared product/pricing. */
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await landingLanguage();
-  if (lang === "ja") return japaneseMetadata;
+  const alternates = alternatesFor(`${appUrl}/lp/spa`, lang);
+  if (lang === "ja") return { ...japaneseMetadata, alternates, openGraph: {
+    ...japaneseMetadata.openGraph, locale: ogLocale.ja, url: alternates.canonical,
+  } };
   const tr = lpText(lang);
   const title = tr("温浴・スパ向けインフォメーション｜スマホ案内を無料ではじめる | Infomii");
   const description = tr("温浴・スパの利用ルールや営業時間を、ゲストのスマホで見せる。紙の差し替え不要。無料で1ページから公開。");
   return {
-    title: { absolute: title }, description, alternates: japaneseMetadata.alternates,
+    title: { absolute: title }, description, alternates,
     openGraph: {
-      ...japaneseMetadata.openGraph,
+      ...japaneseMetadata.openGraph, locale: ogLocale[lang], url: alternates.canonical,
       title: tr("温浴・スパ向けインフォメーション | Infomii"),
       description: tr("混雑時の案内やハウスルールをQRで統一。スマホからその場で更新。"),
     },
@@ -66,12 +70,12 @@ export default async function LpSpaPage() {
     <>
       <JsonLd
         data={[
-          organizationJsonLd(),
-          websiteJsonLd(),
-          softwareApplicationJsonLd(),
+          organizationJsonLd(lang),
+          websiteJsonLd(lang),
+          softwareApplicationJsonLd(lang),
           breadcrumbJsonLd([
-            { name: tr("ホーム"), path: "/lp/business" },
-            { name: tr("温浴・スパ向け"), path: "/lp/spa" },
+            { name: tr("ホーム"), path: languagePath("/lp/business", lang) },
+            { name: tr("温浴・スパ向け"), path: languagePath("/lp/spa", lang) },
           ]),
           faqJsonLd(localizeLp(SPA_LP_CONTENT.faq, lang)),
         ]}
