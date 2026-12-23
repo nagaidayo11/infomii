@@ -75,7 +75,7 @@ function translatePreviewString(value: string, lang: SupportedLocale): string {
   if (fromDefaults) return fromDefaults;
   const fromUi = uiCopy[value]?.[localeIndex[lang]];
   if (fromUi) return fromUi;
-  if (lang !== "ja" && value.endsWith("のイメージ")) {
+  if (value.endsWith("のイメージ")) {
     const prefix = value.slice(0, -"のイメージ".length);
     const translatedPrefix = translatePreviewString(prefix, lang);
     if (translatedPrefix !== prefix) return `${translatedPrefix}${IMAGE_SUFFIX[lang]}`;
