@@ -17,22 +17,22 @@ const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://infomii.com";
 
 const japaneseMetadata: Metadata = {
   title: {
-    absolute: "Infomii｜ホテル館内案内をスマホ化・ペーパーレス — 無料ではじめる",
+    absolute: "スマホのホテル案内を、現場が作る | Infomii",
   },
   description:
-    "ホテルの館内案内をQRとスマホページで運用。紙の差し替えを減らし、Wi-Fi・朝食・設備案内を現場が自分で更新。テンプレから数分で公開、クレジットカード不要で無料開始。",
+    "忙しい現場でも、ホテル案内を自分たちで作れます。テンプレから数分でスマホ公開し、Wi-Fiや朝食時間の変更も印刷を待たずに直せます。無料ではじめられます。",
   alternates: { canonical: `${appUrl}/lp/business` },
   openGraph: {
     url: `${appUrl}/lp/business`,
-    title: "Infomii｜ホテル館内案内をスマホ化・ペーパーレス",
+    title: "スマホのホテル案内を、現場が作る | Infomii",
     description:
-      "館内案内の作成から公開・現場更新・多言語まで。紙運用を減らし、ITなしでも案内を回せます。",
+      "忙しい現場でも、ホテル案内を自分たちで作れます。テンプレから数分で公開し、変更もその場で直せます。",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Infomii" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Infomii｜ホテル館内案内をスマホ化・ペーパーレス",
-    description: "館内案内をQRとスマホで。テンプレから数分公開。無料開始・クレカ不要。",
+    title: "スマホのホテル案内を、現場が作る | Infomii",
+    description: "ホテル案内を現場で作成。テンプレから数分公開。無料ではじめられます。",
   },
 };
 
@@ -43,19 +43,19 @@ export async function generateMetadata(): Promise<Metadata> {
     ...japaneseMetadata.openGraph, locale: ogLocale.ja, url: alternates.canonical,
   } };
   const tr = lpText(lang);
-  const title = tr("Infomii｜ホテル館内案内をスマホ化・ペーパーレス — 無料ではじめる");
-  const description = tr("ホテルの館内案内をQRとスマホページで運用。紙の差し替えを減らし、Wi-Fi・朝食・設備案内を現場が自分で更新。テンプレから数分で公開、クレジットカード不要で無料開始。");
+  const title = tr("スマホのホテル案内を、現場が作る | Infomii");
+  const description = tr("忙しい現場でも、ホテル案内を自分たちで作れます。テンプレから数分でスマホ公開し、Wi-Fiや朝食時間の変更も印刷を待たずに直せます。無料ではじめられます。");
   return {
     title: { absolute: title }, description, alternates,
     openGraph: {
       ...japaneseMetadata.openGraph, locale: ogLocale[lang], url: alternates.canonical,
-      title: tr("Infomii｜ホテル館内案内をスマホ化・ペーパーレス"),
-      description: tr("館内案内の作成から公開・現場更新・多言語まで。紙運用を減らし、ITなしでも案内を回せます。"),
+      title: tr("スマホのホテル案内を、現場が作る | Infomii"),
+      description: tr("忙しい現場でも、ホテル案内を自分たちで作れます。テンプレから数分で公開し、変更もその場で直せます。"),
     },
     twitter: {
       card: "summary_large_image",
-      title: tr("Infomii｜ホテル館内案内をスマホ化・ペーパーレス"),
-      description: tr("館内案内をQRとスマホで。テンプレから数分公開。無料開始・クレカ不要。"),
+      title: tr("スマホのホテル案内を、現場が作る | Infomii"),
+      description: tr("ホテル案内を現場で作成。テンプレから数分公開。無料ではじめられます。"),
     },
   };
 }
