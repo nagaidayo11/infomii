@@ -360,7 +360,7 @@ function DashboardViewWeb() {
                   <h2 className="text-sm font-semibold text-slate-700">{tr("閲覧の推移")}</h2>
                   <p className="mt-1 text-3xl font-semibold tabular-nums text-slate-950">
                     {pageViewAnalytics ? chartTotal.toLocaleString(lang) : "—"}
-                    <span className="ml-2 text-xs font-medium text-slate-500">{tr("閲覧")}</span>
+                    <span className="ml-2 text-xs font-medium text-slate-500">{" "}{tr("閲覧")}</span>
                   </p>
                 </div>
                 <div className="flex gap-0.5 rounded-lg bg-slate-100 p-1" aria-label={tr("集計期間")}>
@@ -379,7 +379,7 @@ function DashboardViewWeb() {
                   <ol className="flex h-36 items-end gap-1 border-b border-slate-200 bg-[linear-gradient(to_bottom,#f1f5f9_1px,transparent_1px)] bg-[length:100%_25%] px-1 sm:gap-2" aria-label={tr("日別の閲覧数（UTC）")}>
                     {chartData.map((day) => (
                       <li key={day.date} className="flex h-full min-w-0 flex-1 items-end" title={`${day.label} · ${day.count} ${tr("閲覧")}`}>
-                        <span className="sr-only">{day.label}、{day.count} {tr("閲覧")}</span>
+                        <span className="sr-only">{day.label} · {day.count} {tr("閲覧")}</span>
                         <span aria-hidden="true" className={`w-full rounded-t ${day.count ? "bg-emerald-600 hover:bg-emerald-700" : "bg-slate-200"}`} style={{ height: day.count ? `${day.count / chartMax * 100}%` : 1 }} />
                       </li>
                     ))}

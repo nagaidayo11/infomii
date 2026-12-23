@@ -82,7 +82,7 @@ export function AppAnalyticsView({
     plan === "business" && !loading ? (
       <button
         type="button"
-        onClick={() => triggerAnalyticsCsvDownload(metrics, pageViews)}
+        onClick={() => triggerAnalyticsCsvDownload(metrics, pageViews, lang)}
         className="app-pressable rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-2 text-xs font-semibold text-[var(--app-text)]"
       >
         CSV

@@ -372,7 +372,7 @@ export function EditorLayout({
           <button
             type="button"
             onClick={focusCanvas}
-            aria-label={isAppFooter ? tr("キャンパスを表示") : tr("キャンバスを表示")}
+            aria-label={tr("キャンバスを表示")}
             className={
               "ui-pop-tap flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 font-semibold transition-colors " +
               (isAppFooter ? "min-h-[48px] text-xs" : "min-h-[50px] text-[11px]") +

@@ -101,7 +101,7 @@ export function IconTokenSelect({
           })}
         </div>
       </div>
-      <p className="mt-1 truncate text-[11px] text-slate-500">{selectedLabel}</p>
+      <p className="mt-1 truncate text-[11px] text-slate-500">{tr(selectedLabel)}</p>
     </div>
   );
 }

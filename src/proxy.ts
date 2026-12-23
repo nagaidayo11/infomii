@@ -29,7 +29,12 @@ export function proxy(request: NextRequest) {
   const forwarded = new Headers(request.headers);
   forwarded.delete("x-infomii-language");
   const requested = request.nextUrl.searchParams.get("lang");
-  if (requested && isLocalizedPath(pathname.replace(/\/(?:opengraph|twitter)-image$/, "")) && /^(ja|en|ko|zh|zh-TW)$/.test(requested)) {
+  const languagePathname = pathname.replace(/\/(?:opengraph|twitter)-image$/, "") || "/";
+  const languageAware =
+    isLocalizedPath(languagePathname) ||
+    pathname === "/opengraph-image" ||
+    pathname === "/twitter-image";
+  if (requested && languageAware && /^(ja|en|ko|zh|zh-TW)$/.test(requested)) {
     forwarded.set("x-infomii-language", requested);
   }
 
@@ -66,5 +71,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/blog/:path*", "/", "/lp", "/lp/:path*"],
+  matcher: ["/blog/:path*", "/", "/lp", "/lp/:path*", "/opengraph-image", "/twitter-image"],
 };

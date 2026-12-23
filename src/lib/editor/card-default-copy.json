@@ -3232,5 +3232,5609 @@
     "zh": "新建",
     "ko": "새로 만들기",
     "zh-TW": "新建"
+  },
+  "リゾートステイ": {
+    "en": "Resort stay",
+    "zh": "度假住宿",
+    "ko": "리조트 스테이",
+    "zh-TW": "度假住宿"
+  },
+  "プール・朝食・館内ツアーのご案内": {
+    "en": "Pool, breakfast, and hotel tour guide",
+    "zh": "泳池、早餐与馆内导览",
+    "ko": "수영장, 조식, 관내 투어 안내",
+    "zh-TW": "泳池、早餐與館內導覽"
+  },
+  "本日のお知らせ": {
+    "en": "Today's notice",
+    "zh": "今日通知",
+    "ko": "오늘의 안내",
+    "zh-TW": "今日通知"
+  },
+  "14:00よりプールメンテナンスのため一時利用停止となります。": {
+    "en": "The pool will be closed from 14:00 for maintenance.",
+    "zh": "14:00起泳池因维护暂停使用。",
+    "ko": "14:00부터 수영장 점검으로 일시 이용이 중단됩니다.",
+    "zh-TW": "14:00起泳池因維護暫停使用。"
+  },
+  "本日のスケジュール": {
+    "en": "Today's schedule",
+    "zh": "今日行程",
+    "ko": "오늘의 일정",
+    "zh-TW": "今日行程"
+  },
+  "送迎": {
+    "en": "Shuttle",
+    "zh": "接送",
+    "ko": "셔틀",
+    "zh-TW": "接送"
+  },
+  "ロビー集合（館内ツアー）": {
+    "en": "Meet in the lobby for the hotel tour",
+    "zh": "大堂集合（馆内导览）",
+    "ko": "로비 집합(관내 투어)",
+    "zh-TW": "大廳集合（館內導覽）"
+  },
+  "体験": {
+    "en": "Activity",
+    "zh": "体验",
+    "ko": "체험",
+    "zh-TW": "體驗"
+  },
+  "マリンアクティビティ（要予約）": {
+    "en": "Marine activities (reservation required)",
+    "zh": "海上活动（需预约）",
+    "ko": "해양 액티비티(예약 필요)",
+    "zh-TW": "海上活動（需預約）"
+  },
+  "施設のご利用案内": {
+    "en": "Facility guide",
+    "zh": "设施使用说明",
+    "ko": "시설 이용 안내",
+    "zh-TW": "設施使用說明"
+  },
+  "タオルはプールサイドでお渡しします。館内にお戻りの際は、プール更衣室をご利用ください。": {
+    "en": "Towels are handed out poolside. Please use the pool changing room when returning inside.",
+    "zh": "毛巾在泳池边发放。返回馆内时请使用泳池更衣室。",
+    "ko": "수건은 풀사이드에서 드립니다. 실내로 돌아가실 때는 수영장 탈의실을 이용해 주세요.",
+    "zh-TW": "毛巾在泳池邊發放。返回館內時請使用泳池更衣室。"
+  },
+  "館内ツアー": {
+    "en": "Hotel tour",
+    "zh": "馆内导览",
+    "ko": "관내 투어",
+    "zh-TW": "館內導覽"
+  },
+  "10:30 ロビー集合": {
+    "en": "Meet in the lobby at 10:30",
+    "zh": "10:30大堂集合",
+    "ko": "10:30 로비 집합",
+    "zh-TW": "10:30大廳集合"
+  },
+  "出発の5分前までに1階ロビーへお越しください。": {
+    "en": "Please arrive at the first-floor lobby 5 minutes before departure.",
+    "zh": "请在出发前5分钟到达一楼大堂。",
+    "ko": "출발 5분 전까지 1층 로비로 와 주세요.",
+    "zh-TW": "請在出發前5分鐘到達一樓大廳。"
+  },
+  "マリン体験": {
+    "en": "Marine activity",
+    "zh": "海上体验",
+    "ko": "해양 체험",
+    "zh-TW": "海上體驗"
+  },
+  "15:00・要予約": {
+    "en": "15:00, reservation required",
+    "zh": "15:00，需预约",
+    "ko": "15:00, 예약 필요",
+    "zh-TW": "15:00，需預約"
+  },
+  "参加希望の方はフロントで空き状況をご確認ください。": {
+    "en": "Please check availability at the front desk if you would like to join.",
+    "zh": "如需参加，请向前台确认空位。",
+    "ko": "참가를 원하시면 프런트에서 가능 여부를 확인해 주세요.",
+    "zh-TW": "如需參加，請向前台確認空位。"
+  },
+  "客室とロビーでご利用いただけます。": {
+    "en": "Available in guest rooms and the lobby.",
+    "zh": "客房和大堂均可使用。",
+    "ko": "객실과 로비에서 이용하실 수 있습니다.",
+    "zh-TW": "客房與大廳皆可使用。"
+  },
+  "鍵は1階フロントへお返しください。お荷物もお預かりします。": {
+    "en": "Please return the key to the first-floor front desk. Luggage storage is also available.",
+    "zh": "请将钥匙交还一楼前台。也可寄存行李。",
+    "ko": "열쇠는 1층 프런트에 반납해 주세요. 짐도 맡아 드립니다.",
+    "zh-TW": "請將鑰匙交還一樓前台。也可寄放行李。"
+  },
+  "ご滞在のご案内": {
+    "en": "Stay Information",
+    "ko": "숙박 안내",
+    "zh": "住宿指南",
+    "zh-TW": "住宿指南"
+  },
+  "客室QRから、よく聞かれる情報をすぐ確認": {
+    "en": "Quick access to FAQs via room QR",
+    "ko": "객실 QR로 자주 묻는 정보 바로 확인",
+    "zh": "通过客房二维码快速查看常见信息",
+    "zh-TW": "透過客房QR碼快速查看常見資訊"
+  },
+  "すぐ確認": {
+    "en": "Quick Check",
+    "ko": "즉시 확인",
+    "zh": "快速查看",
+    "zh-TW": "快速查看"
+  },
+  "カードキーはフロントへお返しください。": {
+    "en": "Please return card key to front desk.",
+    "ko": "카드키는 프런트에 반납해 주세요.",
+    "zh": "请将房卡归还至酒店前台。",
+    "zh-TW": "請將房卡歸還至飯店櫃檯。"
+  },
+  "精算・領収書": {
+    "en": "Payment & Receipt",
+    "ko": "정산·영수증",
+    "zh": "结算·收据",
+    "zh-TW": "結算·收據"
+  },
+  "レイトチェックアウトは？": {
+    "en": "Late check-out?",
+    "ko": "레이트 체크아웃은?",
+    "zh": "延迟退房？",
+    "zh-TW": "延遲退房？"
+  },
+  "空室状況により11:30まで延長可能です（有料）。": {
+    "en": "Depending on availability, checkout can be extended until 11:30 (fee applies).",
+    "ko": "객실 상황에 따라 11:30까지 연장할 수 있습니다(유료).",
+    "zh": "视空房情况，可延长至11:30（需付费）。",
+    "zh-TW": "視空房狀況，可延長至11:30（需付費）。"
+  },
+  "荷物預かりは？": {
+    "en": "Luggage storage?",
+    "ko": "수하물 보관은?",
+    "zh": "行李寄存？",
+    "zh-TW": "行李寄放？"
+  },
+  "チェックアウト後も当日中はお預かりできます。": {
+    "en": "Luggage can be stored on the day after check-out.",
+    "ko": "체크아웃 후에도 당일 중 보관 가능합니다.",
+    "zh": "退房后当天可寄存行李。",
+    "zh-TW": "退房後當天可寄放行李。"
+  },
+  "フロント内線9": {
+    "en": "Front desk ext. 9",
+    "ko": "프런트 내선 9",
+    "zh": "酒店前台分机9",
+    "zh-TW": "飯店櫃檯分機9"
+  },
+  "体調不良時はフロントへご連絡ください。": {
+    "en": "Please contact front desk if unwell.",
+    "ko": "몸 상태가 좋지 않을 때는 프런트에 연락해 주세요.",
+    "zh": "身体不适时请联系酒店前台。",
+    "zh-TW": "身體不適時請聯絡飯店櫃檯。"
+  },
+  "客室で開いてすぐ使える、よくある質問のまとめ": {
+    "en": "FAQs summary ready to use in room",
+    "ko": "객실에서 바로 사용할 수 있는 자주 묻는 질문 모음",
+    "zh": "客房内即可查看的常见问题汇总",
+    "zh-TW": "客房內即可查看的常見問題彙整"
+  },
+  "本日はご宿泊ありがとうございます": {
+    "en": "Thank you for staying with us today",
+    "ko": "오늘 숙박해 주셔서 감사합니다",
+    "zh": "感谢您今日入住",
+    "zh-TW": "感謝您今日入住"
+  },
+  "このページに、チェックイン後によく必要になる情報を集めました。": {
+    "en": "This page gathers info often needed after check-in.",
+    "ko": "이 페이지에는 체크인 후 자주 필요한 정보를 모았습니다.",
+    "zh": "本页汇集了入住后常用信息。",
+    "zh-TW": "本頁彙集入住後常用資訊。"
+  },
+  "このページでわかること": {
+    "en": "What you can find on this page",
+    "ko": "이 페이지에서 알 수 있는 것",
+    "zh": "本页内容",
+    "zh-TW": "本頁內容"
+  },
+  "接続情報": {
+    "en": "Connection Info",
+    "ko": "연결 정보",
+    "zh": "连接信息",
+    "zh-TW": "連線資訊"
+  },
+  "時間・場所": {
+    "en": "Time & Place",
+    "ko": "시간·장소",
+    "zh": "时间·地点",
+    "zh-TW": "時間·地點"
+  },
+  "時刻・返却": {
+    "en": "Time & Return",
+    "ko": "시간·반납",
+    "zh": "时间·归还",
+    "zh-TW": "時間·歸還"
+  },
+  "荷物を預けられますか？": {
+    "en": "Can I leave my luggage?",
+    "ko": "짐을 맡길 수 있나요?",
+    "zh": "可以寄存行李吗？",
+    "zh-TW": "可以寄放行李嗎？"
+  },
+  "地域医療センター": {
+    "en": "Regional Medical Center",
+    "ko": "지역 의료 센터",
+    "zh": "区域医疗中心",
+    "zh-TW": "區域醫療中心"
+  },
+  "ご滞在の流れ": {
+    "en": "Stay Flow",
+    "ko": "숙박 진행 흐름",
+    "zh": "住宿流程",
+    "zh-TW": "住宿流程"
+  },
+  "初めての方でも迷わないステップ案内": {
+    "en": "Step Guide for First-Time Guests",
+    "ko": "처음 이용하는 분도 헷갈리지 않는 단계 안내",
+    "zh": "首次入住客人不迷路的步骤指南",
+    "zh-TW": "首次入住客人不迷路的步驟指南"
+  },
+  "いまの進捗": {
+    "en": "Current Progress",
+    "ko": "현재 진행 상황",
+    "zh": "当前进度",
+    "zh-TW": "目前進度"
+  },
+  "チェックイン後の確認項目": {
+    "en": "Post Check-in Checklist",
+    "ko": "체크인 후 확인 항목",
+    "zh": "入住后确认事项",
+    "zh-TW": "入住後確認事項"
+  },
+  "チェックイン完了": {
+    "en": "Check-in Complete",
+    "ko": "체크인 완료",
+    "zh": "入住完成",
+    "zh-TW": "入住完成"
+  },
+  "Wi-Fi接続": {
+    "en": "Wi-Fi Connection",
+    "ko": "Wi-Fi 연결",
+    "zh": "Wi-Fi连接",
+    "zh-TW": "Wi-Fi連線"
+  },
+  "館内案内の確認": {
+    "en": "Review the facility guide",
+    "ko": "관내 안내 확인",
+    "zh": "查看馆内指南",
+    "zh-TW": "查看館內指南"
+  },
+  "チェックイン〜チェックアウト": {
+    "en": "Check-in to Check-out",
+    "ko": "체크인부터 체크아웃까지",
+    "zh": "入住至退房",
+    "zh-TW": "入住至退房"
+  },
+  "1. チェックイン": {
+    "en": "1. Check-in",
+    "ko": "1. 체크인",
+    "zh": "1. 入住",
+    "zh-TW": "1. 入住"
+  },
+  "フロントで鍵をお受け取りください。": {
+    "en": "Please receive your key at the front desk.",
+    "ko": "프런트에서 열쇠를 받으세요.",
+    "zh": "请在酒店前台领取钥匙。",
+    "zh-TW": "請於飯店櫃檯領取鑰匙。"
+  },
+  "2. 客室でWi-Fi接続": {
+    "en": "2. Connect to Wi-Fi in your room",
+    "ko": "2. 객실에서 Wi-Fi 연결",
+    "zh": "2. 在客房连接Wi-Fi",
+    "zh-TW": "2. 於客房連接Wi-Fi"
+  },
+  "QRまたは客室カードの情報をご利用ください。": {
+    "en": "Please use the QR code or room card information.",
+    "ko": "QR 또는 객실 카드 정보를 이용하세요.",
+    "zh": "请使用二维码或客房卡信息。",
+    "zh-TW": "請使用QR碼或客房卡資訊。"
+  },
+  "3. チェックアウト": {
+    "en": "3. Check-out",
+    "ko": "3. 체크아웃",
+    "zh": "3. 退房",
+    "zh-TW": "3. 退房"
+  },
+  "指定時刻までに鍵をフロントへお返しください。": {
+    "en": "Please return the key to the front desk by the specified time.",
+    "ko": "지정 시간까지 열쇠를 프런트에 반납해 주세요.",
+    "zh": "请在指定时间前将钥匙归还至酒店前台。",
+    "zh-TW": "請於指定時間前將鑰匙歸還至飯店櫃檯。"
+  },
+  "出発前チェック": {
+    "en": "Pre-departure Check",
+    "ko": "출발 전 점검",
+    "zh": "出发前检查",
+    "zh-TW": "出發前檢查"
+  },
+  "カードキーの返却": {
+    "en": "Return Card Key",
+    "ko": "카드키 반납",
+    "zh": "归还房卡",
+    "zh-TW": "歸還房卡"
+  },
+  "冷蔵庫の確認": {
+    "en": "Check refrigerator",
+    "ko": "냉장고 확인",
+    "zh": "确认冰箱",
+    "zh-TW": "確認冰箱"
+  },
+  "忘れ物の確認": {
+    "en": "Check forgotten items",
+    "ko": "분실물 확인",
+    "zh": "确认遗忘物品",
+    "zh-TW": "確認遺忘物品"
+  },
+  "次に見る": {
+    "en": "Next",
+    "ko": "다음 보기",
+    "zh": "查看下一个",
+    "zh-TW": "查看下一個"
+  },
+  "早朝出発の場合は自動精算機もご利用いただけます。": {
+    "en": "For early morning departures, you can also use the automatic checkout machine.",
+    "ko": "이른 아침 출발 시 자동 정산기 이용 가능해 주세요.",
+    "zh": "早晨出发时，请使用自动结算机。",
+    "zh-TW": "早晨出發時，請使用自動結算機。"
+  },
+  "プラン・料金": {
+    "en": "Plans & Rates",
+    "ko": "플랜·요금",
+    "zh": "方案·价格",
+    "zh-TW": "方案·價格"
+  },
+  "ご希望に合わせてお選びください": {
+    "en": "Please choose according to your preference",
+    "ko": "희망에 맞게 선택해 주세요",
+    "zh": "请根据您的需求选择",
+    "zh-TW": "請根據您的需求選擇"
+  },
+  "クイック情報": {
+    "en": "Quick Info",
+    "ko": "퀵 정보",
+    "zh": "快速信息",
+    "zh-TW": "快速資訊"
+  },
+  "宿泊プラン比較": {
+    "en": "Compare Accommodation Plans",
+    "ko": "숙박 플랜 비교",
+    "zh": "住宿方案比较",
+    "zh-TW": "住宿方案比較"
+  },
+  "朝食付き": {
+    "en": "Breakfast Included",
+    "ko": "조식 포함",
+    "zh": "含早餐",
+    "zh-TW": "含早餐"
+  },
+  "連泊割": {
+    "en": "Consecutive Stay Discount",
+    "ko": "연박 할인",
+    "zh": "连住优惠",
+    "zh-TW": "連住優惠"
+  },
+  "10,200円〜": {
+    "en": "From ¥10,200",
+    "ko": "10,200엔부터",
+    "zh": "10,200日元起",
+    "zh-TW": "10,200日元起"
+  },
+  "7,900円〜": {
+    "en": "From ¥7,900",
+    "ko": "7,900엔부터",
+    "zh": "7,900日元起",
+    "zh-TW": "7,900日元起"
+  },
+  "ビュッフェ": {
+    "en": "Buffet",
+    "ko": "뷔페",
+    "zh": "自助餐",
+    "zh-TW": "自助餐"
+  },
+  "レイトCO": {
+    "en": "Late Check-Out",
+    "ko": "레이트 체크아웃",
+    "zh": "延迟退房",
+    "zh-TW": "延遲退房"
+  },
+  "+1,100円": {
+    "en": "+¥1,100",
+    "ko": "+1,100엔",
+    "zh": "+1,100日元",
+    "zh-TW": "+1,100日元"
+  },
+  "1回無料": {
+    "en": "1 complimentary use",
+    "ko": "1회 무료",
+    "zh": "免费1次",
+    "zh-TW": "免費1次"
+  },
+  "含まれるもの": {
+    "en": "Included",
+    "ko": "포함 사항",
+    "zh": "包含内容",
+    "zh-TW": "包含內容"
+  },
+  "客室のみ": {
+    "en": "Room Only",
+    "ko": "객실만",
+    "zh": "仅限客房",
+    "zh-TW": "僅限客房"
+  },
+  "客室＋朝食": {
+    "en": "Room + Breakfast",
+    "ko": "객실 + 조식",
+    "zh": "客房＋早餐",
+    "zh-TW": "客房＋早餐"
+  },
+  "3泊以上で適用": {
+    "en": "Applies for 3 nights or more",
+    "ko": "3박 이상 적용",
+    "zh": "适用于3晚以上",
+    "zh-TW": "適用於3晚以上"
+  },
+  "空室・料金を確認": {
+    "en": "Check availability & rates",
+    "ko": "빈방 및 요금 확인",
+    "zh": "确认空房及价格",
+    "zh-TW": "確認空房及價格"
+  },
+  "長期滞在のご案内": {
+    "en": "Long-term stay information",
+    "ko": "장기 숙박 안내",
+    "zh": "长期住宿指南",
+    "zh-TW": "長期住宿指南"
+  },
+  "生活に必要な情報をまとめました。": {
+    "en": "Essential living information compiled.",
+    "ko": "생활에 필요한 정보를 정리했습니다.",
+    "zh": "汇总了生活必需信息。",
+    "zh-TW": "彙整了生活必需資訊。"
+  },
+  "生活の目安": {
+    "en": "Living guidelines",
+    "ko": "생활 기준",
+    "zh": "生活参考",
+    "zh-TW": "生活參考"
+  },
+  "清掃": {
+    "en": "Cleaning",
+    "ko": "청소",
+    "zh": "清扫",
+    "zh-TW": "清掃"
+  },
+  "平日 10:00-14:00": {
+    "en": "Weekdays 10:00-14:00",
+    "ko": "평일 10:00-14:00",
+    "zh": "平日 10:00-14:00",
+    "zh-TW": "平日 10:00-14:00"
+  },
+  "タオル交換": {
+    "en": "Towel exchange",
+    "ko": "수건 교환",
+    "zh": "毛巾更换",
+    "zh-TW": "毛巾更換"
+  },
+  "フロント随時": {
+    "en": "At front desk anytime",
+    "ko": "프런트 수시",
+    "zh": "前台随时",
+    "zh-TW": "櫃檯隨時"
+  },
+  "洗濯300円 / 乾燥100円": {
+    "en": "Laundry ¥300 / Drying ¥100",
+    "ko": "세탁 300엔 / 건조 100엔",
+    "zh": "洗衣300日元 / 烘干100日元",
+    "zh-TW": "洗衣300日元 / 烘乾100日元"
+  },
+  "生活インフラ": {
+    "en": "Living infrastructure",
+    "ko": "생활 인프라",
+    "zh": "生活基础设施",
+    "zh-TW": "生活基礎設施"
+  },
+  "スーパー": {
+    "en": "Supermarket",
+    "ko": "슈퍼마켓",
+    "zh": "超市",
+    "zh-TW": "超市"
+  },
+  "徒歩4分 / 24時まで": {
+    "en": "4 min walk / Open until 24:00",
+    "ko": "도보 4분 / 24시까지",
+    "zh": "步行4分钟 / 营业至24时",
+    "zh-TW": "步行4分鐘 / 營業至24時"
+  },
+  "ドラッグストア": {
+    "en": "Drugstore",
+    "ko": "드럭스토어",
+    "zh": "药妆店",
+    "zh-TW": "藥妝店"
+  },
+  "徒歩6分": {
+    "en": "6 min walk",
+    "ko": "도보 6분",
+    "zh": "步行6分钟",
+    "zh-TW": "步行6分鐘"
+  },
+  "徒歩3分": {
+    "en": "3 min walk",
+    "ko": "도보 3분",
+    "zh": "步行3分钟",
+    "zh-TW": "步行3分鐘"
+  },
+  "清掃・交換": {
+    "en": "Cleaning & exchange",
+    "ko": "청소 및 교환",
+    "zh": "清扫与更换",
+    "zh-TW": "清掃與更換"
+  },
+  "平日のみ": {
+    "en": "Weekdays only",
+    "ko": "평일만",
+    "zh": "仅限平日",
+    "zh-TW": "僅限平日"
+  },
+  "随時": {
+    "en": "Anytime",
+    "ko": "수시",
+    "zh": "随时",
+    "zh-TW": "隨時"
+  },
+  "フロントにて": {
+    "en": "At front desk",
+    "ko": "프런트에서",
+    "zh": "酒店前台",
+    "zh-TW": "飯店櫃檯"
+  },
+  "ゴミの分別": {
+    "en": "Garbage separation",
+    "ko": "쓰레기 분리",
+    "zh": "垃圾分类",
+    "zh-TW": "垃圾分類"
+  },
+  "可燃・不燃・資源ごとに分別をお願いします。": {
+    "en": "Please separate combustible, non-combustible, and recyclable waste.",
+    "ko": "가연성, 불연성, 재활용품별로 분리해 주세요.",
+    "zh": "请按可燃、不燃、资源分别分类。",
+    "zh-TW": "請按可燃、不燃、資源分別分類。"
+  },
+  "関連案内": {
+    "en": "Related information",
+    "ko": "관련 안내",
+    "zh": "相关信息",
+    "zh-TW": "相關資訊"
+  },
+  "長期滞在FAQ": {
+    "en": "Long-term stay FAQ",
+    "ko": "장기 숙박 FAQ",
+    "zh": "长期住宿常见问题",
+    "zh-TW": "長期住宿常見問題"
+  },
+  "宅配便は受け取れますか？": {
+    "en": "Can you receive courier packages?",
+    "ko": "택배를 받을 수 있나요?",
+    "zh": "可以代收快递吗？",
+    "zh-TW": "可以代收快遞嗎？"
+  },
+  "フロントでお預かりします。事前にご連絡ください。": {
+    "en": "We will hold packages at the front desk. Please contact us in advance.",
+    "ko": "프런트에서 맡아 드립니다. 사전에 연락해 주세요.",
+    "zh": "快递将在酒店前台代收。请提前联系。",
+    "zh-TW": "快遞將在飯店櫃檯代收。請提前聯絡。"
+  },
+  "温泉・ご滞在のご案内": {
+    "en": "Hot spring & stay information",
+    "ko": "온천 및 숙박 안내",
+    "zh": "温泉及住宿指南",
+    "zh-TW": "溫泉及住宿指南"
+  },
+  "大浴場とお食事について": {
+    "en": "About large bath and meals",
+    "ko": "대욕장 및 식사 안내",
+    "zh": "关于大浴场和餐饮",
+    "zh-TW": "關於大浴場和餐飲"
+  },
+  "温泉・大浴場": {
+    "en": "Hot spring & large bath",
+    "ko": "온천 및 대욕장",
+    "zh": "温泉·大浴场",
+    "zh-TW": "溫泉·大浴場"
+  },
+  "本館1階": {
+    "en": "Main building 1st floor",
+    "ko": "본관 1층",
+    "zh": "本馆1楼",
+    "zh-TW": "本館1樓"
+  },
+  "タオルは客室からお持ちください。": {
+    "en": "Please bring towels from your room.",
+    "ko": "수건은 객실에서 가져가 주세요.",
+    "zh": "请从客房带毛巾。",
+    "zh-TW": "請從客房帶毛巾。"
+  },
+  "入浴前にご確認ください": {
+    "en": "Please check before bathing",
+    "ko": "입욕 전에 확인해 주세요",
+    "zh": "请在入浴前确认",
+    "zh-TW": "請在入浴前確認"
+  },
+  "脱衣所": {
+    "en": "Changing room",
+    "ko": "탈의실",
+    "zh": "更衣室",
+    "zh-TW": "更衣室"
+  },
+  "浴衣と履物は脱衣所でお預けください。貴重品はロッカーをご利用ください。": {
+    "en": "Please leave yukata and footwear in the changing room. Use lockers for valuables.",
+    "ko": "유카타와 신발은 탈의실에 맡겨 주세요. 귀중품은 락커를 이용해 주세요.",
+    "zh": "请将浴衣和鞋子放在更衣室。贵重物品请使用储物柜。",
+    "zh-TW": "請將浴衣和鞋子放在更衣室。貴重物品請使用置物櫃。"
+  },
+  "浴場でのお願い": {
+    "en": "Requests in the bath area",
+    "ko": "욕장 내 부탁 사항",
+    "zh": "浴场注意事项",
+    "zh-TW": "浴場注意事項"
+  },
+  "湯船に入る前に体を洗い、タオルは湯船に入れないでください。": {
+    "en": "Wash your body before entering the bathtub. Do not put towels in the bathtub.",
+    "ko": "욕조에 들어가기 전에 몸을 씻고, 수건은 욕조에 넣지 마세요.",
+    "zh": "请在进入浴缸前洗净身体，毛巾请勿放入浴缸内。",
+    "zh-TW": "請在進入浴缸前洗淨身體，毛巾請勿放入浴缸內。"
+  },
+  "夕食": {
+    "en": "Dinner",
+    "ko": "석식",
+    "zh": "晚餐",
+    "zh-TW": "晚餐"
+  },
+  "18:00から": {
+    "en": "From 18:00",
+    "ko": "18:00부터",
+    "zh": "18:00起",
+    "zh-TW": "18:00起"
+  },
+  "会席料理": {
+    "en": "Kaiseki cuisine",
+    "ko": "가이세키 요리",
+    "zh": "怀石料理",
+    "zh-TW": "懷石料理"
+  },
+  "アレルギーは前日までにご連絡ください。": {
+    "en": "Please notify us of allergies by the day before.",
+    "ko": "알레르기는 전날까지 연락해 주세요.",
+    "zh": "请于前一天告知过敏情况。",
+    "zh-TW": "請於前一天告知過敏情況。"
+  },
+  "浴衣の着方は？": {
+    "en": "How to wear a yukata?",
+    "ko": "유카타 착용 방법",
+    "zh": "浴衣穿法？",
+    "zh-TW": "浴衣穿法？"
+  },
+  "着る方から見て、右側を内側に、左側を外側に重ねてください。": {
+    "en": "When wearing, overlap the right side inside and the left side outside.",
+    "ko": "입는 쪽에서 봤을 때 오른쪽을 안쪽으로, 왼쪽을 바깥쪽으로 겹쳐 입으세요.",
+    "zh": "穿着时，从穿者视角右侧在内，左侧在外重叠。",
+    "zh-TW": "穿著時，從穿者視角右側在內，左側在外重疊。"
+  },
+  "サウナの利用時間は？": {
+    "en": "Sauna usage hours?",
+    "ko": "사우나 이용 시간",
+    "zh": "桑拿使用时间？",
+    "zh-TW": "桑拿使用時間？"
+  },
+  "大浴場と同じ営業時間です。": {
+    "en": "Same hours as the large public bath.",
+    "ko": "대욕장과 동일한 영업시간입니다.",
+    "zh": "与大浴场相同的营业时间。",
+    "zh-TW": "與大浴場相同的營業時間。"
+  },
+  "鍵は本館1階のフロントへお返しください。": {
+    "en": "Please return the key to the front desk on the 1st floor of the main building.",
+    "ko": "열쇠는 본관 1층 프런트에 반납해 주세요.",
+    "zh": "请将钥匙归还至本馆1楼酒店前台。",
+    "zh-TW": "請將鑰匙歸還至本館1樓飯店櫃檯。"
+  },
+  "季節のおもてなし": {
+    "en": "Seasonal hospitality",
+    "ko": "계절별 환대",
+    "zh": "季节款待",
+    "zh-TW": "季節款待"
+  },
+  "湯けむりと会席で、ゆっくりとした時間をお過ごしください。": {
+    "en": "Enjoy a relaxing time with steam and kaiseki cuisine.",
+    "ko": "온천 증기와 가이세키 요리로 느긋한 시간을 보내세요.",
+    "zh": "请在蒸汽与怀石料理中度过悠闲时光。",
+    "zh-TW": "請在蒸氣與懷石料理中度過悠閒時光。"
+  },
+  "ご滞在案内": {
+    "en": "Stay information",
+    "ko": "숙박 안내",
+    "zh": "住宿指南",
+    "zh-TW": "住宿指南"
+  },
+  "ようこそお越しくださいました": {
+    "en": "Welcome",
+    "ko": "환영합니다",
+    "zh": "欢迎光临",
+    "zh-TW": "歡迎光臨"
+  },
+  "ゆっくりとお過ごしください。": {
+    "en": "Please relax and enjoy your stay.",
+    "ko": "편안하게 지내세요.",
+    "zh": "请慢慢享受您的时光。",
+    "zh-TW": "請慢慢享受您的時光。"
+  },
+  "本日の流れ": {
+    "en": "Today's schedule",
+    "ko": "오늘 일정",
+    "zh": "今日流程",
+    "zh-TW": "今日流程"
+  },
+  "フロントにて鍵をお渡しします": {
+    "en": "Keys will be handed over at the front desk.",
+    "ko": "프런트에서 열쇠를 드립니다.",
+    "zh": "钥匙将在酒店前台交付。",
+    "zh-TW": "鑰匙將在飯店櫃檯交付。"
+  },
+  "温泉": {
+    "en": "Hot spring",
+    "ko": "온천",
+    "zh": "温泉",
+    "zh-TW": "溫泉"
+  },
+  "本館1F・源泉かけ流し": {
+    "en": "Main Building 1F · Natural Hot Spring",
+    "ko": "본관 1층 · 원천 가케나가시",
+    "zh": "本馆1楼·源泉直流",
+    "zh-TW": "本館1樓·源泉掛流"
+  },
+  "お食事処（要予約）": {
+    "en": "Dining Area (Reservation Required)",
+    "ko": "식사 장소 (예약 필요)",
+    "zh": "餐厅（需预约）",
+    "zh-TW": "餐廳（需預約）"
+  },
+  "個室または食事処": {
+    "en": "Private Room or Dining Area",
+    "ko": "개인실 또는 식사 장소",
+    "zh": "包间或餐厅",
+    "zh-TW": "包廂或餐廳"
+  },
+  "フロントにて精算": {
+    "en": "Settle Payment at Front Desk",
+    "ko": "프런트에서 정산",
+    "zh": "请在酒店前台结算",
+    "zh-TW": "請於飯店櫃檯結算"
+  },
+  "お食事のご案内": {
+    "en": "Meal Information",
+    "ko": "식사 안내",
+    "zh": "用餐指南",
+    "zh-TW": "用餐指南"
+  },
+  "お食事処": {
+    "en": "Dining Area",
+    "ko": "식사 장소",
+    "zh": "餐厅",
+    "zh-TW": "餐廳"
+  },
+  "季節の会席・替り鉢": {
+    "en": "Seasonal kaiseki and extra dishes",
+    "ko": "계절 가이세키와 추가 요리",
+    "zh": "季节怀石与替换菜",
+    "zh-TW": "季節懷石與替換菜"
+  },
+  "本館1F": {
+    "en": "Main Building 1F",
+    "ko": "본관 1층",
+    "zh": "本馆1楼",
+    "zh-TW": "本館1樓"
+  },
+  "源泉かけ流し。タオルは客室からお持ちください。": {
+    "en": "Natural Hot Spring. Please bring towels from your room.",
+    "ko": "원천 가케나가시. 수건은 객실에서 가져오세요.",
+    "zh": "源泉直流。请从客房带毛巾。",
+    "zh-TW": "源泉掛流。請從客房帶毛巾。"
+  },
+  "旅館の関連ページ": {
+    "en": "Ryokan Related Pages",
+    "ko": "료칸 관련 페이지",
+    "zh": "旅馆相关页面",
+    "zh-TW": "旅館相關頁面"
+  },
+  "お願い": {
+    "en": "Please note",
+    "ko": "부탁 말씀",
+    "zh": "请注意",
+    "zh-TW": "請注意"
+  },
+  "館内は畳・廊下が多いため、スリッパでお過ごしください。": {
+    "en": "There are many tatami mats and corridors inside; please wear slippers.",
+    "ko": "시설 내에 다다미와 복도가 많으니 슬리퍼를 신으세요.",
+    "zh": "馆内多榻榻米和走廊，请穿拖鞋。",
+    "zh-TW": "館內多榻榻米和走廊，請穿拖鞋。"
+  },
+  "左前にてご着用ください。帯の結び方は客室の案内をご覧ください。": {
+    "en": "Please wear with the left side in front. See room guide for obi tying.",
+    "ko": "왼쪽 앞이 보이도록 착용하세요. 오비 매는 방법은 객실 안내를 참고하세요.",
+    "zh": "请左前穿着。请参阅客房指南了解腰带绑法。",
+    "zh-TW": "請左前穿著。請參閱客房指南了解腰帶綁法。"
+  },
+  "チェックアウトは？": {
+    "en": "Check-out time?",
+    "ko": "체크아웃 시간은?",
+    "zh": "退房时间？",
+    "zh-TW": "退房時間？"
+  },
+  "10:00まで。お支払いはフロントにて承ります。": {
+    "en": "Until 10:00. Payment accepted at front desk.",
+    "ko": "10시까지. 결제는 프런트에서 받습니다.",
+    "zh": "至10:00。请在酒店前台付款。",
+    "zh-TW": "至10:00。請於飯店櫃檯付款。"
+  },
+  "温泉のご案内": {
+    "en": "Hot Spring Information",
+    "ko": "온천 안내",
+    "zh": "温泉指南",
+    "zh-TW": "溫泉指南"
+  },
+  "ご入浴前に一度ご確認ください": {
+    "en": "Please check once before bathing.",
+    "ko": "입욕 전에 한 번 확인해 주세요.",
+    "zh": "请在入浴前确认。",
+    "zh-TW": "請在入浴前確認。"
+  },
+  "ご利用のポイント": {
+    "en": "Usage Points",
+    "ko": "이용 포인트",
+    "zh": "使用要点",
+    "zh-TW": "使用要點"
+  },
+  "落ち着いてご入浴いただけるように": {
+    "en": "For a relaxing bath",
+    "ko": "편안한 목욕을 위해",
+    "zh": "为了让您安心入浴",
+    "zh-TW": "為了讓您安心入浴"
+  },
+  "本館2F": {
+    "en": "Main Building 2F",
+    "ko": "본관 2층",
+    "zh": "本馆2楼",
+    "zh-TW": "本館2樓"
+  },
+  "源泉かけ流し。タオルは客室からお持ちください": {
+    "en": "Natural hot spring flow. Please bring towels from your room.",
+    "ko": "원천 직송. 수건은 객실에서 가져오세요.",
+    "zh": "源泉直流。请从客房带毛巾。",
+    "zh-TW": "源泉直流。請從客房帶毛巾。"
+  },
+  "入浴マナー": {
+    "en": "Bathing manners",
+    "ko": "목욕 예절",
+    "zh": "入浴礼仪",
+    "zh-TW": "入浴禮儀"
+  },
+  "身支度": {
+    "en": "Preparation",
+    "ko": "준비",
+    "zh": "准备",
+    "zh-TW": "準備"
+  },
+  "脱衣所で身支度をし、タオルは客室からご持参ください。": {
+    "en": "Prepare in the changing room and bring towels from your room.",
+    "ko": "탈의실에서 준비하고 수건은 객실에서 가져오세요.",
+    "zh": "请在更衣室准备，并从客房带毛巾。",
+    "zh-TW": "請在更衣室準備，並從客房帶毛巾。"
+  },
+  "入浴": {
+    "en": "Bathing",
+    "ko": "목욕",
+    "zh": "入浴",
+    "zh-TW": "入浴"
+  },
+  "浴槽": {
+    "en": "Bathtub",
+    "ko": "욕조",
+    "zh": "浴缸",
+    "zh-TW": "浴缸"
+  },
+  "湯温に合わせてゆっくりご入浴ください。かけ湯をしてからお入りください。": {
+    "en": "Please bathe slowly according to the water temperature. Rinse yourself before entering.",
+    "ko": "물 온도에 맞춰 천천히 목욕하세요. 들어가기 전에 물을 끼얹으세요.",
+    "zh": "请根据水温慢慢入浴。入浴前请先冲洗。",
+    "zh-TW": "請根據水溫慢慢入浴。入浴前請先沖洗。"
+  },
+  "休憩": {
+    "en": "Rest",
+    "ko": "휴식",
+    "zh": "休息",
+    "zh-TW": "休息"
+  },
+  "水分補給": {
+    "en": "Hydration",
+    "ko": "수분 보충",
+    "zh": "补充水分",
+    "zh-TW": "補充水分"
+  },
+  "入浴後は水分補給をして体を休めてください。": {
+    "en": "Please hydrate and rest your body after bathing.",
+    "ko": "목욕 후에는 수분을 보충하고 몸을 쉬세요.",
+    "zh": "入浴后请补充水分并休息身体。",
+    "zh-TW": "入浴後請補充水分並休息身體。"
+  },
+  "マナー": {
+    "en": "Manners",
+    "ko": "예절",
+    "zh": "礼仪",
+    "zh-TW": "禮儀"
+  },
+  "浴室内は静かにご利用ください。安全のため走らないでください。": {
+    "en": "Please be quiet in the bathroom. Do not run for safety.",
+    "ko": "욕실 내에서는 조용히 이용하세요. 안전을 위해 뛰지 마세요.",
+    "zh": "请在浴室内保持安静。为安全起见请勿奔跑。",
+    "zh-TW": "請在浴室內保持安靜。為安全起見請勿奔跑。"
+  },
+  "入浴のステップ": {
+    "en": "Bathing steps",
+    "ko": "목욕 단계",
+    "zh": "入浴步骤",
+    "zh-TW": "入浴步驟"
+  },
+  "1. 身支度": {
+    "en": "1. Preparation",
+    "ko": "1. 준비",
+    "zh": "1. 准备",
+    "zh-TW": "1. 準備"
+  },
+  "脱衣所で身支度をします": {
+    "en": "Prepare in the changing room",
+    "ko": "탈의실에서 준비합니다",
+    "zh": "在更衣室准备",
+    "zh-TW": "在更衣室準備"
+  },
+  "2. 入浴": {
+    "en": "2. Bathing",
+    "ko": "2. 목욕",
+    "zh": "2. 入浴",
+    "zh-TW": "2. 入浴"
+  },
+  "湯温に合わせてゆっくりご入浴ください": {
+    "en": "Please bathe slowly according to the water temperature",
+    "ko": "온도에 맞춰 천천히 목욕해 주세요",
+    "zh": "请根据水温慢慢入浴",
+    "zh-TW": "請依照水溫慢慢入浴"
+  },
+  "3. 休憩": {
+    "en": "3. Rest",
+    "ko": "3. 휴식",
+    "zh": "3. 休息",
+    "zh-TW": "3. 休息"
+  },
+  "水分補給をして体を休めてください": {
+    "en": "Please hydrate and rest your body",
+    "ko": "수분 보충을 하고 몸을 쉬게 해 주세요",
+    "zh": "请补充水分并休息身体",
+    "zh-TW": "請補充水分並休息身體"
+  },
+  "ご利用のお願い": {
+    "en": "Please note",
+    "ko": "이용 시 부탁",
+    "zh": "使用须知",
+    "zh-TW": "使用須知"
+  },
+  "タオルはありますか？": {
+    "en": "Are towels available?",
+    "ko": "수건이 있나요?",
+    "zh": "有毛巾吗？",
+    "zh-TW": "有毛巾嗎？"
+  },
+  "入浴時間の目安は？": {
+    "en": "What is the recommended bathing time?",
+    "ko": "목욕 시간 기준은?",
+    "zh": "入浴时间的参考是？",
+    "zh-TW": "入浴時間的參考是？"
+  },
+  "朝は6:00から、夜は23:00までご利用いただけます。": {
+    "en": "Available from 6:00 AM to 11:00 PM",
+    "ko": "아침 6:00부터 밤 23:00까지 이용 가능",
+    "zh": "早上6:00至晚上23:00可使用",
+    "zh-TW": "早上6:00至晚上23:00可使用"
+  },
+  "チェックアウトはフロントへお返しください。": {
+    "en": "Please return your key to the front desk at check-out",
+    "ko": "체크아웃 시 프런트에 반납해 주세요",
+    "zh": "退房时请将钥匙交还酒店前台",
+    "zh-TW": "退房時請將鑰匙交還飯店櫃檯"
+  },
+  "館内のいま": {
+    "en": "What's happening now",
+    "ko": "지금 관내 상황",
+    "zh": "馆内实时情况",
+    "zh-TW": "館內即時狀況"
+  },
+  "混雑状況をまとめて確認": {
+    "en": "Check congestion status at a glance",
+    "ko": "혼잡 상황 한눈에 확인",
+    "zh": "汇总查看拥挤状况",
+    "zh-TW": "彙總查看擁擠狀況"
+  },
+  "ライブ状況": {
+    "en": "Live Status",
+    "ko": "실시간 상황",
+    "zh": "实时状况",
+    "zh-TW": "即時狀況"
+  },
+  "色とメモで、今すぐ動ける時間帯が分かります": {
+    "en": "Colors and notes show when you can go now",
+    "ko": "색과 메모로 지금 움직일 수 있는 시간대 확인",
+    "zh": "通过颜色和备注了解当前可使用时间段",
+    "zh-TW": "透過顏色和備註了解目前可使用時間段"
+  },
+  "比較的空いている目安：6:30-7:15": {
+    "en": "Relatively less crowded: 6:30-7:15",
+    "ko": "비교적 한산한 시간대: 6:30-7:15",
+    "zh": "相对空闲时间：6:30-7:15",
+    "zh-TW": "相對空閒時間：6:30-7:15"
+  },
+  "18:00前後はやや混み合います": {
+    "en": "Slightly crowded around 18:00",
+    "ko": "18:00 전후 약간 혼잡",
+    "zh": "18:00前后稍微拥挤",
+    "zh-TW": "18:00前後稍微擁擠"
+  },
+  "夕方17:00-19:00は入替が多いです": {
+    "en": "Many turnovers from 17:00 to 19:00",
+    "ko": "저녁 17:00-19:00 입퇴실 많음",
+    "zh": "傍晚17:00-19:00更替频繁",
+    "zh-TW": "傍晚17:00-19:00更替頻繁"
+  },
+  "2F ダイニング": {
+    "en": "2F Dining",
+    "ko": "2층 다이닝",
+    "zh": "2楼餐厅",
+    "zh-TW": "2樓餐廳"
+  },
+  "男女入替あり": {
+    "en": "Men's and women's baths alternate",
+    "ko": "남녀 탕이 바뀝니다",
+    "zh": "男女浴池会轮换",
+    "zh-TW": "男女浴池會輪換"
+  },
+  "混雑時のお願い": {
+    "en": "When it is crowded",
+    "ko": "혼잡할 때 부탁",
+    "zh": "拥挤时的提醒",
+    "zh-TW": "擁擠時的提醒"
+  },
+  "ピーク時間は時間をずらすか、テイクアウトをご検討ください。": {
+    "en": "Please consider shifting your visit time or takeout during peak hours.",
+    "ko": "피크 시간에는 시간을 조정하거나 테이크아웃을 고려해 주세요.",
+    "zh": "高峰时间请错开时间或考虑外带。",
+    "zh-TW": "尖峰時間請錯開時間或考慮外帶。"
+  },
+  "お食事はこちらのページでご確認ください": {
+    "en": "Please check meals on this page.",
+    "ko": "식사는 이 페이지에서 확인해 주세요.",
+    "zh": "请在此页面确认餐食。",
+    "zh-TW": "請在此頁面確認餐食。"
+  },
+  "レストランの導線": {
+    "en": "Restaurant flow",
+    "ko": "레스토랑 동선",
+    "zh": "餐厅动线",
+    "zh-TW": "餐廳動線"
+  },
+  "季節の定食": {
+    "en": "Seasonal set meal",
+    "ko": "계절 정식",
+    "zh": "季节定食",
+    "zh-TW": "季節定食"
+  },
+  "日替わりスープ付き": {
+    "en": "Includes daily soup",
+    "ko": "일일 스프 포함",
+    "zh": "附每日例汤",
+    "zh-TW": "附每日例湯"
+  },
+  "パスタランチ": {
+    "en": "Pasta lunch",
+    "ko": "파스타 런치",
+    "zh": "意面午餐",
+    "zh-TW": "義大利麵午餐"
+  },
+  "1,500円": {
+    "en": "¥1,500",
+    "ko": "1,500엔",
+    "zh": "1,500日元",
+    "zh-TW": "1,500日元"
+  },
+  "サラダ・ドリンクセット": {
+    "en": "Salad & drink set",
+    "ko": "샐러드·음료 세트",
+    "zh": "沙拉饮料套餐",
+    "zh-TW": "沙拉飲料套餐"
+  },
+  "シェフおまかせ": {
+    "en": "Chef's choice",
+    "ko": "셰프 추천",
+    "zh": "主厨推荐",
+    "zh-TW": "主廚推薦"
+  },
+  "前日17:00まで予約": {
+    "en": "Reservation by 17:00 the day before",
+    "ko": "전날 17:00까지 예약",
+    "zh": "请于前日17:00前预约",
+    "zh-TW": "請於前日17:00前預約"
+  },
+  "地ビール": {
+    "en": "Local beer",
+    "ko": "지역 맥주",
+    "zh": "地啤酒",
+    "zh-TW": "地啤酒"
+  },
+  "M 700円 / L 900円": {
+    "en": "M ¥700 / L ¥900",
+    "ko": "M 700엔 / L 900엔",
+    "zh": "M 700日元 / L 900日元",
+    "zh-TW": "M 700日元 / L 900日元"
+  },
+  "ラウンジでも提供": {
+    "en": "Also served in lounge",
+    "ko": "라운지에서도 제공",
+    "zh": "酒廊亦提供",
+    "zh-TW": "酒廊亦提供"
+  },
+  "ハウスワイン": {
+    "en": "House wine",
+    "ko": "하우스 와인",
+    "zh": "招牌葡萄酒",
+    "zh-TW": "招牌葡萄酒"
+  },
+  "グラス 650円": {
+    "en": "Glass ¥650",
+    "ko": "글라스 650엔",
+    "zh": "杯 650日元",
+    "zh-TW": "杯 650日元"
+  },
+  "赤・白": {
+    "en": "Red / White",
+    "ko": "레드·화이트",
+    "zh": "红·白",
+    "zh-TW": "紅·白"
+  },
+  "営業案内": {
+    "en": "Business info",
+    "ko": "영업 안내",
+    "zh": "营业信息",
+    "zh-TW": "營業資訊"
+  },
+  "2F レストラン": {
+    "en": "2F Restaurant",
+    "ko": "2층 레스토랑",
+    "zh": "2楼餐厅",
+    "zh-TW": "2樓餐廳"
+  },
+  "ラストオーダーは30分前": {
+    "en": "Last order 30 minutes before",
+    "ko": "라스트 오더 30분 전",
+    "zh": "最后点餐时间为30分钟前",
+    "zh-TW": "最後點餐時間為30分鐘前"
+  },
+  "海と空に囲まれて": {
+    "en": "Surrounded by sea and sky",
+    "ko": "바다와 하늘에 둘러싸여",
+    "zh": "被海洋和天空包围",
+    "zh-TW": "被海洋和天空包圍"
+  },
+  "屋外プール、テラス、サウナ、レストランをご紹介します。": {
+    "en": "Introducing outdoor pool, terrace, sauna, and restaurant.",
+    "ko": "야외 수영장, 테라스, 사우나, 레스토랑 소개",
+    "zh": "介绍户外泳池、露台、桑拿和餐厅。",
+    "zh-TW": "介紹戶外游泳池、露臺、三溫暖和餐廳。"
+  },
+  "海辺のテラス": {
+    "en": "Seaside terrace",
+    "ko": "바닷가 테라스",
+    "zh": "海边露台",
+    "zh-TW": "海邊露臺"
+  },
+  "サウナ": {
+    "en": "Sauna",
+    "ko": "사우나",
+    "zh": "桑拿",
+    "zh-TW": "三溫暖"
+  },
+  "体験メニュー": {
+    "en": "Experience menu",
+    "ko": "체험 메뉴",
+    "zh": "体验项目",
+    "zh-TW": "體驗項目"
+  },
+  "プール": {
+    "en": "Pool",
+    "ko": "수영장",
+    "zh": "泳池",
+    "zh-TW": "游泳池"
+  },
+  "アクティビティ": {
+    "en": "Activities",
+    "ko": "액티비티",
+    "zh": "活动",
+    "zh-TW": "活動"
+  },
+  "スパ": {
+    "en": "Spa",
+    "ko": "스파",
+    "zh": "水疗",
+    "zh-TW": "水療"
+  },
+  "予約制": {
+    "en": "Reservation required",
+    "ko": "예약제",
+    "zh": "预约制",
+    "zh-TW": "預約制"
+  },
+  "体験の詳細": {
+    "en": "Experience details",
+    "ko": "체험 상세",
+    "zh": "体验详情",
+    "zh-TW": "體驗詳情"
+  },
+  "7:00-21:00 / タオルはプールサイドで配布": {
+    "en": "7:00-21:00 / Towels provided poolside",
+    "ko": "7:00-21:00 / 수건은 수영장 옆에서 배포",
+    "zh": "7:00-21:00 / 毛巾在泳池边提供",
+    "zh-TW": "7:00-21:00 / 毛巾於游泳池旁提供"
+  },
+  "SUP・サイクリングは前日まで予約": {
+    "en": "SUP and cycling require reservation by the day before",
+    "ko": "SUP·사이클링은 전날까지 예약",
+    "zh": "SUP和骑行需提前一天预约",
+    "zh-TW": "SUP與自行車騎乘需前一天預約"
+  },
+  "15:00-23:00 / 最終入場 22:00": {
+    "en": "15:00-23:00 / Last entry 22:00",
+    "ko": "15:00-23:00 / 최종 입장 22:00",
+    "zh": "15:00-23:00 / 最后入场 22:00",
+    "zh-TW": "15:00-23:00 / 最後入場 22:00"
+  },
+  "体験予約はこちら": {
+    "en": "Experience reservations here",
+    "ko": "체험 예약은 여기",
+    "zh": "体验预约请点击这里",
+    "zh-TW": "體驗預約請點這裡"
+  },
+  "スパ・ウェルネス": {
+    "en": "Spa & wellness",
+    "ko": "스파·웰니스",
+    "zh": "水疗与健康",
+    "zh-TW": "水療與健康"
+  },
+  "ごゆっくりおくつろぎください": {
+    "en": "Please relax and enjoy",
+    "ko": "편안히 휴식하세요",
+    "zh": "请慢慢放松享受",
+    "zh-TW": "請慢慢放鬆享受"
+  },
+  "心と体をほどく時間": {
+    "en": "Time to unwind mind and body",
+    "ko": "마음과 몸을 푸는 시간",
+    "zh": "放松身心的时光",
+    "zh-TW": "放鬆身心的時光"
+  },
+  "大浴場とトリートメントのご案内です。": {
+    "en": "Information on large bath and treatments.",
+    "ko": "대욕장 및 트리트먼트 안내입니다.",
+    "zh": "大浴场和护理的说明。",
+    "zh-TW": "大浴場與護理說明。"
+  },
+  "本館3F": {
+    "en": "Main Building 3F",
+    "ko": "본관 3층",
+    "zh": "本馆3楼",
+    "zh-TW": "本館3樓"
+  },
+  "内湯・露天風呂・サウナ": {
+    "en": "Indoor bath, open-air bath, sauna",
+    "ko": "내탕·노천탕·사우나",
+    "zh": "内汤·露天浴·桑拿",
+    "zh-TW": "內湯·露天風呂·桑拿"
+  },
+  "スパ受付": {
+    "en": "Spa reception",
+    "ko": "스파 접수",
+    "zh": "水疗接待处",
+    "zh-TW": "水療接待處"
+  },
+  "アロマトリートメント": {
+    "en": "Aroma treatment",
+    "ko": "아로마 트리트먼트",
+    "zh": "芳香护理",
+    "zh-TW": "芳香護理"
+  },
+  "60分 8,800円": {
+    "en": "60 min ¥8,800",
+    "ko": "60분 8,800엔",
+    "zh": "60分钟 8,800日元",
+    "zh-TW": "60分鐘 8,800日元"
+  },
+  "足裏マッサージ": {
+    "en": "Foot sole massage",
+    "ko": "발바닥 마사지",
+    "zh": "足底按摩",
+    "zh-TW": "足底按摩"
+  },
+  "30分 4,400円": {
+    "en": "30 min ¥4,400",
+    "ko": "30분 4,400엔",
+    "zh": "30分钟 4,400日元",
+    "zh-TW": "30分鐘 4,400日元"
+  },
+  "当日受付あり": {
+    "en": "Same-day reservations available",
+    "ko": "당일 접수 가능",
+    "zh": "当日接受预约",
+    "zh-TW": "當日接受預約"
+  },
+  "おすすめの過ごし方": {
+    "en": "Recommended ways to enjoy",
+    "ko": "추천하는 보내는 방법",
+    "zh": "推荐的度过方式",
+    "zh-TW": "推薦的度過方式"
+  },
+  "トリートメントのご予約": {
+    "en": "Treatment reservations",
+    "ko": "트리트먼트 예약",
+    "zh": "护理预约",
+    "zh-TW": "護理預約"
+  },
+  "内湯・露天・サウナ": {
+    "en": "Indoor bath, open-air bath, sauna",
+    "ko": "내탕·노천탕·사우나",
+    "zh": "内汤·露天·桑拿",
+    "zh-TW": "內湯·露天·桑拿"
+  },
+  "夕食前の休息": {
+    "en": "Rest before dinner",
+    "ko": "저녁 식사 전 휴식",
+    "zh": "晚餐前休息",
+    "zh-TW": "晚餐前休息"
+  },
+  "水分補給をお忘れなく": {
+    "en": "Don't forget to hydrate",
+    "ko": "수분 보충을 잊지 마세요",
+    "zh": "请勿忘记补充水分",
+    "zh-TW": "請勿忘記補充水分"
+  },
+  "タトゥー・刺青のある方のご利用はお断りする場合があります。": {
+    "en": "Use may be refused for guests with tattoos.",
+    "ko": "문신이 있는 분은 이용이 거부될 수 있습니다.",
+    "zh": "可能拒绝有纹身的旅客使用。",
+    "zh-TW": "可能拒絕有刺青的旅客使用。"
+  },
+  "ファミリーでご滞在": {
+    "en": "Stay with family",
+    "ko": "가족과 숙박",
+    "zh": "家庭入住",
+    "zh-TW": "家庭入住"
+  },
+  "お子様連れでも安心のご案内": {
+    "en": "Information for guests with children",
+    "ko": "어린이 동반 안심 안내",
+    "zh": "带儿童安心指南",
+    "zh-TW": "攜帶兒童安心指南"
+  },
+  "ファミリー向け": {
+    "en": "For families",
+    "ko": "가족용",
+    "zh": "适合家庭",
+    "zh-TW": "適合家庭"
+  },
+  "出発前確認": {
+    "en": "Pre-departure Check",
+    "ko": "출발 전 확인",
+    "zh": "出发前确认",
+    "zh-TW": "出發前確認"
+  },
+  "家族向けスポット": {
+    "en": "Family Spots",
+    "ko": "가족 대상 장소",
+    "zh": "亲子景点",
+    "zh-TW": "親子景點"
+  },
+  "館内ルール": {
+    "en": "House Rules",
+    "ko": "시설 내 규칙",
+    "zh": "馆内规则",
+    "zh-TW": "館內規則"
+  },
+  "お子様連れチェック": {
+    "en": "Traveling with Children Check",
+    "ko": "어린이 동반 확인",
+    "zh": "携带儿童确认",
+    "zh-TW": "攜帶兒童確認"
+  },
+  "ベビーベッドの有無確認": {
+    "en": "Baby Bed Availability",
+    "ko": "아기 침대 유무 확인",
+    "zh": "婴儿床有无确认",
+    "zh-TW": "嬰兒床有無確認"
+  },
+  "浴衣サイズ": {
+    "en": "Yukata Size",
+    "ko": "유카타 사이즈",
+    "zh": "浴衣尺寸",
+    "zh-TW": "浴衣尺寸"
+  },
+  "夕食の時間予約": {
+    "en": "Dinner Time Reservation",
+    "ko": "저녁 식사 시간 예약",
+    "zh": "晚餐时间预约",
+    "zh-TW": "晚餐時間預約"
+  },
+  "公園": {
+    "en": "Park",
+    "ko": "공원",
+    "zh": "公园",
+    "zh-TW": "公園"
+  },
+  "徒歩5分 / 遊具あり": {
+    "en": "5-minute Walk / Playground Available",
+    "ko": "도보 5분 / 놀이기구 있음",
+    "zh": "步行5分钟 / 有游乐设施",
+    "zh-TW": "步行5分鐘 / 有遊樂設施"
+  },
+  "水族館": {
+    "en": "Aquarium",
+    "ko": "수족관",
+    "zh": "水族馆",
+    "zh-TW": "水族館"
+  },
+  "車で15分": {
+    "en": "15-minute Drive",
+    "ko": "차로 15분",
+    "zh": "车程15分钟",
+    "zh-TW": "車程15分鐘"
+  },
+  "館内のお願い": {
+    "en": "Requests Inside the Facility",
+    "ko": "시설 내 부탁 사항",
+    "zh": "馆内请求",
+    "zh-TW": "館內請求"
+  },
+  "客室フロアではお子様の走り回りにご注意ください。": {
+    "en": "Please be careful of children running around on guest room floors.",
+    "ko": "객실 층에서는 어린이의 뛰어다니는 것에 주의해 주세요.",
+    "zh": "请注意客房楼层儿童奔跑。",
+    "zh-TW": "請注意客房樓層兒童奔跑。"
+  },
+  "ファミリーFAQ": {
+    "en": "Family FAQ",
+    "ko": "가족 FAQ",
+    "zh": "亲子常见问题",
+    "zh-TW": "親子常見問題"
+  },
+  "ベビーベッドは借りられますか？": {
+    "en": "Can I rent a baby bed?",
+    "ko": "아기 침대를 빌릴 수 있나요?",
+    "zh": "可以借婴儿床吗？",
+    "zh-TW": "可以借嬰兒床嗎？"
+  },
+  "数に限りがあります。事前予約をおすすめします。": {
+    "en": "Limited quantity. Advance reservation recommended.",
+    "ko": "수량이 한정되어 있습니다. 사전 예약을 권장합니다.",
+    "zh": "数量有限。建议提前预约。",
+    "zh-TW": "數量有限。建議提前預約。"
+  },
+  "ご滞在ガイド": {
+    "en": "Stay Guide",
+    "ko": "숙박 안내",
+    "zh": "住宿指南",
+    "zh-TW": "住宿指南"
+  },
+  "タップして各ページへ": {
+    "en": "Tap to each page",
+    "ko": "탭하여 각 페이지로",
+    "zh": "点击进入各页面",
+    "zh-TW": "點擊進入各頁面"
+  },
+  "ホテル入口": {
+    "en": "Hotel Entrance",
+    "ko": "호텔 입구",
+    "zh": "酒店入口",
+    "zh-TW": "飯店入口"
+  },
+  "もっと見る": {
+    "en": "See More",
+    "ko": "더 보기",
+    "zh": "查看更多",
+    "zh-TW": "查看更多"
+  },
+  "周辺を楽しむ": {
+    "en": "Enjoy Surroundings",
+    "ko": "주변 즐기기",
+    "zh": "享受周边",
+    "zh-TW": "享受周邊"
+  },
+  "徒歩圏のおすすめと、半日で回れるモデルコース。": {
+    "en": "Recommended within walking distance and half-day model course.",
+    "ko": "도보권 추천 및 반나절 코스",
+    "zh": "步行范围内推荐及半日游路线。",
+    "zh-TW": "步行範圍內推薦及半日遊路線。"
+  },
+  "〒000-0000 〇〇市〇〇1-2-3": {
+    "en": "〒000-0000 〇〇 City 〇〇 1-2-3",
+    "ko": "〒000-0000 〇〇시 〇〇 1-2-3",
+    "zh": "〒000-0000 〇〇市〇〇1-2-3",
+    "zh-TW": "〒000-0000 〇〇市〇〇1-2-3"
+  },
+  "半日モデルコース": {
+    "en": "Half-Day Model Course",
+    "ko": "반나절 코스",
+    "zh": "半日游路线",
+    "zh-TW": "半日遊路線"
+  },
+  "朝市": {
+    "en": "Morning Market",
+    "ko": "아침 시장",
+    "zh": "早市",
+    "zh-TW": "早市"
+  },
+  "徒歩5分 / 地元野菜と海鮮": {
+    "en": "5 min walk / Local vegetables and seafood",
+    "ko": "도보 5분 / 지역 채소와 해산물",
+    "zh": "步行5分钟 / 当地蔬菜和海鲜",
+    "zh-TW": "步行5分鐘 / 當地蔬菜和海鮮"
+  },
+  "神社": {
+    "en": "Shrine",
+    "ko": "신사",
+    "zh": "神社",
+    "zh-TW": "神社"
+  },
+  "朝市から徒歩8分": {
+    "en": "8 min walk from morning market",
+    "ko": "아침 시장에서 도보 8분",
+    "zh": "从早市步行8分钟",
+    "zh-TW": "從早市步行8分鐘"
+  },
+  "資料館": {
+    "en": "Museum",
+    "ko": "자료관",
+    "zh": "资料馆",
+    "zh-TW": "資料館"
+  },
+  "午後の見学に最適": {
+    "en": "Ideal for afternoon visit",
+    "ko": "오후 관람에 적합",
+    "zh": "适合下午参观",
+    "zh-TW": "適合下午參觀"
+  },
+  "商店街で休憩": {
+    "en": "Rest at shopping street",
+    "ko": "상점가에서 휴식",
+    "zh": "在商店街休息",
+    "zh-TW": "在商店街休息"
+  },
+  "おすすめスポット": {
+    "en": "Recommended Spots",
+    "ko": "추천 장소",
+    "zh": "推荐景点",
+    "zh-TW": "推薦景點"
+  },
+  "徒歩5分 / 7:00-11:00": {
+    "en": "5 min walk / 7:00-11:00",
+    "ko": "도보 5분 / 7:00-11:00",
+    "zh": "步行5分钟 / 7:00-11:00",
+    "zh-TW": "步行5分鐘 / 7:00-11:00"
+  },
+  "展望台": {
+    "en": "Observation Deck",
+    "ko": "전망대",
+    "zh": "展望台",
+    "zh-TW": "展望台"
+  },
+  "徒歩12分 / 夕景が人気": {
+    "en": "12 min walk / Popular for sunset views",
+    "ko": "도보 12분 / 석양 명소",
+    "zh": "步行12分钟 / 夕阳景色受欢迎",
+    "zh-TW": "步行12分鐘 / 夕陽景色受歡迎"
+  },
+  "商店街": {
+    "en": "Shopping Street",
+    "ko": "상점가",
+    "zh": "商店街",
+    "zh-TW": "商店街"
+  },
+  "徒歩8分 / 食べ歩き向き": {
+    "en": "8-minute walk / Good for eating while walking",
+    "ko": "도보 8분 / 길거리 음식 적합",
+    "zh": "步行8分钟 / 适合边走边吃",
+    "zh-TW": "步行8分鐘 / 適合邊走邊吃"
+  },
+  "スポット詳細": {
+    "en": "Spot details",
+    "ko": "명소 상세",
+    "zh": "景点详情",
+    "zh-TW": "景點詳細"
+  },
+  "地元野菜と海鮮が人気。現金のみの店もあります。": {
+    "en": "Local vegetables and seafood are popular. Some shops accept cash only.",
+    "ko": "지역 야채와 해산물이 인기. 현금만 받는 가게도 있음.",
+    "zh": "当地蔬菜和海鲜受欢迎。有些店只收现金。",
+    "zh-TW": "當地蔬菜和海鮮受歡迎。有些店只收現金。"
+  },
+  "夕方17:00頃がおすすめ。風が強い日は上着を。": {
+    "en": "Around 5:00 PM is recommended. Wear a jacket on windy days.",
+    "ko": "저녁 17:00경 추천. 바람이 강한 날은 겉옷 착용.",
+    "zh": "推荐傍晚17:00左右。风大时请穿外套。",
+    "zh-TW": "建議傍晚17:00左右。風大時請穿外套。"
+  },
+  "セルフチェックイン案内": {
+    "en": "Self check-in guide",
+    "ko": "셀프 체크인 안내",
+    "zh": "自助入住指南",
+    "zh-TW": "自助入住指南"
+  },
+  "到着後はこのページの順番で進めてください": {
+    "en": "Please follow the steps on this page after arrival.",
+    "ko": "도착 후 이 페이지 순서대로 진행해 주세요.",
+    "zh": "到达后请按此页面顺序进行。",
+    "zh-TW": "抵達後請依此頁面順序進行。"
+  },
+  "まず確認": {
+    "en": "First, confirm",
+    "ko": "먼저 확인",
+    "zh": "首先确认",
+    "zh-TW": "首先確認"
+  },
+  "キーボックス": {
+    "en": "Key box",
+    "ko": "키 박스",
+    "zh": "钥匙箱",
+    "zh-TW": "鑰匙箱"
+  },
+  "玄関右側": {
+    "en": "Right side of entrance",
+    "ko": "현관 오른쪽",
+    "zh": "入口右侧",
+    "zh-TW": "入口右側"
+  },
+  "消灯・静粛": {
+    "en": "Lights out / Quiet",
+    "ko": "소등·정숙",
+    "zh": "熄灯·安静",
+    "zh-TW": "熄燈·安靜"
+  },
+  "22:00以降": {
+    "en": "After 10:00 PM",
+    "ko": "22:00 이후",
+    "zh": "22:00以后",
+    "zh-TW": "22:00以後"
+  },
+  "チェックイン手順": {
+    "en": "Check-in procedure",
+    "ko": "체크인 절차",
+    "zh": "入住步骤",
+    "zh-TW": "入住步驟"
+  },
+  "1. 玄関のキーボックス": {
+    "en": "1. Entrance key box",
+    "ko": "1. 현관 키 박스",
+    "zh": "1. 入口钥匙箱",
+    "zh-TW": "1. 入口鑰匙箱"
+  },
+  "予約メールのコードで解錠してください。": {
+    "en": "Please unlock with the code from your reservation email.",
+    "ko": "예약 메일 코드로 잠금 해제해 주세요.",
+    "zh": "请使用预订邮件中的代码解锁。",
+    "zh-TW": "請使用預訂郵件中的代碼解鎖。"
+  },
+  "2. Wi-Fi接続": {
+    "en": "2. Wi-Fi connection",
+    "ko": "2. Wi-Fi 연결",
+    "zh": "2. 连接Wi-Fi",
+    "zh-TW": "2. 連接Wi-Fi"
+  },
+  "下記のSSID・パスワードをご利用ください。": {
+    "en": "Please use the SSID and password below.",
+    "ko": "아래 SSID와 비밀번호를 이용해 주세요.",
+    "zh": "请使用以下SSID和密码。",
+    "zh-TW": "請使用以下SSID和密碼。"
+  },
+  "3. ハウスルール確認": {
+    "en": "3. Confirm house rules",
+    "ko": "3. 하우스 룰 확인",
+    "zh": "3. 确认住宿规则",
+    "zh-TW": "3. 確認住宿規則"
+  },
+  "夜間の騒音・ゴミ出しルールをご確認ください。": {
+    "en": "Please confirm noise and garbage disposal rules at night.",
+    "ko": "야간 소음 및 쓰레기 배출 규칙을 확인해 주세요.",
+    "zh": "请确认夜间噪音和垃圾处理规则。",
+    "zh-TW": "請確認夜間噪音及垃圾處理規則。"
+  },
+  "リビングのルーター横にQRがあります。": {
+    "en": "There is a QR next to the living room router.",
+    "ko": "거실 라우터 옆에 QR이 있습니다.",
+    "zh": "客厅路由器旁有二维码。",
+    "zh-TW": "客廳路由器旁有QR碼。"
+  },
+  "退去前チェック": {
+    "en": "Pre-check before check-out",
+    "ko": "퇴거 전 점검",
+    "zh": "退房前检查",
+    "zh-TW": "退房前檢查"
+  },
+  "窓の施錠": {
+    "en": "Window lock",
+    "ko": "창문 잠금",
+    "zh": "窗户锁",
+    "zh-TW": "窗戶鎖"
+  },
+  "エアコンOFF": {
+    "en": "Air conditioner OFF",
+    "ko": "에어컨 끄기",
+    "zh": "空调关闭",
+    "zh-TW": "冷氣關閉"
+  },
+  "22:00以降はお静かにお願いします。ペット同伴不可。": {
+    "en": "Please be quiet after 22:00. No pets allowed.",
+    "ko": "22:00 이후에는 조용히 해 주세요. 반려동물 동반 불가.",
+    "zh": "22:00以后请保持安静。禁止携带宠物。",
+    "zh-TW": "22:00以後請保持安靜。禁止攜帶寵物。"
+  },
+  "困ったときは": {
+    "en": "In case of trouble",
+    "ko": "곤란할 때",
+    "zh": "遇到问题时",
+    "zh-TW": "遇到問題時"
+  },
+  "鍵・設備の不具合はメッセージでご連絡ください。": {
+    "en": "Please contact us by message for key or equipment issues.",
+    "ko": "열쇠 및 설비 이상은 메시지로 연락해 주세요.",
+    "zh": "钥匙或设备故障请发送消息联系我们。",
+    "zh-TW": "鑰匙或設備故障請發送訊息聯絡我們。"
+  },
+  "ハウスガイド": {
+    "en": "House guide",
+    "ko": "숙박 안내",
+    "zh": "住宿指南",
+    "zh-TW": "住宿指南"
+  },
+  "初めての方も迷わないようにまとめました": {
+    "en": "Compiled to help first-time guests not get lost",
+    "ko": "처음 오시는 분도 헤매지 않도록 정리했습니다",
+    "zh": "为首次入住者整理，避免迷路",
+    "zh-TW": "為首次入住者整理，避免迷路"
+  },
+  "ご利用前に下のチェックだけお済ませください。": {
+    "en": "Please complete the checks below before use.",
+    "ko": "이용 전에 아래 체크만 해 주세요.",
+    "zh": "使用前请完成以下检查。",
+    "zh-TW": "使用前請完成以下檢查。"
+  },
+  "基本情報": {
+    "en": "Basic information",
+    "ko": "기본 정보",
+    "zh": "基本信息",
+    "zh-TW": "基本資訊"
+  },
+  "ゴミ出し": {
+    "en": "Garbage disposal",
+    "ko": "쓰레기 배출",
+    "zh": "垃圾处理",
+    "zh-TW": "垃圾處理"
+  },
+  "所定の場所へ": {
+    "en": "To the designated place",
+    "ko": "지정된 장소에",
+    "zh": "至指定地点",
+    "zh-TW": "至指定地點"
+  },
+  "静粛": {
+    "en": "Quiet",
+    "ko": "정숙",
+    "zh": "安静",
+    "zh-TW": "安靜"
+  },
+  "客室のルーターをご利用ください。": {
+    "en": "Please use the room router.",
+    "ko": "객실 라우터를 이용해 주세요.",
+    "zh": "请使用客房路由器。",
+    "zh-TW": "請使用客房路由器。"
+  },
+  "ご利用前チェック": {
+    "en": "Pre-use check",
+    "ko": "이용 전 점검",
+    "zh": "使用前检查",
+    "zh-TW": "使用前檢查"
+  },
+  "鍵の受け取り": {
+    "en": "Key pickup",
+    "ko": "열쇠 수령",
+    "zh": "领取钥匙",
+    "zh-TW": "領取鑰匙"
+  },
+  "ゴミ出し場所確認": {
+    "en": "Confirm garbage disposal location",
+    "ko": "쓰레기 배출 장소 확인",
+    "zh": "确认垃圾处理地点",
+    "zh-TW": "確認垃圾處理地點"
+  },
+  "非常時の連絡先": {
+    "en": "Emergency Contact",
+    "ko": "비상 연락처",
+    "zh": "紧急联络方式",
+    "zh-TW": "緊急聯絡方式"
+  },
+  "22:00以降はお静かにお願いします。ゴミ出しは所定の場所へ。": {
+    "en": "Please be quiet after 22:00. Dispose of trash in designated areas.",
+    "ko": "22:00 이후에는 조용히 해 주세요. 쓰레기는 지정된 장소에 버려 주세요.",
+    "zh": "请在22:00以后保持安静。垃圾请投放到指定地点。",
+    "zh-TW": "請於22:00以後保持安靜。垃圾請丟至指定地點。"
+  },
+  "近くのスポット": {
+    "en": "Nearby Spots",
+    "ko": "근처 명소",
+    "zh": "附近景点",
+    "zh-TW": "附近景點"
+  },
+  "鍵・設備の不具合や迷ったときはご連絡ください。": {
+    "en": "Please contact us for key or equipment issues or if you get lost.",
+    "ko": "열쇠·설비 이상이나 길을 잃었을 때 연락해 주세요.",
+    "zh": "钥匙或设备故障，或迷路时请联系。",
+    "zh-TW": "鑰匙或設備故障，或迷路時請聯絡。"
+  },
+  "Welcome / ようこそ": {
+    "en": "Welcome",
+    "ko": "환영",
+    "zh": "欢迎",
+    "zh-TW": "歡迎"
+  },
+  "Arrival Support / ようこそ": {
+    "en": "Arrival Support",
+    "ko": "도착 지원",
+    "zh": "抵达支持",
+    "zh-TW": "抵達支援"
+  },
+  "旅行しおり・基本セット": {
+    "en": "Travel Itinerary & Basics",
+    "ko": "여행 일정 및 기본 세트",
+    "zh": "旅行行程与基本套装",
+    "zh-TW": "旅行行程與基本套裝"
+  },
+  "友達と京都2泊3日いくとき用。日程・持ち物・リンクを1ページにまとめる。": {
+    "en": "For 2 nights 3 days in Kyoto with friends. Schedule, items, and links on one page.",
+    "ko": "친구와 교토 2박 3일용. 일정·준비물·링크를 한 페이지에 정리.",
+    "zh": "与朋友京都2晚3日用。日程、携带物品、链接汇总于一页。",
+    "zh-TW": "與朋友京都2晚3日用。行程、攜帶物品、連結彙整於一頁。"
+  },
+  "京都、2泊3日": {
+    "en": "Kyoto, 2 Nights 3 Days",
+    "ko": "교토, 2박 3일",
+    "zh": "京都，2晚3日",
+    "zh-TW": "京都，2晚3日"
+  },
+  "新幹線・宿・ざっくり予定はここ": {
+    "en": "Shinkansen, Accommodation & Rough Schedule Here",
+    "ko": "신칸센·숙소·대략 일정은 여기",
+    "zh": "新干线、住宿、大致日程在这里",
+    "zh-TW": "新幹線、住宿、大致行程在這裡"
+  },
+  "しおりメニュー": {
+    "en": "Itinerary Menu",
+    "ko": "일정 메뉴",
+    "zh": "行程菜单",
+    "zh-TW": "行程選單"
+  },
+  "日程": {
+    "en": "Schedule",
+    "ko": "일정",
+    "zh": "日程",
+    "zh-TW": "日程"
+  },
+  "集合・宿": {
+    "en": "Meeting & Accommodation",
+    "ko": "집합·숙소",
+    "zh": "集合与住宿",
+    "zh-TW": "集合與住宿"
+  },
+  "1日目〜3日目のざっくり予定": {
+    "en": "Rough Plan for Days 1 to 3",
+    "ko": "1일차~3일차 대략 일정",
+    "zh": "第1天至第3天的大致计划",
+    "zh-TW": "第1天至第3天的大致計畫"
+  },
+  "いつ何する？": {
+    "en": "When and What to Do?",
+    "ko": "언제 무엇을 할까?",
+    "zh": "什么时候做什么？",
+    "zh-TW": "什麼時候做什麼？"
+  },
+  "東京発。のぞみ（席はアプリ見て）": {
+    "en": "Depart Tokyo. Nozomi (Check seats on app)",
+    "ko": "도쿄 출발. 노조미 (좌석은 앱에서 확인)",
+    "zh": "东京出发。希望号（座位请查看应用）",
+    "zh-TW": "東京出發。希望號（座位請查看應用）"
+  },
+  "京都着。宿は15時から入れる予定": {
+    "en": "Arrive Kyoto. Accommodation available from 15:00",
+    "ko": "교토 도착. 숙소는 15시부터 입실 가능 예정",
+    "zh": "抵达京都。住宿预计15点开始入住",
+    "zh-TW": "抵達京都。住宿預計15點開始入住"
+  },
+  "河原町でごはん（店はもう予約済み）": {
+    "en": "Dinner at Kawaramachi (Restaurant already reserved)",
+    "ko": "가와라마치에서 식사 (가게는 이미 예약됨)",
+    "zh": "河原町用餐（店铺已预约）",
+    "zh-TW": "河原町用餐（店家已預約）"
+  },
+  "2日目": {
+    "en": "Day 2",
+    "ko": "2일차",
+    "zh": "第2天",
+    "zh-TW": "第2天"
+  },
+  "嵐山・竹林あたりをのんびり": {
+    "en": "Relax around Arashiyama and Bamboo Grove",
+    "ko": "아라시야마·대나무숲 주변 여유롭게",
+    "zh": "悠闲游览岚山·竹林附近",
+    "zh-TW": "悠閒遊覽嵐山·竹林附近"
+  },
+  "3日目": {
+    "en": "Day 3",
+    "ko": "3일차",
+    "zh": "第3天",
+    "zh-TW": "第3天"
+  },
+  "午前": {
+    "en": "Morning",
+    "ko": "오전",
+    "zh": "上午",
+    "zh-TW": "上午"
+  },
+  "清水寺周り・お土産": {
+    "en": "Around Kiyomizu Temple & Souvenirs",
+    "ko": "기요미즈데라 주변·기념품",
+    "zh": "清水寺周边·纪念品",
+    "zh-TW": "清水寺周邊·紀念品"
+  },
+  "京都駅から帰る": {
+    "en": "Return from Kyoto Station",
+    "ko": "교토역에서 귀가",
+    "zh": "从京都站返回",
+    "zh-TW": "從京都站返回"
+  },
+  "持ち物・スポット": {
+    "en": "Items & Spots",
+    "ko": "준비물·장소",
+    "zh": "携带物品·景点",
+    "zh-TW": "攜帶物品·景點"
+  },
+  "持っていくやつ": {
+    "en": "Things to Bring",
+    "ko": "가져갈 것",
+    "zh": "带去的东西",
+    "zh-TW": "帶去的東西"
+  },
+  "新幹線と宿の予約スクショ": {
+    "en": "Shinkansen and Accommodation Reservation Screenshot",
+    "ko": "신칸센과 숙소 예약 스크린샷",
+    "zh": "新干线和住宿预订截图",
+    "zh-TW": "新幹線和住宿預訂截圖"
+  },
+  "充電器・バッテリー": {
+    "en": "Charger & Battery",
+    "ko": "충전기·배터리",
+    "zh": "充电器·电池",
+    "zh-TW": "充電器·電池"
+  },
+  "傘（折りたたみでOK）": {
+    "en": "Umbrella (folding is OK)",
+    "ko": "우산(접이식 가능)",
+    "zh": "伞（折叠伞可）",
+    "zh-TW": "傘（折疊傘可）"
+  },
+  "ICカード": {
+    "en": "IC Card",
+    "ko": "IC 카드",
+    "zh": "IC卡",
+    "zh-TW": "IC卡"
+  },
+  "現金ちょっと": {
+    "en": "Some Cash",
+    "ko": "현금 약간",
+    "zh": "少量现金",
+    "zh-TW": "少量現金"
+  },
+  "酔い止めとか普段飲むやつ": {
+    "en": "Motion sickness medicine or usual meds",
+    "ko": "멀미약 등 평소 복용하는 약",
+    "zh": "晕车药或平时服用的药",
+    "zh-TW": "暈車藥或平時服用的藥"
+  },
+  "集合と宿": {
+    "en": "Meeting and Accommodation",
+    "ko": "집합과 숙소",
+    "zh": "集合与住宿",
+    "zh-TW": "集合與住宿"
+  },
+  "京都駅八条口西で合流 / 宿は駅から徒歩8分くらい（住所はLINE見て）": {
+    "en": "Meet at Kyoto Station Hachijo West Exit / Accommodation about 8 min walk from station (see address on LINE)",
+    "ko": "교토역 하치조 출구 서쪽에서 합류 / 숙소는 역에서 도보 약 8분 (주소는 LINE 확인)",
+    "zh": "在京都站八条口西集合 / 住宿距离车站步行约8分钟（地址请看LINE）",
+    "zh-TW": "在京都站八條口西集合 / 住宿距離車站步行約8分鐘（地址請看LINE）"
+  },
+  "よく行きそうなとこ": {
+    "en": "Places often visited",
+    "ko": "자주 가는 곳",
+    "zh": "常去的地方",
+    "zh-TW": "常去的地方"
+  },
+  "河原町": {
+    "en": "Kawaramachi",
+    "ko": "가와라마치",
+    "zh": "河原町",
+    "zh-TW": "河原町"
+  },
+  "1日目の夜ごはん。終わったらここで合流しやすい": {
+    "en": "Dinner on day 1. Easy to meet here after finishing",
+    "ko": "첫째 날 저녁 식사. 끝나면 여기서 만나기 쉬움",
+    "zh": "第一天晚餐。结束后容易在这里汇合",
+    "zh-TW": "第一天晚餐。結束後容易在這裡會合"
+  },
+  "嵐山": {
+    "en": "Arashiyama",
+    "ko": "아라시야마",
+    "zh": "岚山",
+    "zh-TW": "嵐山"
+  },
+  "2日目メイン。トロッコ使うなら早めに並ぶ": {
+    "en": "Main on day 2. Line up early if using the trolley",
+    "ko": "둘째 날 주요 일정. 트롤리 이용 시 일찍 줄 서기",
+    "zh": "第二天主要行程。使用小火车请早点排队",
+    "zh-TW": "第二天主要行程。使用小火車請早點排隊"
+  },
+  "京都駅": {
+    "en": "Kyoto Station",
+    "ko": "교토역",
+    "zh": "京都站",
+    "zh-TW": "京都站"
+  },
+  "荷物預けはコインロッカー（八条口側）": {
+    "en": "Luggage storage is coin lockers (Hachijo Exit side)",
+    "ko": "수하물 보관은 코인 로커(하치조 출구 쪽)",
+    "zh": "行李寄存为投币式储物柜（八条口侧）",
+    "zh-TW": "行李寄放為投幣式置物櫃（八條口側）"
+  },
+  "連絡・リンク": {
+    "en": "Contact & Links",
+    "ko": "연락 및 링크",
+    "zh": "联系与链接",
+    "zh-TW": "聯絡與連結"
+  },
+  "予約画面と天気はここから": {
+    "en": "Reservation screen and weather from here",
+    "ko": "예약 화면과 날씨는 여기서",
+    "zh": "预约页面和天气从这里查看",
+    "zh-TW": "預約畫面和天氣從這裡查看"
+  },
+  "新幹線": {
+    "en": "Shinkansen",
+    "ko": "신칸센",
+    "zh": "新干线",
+    "zh-TW": "新幹線"
+  },
+  "宿の予約": {
+    "en": "Accommodation reservation",
+    "ko": "숙소 예약",
+    "zh": "住宿预订",
+    "zh-TW": "住宿預訂"
+  },
+  "乗り換え": {
+    "en": "Transfer",
+    "ko": "환승",
+    "zh": "换乘",
+    "zh-TW": "轉乘"
+  },
+  "遅れたり雨の日": {
+    "en": "Delays or rainy days",
+    "ko": "지연 또는 비 오는 날",
+    "zh": "迟到或雨天",
+    "zh-TW": "遲到或雨天"
+  },
+  "聞かれそうなこと": {
+    "en": "Likely questions",
+    "ko": "물어볼 만한 사항",
+    "zh": "可能被问的问题",
+    "zh-TW": "可能被問的問題"
+  },
+  "新幹線と宿は3人割。食事はだいたい各自で、レシート写真だけLINEに上げといて。帰る前にざっくり精算。": {
+    "en": "Shinkansen and accommodation split among 3. Meals mostly individual; just upload receipt photos to LINE. Rough settlement before leaving.",
+    "ko": "신칸센과 숙소는 3인 분할. 식사는 대체로 각자, 영수증 사진만 LINE에 올리기. 돌아가기 전에 대략 정산.",
+    "zh": "新干线和住宿三人分摊。餐饮大多各自负责，只需上传收据照片到LINE。离开前大致结算。",
+    "zh-TW": "新幹線和住宿三人分攤。餐飲大多各自負責，只需上傳收據照片到LINE。離開前大致結算。"
+  },
+  "荷物預けたい": {
+    "en": "Want to store luggage",
+    "ko": "수하물 맡기기 원함",
+    "zh": "想寄存行李",
+    "zh-TW": "想寄放行李"
+  },
+  "京都駅のロッカーか、宿に聞いて預かってもらえるか確認。帰る日は午後2時までに拾う想定。": {
+    "en": "Check coin lockers at Kyoto Station or ask accommodation if they can hold luggage. Plan to pick up by 2 PM on departure day.",
+    "ko": "교토역 로커 또는 숙소에 문의해 보관 가능한지 확인. 돌아가는 날 오후 2시까지 찾을 예정.",
+    "zh": "确认京都站储物柜或询问住宿是否可寄存。预计离开当天下午2点前取回。",
+    "zh-TW": "確認京都站置物櫃或詢問住宿是否可寄放。預計離開當天下午2點前取回。"
+  },
+  "一人だけ別行動になる": {
+    "en": "One person will act separately",
+    "ko": "한 명만 별도 행동",
+    "zh": "一人将单独行动",
+    "zh-TW": "一人將單獨行動"
+  },
+  "次どこで会うかLINEに固定して。連絡つかないときはりん（例）に電話。": {
+    "en": "Fix next meeting place on LINE. If no contact, call Rin (example).",
+    "ko": "다음 만날 장소를 LINE에 고정. 연락 안 될 때는 린(예)에게 전화.",
+    "zh": "在LINE上确定下次集合地点。联系不上时打电话给铃（示例）。",
+    "zh-TW": "在LINE上確定下次集合地點。聯絡不上時打電話給鈴（示例）。"
+  },
+  "週末旅行・おでかけセット": {
+    "en": "Weekend Trip & Outing Set",
+    "ko": "주말 여행 및 외출 세트",
+    "zh": "周末旅行・出行套装",
+    "zh-TW": "週末旅行・出遊套組"
+  },
+  "箱根日帰りを友達に送る用。終電前に新宿に戻るのが今日のゴール。": {
+    "en": "For sending to friends about a day trip to Hakone. The goal today is to return to Shinjuku before the last train.",
+    "ko": "친구에게 보내는 하코네 당일치기 여행용. 오늘 목표는 막차 전에 신주쿠로 돌아오는 것.",
+    "zh": "用于发送给朋友的箱根一日游。今天的目标是在末班车前返回新宿。",
+    "zh-TW": "用於寄給朋友的箱根一日遊。今天的目標是在末班車前返回新宿。"
+  },
+  "箱根、日帰り": {
+    "en": "Hakone, Day Trip",
+    "ko": "하코네, 당일치기",
+    "zh": "箱根，一日游",
+    "zh-TW": "箱根，一日遊"
+  },
+  "今日のゴールは18:30に新宿にいること。ロマンスカー→温泉街→ランチ→カフェの順。": {
+    "en": "Today's goal is to be in Shinjuku by 18:30. Romancecar → Hot spring town → Lunch → Cafe in order.",
+    "ko": "오늘 목표는 18:30까지 신주쿠에 있는 것. 로맨스카 → 온천 거리 → 점심 → 카페 순서.",
+    "zh": "今天的目标是18:30到达新宿。浪漫特快→温泉街→午餐→咖啡馆的顺序。",
+    "zh-TW": "今天的目標是18:30到達新宿。浪漫特快→溫泉街→午餐→咖啡館的順序。"
+  },
+  "08:45 新宿": {
+    "en": "08:45 Shinjuku",
+    "ko": "08:45 신주쿠",
+    "zh": "08:45 新宿",
+    "zh-TW": "08:45 新宿"
+  },
+  "南口改札前。09:10のロマンスカー。切符はスマホで見せればOK。": {
+    "en": "In front of South Exit ticket gate. 09:10 Romancecar. Showing the ticket on your smartphone is OK.",
+    "ko": "남쪽 출구 개찰구 앞. 09:10 로맨스카. 티켓은 스마트폰으로 보여주면 됨.",
+    "zh": "南口检票口前。09:10的浪漫特快。用手机出示车票即可。",
+    "zh-TW": "南口檢票口前。09:10的浪漫特快。用手機出示車票即可。"
+  },
+  "10:30 箱根湯本": {
+    "en": "10:30 Hakone-Yumoto",
+    "ko": "10:30 하코네유모토",
+    "zh": "10:30 箱根汤本",
+    "zh-TW": "10:30 箱根湯本"
+  },
+  "登山電車で強羅方面。風強いとロープウェイ止まるかも（下にプランB）。": {
+    "en": "Take the mountain train toward Gora. If the wind is strong, the ropeway may stop (Plan B below).",
+    "ko": "등산 전철로 고라 방면. 바람이 강하면 로프웨이가 멈출 수 있음(아래 플랜 B 참고).",
+    "zh": "乘登山电车前往强罗方向。风大时缆车可能停运（下方有备选方案B）。",
+    "zh-TW": "搭登山電車往強羅方向。風大時纜車可能停駛（下方有備案B）。"
+  },
+  "12:00 ランチ": {
+    "en": "12:00 Lunch",
+    "ko": "12:00 점심",
+    "zh": "12:00 午餐",
+    "zh-TW": "12:00 午餐"
+  },
+  "湯葉の店、予約入れてある。遅れそうなら店に電話して。": {
+    "en": "Yuba restaurant, reservation made. Call the restaurant if you will be late.",
+    "ko": "유바 가게, 예약 완료. 늦을 것 같으면 가게에 전화해 주세요.",
+    "zh": "豆皮店，已预约。如可能迟到请打电话给店家。",
+    "zh-TW": "豆皮店，已預約。如可能遲到請打電話給店家。"
+  },
+  "14:30 カフェ": {
+    "en": "14:30 Cafe",
+    "ko": "14:30 카페",
+    "zh": "14:30 咖啡馆",
+    "zh-TW": "14:30 咖啡館"
+  },
+  "強羅のカフェでひと休み。16時までに湯本に戻る。": {
+    "en": "Take a break at a cafe in Gora. Return to Yumoto by 16:00.",
+    "ko": "고라 카페에서 휴식. 16시까지 유모토로 돌아감.",
+    "zh": "在强罗的咖啡馆休息。16点前返回汤本。",
+    "zh-TW": "在強羅的咖啡館休息。16點前返回湯本。"
+  },
+  "17:20 帰り": {
+    "en": "17:20 Return",
+    "ko": "17:20 귀가",
+    "zh": "17:20 返回",
+    "zh-TW": "17:20 返回"
+  },
+  "ロマンスカーで新宿。18:30着が理想。": {
+    "en": "Romancecar to Shinjuku. Ideal arrival at 18:30.",
+    "ko": "로맨스카로 신주쿠행. 18:30 도착이 이상적.",
+    "zh": "乘浪漫特快到新宿。理想到达时间18:30。",
+    "zh-TW": "搭浪漫特快到新宿。理想抵達時間18:30。"
+  },
+  "電車の時間だけ": {
+    "en": "Train times only",
+    "ko": "전철 시간만",
+    "zh": "仅列车时间",
+    "zh-TW": "僅列車時間"
+  },
+  "行き": {
+    "en": "Outbound",
+    "ko": "가는 편",
+    "zh": "去程",
+    "zh-TW": "去程"
+  },
+  "新宿→箱根湯本": {
+    "en": "Shinjuku → Hakone-Yumoto",
+    "ko": "신주쿠 → 하코네유모토",
+    "zh": "新宿→箱根汤本",
+    "zh-TW": "新宿→箱根湯本"
+  },
+  "帰り": {
+    "en": "Return",
+    "ko": "오는 편",
+    "zh": "回程",
+    "zh-TW": "回程"
+  },
+  "箱根湯本→新宿": {
+    "en": "Hakone-Yumoto → Shinjuku",
+    "ko": "하코네유모토→신주쿠",
+    "zh": "箱根汤本→新宿",
+    "zh-TW": "箱根湯本→新宿"
+  },
+  "予備": {
+    "en": "Spare",
+    "ko": "예비",
+    "zh": "备用",
+    "zh-TW": "備用"
+  },
+  "ロマンスカー乗れなかったときの特急": {
+    "en": "Limited express if Romancecar unavailable",
+    "ko": "로맨스카 이용 불가 시 특급",
+    "zh": "未能乘坐浪漫特快时的特急",
+    "zh-TW": "無法搭乘浪漫特快時的特急"
+  },
+  "雨と荷物": {
+    "en": "Rain and luggage",
+    "ko": "비와 짐",
+    "zh": "雨天与行李",
+    "zh-TW": "雨天與行李"
+  },
+  "ロープウェイ止まったら温泉街歩いて、美術館寄るプランに切り替え。荷物はリュック1つが楽。": {
+    "en": "If ropeway stops, switch to plan walking hot spring town and visiting museum. One backpack is easier for luggage.",
+    "ko": "로프웨이 중단 시 온천가 도보 및 미술관 방문 계획으로 변경. 짐은 배낭 1개가 편리함.",
+    "zh": "缆车停止时改为步行温泉街并参观美术馆的计划。行李带一个背包较方便。",
+    "zh-TW": "纜車停止時改為步行溫泉街並參觀美術館的計畫。行李帶一個背包較方便。"
+  },
+  "最初に会う場所": {
+    "en": "First meeting place",
+    "ko": "처음 만나는 장소",
+    "zh": "首次见面地点",
+    "zh-TW": "首次見面地點"
+  },
+  "新宿駅 南口改札前": {
+    "en": "In front of Shinjuku Station South Exit ticket gate",
+    "ko": "신주쿠역 남쪽 출구 개찰구 앞",
+    "zh": "新宿站南口检票口前",
+    "zh-TW": "新宿站南口檢票口前"
+  },
+  "予約とか": {
+    "en": "Reservations etc.",
+    "ko": "예약 등",
+    "zh": "预约等",
+    "zh-TW": "預約等"
+  },
+  "ロマンスカー": {
+    "en": "Romancecar",
+    "ko": "로맨스카",
+    "zh": "浪漫特快",
+    "zh-TW": "浪漫特快"
+  },
+  "箱根フリーパス": {
+    "en": "Hakone Free Pass",
+    "ko": "하코네 프리패스",
+    "zh": "箱根自由通票",
+    "zh-TW": "箱根自由通票"
+  },
+  "箱根の天気": {
+    "en": "Hakone weather",
+    "ko": "하코네 날씨",
+    "zh": "箱根天气",
+    "zh-TW": "箱根天氣"
+  },
+  "よく聞かれるやつ": {
+    "en": "Frequently asked",
+    "ko": "자주 묻는 것",
+    "zh": "常被问到的",
+    "zh-TW": "常被問到的"
+  },
+  "待ち合わせ変えたい": {
+    "en": "Want to change meeting place",
+    "ko": "만남 장소 변경 원함",
+    "zh": "想更改集合地点",
+    "zh-TW": "想更改集合地點"
+  },
+  "出発2時間前までにLINEで。基本は南口のまま、何番出口かだけ共有して。": {
+    "en": "Contact by LINE at least 2 hours before departure. Basically keep South Exit, just share which exit number.",
+    "ko": "출발 2시간 전까지 LINE으로 연락. 기본은 남쪽 출구 유지, 몇 번 출구인지만 공유.",
+    "zh": "出发前2小时内用LINE联系。基本保持南口，仅共享出口编号。",
+    "zh-TW": "出發前2小時內用LINE聯絡。基本保持南口，僅共享出口編號。"
+  },
+  "切符忘れた": {
+    "en": "Forgot ticket",
+    "ko": "티켓 잊음",
+    "zh": "忘记车票",
+    "zh-TW": "忘記車票"
+  },
+  "行きはアプリで出せるはず。帰りは窓口（席あるか運次第）。すぐLINEして。": {
+    "en": "Outbound ticket should be available via app. Return ticket at counter (seat depends on luck). Contact by LINE immediately.",
+    "ko": "가는 티켓은 앱에서 발권 가능. 돌아오는 티켓은 창구(좌석 여부 운에 따름). 바로 LINE 연락.",
+    "zh": "去程车票应可用APP出示。回程车票需窗口购买（座位视运气）。请立即用LINE联系。",
+    "zh-TW": "去程車票應可用APP出示。回程車票需窗口購買（座位視運氣）。請立即用LINE聯絡。"
+  },
+  "電車遅れた": {
+    "en": "Train delayed",
+    "ko": "전철 지연",
+    "zh": "列车延误",
+    "zh-TW": "列車延誤"
+  },
+  "ランチの店に電話。帰りがヤバそうなら18:50の特急の話をグループに書いて。": {
+    "en": "Call lunch restaurant. If return looks bad, post about 18:50 limited express in group.",
+    "ko": "점심 식당에 전화. 돌아오는 길이 어려우면 18:50 특급에 대해 그룹에 작성.",
+    "zh": "打电话给午餐店。若回程情况不妙，在群里说18:50的特急。",
+    "zh-TW": "打電話給午餐店。若回程情況不妙，在群裡說18:50的特急。"
+  },
+  "グループ旅行・役割分担セット": {
+    "en": "Group Trip & Role Assignment",
+    "ko": "단체 여행 역할 분담 세트",
+    "zh": "团队旅行与角色分工",
+    "zh-TW": "團體旅行與角色分工"
+  },
+  "沖縄3泊を友達5人で。誰が何押さえてるか、LINEにピン留めする用。": {
+    "en": "5 friends staying 3 nights in Okinawa. For pinning who booked what on LINE.",
+    "ko": "친구 5명이 오키나와 3박. 누가 무엇을 예약했는지 LINE에 고정용.",
+    "zh": "5位朋友在冲绳住3晚。用于在LINE上固定谁预订了什么。",
+    "zh-TW": "5位朋友在沖繩住3晚。用於在LINE上固定誰預訂了什麼。"
+  },
+  "沖縄、3泊5人": {
+    "en": "Okinawa, 3 nights, 5 people",
+    "ko": "오키나와, 3박 5명",
+    "zh": "冲绳，3晚5人",
+    "zh-TW": "沖繩，3晚5人"
+  },
+  "飛行機・車・宿・ごはん・海。リンクは下にまとめた": {
+    "en": "Plane, car, lodging, meals, sea. Links summarized below.",
+    "ko": "비행기·차·숙소·식사·바다. 링크는 아래에 정리.",
+    "zh": "飞机、车、住宿、餐饮、海。链接汇总如下。",
+    "zh-TW": "飛機、車、住宿、餐飲、海。連結彙整如下。"
+  },
+  "誰が何やるか": {
+    "en": "Who does what",
+    "ko": "누가 무엇을 하는지",
+    "zh": "谁做什么",
+    "zh-TW": "誰做什麼"
+  },
+  "飛行機・車": {
+    "en": "Plane & Car",
+    "ko": "비행기·차",
+    "zh": "飞机与车辆",
+    "zh-TW": "飛機與車輛"
+  },
+  "たくまがLCCとレンタカー予約。予約番号はLINEに固定済み。運転は2時間くらいで交代。": {
+    "en": "Takuma booked LCC and rental car. Reservation numbers pinned on LINE. Driving shifts about every 2 hours.",
+    "ko": "타쿠마가 LCC와 렌터카 예약. 예약 번호는 LINE에 고정됨. 운전은 약 2시간마다 교대.",
+    "zh": "拓真预订了廉航和租车。预约号码已固定在LINE。驾驶约每2小时交替。",
+    "zh-TW": "拓真預訂了廉航和租車。預約號碼已固定在LINE。駕駛約每2小時交替。"
+  },
+  "宿": {
+    "en": "Lodging",
+    "ko": "숙소",
+    "zh": "住宿",
+    "zh-TW": "住宿"
+  },
+  "みきが恩納の一棟貸し。鍵コードは着く2時間前にグループに投げる。ゴミどうするか写真もある。": {
+    "en": "Miki booked a whole house in Onna. Key code sent to group 2 hours before arrival. Photos show how to handle trash.",
+    "ko": "미키가 온나 단독 주택 예약. 도착 2시간 전에 그룹에 키 코드 전달. 쓰레기 처리 방법 사진도 있음.",
+    "zh": "美纪预订了恩纳的一栋整租房。钥匙密码将在抵达前2小时发给群组。有照片说明垃圾处理方式。",
+    "zh-TW": "美紀預訂了恩納的一棟整租屋。鑰匙密碼將在抵達前2小時發給群組。有照片說明垃圾處理方式。"
+  },
+  "ごはん": {
+    "en": "Meals",
+    "ko": "식사",
+    "zh": "餐饮",
+    "zh-TW": "餐飲"
+  },
+  "けんたが1泊目の居酒屋と2泊目BBQ。アレルギーある人は店に伝えてある。": {
+    "en": "Kenta booked the izakaya for night 1 and BBQ for night 2. Allergies have been informed to the restaurants.",
+    "ko": "켄타가 1박째 이자카야, 2박째 BBQ 예약. 알레르기 있는 사람은 가게에 전달됨.",
+    "zh": "健太预订了第一晚居酒屋和第二晚烧烤。已告知餐厅有过敏者。",
+    "zh-TW": "健太預訂了第一晚居酒屋和第二晚燒烤。已告知餐廳有過敏者。"
+  },
+  "海": {
+    "en": "Sea",
+    "ko": "바다",
+    "zh": "海",
+    "zh-TW": "海"
+  },
+  "ゆいがシュノーケル10時集合。サイズ確認済み。雨なら水族館に変更で話してる。": {
+    "en": "Yui arranged snorkeling meet at 10 AM. Sizes confirmed. If it rains, plan changed to aquarium.",
+    "ko": "유이가 스노클링 10시 집합. 사이즈 확인 완료. 비 오면 수족관으로 변경 예정.",
+    "zh": "由依安排10点集合浮潜。尺寸已确认。若下雨则改去水族馆。",
+    "zh-TW": "由依安排10點集合浮潛。尺寸已確認。若下雨則改去水族館。"
+  },
+  "お金": {
+    "en": "Money",
+    "ko": "돈",
+    "zh": "费用",
+    "zh-TW": "費用"
+  },
+  "あおいがPayPayグループ。共通費はあとで割る。レシートはその日のうちに写真。": {
+    "en": "Aoi created PayPay group. Shared costs will be split later. Take photos of receipts same day.",
+    "ko": "아오이가 PayPay 그룹 생성. 공통 비용은 나중에 나눔. 영수증은 당일 사진 촬영.",
+    "zh": "葵创建了PayPay群组。公共费用稍后分摊。收据当天拍照保存。",
+    "zh-TW": "葵建立了PayPay群組。公共費用稍後分攤。收據當天拍照保存。"
+  },
+  "ざっくり日程": {
+    "en": "Rough Schedule",
+    "ko": "대략 일정",
+    "zh": "大致行程",
+    "zh-TW": "大致行程"
+  },
+  "宿着・買い出し": {
+    "en": "Arrive lodging & shopping",
+    "ko": "숙소 도착·장보기",
+    "zh": "抵达住宿与采购",
+    "zh-TW": "抵達住宿與採買"
+  },
+  "シュノーケル": {
+    "en": "Snorkeling",
+    "ko": "스노클링",
+    "zh": "浮潜",
+    "zh-TW": "浮潛"
+  },
+  "終日": {
+    "en": "All day",
+    "ko": "종일",
+    "zh": "全天",
+    "zh-TW": "全天"
+  },
+  "4日目": {
+    "en": "Day 4",
+    "ko": "4일차",
+    "zh": "第4天",
+    "zh-TW": "第4天"
+  },
+  "車返して11:30の便": {
+    "en": "Return car, 11:30 flight",
+    "ko": "차 반납, 11:30편",
+    "zh": "还车，11:30航班",
+    "zh-TW": "還車，11:30航班"
+  },
+  "出発前に見といて": {
+    "en": "Check before departure",
+    "ko": "출발 전에 확인",
+    "zh": "出发前查看",
+    "zh-TW": "出發前查看"
+  },
+  "航空券（アプリ）": {
+    "en": "Airline ticket (app)",
+    "ko": "항공권 (앱)",
+    "zh": "机票（应用）",
+    "zh-TW": "機票（應用）"
+  },
+  "免許（国際免許いる人だけ）": {
+    "en": "License (only if international license needed)",
+    "ko": "면허증 (국제면허 필요한 사람만)",
+    "zh": "驾照（仅限需要国际驾照者）",
+    "zh-TW": "駕照（僅限需要國際駕照者）"
+  },
+  "日焼け止め・水着": {
+    "en": "Sunscreen, swimsuit",
+    "ko": "선크림, 수영복",
+    "zh": "防晒霜，泳衣",
+    "zh-TW": "防曬乳，泳衣"
+  },
+  "酔い止め": {
+    "en": "Motion sickness medicine",
+    "ko": "멀미약",
+    "zh": "晕车药",
+    "zh-TW": "暈車藥"
+  },
+  "現金（店によって現金のみ）": {
+    "en": "Cash (some stores cash only)",
+    "ko": "현금 (가게에 따라 현금만)",
+    "zh": "现金（部分店铺仅限现金）",
+    "zh-TW": "現金（部分店家僅限現金）"
+  },
+  "ゴミ袋（宿のルール用）": {
+    "en": "Trash bags (for accommodation rules)",
+    "ko": "쓰레기봉투 (숙소 규칙용)",
+    "zh": "垃圾袋（住宿规则用）",
+    "zh-TW": "垃圾袋（住宿規則用）"
+  },
+  "連絡はここ": {
+    "en": "Contact here",
+    "ko": "연락처",
+    "zh": "联系方式",
+    "zh-TW": "聯絡方式"
+  },
+  "基本LINE「沖縄5人」。30分以上遅れるなら次どこで会うか書いて。わからないことはけんたに。": {
+    "en": "Main LINE group 'Okinawa 5'. If over 30 min late, write where to meet next. Ask Kenta if unsure.",
+    "ko": "기본 LINE '오키나와 5인'. 30분 이상 늦으면 다음 만날 장소를 적어 주세요. 모르면 켄타에게 문의.",
+    "zh": "基本LINE“冲绳5人”。迟到超过30分钟请写下下一次见面地点。不清楚的事问Kenta。",
+    "zh-TW": "基本LINE「沖繩5人」。遲到超過30分鐘請寫下下一次見面地點。不清楚的事問Kenta。"
+  },
+  "レンタカー": {
+    "en": "Rental car",
+    "ko": "렌터카",
+    "zh": "租车",
+    "zh-TW": "租車"
+  },
+  "宿（住所・鍵）": {
+    "en": "Accommodation (address, key)",
+    "ko": "숙소 (주소, 열쇠)",
+    "zh": "住宿（地址、钥匙）",
+    "zh-TW": "住宿（地址、鑰匙）"
+  },
+  "共通費メモ": {
+    "en": "Shared expenses memo",
+    "ko": "공통비 메모",
+    "zh": "公共费用备忘",
+    "zh-TW": "公共費用備忘"
+  },
+  "あるある": {
+    "en": "Common things",
+    "ko": "흔한 일",
+    "zh": "常见情况",
+    "zh-TW": "常見情況"
+  },
+  "役割変わった": {
+    "en": "Role changed",
+    "ko": "역할 변경",
+    "zh": "角色变更",
+    "zh-TW": "角色變更"
+  },
+  "北部ドライブ（美ら海・古宇利）": {
+    "en": "Northern Drive (Churaumi & Kouri)",
+    "ko": "북부 드라이브 (츄라우미·코우리)",
+    "zh": "北部自驾游（美丽海·古宇利）",
+    "zh-TW": "北部自駕遊（美麗海·古宇利）"
+  },
+  "出発3日前までならグループで相談。当日は前の人がメモ残してから渡して。": {
+    "en": "Consult as a group up to 3 days before departure. On the day, hand over after the previous person leaves a note.",
+    "ko": "출발 3일 전까지 그룹 상담. 당일에는 이전 사람이 메모를 남긴 후 전달.",
+    "zh": "出发前三天内可与团队商量。当天请在前一人留下便条后交接。",
+    "zh-TW": "出發前三天內可與團體商量。當天請在前一人留下便條後交接。"
+  },
+  "1人来れなくなった": {
+    "en": "One person cannot come.",
+    "ko": "한 명이 못 오게 됨.",
+    "zh": "一人无法来。",
+    "zh-TW": "一人無法來。"
+  },
+  "車と宿の割り勘だけ再計算。食事と海はキャンセル、けんたかゆいが店に電話。": {
+    "en": "Recalculate only the split for car and accommodation. Cancel meals and sea activities. Kentakayui will call the store.",
+    "ko": "차와 숙박비만 재계산. 식사와 바다는 취소, 켄타카유이가 가게에 전화함.",
+    "zh": "仅重新计算车费和住宿费的分摊。取消餐饮和海边活动，健高由将致电店铺。",
+    "zh-TW": "僅重新計算車費和住宿費的分攤。取消餐飲和海邊活動，健高由將致電店家。"
+  },
+  "運転つらい": {
+    "en": "Driving is tough.",
+    "ko": "운전이 힘듦.",
+    "zh": "开车很辛苦。",
+    "zh-TW": "開車很辛苦。"
+  },
+  "2時間で交代。北部の日は途中30分休憩入れる。": {
+    "en": "Switch every 2 hours. On northern days, take a 30-minute break midway.",
+    "ko": "2시간마다 교대. 북부 일정은 중간에 30분 휴식 포함.",
+    "zh": "每2小时交替。北部当天中途休息30分钟。",
+    "zh-TW": "每2小時交替。北部當天中途休息30分鐘。"
+  },
+  "推し活・ライブまとめセット": {
+    "en": "Fan activities & live summary set",
+    "ko": "팬 활동·라이브 요약 세트",
+    "zh": "应援活动·演唱会总结套装",
+    "zh-TW": "應援活動·演唱會總結套裝"
+  },
+  "ライブ当日、推し友に送るまとめ。集合・グッズ・帰りの電車まで。": {
+    "en": "Summary sent to fan friends on live day. Meeting, goods, and return train info.",
+    "ko": "라이브 당일, 팬 친구에게 보내는 요약. 집합·굿즈·귀가 전철까지.",
+    "zh": "演唱会当天发送给应援友的总结。集合、周边、回程电车信息。",
+    "zh-TW": "演唱會當天發送給應援友的總結。集合、周邊、回程電車資訊。"
+  },
+  "○○ LIVE 東京": {
+    "en": "○○ LIVE Tokyo",
+    "ko": "○○ LIVE 도쿄",
+    "zh": "○○ LIVE 东京",
+    "zh-TW": "○○ LIVE 東京"
+  },
+  "今日の予定。一緒に行く人はこのページ見といて": {
+    "en": "Today's schedule. People going together, please check this page.",
+    "ko": "오늘 일정. 함께 가는 사람은 이 페이지 확인.",
+    "zh": "今日行程。同行者请查看此页。",
+    "zh-TW": "今日行程。同行者請查看此頁。"
+  },
+  "今日の時間": {
+    "en": "Today's time",
+    "ko": "오늘 시간",
+    "zh": "今日时间",
+    "zh-TW": "今日時間"
+  },
+  "当日": {
+    "en": "On the day",
+    "ko": "당일",
+    "zh": "当天",
+    "zh-TW": "當日"
+  },
+  "会場近く集合（駅から徒歩10分）": {
+    "en": "Meet near venue (10 min walk from station)",
+    "ko": "회장 근처 집합 (역에서 도보 10분)",
+    "zh": "会场附近集合（车站步行10分钟）",
+    "zh-TW": "會場附近集合（車站步行10分鐘）"
+  },
+  "開場": {
+    "en": "Doors open",
+    "ko": "개장",
+    "zh": "开场",
+    "zh-TW": "開場"
+  },
+  "開演": {
+    "en": "Show start",
+    "ko": "개연",
+    "zh": "开演",
+    "zh-TW": "開演"
+  },
+  "20:15くらい": {
+    "en": "Around 20:15",
+    "ko": "20:15경",
+    "zh": "大约20:15",
+    "zh-TW": "大約20:15"
+  },
+  "終演（アンコあるかも）": {
+    "en": "End of show (may have encore)",
+    "ko": "종연 (앵콜 있을 수도)",
+    "zh": "演出结束（可能有安可）",
+    "zh-TW": "演出結束（可能有安可）"
+  },
+  "終演後、西口のデジタル看板前": {
+    "en": "After show, in front of digital sign at west exit",
+    "ko": "종연 후, 서쪽 출구 디지털 간판 앞",
+    "zh": "演出后，西口数字看板前",
+    "zh-TW": "演出後，西口數位看板前"
+  },
+  "チケット（紙かチケプラ）": {
+    "en": "Ticket (paper or Chikepla)",
+    "ko": "티켓(종이 또는 치케플라)",
+    "zh": "票券（纸质或Chikepla）",
+    "zh-TW": "票券（紙本或Chikepla）"
+  },
+  "公式ペンライト（グッズルール要確認）": {
+    "en": "Official penlight (check goods rules)",
+    "ko": "공식 펜라이트 (굿즈 규칙 확인 필요)",
+    "zh": "官方应援棒（请确认商品规则）",
+    "zh-TW": "官方應援棒（請確認商品規則）"
+  },
+  "バッテリー": {
+    "en": "Battery",
+    "ko": "배터리",
+    "zh": "电池",
+    "zh-TW": "電池"
+  },
+  "現金（物販用）": {
+    "en": "Cash (for merchandise)",
+    "ko": "현금 (물품 판매용)",
+    "zh": "现金（用于商品销售）",
+    "zh-TW": "現金（用於商品銷售）"
+  },
+  "身分証（年齢確認あるとき）": {
+    "en": "ID (for age verification)",
+    "ko": "신분증 (연령 확인 시)",
+    "zh": "身份证（有年龄确认时）",
+    "zh-TW": "身分證（有年齡確認時）"
+  },
+  "喉飴とか任意": {
+    "en": "Throat lozenges optional",
+    "ko": "목캔디 등 선택 사항",
+    "zh": "喉糖等自备",
+    "zh-TW": "喉糖等自備"
+  },
+  "公式が言ってること": {
+    "en": "Official announcements",
+    "ko": "공식 발표 내용",
+    "zh": "官方说明",
+    "zh-TW": "官方說明"
+  },
+  "撮影・再入場は公演ごとに違う。最新は公式X見て。グッズは開場1時間前くらいに並び始める人多い。": {
+    "en": "Filming and re-entry rules vary by show. Check official X for latest. Many start lining up for goods about 1 hour before doors open.",
+    "ko": "촬영 및 재입장은 공연마다 다릅니다. 최신 정보는 공식 X를 확인하세요. 굿즈는 개장 1시간 전쯤부터 줄 서는 사람이 많습니다.",
+    "zh": "拍摄和再入场规定因演出而异。最新信息请查看官方X。许多人在开场前约1小时开始排队购买商品。",
+    "zh-TW": "拍攝和再入場規定因演出而異。最新資訊請查看官方X。許多人在開場前約1小時開始排隊購買商品。"
+  },
+  "会場MAP": {
+    "en": "Venue map",
+    "ko": "회장 지도",
+    "zh": "会场地图",
+    "zh-TW": "會場地圖"
+  },
+  "グッズ通販": {
+    "en": "Merchandise online shop",
+    "ko": "굿즈 온라인 판매",
+    "zh": "商品网购",
+    "zh-TW": "商品網購"
+  },
+  "公式X": {
+    "en": "Official X",
+    "ko": "공식 X",
+    "zh": "官方X",
+    "zh-TW": "官方X"
+  },
+  "当日あるある": {
+    "en": "Common things on event day",
+    "ko": "당일 흔한 상황",
+    "zh": "当天常见情况",
+    "zh-TW": "當天常見情況"
+  },
+  "グッズいつ並ぶ？": {
+    "en": "When to line up for goods?",
+    "ko": "굿즈는 언제 줄 서나요?",
+    "zh": "什么时候排队买商品？",
+    "zh-TW": "什麼時候排隊買商品？"
+  },
+  "開場90分前ついた人が多い。売り切れたら終演後どうなるか公式見る。": {
+    "en": "Many arrive 90 minutes before doors open. Check official for what happens after sold out post-show.",
+    "ko": "개장 90분 전에 도착하는 사람이 많습니다. 매진 시 공연 후 상황은 공식 확인하세요.",
+    "zh": "许多人在开场90分钟前到达。售罄后演出结束后的安排请查看官方。",
+    "zh-TW": "許多人在開場90分鐘前到達。售罄後演出結束後的安排請查看官方。"
+  },
+  "はぐれた": {
+    "en": "Separated",
+    "ko": "헤어짐",
+    "zh": "走散",
+    "zh-TW": "走散"
+  },
+  "集合は西口デジタル看板前で決めとく。ライブ中LINEオフにするかも事前に話そう。": {
+    "en": "Decide to meet in front of west exit digital sign. Discuss beforehand if you might turn off LINE during live.",
+    "ko": "집합은 서쪽 출구 디지털 간판 앞에서 정하세요. 라이브 중 LINE을 끌 수도 있으니 미리 이야기하세요.",
+    "zh": "集合地点定在西口数字看板前。演出中可能关闭LINE，请事先沟通。",
+    "zh-TW": "集合地點定在西口數位看板前。演出中可能關閉LINE，請事先溝通。"
+  },
+  "帰りどうする？": {
+    "en": "How to get home?",
+    "ko": "돌아가는 방법?",
+    "zh": "回程怎么安排？",
+    "zh-TW": "回程怎麼安排？"
+  },
+  "最終23:48くらい（例）。乗り遅れたらタクシー割るか、終電後の話をグループで。": {
+    "en": "Last train around 23:48 (example). If missed, share taxi or discuss post-last train plans with group.",
+    "ko": "막차는 23:48경(예시)입니다. 놓치면 택시를 나누거나 막차 이후 계획을 그룹에서 논의하세요.",
+    "zh": "末班车约23:48（示例）。错过后可拼车出租或与团体讨论末班车后安排。",
+    "zh-TW": "末班車約23:48（示例）。錯過後可拼車計程車或與團體討論末班車後安排。"
+  },
+  "会場・集合": {
+    "en": "Venue / Meeting",
+    "ko": "회장 / 집합",
+    "zh": "会场 / 集合",
+    "zh-TW": "會場 / 集合"
+  },
+  "東京ドームシティあたり / 集合は水道橋西口": {
+    "en": "Around Tokyo Dome City / Meet at Suidobashi West Exit",
+    "ko": "도쿄돔시티 주변 / 집합은 스이도바시 서쪽 출구",
+    "zh": "东京巨蛋城附近 / 集合地点为水道桥西口",
+    "zh-TW": "東京巨蛋城附近 / 集合地點為水道橋西口"
+  },
+  "推し活・ファンイベントセット": {
+    "en": "Fan Activity & Event Set",
+    "ko": "팬 활동·팬 이벤트 세트",
+    "zh": "应援活动·粉丝活动套装",
+    "zh-TW": "應援活動·粉絲活動套組"
+  },
+  "ファンミ・特典会の当日メモ。番号・並び方を友達に共有する用。": {
+    "en": "Fan meeting & bonus event day memo. For sharing number and lineup with friends.",
+    "ko": "팬미팅·특전회 당일 메모. 번호·줄 서는 방법을 친구와 공유용.",
+    "zh": "粉丝见面会·特典会当天备忘。用于与朋友共享号码和排队方式。",
+    "zh-TW": "粉絲見面會·特典會當天備忘。用於與朋友共享號碼和排隊方式。"
+  },
+  "ファンミ、今日": {
+    "en": "Fan meeting, today",
+    "ko": "팬미팅, 오늘",
+    "zh": "粉丝见面会，今天",
+    "zh-TW": "粉絲見面會，今天"
+  },
+  "整理番号はアプリ（例: A-042）。遅刻厳しめ。受付は始まる45分前から。": {
+    "en": "Number is in app (e.g. A-042). Strict on lateness. Reception starts 45 minutes before.",
+    "ko": "정리번호는 앱(예: A-042). 지각 엄격. 접수는 시작 45분 전부터.",
+    "zh": "整理号码在应用程序（例：A-042）。迟到严格。接待从开始前45分钟。",
+    "zh-TW": "整理號碼在應用程式（例：A-042）。遲到嚴格。接待從開始前45分鐘。"
+  },
+  "だいたいこう動く": {
+    "en": "General flow",
+    "ko": "대략적인 진행",
+    "zh": "大致流程",
+    "zh-TW": "大致流程"
+  },
+  "10:00 集合": {
+    "en": "10:00 Meet",
+    "ko": "10:00 집합",
+    "zh": "10:00 集合",
+    "zh-TW": "10:00 集合"
+  },
+  "イベントスペース前。番号と身分証見せる。": {
+    "en": "In front of event space. Show number and ID.",
+    "ko": "이벤트 공간 앞. 번호와 신분증 제시.",
+    "zh": "活动空间前。出示号码和身份证。",
+    "zh-TW": "活動空間前。出示號碼和身分證。"
+  },
+  "10:30 並ぶ": {
+    "en": "10:30 Line up",
+    "ko": "10:30 줄 서기",
+    "zh": "10:30 排队",
+    "zh-TW": "10:30 排隊"
+  },
+  "A列B列に分かれる。座り込みと通路塞がないで。": {
+    "en": "Divide into A and B lines. No sitting or blocking aisles.",
+    "ko": "A열 B열로 나뉨. 앉거나 통로 막지 않기.",
+    "zh": "分成A列和B列。禁止坐下和堵塞通道。",
+    "zh-TW": "分成A列和B列。禁止坐下和堵塞通道。"
+  },
+  "11:00 中に入る": {
+    "en": "11:00 Enter inside",
+    "ko": "11:00 입장",
+    "zh": "11:00 进入",
+    "zh-TW": "11:00 進入"
+  },
+  "サイン・撮影ブースへ。荷物デカいならロッカー（有料）使う。": {
+    "en": "To autograph/photo booth. Use locker (paid) if large luggage.",
+    "ko": "사인·촬영 부스로. 짐이 크면 로커(유료) 사용.",
+    "zh": "前往签名·拍照区。大件行李请使用储物柜（收费）。",
+    "zh-TW": "前往簽名·拍照區。大型行李請使用置物櫃（收費）。"
+  },
+  "12:30 出る": {
+    "en": "12:30 Exit",
+    "ko": "12:30 퇴장",
+    "zh": "12:30 离开",
+    "zh-TW": "12:30 離開"
+  },
+  "再入場なし。物販は別の列。": {
+    "en": "No re-entry. Merchandise line separate.",
+    "ko": "재입장 불가. 물품 판매는 별도 줄.",
+    "zh": "禁止再入场。商品销售排另一队。",
+    "zh-TW": "禁止再入場。商品銷售排另一隊。"
+  },
+  "13:00 ばらける": {
+    "en": "13:00 Disperse",
+    "ko": "13:00 해산",
+    "zh": "13:00 解散",
+    "zh-TW": "13:00 解散"
+  },
+  "出口で解散。スタッフに直接話しかけないで。": {
+    "en": "Disperse at exit. Do not talk directly to staff.",
+    "ko": "출구에서 해산. 직원에게 직접 말 걸지 않기.",
+    "zh": "出口解散。请勿直接与工作人员交谈。",
+    "zh-TW": "出口解散。請勿直接與工作人員交談。"
+  },
+  "これだけ守って": {
+    "en": "Please follow these rules",
+    "ko": "이것만 지켜 주세요",
+    "zh": "请遵守以下规定",
+    "zh-TW": "請遵守以下規定"
+  },
+  "無断撮影・録音ダメ。プレゼントと手紙持ち込みなし。撮影は指定ブースだけ、1組30秒くらい。": {
+    "en": "No unauthorized photos or recordings. No gifts or letters allowed. Photos only at designated booth, about 30 seconds per group.",
+    "ko": "무단 촬영·녹음 금지. 선물과 편지 반입 금지. 촬영은 지정 부스에서만, 1팀 약 30초.",
+    "zh": "禁止未经许可拍摄和录音。禁止携带礼物和信件。拍照仅限指定区域，每组约30秒。",
+    "zh-TW": "禁止未經許可拍攝和錄音。禁止攜帶禮物和信件。拍照僅限指定區域，每組約30秒。"
+  },
+  "聞かれそう": {
+    "en": "Likely to be asked",
+    "ko": "물어볼 것 같음",
+    "zh": "可能会被问到",
+    "zh-TW": "可能會被問到"
+  },
+  "撮っていい？": {
+    "en": "Can I take a photo?",
+    "ko": "사진 찍어도 돼요?",
+    "zh": "可以拍照吗？",
+    "zh-TW": "可以拍照嗎？"
+  },
+  "指定のところだけ。フラッシュ・三脚なし。あと公式に載るかも。": {
+    "en": "Only designated spots. No flash or tripod. May appear on official.",
+    "ko": "지정된 곳만. 플래시, 삼각대 금지. 공식에 올라갈 수도 있음.",
+    "zh": "仅限指定地点。禁止闪光灯和三脚架。可能会出现在官方。",
+    "zh-TW": "僅限指定地點。禁止閃光燈和三腳架。可能會出現在官方。"
+  },
+  "サインと持ち物": {
+    "en": "Sign and belongings",
+    "ko": "사인과 소지품",
+    "zh": "签名和随身物品",
+    "zh-TW": "簽名和隨身物品"
+  },
+  "公式グッズ1点だけ。大きい荷物はロッカー。": {
+    "en": "Only one official item. Large luggage in locker.",
+    "ko": "공식 굿즈 1개만. 큰 짐은 로커에 보관.",
+    "zh": "仅限一件官方商品。大件行李请放置储物柜。",
+    "zh-TW": "僅限一件官方商品。大型行李請放置置物櫃。"
+  },
+  "トイレ行きたい": {
+    "en": "Need to use restroom",
+    "ko": "화장실 가고 싶음",
+    "zh": "想去厕所",
+    "zh-TW": "想去廁所"
+  },
+  "入る前に済ませて。再入場ない。": {
+    "en": "Use before entering. No re-entry.",
+    "ko": "입장 전에 다녀오기. 재입장 불가.",
+    "zh": "入场前请解决。禁止再次入场。",
+    "zh-TW": "入場前請解決。禁止再次入場。"
+  },
+  "公式": {
+    "en": "Official",
+    "ko": "공식",
+    "zh": "官方",
+    "zh-TW": "官方"
+  },
+  "イベント詳細": {
+    "en": "Event details",
+    "ko": "이벤트 상세",
+    "zh": "活动详情",
+    "zh-TW": "活動詳情"
+  },
+  "番号アプリ": {
+    "en": "Number app",
+    "ko": "번호 앱",
+    "zh": "号码应用",
+    "zh-TW": "號碼應用"
+  },
+  "推し活・リンクハブセット": {
+    "en": "Fan activity & link hub set",
+    "ko": "팬 활동 및 링크 허브 세트",
+    "zh": "应援活动与链接集",
+    "zh-TW": "應援活動與連結集"
+  },
+  "推し関連URLを友達に「これ見て」で送るブックマーク用。": {
+    "en": "Bookmark for sending fan-related URLs to friends with 'Look at this'.",
+    "ko": "팬 관련 URL을 친구에게 '이거 봐'라고 보낼 때 사용하는 북마크.",
+    "zh": "用于向朋友发送应援相关网址的书签，附带“看这个”。",
+    "zh-TW": "用於向朋友發送應援相關網址的書籤，附帶「看這個」。"
+  },
+  "○○のリンクまとめ": {
+    "en": "Collection of ○○ links",
+    "ko": "○○ 링크 모음",
+    "zh": "○○链接汇总",
+    "zh-TW": "○○連結彙整"
+  },
+  "最新はいつも公式Xが正解。ここはたたき台": {
+    "en": "Latest is always official X. This is a draft.",
+    "ko": "최신 정보는 항상 공식 X가 정답. 여기는 초안.",
+    "zh": "最新信息总是官方X为准。这里是草稿。",
+    "zh-TW": "最新資訊總是官方X為準。這裡是草稿。"
+  },
+  "いつ何見る？": {
+    "en": "When to see what?",
+    "ko": "언제 무엇을 볼까?",
+    "zh": "什么时候看什么？",
+    "zh-TW": "什麼時候看什麼？"
+  },
+  "公演・配信・発売日は公式Xの固定ポスト。待ち合わせだけ載せるのは非公式って割り切り。": {
+    "en": "Performance, streaming, release dates are official X pinned posts. Only meeting spots posted is unofficial.",
+    "ko": "공연·배포·발매일은 공식 X 고정 게시물. 약속 장소만 올리는 것은 비공식으로 간주.",
+    "zh": "公演、直播、发售日为官方X置顶帖。仅发布集合地点视为非官方。",
+    "zh-TW": "公演、直播、發售日為官方X置頂帖。僅發布集合地點視為非官方。"
+  },
+  "遠征・ライブ": {
+    "en": "Travel & live",
+    "ko": "원정 및 라이브",
+    "zh": "远征与演唱会",
+    "zh-TW": "遠征與演唱會"
+  },
+  "チケットと会場MAPは公式。電車と宿は各自で。集合場所だけ友達と共有。": {
+    "en": "Tickets and venue map are official. Train and lodging are individual. Share only meeting spots with friends.",
+    "ko": "티켓과 공연장 지도는 공식. 전철과 숙박은 각자. 약속 장소만 친구와 공유.",
+    "zh": "门票和场馆地图为官方。电车和住宿自行安排。仅与朋友共享集合地点。",
+    "zh-TW": "門票和場館地圖為官方。電車和住宿自行安排。僅與朋友共享集合地點。"
+  },
+  "グッズ": {
+    "en": "Goods",
+    "ko": "상품",
+    "zh": "商品",
+    "zh-TW": "商品"
+  },
+  "通販は公式ショップだけ。再販短いから通知オン推奨。": {
+    "en": "Online sales only at the official shop. Resale period is short, notification on recommended.",
+    "ko": "통판은 공식 샵만. 재판매 기간이 짧아 알림 켜기 권장.",
+    "zh": "网购仅限官方商店。再售时间短，建议开启通知。",
+    "zh-TW": "網購僅限官方商店。再販時間短，建議開啟通知。"
+  },
+  "メイン": {
+    "en": "Main",
+    "ko": "메인",
+    "zh": "主页",
+    "zh-TW": "主頁"
+  },
+  "公式サイト": {
+    "en": "Official Site",
+    "ko": "공식 사이트",
+    "zh": "官方网站",
+    "zh-TW": "官方網站"
+  },
+  "グッズショップ": {
+    "en": "Goods Shop",
+    "ko": "상품 샵",
+    "zh": "商品店",
+    "zh-TW": "商品店"
+  },
+  "ファンクラブ": {
+    "en": "Fan Club",
+    "ko": "팬클럽",
+    "zh": "粉丝俱乐部",
+    "zh-TW": "粉絲俱樂部"
+  },
+  "配信アーカイブ": {
+    "en": "Stream Archive",
+    "ko": "방송 아카이브",
+    "zh": "直播存档",
+    "zh-TW": "直播存檔"
+  },
+  "ファンがまとめたページ。日程とルールは公式確認。転売チケ・偽グッズ気をつけて。": {
+    "en": "Page compiled by fans. Check official for schedule and rules. Beware of resale tickets and fake goods.",
+    "ko": "팬이 정리한 페이지. 일정과 규칙은 공식 확인. 재판매 티켓과 가짜 상품 주의.",
+    "zh": "粉丝整理的页面。日程和规则请确认官方。注意转卖票和假货。",
+    "zh-TW": "粉絲整理的頁面。日程和規則請確認官方。注意轉賣票和假貨。"
+  },
+  "古いかも": {
+    "en": "May be outdated",
+    "ko": "오래됐을 수 있음",
+    "zh": "可能过时",
+    "zh-TW": "可能過時"
+  },
+  "公式X優先。ここはたまにしか更新しない。": {
+    "en": "Official X prioritized. This is updated only occasionally.",
+    "ko": "공식 X 우선. 여기는 가끔만 업데이트.",
+    "zh": "优先官方X。这里偶尔更新。",
+    "zh-TW": "優先官方X。這裡偶爾更新。"
+  },
+  "他のファン垢載せていい？": {
+    "en": "Can I post other fan accounts?",
+    "ko": "다른 팬 계정 올려도 돼?",
+    "zh": "可以发布其他粉丝账号吗？",
+    "zh-TW": "可以發布其他粉絲帳號嗎？"
+  },
+  "公認だけ。荒らし系は載せない。": {
+    "en": "Only official ones. No trolls.",
+    "ko": "공인만. 악성 계정은 올리지 않음.",
+    "zh": "仅限官方账号。不发布恶意账号。",
+    "zh-TW": "僅限官方帳號。不發布惡意帳號。"
+  },
+  "リンク一個にまとまってて遠征前楽だった": {
+    "en": "Links consolidated into one, made pre-trip easier.",
+    "ko": "링크 하나로 정리돼서 원정 전 편했음.",
+    "zh": "链接集中在一个，出行前更方便。",
+    "zh-TW": "連結集中在一個，出行前更方便。"
+  },
+  "おでかけ・デートプランセット": {
+    "en": "Outing & Date Plan Set",
+    "ko": "외출·데이트 플랜 세트",
+    "zh": "外出·约会计划套装",
+    "zh-TW": "外出·約會計劃套裝"
+  },
+  "今日のデートの予定を相手に送る用。渋谷から午後コース。": {
+    "en": "For sending today's date plan to partner. Afternoon course from Shibuya.",
+    "ko": "오늘 데이트 일정 상대에게 보내는 용. 시부야 출발 오후 코스.",
+    "zh": "用于发送今日约会计划给对方。下午路线从涩谷出发。",
+    "zh-TW": "用於發送今日約會計劃給對方。下午路線從澀谷出發。"
+  },
+  "渋谷から。時間と場所は下に書いた": {
+    "en": "From Shibuya. Time and place written below.",
+    "ko": "시부야 출발. 시간과 장소는 아래에 적음.",
+    "zh": "从涩谷出发。时间和地点写在下面。",
+    "zh-TW": "從澀谷出發。時間和地點寫在下面。"
+  },
+  "タイムライン": {
+    "en": "Timeline",
+    "ko": "타임라인",
+    "zh": "时间线",
+    "zh-TW": "時間軸"
+  },
+  "渋谷、ハチ公口": {
+    "en": "Shibuya, Hachiko Exit",
+    "ko": "시부야, 하치코 출구",
+    "zh": "涩谷，八公口",
+    "zh-TW": "澀谷，八公口"
+  },
+  "イタリアン（店名は予約メール見て）": {
+    "en": "Italian (see reservation email for restaurant name)",
+    "ko": "이탈리안(예약 메일에서 가게 이름 확인)",
+    "zh": "意大利餐（店名请参见预订邮件）",
+    "zh-TW": "義大利餐（店名請參見預約郵件）"
+  },
+  "散歩": {
+    "en": "Walk",
+    "ko": "산책",
+    "zh": "散步",
+    "zh-TW": "散步"
+  },
+  "代官山→中目黒（雨なら屋内に変更）": {
+    "en": "Daikanyama → Nakameguro (change to indoor if rain)",
+    "ko": "다이칸야마→나카메구로(비 오면 실내로 변경)",
+    "zh": "代官山→中目黑（下雨改为室内）",
+    "zh-TW": "代官山→中目黑（下雨改為室內）"
+  },
+  "中目黒のカフェでケーキ": {
+    "en": "Cake at a café in Nakameguro",
+    "ko": "나카메구로 카페에서 케이크",
+    "zh": "中目黑咖啡厅吃蛋糕",
+    "zh-TW": "中目黑咖啡廳吃蛋糕"
+  },
+  "恵比寿のビストロ（予約済み）": {
+    "en": "Bistro in Ebisu (reserved)",
+    "ko": "에비스 비스트로(예약 완료)",
+    "zh": "惠比寿小酒馆（已预约）",
+    "zh-TW": "惠比壽小酒館（已預約）"
+  },
+  "渋谷駅ハチ公口": {
+    "en": "Shibuya Station Hachiko Exit",
+    "ko": "시부야역 하치코 출구",
+    "zh": "涩谷站八公口",
+    "zh-TW": "澀谷站八公口"
+  },
+  "雨の日": {
+    "en": "Rainy day",
+    "ko": "비 오는 날",
+    "zh": "雨天",
+    "zh-TW": "雨天"
+  },
+  "散歩やめてヒカリエとか屋内にする。遅れそうならチャットで一声くれればOK。": {
+    "en": "Cancel walk and go indoors like Hikarie. If you might be late, just send a message in chat.",
+    "ko": "산책 취소하고 히카리에 등 실내로 변경. 늦을 것 같으면 채팅으로 한마디 해 주세요.",
+    "zh": "取消散步改去Hikarie等室内。如果可能迟到，请在聊天中通知。",
+    "zh-TW": "取消散步改去Hikarie等室內。如果可能遲到，請在聊天中通知。"
+  },
+  "予約と地図": {
+    "en": "Reservation and map",
+    "ko": "예약과 지도",
+    "zh": "预约和地图",
+    "zh-TW": "預約和地圖"
+  },
+  "ランチの予約": {
+    "en": "Lunch reservation",
+    "ko": "점심 예약",
+    "zh": "午餐预约",
+    "zh-TW": "午餐預約"
+  },
+  "カフェの場所": {
+    "en": "Café location",
+    "ko": "카페 위치",
+    "zh": "咖啡厅位置",
+    "zh-TW": "咖啡廳位置"
+  },
+  "夕食の予約": {
+    "en": "Dinner reservation",
+    "ko": "저녁 예약",
+    "zh": "晚餐预约",
+    "zh-TW": "晚餐預約"
+  },
+  "服どうすればいい？": {
+    "en": "What should I wear?",
+    "ko": "옷은 어떻게 입어야 하나요?",
+    "zh": "穿什么好？",
+    "zh-TW": "穿什麼好？"
+  },
+  "カジュアルでOK。夕食あるから歩きやすい靴がいい。": {
+    "en": "Casual is fine. Since there is dinner, comfortable shoes for walking are good.",
+    "ko": "캐주얼로 괜찮아요. 저녁이 있으니 걷기 편한 신발이 좋아요.",
+    "zh": "休闲装即可。因为有晚餐，适合走路的鞋子比较好。",
+    "zh-TW": "休閒裝即可。因為有晚餐，適合走路的鞋子比較好。"
+  },
+  "プレゼントいる？": {
+    "en": "Need a present?",
+    "ko": "선물 필요해요?",
+    "zh": "需要礼物吗？",
+    "zh-TW": "需要禮物嗎？"
+  },
+  "なくていい。もしなら小さめで。": {
+    "en": "No need. If any, something small.",
+    "ko": "필요 없어요. 만약 있다면 작은 걸로.",
+    "zh": "不用。如果要的话，选小的。",
+    "zh-TW": "不用。如果要的話，選小的。"
+  },
+  "お会計は？": {
+    "en": "How about the bill?",
+    "ko": "계산은 어떻게 하나요?",
+    "zh": "结账呢？",
+    "zh-TW": "結帳呢？"
+  },
+  "当日話そう。割り勘でも別々でも。": {
+    "en": "Let's talk on the day. Split or separate is fine.",
+    "ko": "당일에 이야기해요. 각자 내도 되고 나눠 내도 돼요.",
+    "zh": "当天再说。AA制或分开都可以。",
+    "zh-TW": "當天再說。AA制或分開都可以。"
+  },
+  "リンク集・プロフィールセット": {
+    "en": "Link Collection & Profile Set",
+    "ko": "링크 모음 및 프로필 세트",
+    "zh": "链接集·个人资料套装",
+    "zh-TW": "連結集·個人資料套組"
+  },
+  "自分のリンクを友達・フォロワーに渡す用。名刺みたいに使える。": {
+    "en": "For sharing your links with friends and followers. Can be used like a business card.",
+    "ko": "친구 및 팔로워에게 내 링크를 전달하는 용도. 명함처럼 사용 가능.",
+    "zh": "用于向朋友和粉丝传递自己的链接。可像名片一样使用。",
+    "zh-TW": "用於向朋友及追蹤者傳遞自己的連結。可像名片一樣使用。"
+  },
+  "はじめまして": {
+    "en": "Nice to meet you",
+    "ko": "처음 뵙겠습니다",
+    "zh": "初次见面",
+    "zh-TW": "初次見面"
+  },
+  "○○です。イラストとWebいじってます。仕事の相談は下のフォームかメールが見やすい。": {
+    "en": "I am ○○. I work on illustrations and web. For work inquiries, the form below or email is easier to see.",
+    "ko": "○○입니다. 일러스트와 웹 작업을 합니다. 업무 상담은 아래 폼이나 이메일이 보기 편합니다.",
+    "zh": "我是○○。从事插画和网页工作。工作咨询请使用下面的表单或邮件，较为方便查看。",
+    "zh-TW": "我是○○。從事插畫與網頁工作。工作諮詢請使用下方表單或電子郵件，較易查看。"
+  },
+  "作品見る": {
+    "en": "View Works",
+    "ko": "작품 보기",
+    "zh": "查看作品",
+    "zh-TW": "查看作品"
+  },
+  "空いてる日（カレンダー）": {
+    "en": "Available Days (Calendar)",
+    "ko": "가능한 날짜 (달력)",
+    "zh": "空闲日期（日历）",
+    "zh-TW": "空閒日期（日曆）"
+  },
+  "仕事の相談": {
+    "en": "Work Inquiry",
+    "ko": "업무 상담",
+    "zh": "工作咨询",
+    "zh-TW": "工作諮詢"
+  },
+  "いちばん新しい作": {
+    "en": "Newest Work",
+    "ko": "가장 최신 작품",
+    "zh": "最新作品",
+    "zh-TW": "最新作品"
+  },
+  "小さめショップ": {
+    "en": "Small Shop",
+    "ko": "작은 상점",
+    "zh": "小型商店",
+    "zh-TW": "小型商店"
+  },
+  "仕事の話": {
+    "en": "Work Details",
+    "ko": "업무 내용",
+    "zh": "工作内容",
+    "zh-TW": "工作內容"
+  },
+  "ロゴ・1ページ・イラスト1点とか。初回は30分だけ雑談無料。料金はポートフォリオのPrice見て。": {
+    "en": "Logo, one page, one illustration, etc. First time includes 30 minutes free chat. See portfolio Price for fees.",
+    "ko": "로고, 1페이지, 일러스트 1점 등. 첫 상담은 30분 무료 잡담 포함. 요금은 포트폴리오의 Price 참고.",
+    "zh": "标志、一页、1幅插画等。首次包含30分钟免费闲聊。费用请参见作品集中的Price。",
+    "zh-TW": "標誌、一頁、1幅插畫等。首次包含30分鐘免費閒聊。費用請參考作品集中的Price。"
+  },
+  "返信": {
+    "en": "Reply",
+    "ko": "답장",
+    "zh": "回复",
+    "zh-TW": "回覆"
+  },
+  "DMは見逃しやすい。急ぎとかまとめて話したいのはメールかフォームで。": {
+    "en": "DMs are easy to miss. For urgent or detailed discussions, please use email or the form.",
+    "ko": "DM은 놓치기 쉽습니다. 급하거나 자세한 이야기는 이메일이나 폼으로 해 주세요.",
+    "zh": "私信容易错过。紧急或想集中讨论请使用邮件或表单。",
+    "zh-TW": "私訊容易錯過。緊急或想集中討論請使用電子郵件或表單。"
+  },
+  "よく聞かれる": {
+    "en": "Frequently Asked",
+    "ko": "자주 묻는 질문",
+    "zh": "常见问题",
+    "zh-TW": "常見問題"
+  },
+  "コラボできる？": {
+    "en": "Can we collaborate?",
+    "ko": "협업 가능?",
+    "zh": "可以合作吗？",
+    "zh-TW": "可以合作嗎？"
+  },
+  "内容による。詳細はメールで。プレス素材はリンクにあり。": {
+    "en": "Depends on content. Details by email. Press materials are in the link.",
+    "ko": "내용에 따라 다릅니다. 자세한 내용은 이메일로. 보도 자료는 링크에 있습니다.",
+    "zh": "视内容而定。详情请邮件联系。新闻素材在链接中。",
+    "zh-TW": "視內容而定。詳情請以電子郵件聯絡。新聞素材在連結中。"
+  },
+  "いくら？": {
+    "en": "How much?",
+    "ko": "가격은?",
+    "zh": "多少钱？",
+    "zh-TW": "多少錢？"
+  },
+  "ポートフォリオのPrice。ざっくり見積もりも可。": {
+    "en": "Portfolio Price. Rough estimates possible.",
+    "ko": "포트폴리오의 Price. 대략 견적도 가능.",
+    "zh": "作品集中的Price。也可粗略估价。",
+    "zh-TW": "作品集中的Price。也可粗略估價。"
+  },
+  "DMで依頼していい？": {
+    "en": "Can I request via DM?",
+    "ko": "DM로 요청해도 되나요?",
+    "zh": "可以通过DM请求吗？",
+    "zh-TW": "可以透過DM請求嗎？"
+  },
+  "フォーム推奨。DMはたまにしか見ない。": {
+    "en": "Form recommended. I rarely check DMs.",
+    "ko": "폼 권장. DM은 가끔만 확인합니다.",
+    "zh": "推荐使用表单。很少查看DM。",
+    "zh-TW": "建議使用表單。很少查看DM。"
+  },
+  "連絡": {
+    "en": "Contact",
+    "ko": "연락",
+    "zh": "联系",
+    "zh-TW": "聯絡"
+  },
+  "仕事の話はメールで。パスワードとか個人情報は送らないで。": {
+    "en": "Work matters by email. Do not send passwords or personal info.",
+    "ko": "업무 관련은 이메일로. 비밀번호나 개인정보는 보내지 마세요.",
+    "zh": "工作事项请用邮件。请勿发送密码或个人信息。",
+    "zh-TW": "工作事項請用電子郵件。請勿傳送密碼或個人資訊。"
+  },
+  "イベント・勉強会案内セット": {
+    "en": "Event & Study Session Info Set",
+    "ko": "이벤트·스터디 안내 세트",
+    "zh": "活动·学习会指南套装",
+    "zh-TW": "活動·研討會指南套組"
+  },
+  "友達が主催する小さな勉強会。参加者に送る案内ページ。": {
+    "en": "Small study session hosted by a friend. Info page for participants.",
+    "ko": "친구가 주최하는 작은 스터디. 참가자에게 보내는 안내 페이지.",
+    "zh": "朋友主办的小型学习会。发送给参加者的指南页面。",
+    "zh-TW": "朋友主辦的小型研討會。寄給參加者的指南頁面。"
+  },
+  "Next.js 勉強会 #12": {
+    "en": "Next.js Study Session #12",
+    "ko": "Next.js 스터디 #12",
+    "zh": "Next.js 学习会 #12",
+    "zh-TW": "Next.js 研討會 #12"
+  },
+  "6/14土 14:00-16:30 / 20人まで / 無料": {
+    "en": "Sat 6/14 14:00-16:30 / Up to 20 people / Free",
+    "ko": "6/14토 14:00-16:30 / 최대 20명 / 무료",
+    "zh": "6/14周六 14:00-16:30 / 最多20人 / 免费",
+    "zh-TW": "6/14週六 14:00-16:30 / 最多20人 / 免費"
+  },
+  "だいたいの流れ": {
+    "en": "General Flow",
+    "ko": "대략적인 진행",
+    "zh": "大致流程",
+    "zh-TW": "大致流程"
+  },
+  "1Fで名前書く。Wi-Fiは会場の案内見て": {
+    "en": "Write your name on 1F. See venue info for Wi-Fi.",
+    "ko": "1층에서 이름 작성. Wi-Fi는 장소 안내 참고.",
+    "zh": "在1楼写名字。Wi-Fi请看会场指南。",
+    "zh-TW": "在1樓寫名字。Wi-Fi請看會場指南。"
+  },
+  "話": {
+    "en": "Talk",
+    "ko": "강의",
+    "zh": "讲解",
+    "zh-TW": "講解"
+  },
+  "App Router と Server Actions（1時間）": {
+    "en": "App Router and Server Actions (1 hour)",
+    "ko": "App Router와 Server Actions (1시간)",
+    "zh": "App Router 与 Server Actions（1小时）",
+    "zh-TW": "App Router 與 Server Actions（1小時）"
+  },
+  "10分。質問はチャット": {
+    "en": "10 minutes. Questions via chat.",
+    "ko": "10분. 질문은 채팅으로.",
+    "zh": "10分钟。问题请用聊天。",
+    "zh-TW": "10分鐘。問題請用聊天。"
+  },
+  "手を動かす": {
+    "en": "Hands-on",
+    "ko": "실습",
+    "zh": "动手操作",
+    "zh-TW": "動手操作"
+  },
+  "ペアでミニTODO（1時間）": {
+    "en": "Mini TODO in pairs (1 hour)",
+    "ko": "페어로 미니 TODO (1시간)",
+    "zh": "两人一组迷你TODO（1小时）",
+    "zh-TW": "兩人一組迷你TODO（1小時）"
+  },
+  "雑談": {
+    "en": "Chat",
+    "ko": "잡담",
+    "zh": "闲聊",
+    "zh-TW": "閒聊"
+  },
+  "振り返りと次回の話": {
+    "en": "Review and next session talk",
+    "ko": "회고 및 다음 회차 이야기",
+    "zh": "回顾与下次讨论",
+    "zh-TW": "回顧與下次討論"
+  },
+  "○○コワーキング 3F（六本木駅から5分）住所は申込メール": {
+    "en": "○○ Coworking 3F (5 min from Roppongi Station) Address in registration email",
+    "ko": "○○ 코워킹 3층 (롯폰기역에서 5분) 주소는 신청 메일에 있음",
+    "zh": "○○联合办公 3楼（距六本木站5分钟）地址见报名邮件",
+    "zh-TW": "○○共用工作空間 3樓（距六本木站5分鐘）地址請見報名郵件"
+  },
+  "会場で気をつけること": {
+    "en": "Venue precautions",
+    "ko": "행사장 주의사항",
+    "zh": "会场注意事项",
+    "zh-TW": "會場注意事項"
+  },
+  "飲み物は蓋つきだけ。写真は最初の5分だけOK。5分前までに受付終わらせて。": {
+    "en": "Drinks must have lids. Photos allowed only for first 5 minutes. Finish check-in 5 minutes before.",
+    "ko": "음료는 뚜껑 있는 것만. 사진 촬영은 처음 5분만 가능. 5분 전까지 접수 완료.",
+    "zh": "饮料必须带盖。拍照仅限前5分钟。请在5分钟前完成签到。",
+    "zh-TW": "飲料必須有蓋子。拍照僅限前5分鐘。請於5分鐘前完成報到。"
+  },
+  "参加まわり": {
+    "en": "Participation info",
+    "ko": "참가 관련",
+    "zh": "参加相关",
+    "zh-TW": "參加相關"
+  },
+  "お金かかる？": {
+    "en": "Cost?",
+    "ko": "비용 있나요?",
+    "zh": "需要收费吗？",
+    "zh-TW": "需要收費嗎？"
+  },
+  "参加無料。あと飲みに行くのは任意で実費。": {
+    "en": "Participation free. Going out for drinks optional at own cost.",
+    "ko": "참가 무료. 술자리 참석은 선택이며 실비 부담.",
+    "zh": "参加免费。去喝酒是自愿且自费。",
+    "zh-TW": "參加免費。去喝酒是自願且自費。"
+  },
+  "何持てばいい？": {
+    "en": "What to bring?",
+    "ko": "무엇을 가져가야 하나요?",
+    "zh": "需要带什么？",
+    "zh-TW": "需要帶什麼？"
+  },
+  "PC・電源・ブラウザ。初心者OK。": {
+    "en": "PC, power, browser. Beginners OK.",
+    "ko": "PC, 전원, 브라우저. 초보자 가능.",
+    "zh": "电脑、电源、浏览器。初学者可。",
+    "zh-TW": "電腦、電源、瀏覽器。初學者可。"
+  },
+  "行けなくなった": {
+    "en": "Cannot attend",
+    "ko": "참석 불가",
+    "zh": "无法参加",
+    "zh-TW": "無法參加"
+  },
+  "前日までに申込フォームからキャンセル。録画なし。": {
+    "en": "Cancel via form by day before. No recording.",
+    "ko": "전날까지 신청서로 취소. 녹화 없음.",
+    "zh": "请于前一天通过报名表取消。无录像。",
+    "zh-TW": "請於前一天透過報名表取消。無錄影。"
+  },
+  "申し込み": {
+    "en": "Application",
+    "ko": "신청",
+    "zh": "报名",
+    "zh-TW": "報名"
+  },
+  "資料（当日）": {
+    "en": "Materials (day of)",
+    "ko": "자료 (당일)",
+    "zh": "资料（当天）",
+    "zh-TW": "資料（當天）"
+  },
+  "前回のメモ": {
+    "en": "Previous notes",
+    "ko": "지난 메모",
+    "zh": "上次笔记",
+    "zh-TW": "上次筆記"
+  },
+  "わからないこと": {
+    "en": "Questions",
+    "ko": "모르는 점",
+    "zh": "不明事项",
+    "zh-TW": "不明事項"
+  },
+  "当日のことは受付の人に。それ以外は主催のひろとにLINEかメール。": {
+    "en": "For day-of matters, ask reception. Otherwise contact organizer Hiroto via LINE or email.",
+    "ko": "당일 사항은 접수 담당자에게. 그 외는 주최자 히로토에게 LINE 또는 이메일로 연락.",
+    "zh": "当天事项请询问接待。其他请通过LINE或邮件联系主办方Hiroto。",
+    "zh-TW": "當天事項請詢問接待。其他請透過LINE或電子郵件聯絡主辦方Hiroto。"
+  },
+  "準備中": {
+    "en": "Preparing",
+    "ko": "준비 중",
+    "zh": "准备中",
+    "zh-TW": "準備中"
+  },
+  "キッチンカー・今日の出店": {
+    "en": "Food truck - today's vendors",
+    "ko": "푸드트럭 - 오늘 출점",
+    "zh": "餐车·今日摊位",
+    "zh-TW": "餐車·今日攤位"
+  },
+  "今日どこにいるか・メニュー・SNSを1枚に。常連と新規の両方に送れる。": {
+    "en": "One sheet with location, menu, SNS. Sendable to regulars and newcomers.",
+    "ko": "오늘 위치, 메뉴, SNS를 한 장에. 단골과 신규 모두에게 보낼 수 있음.",
+    "zh": "一张包含今日位置、菜单、SNS。可发送给老顾客和新顾客。",
+    "zh-TW": "一張包含今日位置、菜單、SNS。可發送給老顧客和新顧客。"
+  },
+  "たこ焼きキッチン ○○": {
+    "en": "Takoyaki Kitchen ○○",
+    "ko": "타코야키 키친 ○○",
+    "zh": "章鱼烧厨房 ○○",
+    "zh-TW": "章魚燒廚房 ○○"
+  },
+  "今日は代々木公園そば。11:00〜売り切れ次第終了": {
+    "en": "Near Yoyogi Park today. 11:00 until sold out",
+    "ko": "오늘은 요요기공원 근처. 11:00부터 매진 시 종료",
+    "zh": "今天在代代木公园附近。11:00起售完即止",
+    "zh-TW": "今天在代代木公園附近。11:00起售完即止"
+  },
+  "今日の場所": {
+    "en": "Today's location",
+    "ko": "오늘 위치",
+    "zh": "今日地点",
+    "zh-TW": "今日地點"
+  },
+  "法人依頼": {
+    "en": "Corporate request",
+    "ko": "법인 의뢰",
+    "zh": "法人委托",
+    "zh-TW": "法人委託"
+  },
+  "本日のメニュー": {
+    "en": "Today's menu",
+    "ko": "오늘 메뉴",
+    "zh": "今日菜单",
+    "zh-TW": "今日菜單"
+  },
+  "タブで定番・限定・飲み物を切り替え": {
+    "en": "Switch tabs for regular, limited, drinks",
+    "ko": "탭으로 정규, 한정, 음료 전환",
+    "zh": "通过标签切换定番、限定、饮料",
+    "zh-TW": "透過標籤切換定番、限定、飲料"
+  },
+  "今日の営業": {
+    "en": "Today's business hours",
+    "ko": "오늘 영업",
+    "zh": "今日营业",
+    "zh-TW": "今日營業"
+  },
+  "11:00〜17:00（売り切れ次第終了）": {
+    "en": "11:00–17:00 (until sold out)",
+    "ko": "11:00~17:00 (매진 시 종료)",
+    "zh": "11:00～17:00（售完即止）",
+    "zh-TW": "11:00～17:00（售完即止）"
+  },
+  "メニュー詳細": {
+    "en": "Menu details",
+    "ko": "메뉴 상세",
+    "zh": "菜单详情",
+    "zh-TW": "菜單詳情"
+  },
+  "定番": {
+    "en": "Regular",
+    "ko": "정규",
+    "zh": "定番",
+    "zh-TW": "定番"
+  },
+  "たこ焼き8個入り 600円 / ソース・マヨ・青のり。アレルギー：小麦・卵・大豆・魚介": {
+    "en": "8 takoyaki ¥600 / Sauce, mayo, aonori. Allergies: wheat, egg, soy, seafood",
+    "ko": "타코야키 8개 600엔 / 소스, 마요, 아오노리. 알레르기: 밀, 계란, 대두, 해산물",
+    "zh": "章鱼烧8个 600日元 / 酱汁、蛋黄酱、青海苔。过敏原：小麦、鸡蛋、大豆、海鲜",
+    "zh-TW": "章魚燒8個 600日元 / 醬汁、蛋黃醬、青海苔。過敏原：小麥、雞蛋、大豆、海鮮"
+  },
+  "限定": {
+    "en": "Limited",
+    "ko": "한정",
+    "zh": "限定",
+    "zh-TW": "限定"
+  },
+  "チーズたこ 750円（30食くらい）。なくなり次第終了。": {
+    "en": "Cheese Tako ¥750 (about 30 servings). Ends when sold out.",
+    "ko": "치즈 타코 750엔 (약 30인분). 매진 시 종료.",
+    "zh": "芝士章鱼烧 750日元（约30份）。售完即止。",
+    "zh-TW": "起司章魚燒 750日元（約30份）。售完即止。"
+  },
+  "飲み物": {
+    "en": "Drinks",
+    "ko": "음료",
+    "zh": "饮料",
+    "zh-TW": "飲料"
+  },
+  "ペットボトル飲料 200円。お茶は無料サービス（小カップ）": {
+    "en": "Bottled drinks ¥200. Tea is free (small cup)",
+    "ko": "페트병 음료 200엔. 차는 무료 제공(소컵)",
+    "zh": "瓶装饮料 200日元。茶免费提供（小杯）",
+    "zh-TW": "瓶裝飲料 200日元。茶免費提供（小杯）"
+  },
+  "アクセス・お支払い": {
+    "en": "Access & payment",
+    "ko": "접근 및 결제",
+    "zh": "交通及支付",
+    "zh-TW": "交通及支付"
+  },
+  "集合場所と待ち時間の目安": {
+    "en": "Meeting place and estimated wait time",
+    "ko": "집합 장소 및 대기 시간 예상",
+    "zh": "集合地点及等待时间参考",
+    "zh-TW": "集合地點及等待時間參考"
+  },
+  "代々木公園 イベント広場入口付近（駐車は係の人に聞いて）": {
+    "en": "Near Yoyogi Park event plaza entrance (ask staff about parking)",
+    "ko": "요요기공원 이벤트 광장 입구 근처 (주차는 직원에게 문의)",
+    "zh": "代代木公园活动广场入口附近（停车请询问工作人员）",
+    "zh-TW": "代代木公園活動廣場入口附近（停車請詢問工作人員）"
+  },
+  "お支払い・待ち時間": {
+    "en": "Payment & wait time",
+    "ko": "결제 및 대기 시간",
+    "zh": "支付及等待时间",
+    "zh-TW": "支付及等待時間"
+  },
+  "PayPay・現金。混む時間は15〜20分待ちのことあり。雨の日はテント横の待機スペース使って。": {
+    "en": "PayPay or cash. Busy times may have 15–20 min wait. Use waiting space next to tent on rainy days.",
+    "ko": "PayPay·현금. 혼잡 시간에는 15~20분 대기 가능. 비 오는 날은 텐트 옆 대기 공간 이용.",
+    "zh": "PayPay和现金。高峰时段可能需等待15～20分钟。雨天请使用帐篷旁的等候区。",
+    "zh-TW": "PayPay與現金。繁忙時段可能需等待15～20分鐘。雨天請使用帳篷旁的等候區。"
+  },
+  "カード使える？": {
+    "en": "Card accepted?",
+    "ko": "카드 사용 가능?",
+    "zh": "可以刷卡吗？",
+    "zh-TW": "可以刷卡嗎？"
+  },
+  "PayPayのみ。現金もOK。": {
+    "en": "PayPay only. Cash also OK.",
+    "ko": "PayPay만. 현금도 가능.",
+    "zh": "仅限PayPay。现金也可以。",
+    "zh-TW": "僅限PayPay。現金也可以。"
+  },
+  "予約できる？": {
+    "en": "Can I make a reservation?",
+    "ko": "예약 가능?",
+    "zh": "可以预约吗？",
+    "zh-TW": "可以預約嗎？"
+  },
+  "個人の取り置きは不可。イベント単位ならDMかフォーム。": {
+    "en": "No personal reservations. For events, contact via DM or form.",
+    "ko": "개인 예약 불가. 이벤트 단위는 DM 또는 폼으로 문의.",
+    "zh": "不接受个人预留。活动单位请通过DM或表单联系。",
+    "zh-TW": "不接受個人預留。活動單位請透過DM或表單聯絡。"
+  },
+  "明日どこ？": {
+    "en": "Where tomorrow?",
+    "ko": "내일 어디?",
+    "zh": "明天在哪？",
+    "zh-TW": "明天在哪？"
+  },
+  "固定ポストとスケジュール表を見て。当日朝にストーリーでも出す。": {
+    "en": "Check fixed posts and schedule. Also post story on morning of the day.",
+    "ko": "고정 게시물과 일정표 확인. 당일 아침 스토리도 게시.",
+    "zh": "查看固定帖子和日程表。当天早晨也会发布故事。",
+    "zh-TW": "查看固定貼文和行程表。當天早晨也會發布限時動態。"
+  },
+  "フードトラック・週間スケジュール": {
+    "en": "Food truck weekly schedule",
+    "ko": "푸드트럭 주간 일정",
+    "zh": "餐车周计划",
+    "zh-TW": "餐車週計劃"
+  },
+  "今週の出店予定をまとめてシェア。オフィス街・公園・イベント向け。": {
+    "en": "Share this week’s vendor schedule. For office areas, parks, events.",
+    "ko": "이번 주 출점 일정 공유. 오피스가, 공원, 이벤트 대상.",
+    "zh": "汇总分享本周出店计划。适合办公区、公园、活动。",
+    "zh-TW": "彙整分享本週出店計劃。適合辦公區、公園、活動。"
+  },
+  "Burger Lab 週間予定": {
+    "en": "Burger Lab weekly schedule",
+    "ko": "버거랩 주간 일정",
+    "zh": "Burger Lab周计划",
+    "zh-TW": "Burger Lab週計劃"
+  },
+  "場所は前日21時までにInstagramに載せる。雨で中止の日はストーリーで知らせる。": {
+    "en": "Location posted on Instagram by 9pm day before. Rain cancellations announced via story.",
+    "ko": "장소는 전날 21시까지 인스타그램에 게시. 비로 인한 취소는 스토리로 안내.",
+    "zh": "地点于前一天21点前发布在Instagram。雨天取消通过故事通知。",
+    "zh-TW": "地點於前一天21點前發布於Instagram。雨天取消透過限時動態通知。"
+  },
+  "今週の導線": {
+    "en": "This week’s flow",
+    "ko": "이번 주 동선",
+    "zh": "本周动线",
+    "zh-TW": "本週動線"
+  },
+  "週間表": {
+    "en": "Weekly chart",
+    "ko": "주간표",
+    "zh": "周表",
+    "zh-TW": "週表"
+  },
+  "ケータリング": {
+    "en": "Catering",
+    "ko": "케이터링",
+    "zh": "餐饮服务",
+    "zh-TW": "餐飲服務"
+  },
+  "今週の出店": {
+    "en": "This week’s vendors",
+    "ko": "이번 주 출점",
+    "zh": "本周出店",
+    "zh-TW": "本週出店"
+  },
+  "月〜日の予定。休みの日は「休み」と記載": {
+    "en": "Schedule Mon–Sun. Days off marked as “Off”.",
+    "ko": "월~일 일정. 휴무일은 '휴무' 표기.",
+    "zh": "周一至周日计划。休息日标注“休息”。",
+    "zh-TW": "週一至週日計劃。休息日標註「休息」。"
+  },
+  "月": {
+    "en": "Mon",
+    "ko": "월",
+    "zh": "周一",
+    "zh-TW": "週一"
+  },
+  "休み（仕込み）": {
+    "en": "Off (prep)",
+    "ko": "휴무 (준비)",
+    "zh": "休息（准备）",
+    "zh-TW": "休息（準備）"
+  },
+  "火": {
+    "en": "Tue",
+    "ko": "화",
+    "zh": "周二",
+    "zh-TW": "週二"
+  },
+  "丸の内オフィス街（南口）": {
+    "en": "Marunouchi Office District (South Exit)",
+    "ko": "마루노우치 오피스가 (남쪽 출구)",
+    "zh": "丸之内办公区（南口）",
+    "zh-TW": "丸之內辦公區（南口）"
+  },
+  "休み": {
+    "en": "Closed",
+    "ko": "휴무",
+    "zh": "休息",
+    "zh-TW": "休息"
+  },
+  "木": {
+    "en": "Thu",
+    "ko": "목",
+    "zh": "周四",
+    "zh-TW": "週四"
+  },
+  "芝公園ランチマルシェ": {
+    "en": "Shiba Park Lunch Marche",
+    "ko": "시바공원 런치 마르쉐",
+    "zh": "芝公园午餐市集",
+    "zh-TW": "芝公園午餐市集"
+  },
+  "有楽町ビールガーデン協賛ブース": {
+    "en": "Yurakucho Beer Garden Sponsored Booth",
+    "ko": "유라쿠초 비어가든 협찬 부스",
+    "zh": "有乐町啤酒花园赞助摊位",
+    "zh-TW": "有樂町啤酒花園贊助攤位"
+  },
+  "土": {
+    "en": "Sat",
+    "ko": "토",
+    "zh": "周六",
+    "zh-TW": "週六"
+  },
+  "砧公園フェス（要入場券）": {
+    "en": "Kinuta Park Festival (Admission Ticket Required)",
+    "ko": "키누타공원 페스티벌 (입장권 필요)",
+    "zh": "砧公园节（需入场券）",
+    "zh-TW": "砧公園節（需入場券）"
+  },
+  "人気メニュー": {
+    "en": "Popular Menu",
+    "ko": "인기 메뉴",
+    "zh": "热门菜单",
+    "zh-TW": "熱門菜單"
+  },
+  "変更がある日はストーリーで告知": {
+    "en": "Changes announced via story on affected days",
+    "ko": "변경 있는 날은 스토리로 공지",
+    "zh": "有变更的日子通过故事通知",
+    "zh-TW": "有變更的日子透過限時動態通知"
+  },
+  "スモークバーガー 980円 / ポテトセット +300円。ヴィーガンパティ変更 +150円。": {
+    "en": "Smoke Burger ¥980 / Potato Set +¥300. Vegan Patty +¥150.",
+    "ko": "스모크 버거 980엔 / 감자 세트 +300엔. 비건 패티 변경 +150엔.",
+    "zh": "烟熏汉堡 980日元 / 薯条套餐 +300日元。更换素食汉堡饼 +150日元。",
+    "zh-TW": "煙燻漢堡 980日元 / 薯條套餐 +300日元。更換素食漢堡排 +150日元。"
+  },
+  "イベント出店の相談": {
+    "en": "Event Booth Consultation",
+    "ko": "이벤트 출점 상담",
+    "zh": "活动摊位咨询",
+    "zh-TW": "活動攤位諮詢"
+  },
+  "10食以上・電源確保が必要な場合は1週間前までに。": {
+    "en": "For 10+ meals or power supply needs, contact at least 1 week prior.",
+    "ko": "10인분 이상·전원 확보 필요 시 1주일 전까지 연락 바랍니다.",
+    "zh": "10份以上或需电源时，请提前1周联系。",
+    "zh-TW": "10份以上或需電源時，請提前1週聯絡。"
+  },
+  "マルシェ・フェス出店案内": {
+    "en": "Marche & Festival Booth Guide",
+    "ko": "마르쉐·페스 출점 안내",
+    "zh": "市集及节庆摊位指南",
+    "zh-TW": "市集及節慶攤位指南"
+  },
+  "1日限りのイベント出店。会場マップ・列・支払いを来場者に伝える。": {
+    "en": "One-day event booth. Inform visitors of venue map, lines, and payment.",
+    "ko": "하루 한정 이벤트 출점. 방문객에게 장소 지도, 대기 줄, 결제 안내.",
+    "zh": "仅限一天的活动摊位。向来访者说明场地地图、排队及付款方式。",
+    "zh-TW": "僅限一天的活動攤位。向來訪者說明場地地圖、排隊及付款方式。"
+  },
+  "手作りクレープ △△": {
+    "en": "Handmade Crepe △△",
+    "ko": "수제 크레페 △△",
+    "zh": "手工可丽饼 △△",
+    "zh-TW": "手工可麗餅 △△"
+  },
+  "〇〇マルシェ 3/15（土）ブース B-12": {
+    "en": "XX Marche 3/15 (Sat) Booth B-12",
+    "ko": "XX 마르쉐 3/15 (토) 부스 B-12",
+    "zh": "XX市集 3/15（周六）摊位 B-12",
+    "zh-TW": "XX市集 3/15（週六）攤位 B-12"
+  },
+  "会場メニュー": {
+    "en": "Venue Menu",
+    "ko": "장소 메뉴",
+    "zh": "会场菜单",
+    "zh-TW": "會場菜單"
+  },
+  "ブースMAP": {
+    "en": "Booth Map",
+    "ko": "부스 지도",
+    "zh": "摊位地图",
+    "zh-TW": "攤位地圖"
+  },
+  "買い方": {
+    "en": "How to Buy",
+    "ko": "구매 방법",
+    "zh": "购买方式",
+    "zh-TW": "購買方式"
+  },
+  "列・注文・受け取りの流れ": {
+    "en": "Queue, Order, Pickup Flow",
+    "ko": "줄서기·주문·수령 절차",
+    "zh": "排队·点餐·取餐流程",
+    "zh-TW": "排隊·點餐·取餐流程"
+  },
+  "フロー": {
+    "en": "Flow",
+    "ko": "절차",
+    "zh": "流程",
+    "zh-TW": "流程"
+  },
+  "① ブース前で列": {
+    "en": "① Queue in front of booth",
+    "ko": "① 부스 앞에서 줄서기",
+    "zh": "① 在摊位前排队",
+    "zh-TW": "① 在攤位前排隊"
+  },
+  "番号札は取らない。並んでからメニュー見て注文。": {
+    "en": "Do not take a number ticket. Look at the menu and order after lining up.",
+    "ko": "번호표를 받지 마세요. 줄 선 후 메뉴를 보고 주문하세요.",
+    "zh": "不要取号码牌。排队后查看菜单并点餐。",
+    "zh-TW": "不要拿號碼牌。排隊後查看菜單並點餐。"
+  },
+  "② 注文・支払い": {
+    "en": "② Order and Payment",
+    "ko": "② 주문·결제",
+    "zh": "② 点餐·付款",
+    "zh-TW": "② 點餐·付款"
+  },
+  "現金・PayPay。トッピングはレジでまとめて。": {
+    "en": "Cash or PayPay. Combine toppings at the register.",
+    "ko": "현금·PayPay. 토핑은 계산대에서 함께 결제.",
+    "zh": "现金或PayPay。配料在收银台一起结算。",
+    "zh-TW": "現金或PayPay。配料在收銀台一起結算。"
+  },
+  "③ 呼ばれたら受け取り": {
+    "en": "③ Pickup when called",
+    "ko": "③ 호출 시 수령",
+    "zh": "③ 被叫到时取餐",
+    "zh-TW": "③ 被叫到時取餐"
+  },
+  "5〜8分待ち。呼び出しは番号ではなく商品名。": {
+    "en": "Wait 5–8 minutes. Call is by product name, not number.",
+    "ko": "5~8분 대기. 호출은 번호가 아닌 상품명으로 합니다.",
+    "zh": "等待5～8分钟。呼叫使用商品名，不是号码。",
+    "zh-TW": "等待5～8分鐘。呼叫使用商品名，不是號碼。"
+  },
+  "甘い・しょっぱい・飲み物": {
+    "en": "Sweet, Savory, Drinks",
+    "ko": "달콤한·짭짤한·음료",
+    "zh": "甜味·咸味·饮料",
+    "zh-TW": "甜味·鹹味·飲料"
+  },
+  "本日の品目": {
+    "en": "Today's Items",
+    "ko": "오늘의 품목",
+    "zh": "今日品项",
+    "zh-TW": "今日品項"
+  },
+  "甘い": {
+    "en": "Sweet",
+    "ko": "달콤한",
+    "zh": "甜味",
+    "zh-TW": "甜味"
+  },
+  "生クリームいちご 650円 / バナナチョコ 600円": {
+    "en": "Fresh Cream Strawberry ¥650 / Banana Chocolate ¥600",
+    "ko": "생크림 딸기 650엔 / 바나나 초코 600엔",
+    "zh": "鲜奶油草莓 650日元 / 香蕉巧克力 600日元",
+    "zh-TW": "鮮奶油草莓 650日元 / 香蕉巧克力 600日元"
+  },
+  "しょっぱい": {
+    "en": "Savory",
+    "ko": "짭짤한",
+    "zh": "咸味",
+    "zh-TW": "鹹味"
+  },
+  "ハムチーズ 700円 / ツナポテ 680円": {
+    "en": "Ham Cheese ¥700 / Tuna Potato ¥680",
+    "ko": "햄 치즈 700엔 / 참치 감자 680엔",
+    "zh": "火腿芝士 700日元 / 金枪鱼土豆 680日元",
+    "zh-TW": "火腿起司 700日元 / 鮪魚馬鈴薯 680日元"
+  },
+  "コーヒー 400円（別ブース C-03 と共同）": {
+    "en": "Coffee ¥400 (Shared with booth C-03)",
+    "ko": "커피 400엔 (별도 부스 C-03과 공동)",
+    "zh": "咖啡 400日元（与摊位 C-03 共享）",
+    "zh-TW": "咖啡 400日元（與攤位 C-03 共享）"
+  },
+  "ブースの場所": {
+    "en": "Booth Location",
+    "ko": "부스 위치",
+    "zh": "摊位位置",
+    "zh-TW": "攤位位置"
+  },
+  "会場マップ Bエリア 12番（メインステージから東30m）": {
+    "en": "Venue map B area No.12 (30m east from main stage)",
+    "ko": "회장 지도 B구역 12번 (메인 무대에서 동쪽 30m)",
+    "zh": "会场地图 B区12号（主舞台东30米）",
+    "zh-TW": "會場地圖 B區12號（主舞台東30米）"
+  },
+  "当日の確認": {
+    "en": "Day-of confirmation",
+    "ko": "당일 확인",
+    "zh": "当天确认",
+    "zh-TW": "當天確認"
+  },
+  "売り切れ？": {
+    "en": "Sold out?",
+    "ko": "매진?",
+    "zh": "卖完？",
+    "zh-TW": "賣完？"
+  },
+  "13時頃に生地がなくなることあり。SNSで告知。": {
+    "en": "Dough may run out around 1 PM. Announced on SNS.",
+    "ko": "13시경 반죽이 없을 수 있음. SNS로 공지.",
+    "zh": "面团可能于13点左右售罄。通过SNS通知。",
+    "zh-TW": "麵團可能於13點左右售罄。透過SNS通知。"
+  },
+  "小麦・卵・乳。同一ブースでナッツ使用あり。": {
+    "en": "Wheat, egg, milk. Nuts used at same booth.",
+    "ko": "밀, 달걀, 우유. 동일 부스에서 견과류 사용.",
+    "zh": "小麦、鸡蛋、牛奶。同一摊位使用坚果。",
+    "zh-TW": "小麥、雞蛋、牛奶。同一攤位使用堅果。"
+  },
+  "取り置き・事前予約（小規模飲食）": {
+    "en": "Hold & advance reservation (small-scale food service)",
+    "ko": "예약 보관 및 사전 예약 (소규모 음식)",
+    "zh": "预留・提前预约（小规模饮食）",
+    "zh-TW": "預留・提前預約（小規模飲食）"
+  },
+  "弁当・スイーツの予約受付。受け取り時間と支払いをまとめる。": {
+    "en": "Accepting reservations for bento & sweets. Combine pickup time and payment.",
+    "ko": "도시락 및 디저트 예약 접수. 수령 시간과 결제 통합.",
+    "zh": "接受便当和甜点预约。统一领取时间和付款。",
+    "zh-TW": "接受便當和甜點預約。統一領取時間和付款。"
+  },
+  "お弁当の予約": {
+    "en": "Bento reservation",
+    "ko": "도시락 예약",
+    "zh": "便当预约",
+    "zh-TW": "便當預約"
+  },
+  "前日20時まで受付。当日の変更はLINEで（在庫ある場合のみ）。": {
+    "en": "Accept until 8 PM day before. Same-day changes via LINE (stock permitting).",
+    "ko": "전날 20시까지 접수. 당일 변경은 LINE으로 (재고 있을 경우만).",
+    "zh": "接受至前日20点。当日变更请通过LINE（仅限有库存时）。",
+    "zh-TW": "接受至前日20點。當日變更請透過LINE（僅限有庫存時）。"
+  },
+  "予約導線": {
+    "en": "Reservation flow",
+    "ko": "예약 절차",
+    "zh": "预约流程",
+    "zh-TW": "預約流程"
+  },
+  "予約フォーム": {
+    "en": "Reservation form",
+    "ko": "예약 폼",
+    "zh": "预约表单",
+    "zh-TW": "預約表單"
+  },
+  "メニューPDF": {
+    "en": "Menu PDF",
+    "ko": "메뉴 PDF",
+    "zh": "菜单PDF",
+    "zh-TW": "菜單PDF"
+  },
+  "受取MAP": {
+    "en": "Pickup map",
+    "ko": "수령 지도",
+    "zh": "领取地图",
+    "zh-TW": "領取地圖"
+  },
+  "受け取り時間": {
+    "en": "Pickup time",
+    "ko": "수령 시간",
+    "zh": "领取时间",
+    "zh-TW": "領取時間"
+  },
+  "平日・土曜で窓口が異なります": {
+    "en": "Different counters on weekdays and Saturdays",
+    "ko": "평일과 토요일에 창구 다름",
+    "zh": "平日和周六窗口不同",
+    "zh-TW": "平日與週六櫃檯不同"
+  },
+  "受け取り": {
+    "en": "Pickup",
+    "ko": "수령",
+    "zh": "领取",
+    "zh-TW": "領取"
+  },
+  "平日": {
+    "en": "Weekday",
+    "ko": "평일",
+    "zh": "平日",
+    "zh-TW": "平日"
+  },
+  "店頭受け取り（○○駅西口から3分）": {
+    "en": "In-store pickup (3 min from ○○ Station west exit)",
+    "ko": "매장 수령 (○○역 서쪽 출구에서 3분)",
+    "zh": "店内领取（距○○站西口3分钟）",
+    "zh-TW": "店內領取（距○○站西口3分鐘）"
+  },
+  "キッチンカー出店時に渡し": {
+    "en": "Given at kitchen car event",
+    "ko": "키친카 출점 시 제공",
+    "zh": "厨房车出店时交付",
+    "zh-TW": "廚房車出店時交付"
+  },
+  "注文時に教えてほしいこと": {
+    "en": "Information needed when ordering",
+    "ko": "주문 시 알려야 할 사항",
+    "zh": "下单时需要告知事项",
+    "zh-TW": "下單時需要告知事項"
+  },
+  "チェックリストをコピーして使えます": {
+    "en": "You can copy and use the checklist",
+    "ko": "체크리스트 복사하여 사용 가능",
+    "zh": "可复制使用清单",
+    "zh-TW": "可複製使用清單"
+  },
+  "お名前（ひらがな）": {
+    "en": "Name (hiragana)",
+    "ko": "이름 (히라가나)",
+    "zh": "姓名（平假名）",
+    "zh-TW": "姓名（平假名）"
+  },
+  "受け取り日時": {
+    "en": "Pickup date and time",
+    "ko": "수령 일시",
+    "zh": "领取日期时间",
+    "zh-TW": "領取日期時間"
+  },
+  "メニュー名と個数": {
+    "en": "Menu name and quantity",
+    "ko": "메뉴명 및 수량",
+    "zh": "菜单名称和数量",
+    "zh-TW": "菜單名稱和數量"
+  },
+  "アレルギー・抜きたいもの": {
+    "en": "Allergies / items to exclude",
+    "ko": "알레르기 / 제외할 항목",
+    "zh": "过敏及需去除的项目",
+    "zh-TW": "過敏及需去除的項目"
+  },
+  "支払い方法（先払い or 当日）": {
+    "en": "Payment method (prepay or same day)",
+    "ko": "결제 방법 (선불 또는 당일)",
+    "zh": "支付方式（预付或当天）",
+    "zh-TW": "支付方式（預付或當天）"
+  },
+  "前日12時以降のキャンセルは50%。材料仕込み後は全額。": {
+    "en": "50% charge for cancellations after noon the day before. Full charge after ingredient preparation.",
+    "ko": "전날 12시 이후 취소 시 50%. 재료 준비 후 전액 부과.",
+    "zh": "前一天中午12点后取消收取50%。材料准备后全额收费。",
+    "zh-TW": "前一天中午12點後取消收取50%。材料準備後全額收費。"
+  },
+  "カフェ・ポップアップ1日店": {
+    "en": "Cafe pop-up one-day shop",
+    "ko": "카페 팝업 1일 매장",
+    "zh": "咖啡馆快闪一日店",
+    "zh-TW": "咖啡館快閃一日店"
+  },
+  "期間限定カフェやコラボキッチンの1日案内。": {
+    "en": "One-day guide for limited-time cafes and collaboration kitchens.",
+    "ko": "기간 한정 카페 및 콜라보 키친 1일 안내",
+    "zh": "限时咖啡馆及合作厨房一日指南。",
+    "zh-TW": "限時咖啡館及合作廚房一日指南。"
+  },
+  "コーヒー×焼き菓子 1Day": {
+    "en": "Coffee × baked sweets 1Day",
+    "ko": "커피 × 구운 과자 1일",
+    "zh": "咖啡×烘焙甜点 一日",
+    "zh-TW": "咖啡×烘焙甜點 一日"
+  },
+  "3/22（土）のみ / 11:00-17:00 / 先着40セット": {
+    "en": "Only 3/22 (Sat) / 11:00-17:00 / First 40 sets",
+    "ko": "3/22(토)만 / 11:00-17:00 / 선착순 40세트",
+    "zh": "仅3/22（周六）/ 11:00-17:00 / 先到先得40套",
+    "zh-TW": "僅3/22（週六）/ 11:00-17:00 / 先到先得40套"
+  },
+  "1日店メニュー": {
+    "en": "One-day shop menu",
+    "ko": "1일 매장 메뉴",
+    "zh": "一日店菜单",
+    "zh-TW": "一日店菜單"
+  },
+  "スイーツ": {
+    "en": "Sweets",
+    "ko": "디저트",
+    "zh": "甜点",
+    "zh-TW": "甜點"
+  },
+  "ドリンク・スイーツ・セット": {
+    "en": "Drink & sweets set",
+    "ko": "음료·디저트 세트",
+    "zh": "饮料·甜点套餐",
+    "zh-TW": "飲料·甜點套餐"
+  },
+  "ドリップ 500円 / ラテ 600円 / 季節ソーダ 550円": {
+    "en": "Drip ¥500 / Latte ¥600 / Seasonal soda ¥550",
+    "ko": "드립 500엔 / 라떼 600엔 / 계절 소다 550엔",
+    "zh": "滴滤咖啡 500日元 / 拿铁 600日元 / 季节汽水 550日元",
+    "zh-TW": "滴濾咖啡 500日元 / 拿鐵 600日元 / 季節汽水 550日元"
+  },
+  "スクエアケーキ 450円 / クッキー2枚 380円": {
+    "en": "Square cake ¥450 / 2 cookies ¥380",
+    "ko": "스퀘어 케이크 450엔 / 쿠키 2개 380엔",
+    "zh": "方形蛋糕 450日元 / 2片饼干 380日元",
+    "zh-TW": "方形蛋糕 450日元 / 2片餅乾 380日元"
+  },
+  "ドリンク+ケーキ 900円（+100円でクッキー追加）": {
+    "en": "Drink + cake ¥900 (+¥100 for cookie addition)",
+    "ko": "음료+케이크 900엔 (+100엔 쿠키 추가)",
+    "zh": "饮料+蛋糕 900日元（+100日元加饼干）",
+    "zh-TW": "飲料+蛋糕 900日元（+100日元加餅乾）"
+  },
+  "会場・周辺": {
+    "en": "Venue & surroundings",
+    "ko": "장소·주변",
+    "zh": "会场·周边",
+    "zh-TW": "會場·周邊"
+  },
+  "△△ギャラリー 1F（最寄り □□駅 徒歩4分）": {
+    "en": "△△ Gallery 1F (Nearest □□ Station 4 min walk)",
+    "ko": "△△ 갤러리 1층 (가장 가까운 □□역 도보 4분)",
+    "zh": "△△画廊 1楼（最近□□站 步行4分钟）",
+    "zh-TW": "△△畫廊 1樓（最近□□站 步行4分鐘）"
+  },
+  "ついでに": {
+    "en": "While you're at it",
+    "ko": "겸사겸사",
+    "zh": "顺便",
+    "zh-TW": "順便"
+  },
+  "公園ベンチ": {
+    "en": "Park bench",
+    "ko": "공원 벤치",
+    "zh": "公园长椅",
+    "zh-TW": "公園長椅"
+  },
+  "テイクアウトOK。店内席は20席のみ。": {
+    "en": "Takeout OK. Only 20 seats inside.",
+    "ko": "테이크아웃 가능. 매장 내 좌석 20석뿐.",
+    "zh": "可外带。店内仅20座位。",
+    "zh-TW": "可外帶。店內僅20座位。"
+  },
+  "駐輪場": {
+    "en": "Bicycle parking",
+    "ko": "자전거 주차장",
+    "zh": "自行车停车场",
+    "zh-TW": "自行車停車場"
+  },
+  "店裏に5台。満車ならコインPを利用。": {
+    "en": "5 spots behind store. Use coin parking if full.",
+    "ko": "가게 뒤에 5대. 만차 시 코인 주차장 이용.",
+    "zh": "店后5个车位。满位请使用投币停车场。",
+    "zh-TW": "店後5個車位。滿位請使用投幣停車場。"
+  },
+  "美容室・サロン案内": {
+    "en": "Hair salon guide",
+    "ko": "미용실·살롱 안내",
+    "zh": "美容院·沙龙指南",
+    "zh-TW": "美容院·沙龍指南"
+  },
+  "予約・初めての方への流れ・料金目安。ホテルほど堅くない店舗向け。": {
+    "en": "Reservation, first-time flow, and price guide. For less formal shops than hotels.",
+    "ko": "예약·처음 이용하는 분 흐름·요금 안내. 호텔보다 덜 엄격한 매장용.",
+    "zh": "预约·首次流程·价格参考。适合不如酒店正式的店铺。",
+    "zh-TW": "預約·首次流程·價格參考。適合不如飯店正式的店鋪。"
+  },
+  "カット・カラー・トリートメント。完全予約制": {
+    "en": "Cut, color, treatment. Reservation required.",
+    "ko": "커트·염색·트리트먼트. 완전 예약제",
+    "zh": "剪发·染发·护理。完全预约制",
+    "zh-TW": "剪髮·染髮·護理。完全預約制"
+  },
+  "サロン導線": {
+    "en": "Salon flow",
+    "ko": "살롱 동선",
+    "zh": "沙龙流程",
+    "zh-TW": "沙龍流程"
+  },
+  "予約": {
+    "en": "Reservation",
+    "ko": "예약",
+    "zh": "预约",
+    "zh-TW": "預約"
+  },
+  "初めての流れ": {
+    "en": "First-time flow",
+    "ko": "처음 이용 흐름",
+    "zh": "首次流程",
+    "zh-TW": "首次流程"
+  },
+  "来店から会計まで4ステップ": {
+    "en": "4 steps from visit to payment",
+    "ko": "내점부터 계산까지 4단계",
+    "zh": "从来店到结账4步骤",
+    "zh-TW": "從來店到結帳4步驟"
+  },
+  "WebまたはLINE。当日枠は電話で空き確認。": {
+    "en": "Web or LINE. Check same-day availability by phone.",
+    "ko": "웹 또는 LINE. 당일 예약은 전화로 확인.",
+    "zh": "网页或LINE。当日名额请电话确认。",
+    "zh-TW": "網頁或LINE。當日名額請電話確認。"
+  },
+  "来店": {
+    "en": "Visit",
+    "ko": "내점",
+    "zh": "来店",
+    "zh-TW": "來店"
+  },
+  "5分前到着。遅れる場合は必ず連絡。": {
+    "en": "Arrive 5 minutes early. Contact if late.",
+    "ko": "5분 전 도착. 지각 시 반드시 연락.",
+    "zh": "请提前5分钟到达。如迟到请务必联系。",
+    "zh-TW": "請提前5分鐘到達。如遲到請務必聯絡。"
+  },
+  "カウンセリング": {
+    "en": "Counseling",
+    "ko": "상담",
+    "zh": "咨询",
+    "zh-TW": "諮詢"
+  },
+  "10分。写真・雰囲気の参考持ち込みOK。": {
+    "en": "10 minutes. Photos and style references allowed.",
+    "ko": "10분. 사진·분위기 참고 자료 지참 가능.",
+    "zh": "10分钟。可携带照片和风格参考。",
+    "zh-TW": "10分鐘。可攜帶照片及風格參考。"
+  },
+  "施術・会計": {
+    "en": "Treatment & Payment",
+    "ko": "시술·결제",
+    "zh": "施术·结账",
+    "zh-TW": "施術·結帳"
+  },
+  "カード・PayPay・現金。": {
+    "en": "Card, PayPay, Cash.",
+    "ko": "카드·PayPay·현금.",
+    "zh": "信用卡、PayPay、现金。",
+    "zh-TW": "信用卡、PayPay、現金。"
+  },
+  "長さ・薬剤で変動します": {
+    "en": "Varies by length and chemicals.",
+    "ko": "길이·약제에 따라 변동.",
+    "zh": "根据长度和药剂变化。",
+    "zh-TW": "依長度及藥劑變動。"
+  },
+  "5,500円〜（シャンプー込）": {
+    "en": "From ¥5,500 (shampoo included)",
+    "ko": "5,500엔부터 (샴푸 포함)",
+    "zh": "5,500日元起（含洗发）",
+    "zh-TW": "5,500日元起（含洗髮）"
+  },
+  "8,800円〜（長さ・薬剤で変動）": {
+    "en": "From ¥8,800 (varies by length and chemicals)",
+    "ko": "8,800엔부터 (길이·약제에 따라 변동)",
+    "zh": "8,800日元起（根据长度和药剂变化）",
+    "zh-TW": "8,800日元起（依長度及藥劑變動）"
+  },
+  "トリートメント 3,300円〜 / 眉 1,100円": {
+    "en": "Treatment from ¥3,300 / Eyebrows ¥1,100",
+    "ko": "트리트먼트 3,300엔부터 / 눈썹 1,100엔",
+    "zh": "护理3,300日元起 / 眉毛1,100日元",
+    "zh-TW": "護理3,300日元起 / 眉毛1,100日元"
+  },
+  "○○区△△ 1-2-3 2F（エレベーターなし）": {
+    "en": "○○ Ward △△ 1-2-3 2F (No elevator)",
+    "ko": "○○구 △△ 1-2-3 2층 (엘리베이터 없음)",
+    "zh": "○○区△△ 1-2-3 2楼（无电梯）",
+    "zh-TW": "○○區△△ 1-2-3 2樓（無電梯）"
+  },
+  "当日予約": {
+    "en": "Same-day reservation",
+    "ko": "당일 예약",
+    "zh": "当日预约",
+    "zh-TW": "當日預約"
+  },
+  "空きがあれば可。17時以降は電話推奨。": {
+    "en": "Available if open. Phone recommended after 5 PM.",
+    "ko": "빈자리 있으면 가능. 17시 이후 전화 권장.",
+    "zh": "有空位时可预约。17点后建议电话联系。",
+    "zh-TW": "有空位時可預約。17點後建議電話聯絡。"
+  },
+  "子ども連れ": {
+    "en": "With children",
+    "ko": "어린이 동반",
+    "zh": "携带儿童",
+    "zh-TW": "攜帶兒童"
+  },
+  "平日午前のみ可。事前に伝えてください。": {
+    "en": "Weekday mornings only. Please inform in advance.",
+    "ko": "평일 오전만 가능. 사전에 알려 주세요.",
+    "zh": "仅限平日上午。请提前告知。",
+    "zh-TW": "僅限平日上午。請事先告知。"
+  },
+  "前日18時以降は50%。無断キャンセルは次回予約不可。": {
+    "en": "50% charge after 6 PM day before. No-show cancels next booking.",
+    "ko": "전날 18시 이후 50%. 무단 취소 시 다음 예약 불가.",
+    "zh": "前一天18点后收取50%。无故取消下次不可预约。",
+    "zh-TW": "前一日18點後收取50%。無故取消下次不可預約。"
+  },
+  "ヨガ・フィットネススタジオ": {
+    "en": "Yoga & Fitness Studio",
+    "ko": "요가·피트니스 스튜디오",
+    "zh": "瑜伽·健身工作室",
+    "zh-TW": "瑜珈·健身工作室"
+  },
+  "レッスンスケジュール・持ち物・体験予約。": {
+    "en": "Lesson schedule, items to bring, trial reservations.",
+    "ko": "수업 일정·준비물·체험 예약.",
+    "zh": "课程时间表、携带物品、体验预约。",
+    "zh-TW": "課程時間表、攜帶物品、體驗預約。"
+  },
+  "マットレッスン中心。初回体験 1,500円（要予約）。": {
+    "en": "Mainly mat lessons. First trial ¥1,500 (reservation required).",
+    "ko": "매트 레슨 중심. 첫 체험 1,500엔 (예약 필요).",
+    "zh": "以垫上课程为主。首次体验1,500日元（需预约）。",
+    "zh-TW": "以墊上課程為主。首次體驗1,500日元（需預約）。"
+  },
+  "スタジオメニュー": {
+    "en": "Studio Menu",
+    "ko": "스튜디오 메뉴",
+    "zh": "工作室菜单",
+    "zh-TW": "工作室選單"
+  },
+  "体験予約": {
+    "en": "Trial Reservation",
+    "ko": "체험 예약",
+    "zh": "体验预约",
+    "zh-TW": "體驗預約"
+  },
+  "今週のクラス": {
+    "en": "This Week's Classes",
+    "ko": "이번 주 수업",
+    "zh": "本周课程",
+    "zh-TW": "本週課程"
+  },
+  "会員プラン": {
+    "en": "Membership Plans",
+    "ko": "회원 플랜",
+    "zh": "会员方案",
+    "zh-TW": "會員方案"
+  },
+  "火・水・金・土の定番枠": {
+    "en": "Regular Slots on Tue, Wed, Fri, Sat",
+    "ko": "화·수·금·토 정규 시간대",
+    "zh": "周二、三、五、六固定时段",
+    "zh-TW": "週二、三、五、六固定時段"
+  },
+  "クラス": {
+    "en": "Classes",
+    "ko": "수업",
+    "zh": "课程",
+    "zh-TW": "課程"
+  },
+  "モーニングヨガ（初級）": {
+    "en": "Morning Yoga (Beginner)",
+    "ko": "모닝 요가 (초급)",
+    "zh": "晨间瑜伽（初级）",
+    "zh-TW": "晨間瑜伽（初級）"
+  },
+  "ピラティス（中級）": {
+    "en": "Pilates (Intermediate)",
+    "ko": "필라테스 (중급)",
+    "zh": "普拉提（中级）",
+    "zh-TW": "普拉提（中級）"
+  },
+  "ストレッチ（オフィス向け）": {
+    "en": "Stretching (Office Use)",
+    "ko": "스트레칭 (사무실용)",
+    "zh": "拉伸（适合办公室）",
+    "zh-TW": "伸展（適合辦公室）"
+  },
+  "ファミリーヨガ（親子OK）": {
+    "en": "Family Yoga (Parent & Child OK)",
+    "ko": "패밀리 요가 (부모와 자녀 가능)",
+    "zh": "亲子瑜伽（亲子可）",
+    "zh-TW": "親子瑜伽（親子可）"
+  },
+  "持ち物・体験の方へ": {
+    "en": "What to Bring / For Trial Participants",
+    "ko": "준비물·체험자 안내",
+    "zh": "携带物品·体验者须知",
+    "zh-TW": "攜帶物品·體驗者須知"
+  },
+  "動きやすい服装": {
+    "en": "Comfortable Clothing",
+    "ko": "활동하기 편한 복장",
+    "zh": "便于活动的服装",
+    "zh-TW": "便於活動的服裝"
+  },
+  "マット（レンタル200円）": {
+    "en": "Mat (Rental ¥200)",
+    "ko": "매트 (대여 200엔)",
+    "zh": "垫子（租借200日元）",
+    "zh-TW": "墊子（租借200日元）"
+  },
+  "汗拭き": {
+    "en": "Towel for Sweat",
+    "ko": "땀 닦는 수건",
+    "zh": "擦汗用毛巾",
+    "zh-TW": "擦汗用毛巾"
+  },
+  "体験の方へ": {
+    "en": "For Trial Participants",
+    "ko": "체험자 안내",
+    "zh": "体验者须知",
+    "zh-TW": "體驗者須知"
+  },
+  "開始10分前受付。妊娠中・怪我のある方は事前にインストラクターへ。": {
+    "en": "Reception 10 minutes before start. Please inform the instructor in advance if pregnant or injured.",
+    "ko": "시작 10분 전 접수. 임신 중이거나 부상 시 사전에 강사에게 알려 주세요.",
+    "zh": "开始前10分钟接待。怀孕或受伤者请提前告知教练。",
+    "zh-TW": "開始前10分鐘接待。懷孕或受傷者請提前告知教練。"
+  },
+  "教室・講座・スクール案内": {
+    "en": "Class, Course, and School Information",
+    "ko": "교실·강좌·스쿨 안내",
+    "zh": "教室·讲座·学校信息",
+    "zh-TW": "教室·講座·學校資訊"
+  },
+  "習い事・研修の日程・料金・申込。個人教室から小規模法人研修まで。": {
+    "en": "Schedules, fees, and applications for lessons and training. From private classes to small corporate training.",
+    "ko": "수업·연수 일정·요금·신청. 개인 교실부터 소규모 법인 연수까지.",
+    "zh": "习艺·培训的日程、费用及报名。从个人教室到小型企业培训。",
+    "zh-TW": "習藝·培訓的日程、費用及報名。從個人教室到小型企業培訓。"
+  },
+  "Web制作入門コース": {
+    "en": "Web Development Intro Course",
+    "ko": "웹 제작 입문 코스",
+    "zh": "网页制作入门课程",
+    "zh-TW": "網頁製作入門課程"
+  },
+  "全4回 / 少人数 / オンライン+課題": {
+    "en": "4 sessions / Small groups / Online + assignments",
+    "ko": "전 4회 / 소수 인원 / 온라인+과제",
+    "zh": "共4次 / 小班制 / 在线+作业",
+    "zh-TW": "共4次 / 小班制 / 線上+作業"
+  },
+  "受講導線": {
+    "en": "Course flow",
+    "ko": "수강 진행",
+    "zh": "课程流程",
+    "zh-TW": "課程流程"
+  },
+  "申込フォーム": {
+    "en": "Application form",
+    "ko": "신청서",
+    "zh": "报名表",
+    "zh-TW": "報名表"
+  },
+  "カリキュラム": {
+    "en": "Curriculum",
+    "ko": "커리큘럼",
+    "zh": "课程内容",
+    "zh-TW": "課程內容"
+  },
+  "法人研修": {
+    "en": "Corporate training",
+    "ko": "법인 연수",
+    "zh": "企业培训",
+    "zh-TW": "企業培訓"
+  },
+  "全4回の日程": {
+    "en": "Schedule for all 4 sessions",
+    "ko": "전 4회 일정",
+    "zh": "4次全部日程",
+    "zh-TW": "4次全部日程"
+  },
+  "欠席時は録画共有あり": {
+    "en": "Recorded sessions shared if absent",
+    "ko": "결석 시 녹화 공유",
+    "zh": "缺席时提供录播",
+    "zh-TW": "缺席時提供錄播"
+  },
+  "1回目": {
+    "en": "Session 1",
+    "ko": "1회차",
+    "zh": "第1次",
+    "zh-TW": "第1次"
+  },
+  "4/5（土）": {
+    "en": "4/5 (Sat)",
+    "ko": "4/5 (토)",
+    "zh": "4/5（周六）",
+    "zh-TW": "4/5（週六）"
+  },
+  "14:00-17:00 HTML/CSSの基礎": {
+    "en": "14:00-17:00 Basics of HTML/CSS",
+    "ko": "14:00-17:00 HTML/CSS 기초",
+    "zh": "14:00-17:00 HTML/CSS基础",
+    "zh-TW": "14:00-17:00 HTML/CSS基礎"
+  },
+  "2回目": {
+    "en": "Session 2",
+    "ko": "2회차",
+    "zh": "第2次",
+    "zh-TW": "第2次"
+  },
+  "4/12（土）": {
+    "en": "4/12 (Sat)",
+    "ko": "4/12 (토)",
+    "zh": "4/12（周六）",
+    "zh-TW": "4/12（週六）"
+  },
+  "14:00-17:00 レイアウトとレスポンシブ": {
+    "en": "14:00-17:00 Layout and responsive design",
+    "ko": "14:00-17:00 레이아웃 및 반응형",
+    "zh": "14:00-17:00 布局与响应式",
+    "zh-TW": "14:00-17:00 版面與響應式"
+  },
+  "3回目": {
+    "en": "Session 3",
+    "ko": "3회차",
+    "zh": "第3次",
+    "zh-TW": "第3次"
+  },
+  "4/19（土）": {
+    "en": "4/19 (Sat)",
+    "ko": "4/19 (토)",
+    "zh": "4/19（周六）",
+    "zh-TW": "4/19（週六）"
+  },
+  "14:00-17:00 簡単なJS": {
+    "en": "14:00-17:00 Basic JavaScript",
+    "ko": "14:00-17:00 간단한 JS",
+    "zh": "14:00-17:00 简单JS",
+    "zh-TW": "14:00-17:00 簡單JS"
+  },
+  "4回目": {
+    "en": "Session 4",
+    "ko": "4회차",
+    "zh": "第4次",
+    "zh-TW": "第4次"
+  },
+  "4/26（土）": {
+    "en": "4/26 (Sat)",
+    "ko": "4/26 (토)",
+    "zh": "4/26（周六）",
+    "zh-TW": "4/26（週六）"
+  },
+  "14:00-17:00 作品発表": {
+    "en": "14:00-17:00 Presentation",
+    "ko": "14:00-17:00 작품 발표",
+    "zh": "14:00-17:00 作品发表",
+    "zh-TW": "14:00-17:00 作品發表"
+  },
+  "受講料・申込": {
+    "en": "Tuition & Application",
+    "ko": "수강료·신청",
+    "zh": "学费·报名",
+    "zh-TW": "學費·報名"
+  },
+  "受講料": {
+    "en": "Tuition",
+    "ko": "수강료",
+    "zh": "学费",
+    "zh-TW": "學費"
+  },
+  "48,000円（税込）。分割可。法人請求書対応（2名以上）。": {
+    "en": "¥48,000 (tax included). Installments available. Corporate invoicing for 2 or more.",
+    "ko": "48,000엔(세금 포함). 분할 가능. 법인 청구서 대응(2명 이상).",
+    "zh": "48,000日元（含税）。可分期付款。支持法人发票（2人以上）。",
+    "zh-TW": "48,000日元（含稅）。可分期付款。支援法人發票（2人以上）。"
+  },
+  "申込・受講": {
+    "en": "Application & Attendance",
+    "ko": "신청·수강",
+    "zh": "报名·上课",
+    "zh-TW": "報名·上課"
+  },
+  "初心者でも？": {
+    "en": "Beginners OK?",
+    "ko": "초보자도 가능?",
+    "zh": "初学者也可以？",
+    "zh-TW": "初學者也可以？"
+  },
+  "パソコンの基本操作ができればOK。": {
+    "en": "Basic computer skills required.",
+    "ko": "컴퓨터 기본 조작 가능하면 OK.",
+    "zh": "只要会基本电脑操作即可。",
+    "zh-TW": "只要會基本電腦操作即可。"
+  },
+  "欠席したら": {
+    "en": "If absent",
+    "ko": "결석 시",
+    "zh": "缺席时",
+    "zh-TW": "缺席時"
+  },
+  "録画共有あり。質問はSlackで随時。": {
+    "en": "Recorded sessions shared. Questions via Slack anytime.",
+    "ko": "녹화 공유 있음. 질문은 Slack에서 수시로.",
+    "zh": "有录像分享。问题随时通过Slack。",
+    "zh-TW": "有錄影分享。問題隨時透過Slack。"
+  },
+  "4名以上で出張・カスタム可。お問い合わせフォームへ。": {
+    "en": "On-site and custom available for 4 or more. Please contact via form.",
+    "ko": "4명 이상 출장이 가능하며 맞춤형 제공. 문의 폼으로 연락해 주세요.",
+    "zh": "4人以上可出差及定制。请通过咨询表联系。",
+    "zh-TW": "4人以上可出差及客製化。請透過詢問表聯絡。"
+  },
+  "ポップアップショップ・期間限定店": {
+    "en": "Pop-up Shop / Limited Time Store",
+    "ko": "팝업 스토어·기간 한정 매장",
+    "zh": "快闪店·限时店铺",
+    "zh-TW": "快閃店·期間限定店"
+  },
+  "期間・場所・商品ラインナップを来店者に共有。": {
+    "en": "Share period, location, and product lineup with visitors.",
+    "ko": "기간·장소·상품 라인업을 방문객과 공유.",
+    "zh": "向来访者共享期间、地点及商品阵容。",
+    "zh-TW": "向來訪者共享期間、地點及商品陣容。"
+  },
+  "4/1-4/14 / 渋谷 / アパレル・雑貨": {
+    "en": "4/1-4/14 / Shibuya / Apparel & Goods",
+    "ko": "4/1-4/14 / 시부야 / 의류·잡화",
+    "zh": "4/1-4/14 / 涩谷 / 服装·杂货",
+    "zh-TW": "4/1-4/14 / 澀谷 / 服裝·雜貨"
+  },
+  "ショップ導線": {
+    "en": "Shop Flow",
+    "ko": "매장 동선",
+    "zh": "店铺动线",
+    "zh-TW": "店鋪動線"
+  },
+  "営業・ピックアップ": {
+    "en": "Sales & Pickup",
+    "ko": "영업·픽업",
+    "zh": "营业·取货",
+    "zh-TW": "營業·取貨"
+  },
+  "11:00-20:00（最終日は18:00まで）": {
+    "en": "11:00-20:00 (until 18:00 on last day)",
+    "ko": "11:00-20:00 (마지막 날은 18:00까지)",
+    "zh": "11:00-20:00（最后一天至18:00）",
+    "zh-TW": "11:00-20:00（最後一天至18:00）"
+  },
+  "ピックアップ": {
+    "en": "Pickup",
+    "ko": "픽업",
+    "zh": "取货",
+    "zh-TW": "取貨"
+  },
+  "限定Tシャツ": {
+    "en": "Limited T-shirt",
+    "ko": "한정 티셔츠",
+    "zh": "限定T恤",
+    "zh-TW": "限定T恤"
+  },
+  "トートバッグ": {
+    "en": "Tote bag",
+    "ko": "토트백",
+    "zh": "手提包",
+    "zh-TW": "手提包"
+  },
+  "ステッカーセット": {
+    "en": "Sticker set",
+    "ko": "스티커 세트",
+    "zh": "贴纸套装",
+    "zh-TW": "貼紙套裝"
+  },
+  "店舗": {
+    "en": "Store",
+    "ko": "매장",
+    "zh": "门店",
+    "zh-TW": "門市"
+  },
+  "渋谷区○○ 1F（○○駅 A5出口 徒歩2分）": {
+    "en": "Shibuya-ku ○○ 1F (○○ Station A5 Exit 2 min walk)",
+    "ko": "시부야구 ○○ 1층 (○○역 A5 출구 도보 2분)",
+    "zh": "涩谷区○○ 1楼（○○站 A5出口 步行2分钟）",
+    "zh-TW": "澀谷區○○ 1樓（○○站 A5出口 步行2分鐘）"
+  },
+  "バッグ1人2点まで。試着OK。免税は対象外。": {
+    "en": "Up to 2 bags per person. Fitting allowed. Tax-free excluded.",
+    "ko": "가방 1인 2개까지. 착용 가능. 면세 대상 제외.",
+    "zh": "每人限购2个包。可试穿。不含免税。",
+    "zh-TW": "每人限購2個包。可試穿。不含免稅。"
+  },
+  "小規模オフィス・来訪案内": {
+    "en": "Small office / Visitor guide",
+    "ko": "소규모 오피스 방문 안내",
+    "zh": "小型办公室·来访指南",
+    "zh-TW": "小型辦公室·來訪指南"
+  },
+  "取引先・面接・打ち合わせ向け。ホテル未満のライトなB2B。": {
+    "en": "For clients, interviews, meetings. Light B2B less than hotel.",
+    "ko": "거래처·면접·미팅용. 호텔 미만의 라이트 B2B.",
+    "zh": "面向客户、面试、会议。轻量级B2B，低于酒店标准。",
+    "zh-TW": "面向客戶、面試、會議。輕量級B2B，低於飯店標準。"
+  },
+  "○○株式会社 お打ち合わせ": {
+    "en": "○○ Corporation Meeting",
+    "ko": "○○주식회사 미팅",
+    "zh": "○○株式会社 会议",
+    "zh-TW": "○○株式会社 會議"
+  },
+  "来訪前に受付QRまたはインターフォンでお知らせください。": {
+    "en": "Please notify reception QR or intercom before visiting.",
+    "ko": "방문 전에 접수 QR 또는 인터폰으로 알려 주세요.",
+    "zh": "来访前请通过接待QR或对讲机通知。",
+    "zh-TW": "來訪前請透過接待QR或對講機通知。"
+  },
+  "来訪メニュー": {
+    "en": "Visitor menu",
+    "ko": "방문 메뉴",
+    "zh": "来访菜单",
+    "zh-TW": "來訪選單"
+  },
+  "受付フロー": {
+    "en": "Reception flow",
+    "ko": "접수 절차",
+    "zh": "接待流程",
+    "zh-TW": "接待流程"
+  },
+  "来訪の流れ": {
+    "en": "Visitor process",
+    "ko": "방문 절차",
+    "zh": "来访流程",
+    "zh-TW": "來訪流程"
+  },
+  "1F受付から会議室まで": {
+    "en": "From 1F reception to meeting room",
+    "ko": "1층 접수부터 회의실까지",
+    "zh": "从1楼接待到会议室",
+    "zh-TW": "從1樓接待到會議室"
+  },
+  "1F受付": {
+    "en": "1F Reception",
+    "ko": "1층 접수",
+    "zh": "1楼接待",
+    "zh-TW": "1樓接待"
+  },
+  "タブレットで会社名・担当者名を入力。": {
+    "en": "Enter company and contact name on tablet.",
+    "ko": "태블릿에 회사명·담당자명 입력.",
+    "zh": "在平板输入公司名和负责人名。",
+    "zh-TW": "在平板輸入公司名和負責人名。"
+  },
+  "面接・初回は身分証提示。同行者も記入。": {
+    "en": "Show ID for interviews/first visit. Companions also register.",
+    "ko": "면접·첫 방문 시 신분증 제시. 동행자도 작성.",
+    "zh": "面试及首次来访请出示身份证。同行者也需登记。",
+    "zh-TW": "面試及首次來訪請出示身分證。同行者也需登記。"
+  },
+  "来店のお願い": {
+    "en": "Please note when visiting",
+    "ko": "방문 시 부탁",
+    "zh": "来店须知",
+    "zh-TW": "來店須知"
+  },
+  "会議室": {
+    "en": "Meeting Room",
+    "ko": "회의실",
+    "zh": "会议室",
+    "zh-TW": "會議室"
+  },
+  "担当が5分以内にお迎え。早めの到着はロビーでお待ちください。": {
+    "en": "Staff will meet you within 5 minutes. Please wait in the lobby if you arrive early.",
+    "ko": "담당자가 5분 이내에 마중합니다. 일찍 도착하시면 로비에서 기다려 주세요.",
+    "zh": "工作人员将在5分钟内迎接。请提前到达时在大堂等候。",
+    "zh-TW": "負責人將於5分鐘內迎接。請提前抵達時於大廳等候。"
+  },
+  "所在地・注意事項": {
+    "en": "Location & Notes",
+    "ko": "위치 및 주의사항",
+    "zh": "所在地及注意事项",
+    "zh-TW": "所在地及注意事項"
+  },
+  "東京都港区○○ 3-4-5 ○○ビル 7F（1Fが受付）": {
+    "en": "3-4-5 ○○ Building 7F, Minato-ku, Tokyo (Reception on 1F)",
+    "ko": "도쿄도 미나토구 ○○ 3-4-5 ○○빌딩 7층 (1층이 접수처)",
+    "zh": "东京都港区○○ 3-4-5 ○○大楼7楼（1楼为接待处）",
+    "zh-TW": "東京都港區○○ 3-4-5 ○○大樓7樓（1樓為接待處）"
+  },
+  "撮影・録音は担当者許可後のみ。機密資料の持ち出し禁止。Wi-Fiはゲスト用SSIDを案内します。": {
+    "en": "Photography and recording only with staff permission. Confidential materials must not be taken out. Wi-Fi guest SSID will be provided.",
+    "ko": "촬영 및 녹음은 담당자 허가 후에만 가능합니다. 기밀 자료 반출 금지. Wi-Fi는 게스트용 SSID를 안내합니다.",
+    "zh": "拍摄和录音仅限经工作人员许可。禁止携带机密资料外出。提供旅客用Wi-Fi SSID。",
+    "zh-TW": "拍攝及錄音僅限經負責人許可。禁止攜帶機密資料外出。提供旅客用Wi-Fi SSID。"
+  },
+  "遅刻・変更": {
+    "en": "Late Arrival & Changes",
+    "ko": "지각 및 변경",
+    "zh": "迟到及变更",
+    "zh-TW": "遲到及變更"
+  },
+  "担当者の直通ではなく、受付 03-xxxx-xxxx または meeting@example.com へ。": {
+    "en": "Contact reception at 03-xxxx-xxxx or meeting@example.com, not the staff directly.",
+    "ko": "담당자 직통이 아닌 접수 03-xxxx-xxxx 또는 meeting@example.com 으로 연락해 주세요.",
+    "zh": "请联系接待处 03-xxxx-xxxx 或 meeting@example.com，不要直接联系工作人员。",
+    "zh-TW": "請聯絡接待處 03-xxxx-xxxx 或 meeting@example.com，不要直接聯絡負責人。"
+  },
+  "フリーランス・サービス案内": {
+    "en": "Freelance Service Info",
+    "ko": "프리랜서 서비스 안내",
+    "zh": "自由职业者服务介绍",
+    "zh-TW": "自由工作者服務介紹"
+  },
+  "個人事業のサービス内容・料金・問い合わせ。": {
+    "en": "Service details, fees, and inquiries for sole proprietors.",
+    "ko": "개인 사업 서비스 내용, 요금, 문의.",
+    "zh": "个人事业的服务内容、费用及咨询。",
+    "zh-TW": "個人事業的服務內容、費用及諮詢。"
+  },
+  "デザイン・LP制作": {
+    "en": "Design & LP Production",
+    "ko": "디자인 및 LP 제작",
+    "zh": "设计与LP制作",
+    "zh-TW": "設計與LP製作"
+  },
+  "スタートアップと個人向け。2週間で初稿": {
+    "en": "For startups and individuals. First draft in 2 weeks.",
+    "ko": "스타트업 및 개인 대상. 2주 내 초안 제공.",
+    "zh": "面向初创企业和个人。两周内完成初稿。",
+    "zh-TW": "面向新創企業及個人。兩週內完成初稿。"
+  },
+  "サービス導線": {
+    "en": "Service Flow",
+    "ko": "서비스 흐름",
+    "zh": "服务流程",
+    "zh-TW": "服務流程"
+  },
+  "ポートフォリオ": {
+    "en": "Portfolio",
+    "ko": "포트폴리오",
+    "zh": "作品集",
+    "zh-TW": "作品集"
+  },
+  "見積依頼": {
+    "en": "Request a quote",
+    "ko": "견적 요청",
+    "zh": "索取报价",
+    "zh-TW": "索取報價"
+  },
+  "実績一覧": {
+    "en": "Achievements List",
+    "ko": "실적 목록",
+    "zh": "业绩一览",
+    "zh-TW": "實績一覽"
+  },
+  "相談": {
+    "en": "Consultation",
+    "ko": "상담",
+    "zh": "咨询",
+    "zh-TW": "諮詢"
+  },
+  "提供サービス": {
+    "en": "Services Offered",
+    "ko": "제공 서비스",
+    "zh": "提供的服务",
+    "zh-TW": "提供的服務"
+  },
+  "LP・ブランド・顧問の3本柱": {
+    "en": "Three Pillars: LP, Branding, Consulting",
+    "ko": "LP, 브랜드, 고문의 3대 축",
+    "zh": "三大支柱：LP、品牌、顾问",
+    "zh-TW": "三大支柱：LP、品牌、顧問"
+  },
+  "構成・デザイン・実装（Next.js）15万円〜": {
+    "en": "Structure, design, implementation (Next.js) From ¥150,000",
+    "ko": "구성·디자인·구현(Next.js) 150,000엔부터",
+    "zh": "结构·设计·实现（Next.js）15,0000日元起",
+    "zh-TW": "結構·設計·實作（Next.js）15,0000日元起"
+  },
+  "ブランド": {
+    "en": "Brand",
+    "ko": "브랜드",
+    "zh": "品牌",
+    "zh-TW": "品牌"
+  },
+  "ロゴ・カラー・簡易ガイド 5万円〜": {
+    "en": "Logo, color, simple guide From ¥50,000",
+    "ko": "로고·컬러·간이 가이드 50,000엔부터",
+    "zh": "标志·颜色·简易指南 50,000日元起",
+    "zh-TW": "標誌·顏色·簡易指南 50,000日元起"
+  },
+  "顧問": {
+    "en": "Advisor",
+    "ko": "고문",
+    "zh": "顾问",
+    "zh-TW": "顧問"
+  },
+  "月3万円〜 チャット相談+月1ミーティング": {
+    "en": "From ¥30,000/month Chat consultation + 1 meeting/month",
+    "ko": "월 30,000엔부터 채팅 상담 + 월 1회 미팅",
+    "zh": "每月30,000日元起 聊天咨询+每月1次会议",
+    "zh-TW": "每月30,000日元起 聊天諮詢+每月1次會議"
+  },
+  "依頼前に": {
+    "en": "Before request",
+    "ko": "의뢰 전",
+    "zh": "委托前",
+    "zh-TW": "委託前"
+  },
+  "最低予算": {
+    "en": "Minimum budget",
+    "ko": "최소 예산",
+    "zh": "最低预算",
+    "zh-TW": "最低預算"
+  },
+  "LP 15万円〜。ロゴのみ 5万円〜。": {
+    "en": "LP From ¥150,000. Logo only From ¥50,000.",
+    "ko": "LP 150,000엔부터. 로고만 50,000엔부터.",
+    "zh": "LP 15,0000日元起。仅标志 50,000日元起。",
+    "zh-TW": "LP 15,0000日元起。僅標誌 50,000日元起。"
+  },
+  "納期": {
+    "en": "Delivery time",
+    "ko": "납기",
+    "zh": "交期",
+    "zh-TW": "交期"
+  },
+  "素材いただいてから10営業日が目安。": {
+    "en": "About 10 business days after receiving materials.",
+    "ko": "자료 받은 후 약 10영업일 소요.",
+    "zh": "收到素材后约10个工作日。",
+    "zh-TW": "收到素材後約10個工作日。"
+  },
+  "対応可。先にフォームから概要だけ送ってください。": {
+    "en": "Available. Please send only the outline via form first.",
+    "ko": "가능. 먼저 폼으로 개요만 보내 주세요.",
+    "zh": "可対応。请先通过表单发送概要。",
+    "zh-TW": "可對應。請先透過表單送出概要。"
+  },
+  "キャンプ・アウトドアしおり": {
+    "en": "Camping & outdoor guide",
+    "ko": "캠핑·아웃도어 안내서",
+    "zh": "露营·户外指南",
+    "zh-TW": "露營·戶外指南"
+  },
+  "キャンプ場・持ち物・役割分担を友達に共有。": {
+    "en": "Share campsite, belongings, and role assignments with friends.",
+    "ko": "캠핑장·소지품·역할 분담을 친구와 공유.",
+    "zh": "与朋友共享营地、携带物品及分工。",
+    "zh-TW": "與朋友共享營地、攜帶物品及分工。"
+  },
+  "富士山麓キャンプ": {
+    "en": "Mt. Fuji foothills camp",
+    "ko": "후지산 기슭 캠프",
+    "zh": "富士山麓露营",
+    "zh-TW": "富士山麓露營"
+  },
+  "2泊 / 車2台 / 食材分担": {
+    "en": "2 nights / 2 cars / food sharing",
+    "ko": "2박 / 차량 2대 / 식재료 분담",
+    "zh": "2晚 / 2辆车 / 食材分担",
+    "zh-TW": "2晚 / 2輛車 / 食材分擔"
+  },
+  "キャンプ導線": {
+    "en": "Camping flow",
+    "ko": "캠핑 동선",
+    "zh": "露营流程",
+    "zh-TW": "露營流程"
+  },
+  "分担表": {
+    "en": "Sharing chart",
+    "ko": "분담표",
+    "zh": "分工表",
+    "zh-TW": "分工表"
+  },
+  "キャンプ場": {
+    "en": "Campsite",
+    "ko": "캠핑장",
+    "zh": "营地",
+    "zh-TW": "營地"
+  },
+  "チェックリストを各自コピーして使ってね": {
+    "en": "Please copy and use the checklist individually",
+    "ko": "체크리스트를 각자 복사하여 사용해 주세요",
+    "zh": "请各自复制并使用清单",
+    "zh-TW": "請各自複製並使用清單"
+  },
+  "持ち物リスト": {
+    "en": "Packing List",
+    "ko": "준비물 목록",
+    "zh": "携带物品清单",
+    "zh-TW": "攜帶物品清單"
+  },
+  "テント・タープ": {
+    "en": "Tent & Tarp",
+    "ko": "텐트·타프",
+    "zh": "帐篷·遮阳篷",
+    "zh-TW": "帳篷·遮陽篷"
+  },
+  "寝袋・マット": {
+    "en": "Sleeping Bag & Mat",
+    "ko": "침낭·매트",
+    "zh": "睡袋·垫子",
+    "zh-TW": "睡袋·墊子"
+  },
+  "ランタン・電池": {
+    "en": "Lantern & Batteries",
+    "ko": "랜턴·배터리",
+    "zh": "灯笼·电池",
+    "zh-TW": "燈籠·電池"
+  },
+  "調理器具・着火器": {
+    "en": "Cooking Tools & Fire Starter",
+    "ko": "조리기구·점화기",
+    "zh": "炊具·点火器",
+    "zh-TW": "炊具·點火器"
+  },
+  "ゴミ袋（持ち帰り）": {
+    "en": "Trash Bags (Take Home)",
+    "ko": "쓰레기봉투 (반납)",
+    "zh": "垃圾袋（带回）",
+    "zh-TW": "垃圾袋（帶回）"
+  },
+  "防寒（夜は冷える）": {
+    "en": "Cold Weather Gear (Nights are chilly)",
+    "ko": "방한용품 (밤에는 추움)",
+    "zh": "防寒（夜晚寒冷）",
+    "zh-TW": "防寒（夜晚寒冷）"
+  },
+  "分担・車": {
+    "en": "Division of Tasks & Cars",
+    "ko": "분담·차량",
+    "zh": "分工·车辆",
+    "zh-TW": "分工·車輛"
+  },
+  "食材と道具の担当": {
+    "en": "In Charge of Ingredients and Tools",
+    "ko": "식재료와 도구 담당",
+    "zh": "负责食材和工具",
+    "zh-TW": "負責食材和工具"
+  },
+  "分担": {
+    "en": "Division",
+    "ko": "분담",
+    "zh": "分工",
+    "zh-TW": "分工"
+  },
+  "食材": {
+    "en": "Ingredients",
+    "ko": "식재료",
+    "zh": "食材",
+    "zh-TW": "食材"
+  },
+  "Aさん：肉・野菜 / Bさん：米・調味料 / Cさん：朝食用パン": {
+    "en": "Mr. A: Meat & Vegetables / Mr. B: Rice & Seasonings / Mr. C: Breakfast Bread",
+    "ko": "A씨: 고기·야채 / B씨: 쌀·조미료 / C씨: 아침용 빵",
+    "zh": "A先生：肉·蔬菜 / B先生：米·调味料 / C先生：早餐用面包",
+    "zh-TW": "A先生：肉·蔬菜 / B先生：米·調味料 / C先生：早餐用麵包"
+  },
+  "道具": {
+    "en": "Tools",
+    "ko": "도구",
+    "zh": "工具",
+    "zh-TW": "工具"
+  },
+  "BBQコンロは車1。薪は現地購入。": {
+    "en": "BBQ grill is in car 1. Firewood purchased on site.",
+    "ko": "바비큐 그릴은 차량 1. 장작은 현지 구매.",
+    "zh": "烧烤炉在车1。柴火现场购买。",
+    "zh-TW": "燒烤爐在車1。柴火現場購買。"
+  },
+  "行き：A車に3人 / 帰り：B車に荷物多め": {
+    "en": "Going: 3 people in car A / Returning: More luggage in car B",
+    "ko": "가는 길: A차에 3명 / 오는 길: B차에 짐 많음",
+    "zh": "去程：3人在A车 / 回程：B车带较多行李",
+    "zh-TW": "去程：3人在A車 / 回程：B車帶較多行李"
+  },
+  "○○キャンプ村 サイト12（チェックイン15:00）": {
+    "en": "○○ Camp Village Site 12 (Check-in 15:00)",
+    "ko": "○○캠프마을 사이트 12 (체크인 15:00)",
+    "zh": "○○露营村 12号营地（入住15:00）",
+    "zh-TW": "○○露營村 12號營地（入住15:00）"
+  },
+  "22時以降は静かに。焚き火は指定炉のみ。ペット不可。": {
+    "en": "Quiet after 22:00. Fires only in designated pits. No pets allowed.",
+    "ko": "22시 이후는 조용히. 모닥불은 지정된 화로만. 반려동물 금지.",
+    "zh": "22点以后请保持安静。篝火仅限指定炉。禁止携带宠物。",
+    "zh-TW": "22點以後請保持安靜。篝火僅限指定爐。禁止攜帶寵物。"
+  },
+  "結婚式・二次会向け案内": {
+    "en": "Wedding & After-Party Info",
+    "ko": "결혼식 및 2차 파티 안내",
+    "zh": "婚礼及二次会指南",
+    "zh-TW": "結婚典禮及二次會指南"
+  },
+  "ゲスト向けの集合・ドレスコード・余興を1ページに。": {
+    "en": "Guest gathering, dress code, and entertainment on one page.",
+    "ko": "게스트 집합, 복장 규정, 여흥을 한 페이지에.",
+    "zh": "宾客集合、着装要求及娱乐活动一页说明。",
+    "zh-TW": "賓客集合、著裝規定及娛樂活動一頁說明。"
+  },
+  "6/21（土）18:00〜 / 二次会 20:30〜": {
+    "en": "6/21 (Sat) from 18:00 / After-party from 20:30",
+    "ko": "6/21(토) 18:00부터 / 2차 파티 20:30부터",
+    "zh": "6/21（周六）18:00起 / 二次会 20:30起",
+    "zh-TW": "6/21（週六）18:00起 / 二次會 20:30起"
+  },
+  "ゲスト導線": {
+    "en": "Guest Flow",
+    "ko": "게스트 동선",
+    "zh": "宾客动线",
+    "zh-TW": "賓客動線"
+  },
+  "タイムテーブル": {
+    "en": "Schedule",
+    "ko": "타임테이블",
+    "zh": "时间表",
+    "zh-TW": "時間表"
+  },
+  "ドレスコード": {
+    "en": "Dress Code",
+    "ko": "복장 규정",
+    "zh": "着装要求",
+    "zh-TW": "著裝規定"
+  },
+  "当日の流れ": {
+    "en": "Day Schedule",
+    "ko": "당일 진행",
+    "zh": "当天流程",
+    "zh-TW": "當天流程"
+  },
+  "披露宴→二次会": {
+    "en": "Reception → After-Party",
+    "ko": "피로연 → 2차 파티",
+    "zh": "宴会→二次会",
+    "zh-TW": "宴會→二次會"
+  },
+  "披露宴": {
+    "en": "Reception",
+    "ko": "피로연",
+    "zh": "宴会",
+    "zh-TW": "宴會"
+  },
+  "開宴（○○ホテル 3F）": {
+    "en": "Start (○○ Hotel 3F)",
+    "ko": "개연 (○○호텔 3층)",
+    "zh": "开宴（○○酒店 3楼）",
+    "zh-TW": "開宴（○○飯店 3樓）"
+  },
+  "お開き": {
+    "en": "Closing",
+    "ko": "종료",
+    "zh": "结束",
+    "zh-TW": "結束"
+  },
+  "二次会": {
+    "en": "After-Party",
+    "ko": "2차 파티",
+    "zh": "二次会",
+    "zh-TW": "二次會"
+  },
+  "会場移動（徒歩5分）": {
+    "en": "Venue Move (5 min walk)",
+    "ko": "장소 이동 (도보 5분)",
+    "zh": "会场移动（步行5分钟）",
+    "zh-TW": "會場移動（步行5分鐘）"
+  },
+  "終了予定": {
+    "en": "Expected End",
+    "ko": "종료 예정",
+    "zh": "预计结束",
+    "zh-TW": "預計結束"
+  },
+  "会場・ドレスコード": {
+    "en": "Venue & Dress Code",
+    "ko": "장소 및 복장 규정",
+    "zh": "会场及着装要求",
+    "zh-TW": "會場及著裝規定"
+  },
+  "カジュアルフォーマル。白の全身はご遠慮。二次会のみ参加も歓迎。": {
+    "en": "Casual formal. Please avoid all-white outfits. After-party only participation welcome.",
+    "ko": "캐주얼 포멀. 전신 흰색은 삼가 주세요. 2차 파티만 참석도 환영.",
+    "zh": "休闲正装。请避免全白装扮。欢迎仅参加二次会。",
+    "zh-TW": "休閒正式。請避免全身白色。歡迎僅參加二次會。"
+  },
+  "披露宴：○○ホテル / 二次会：△△ダイニング": {
+    "en": "Reception: ○○ Hotel / After-Party: △△ Dining",
+    "ko": "피로연: ○○호텔 / 2차 파티: △△ 다이닝",
+    "zh": "宴会：○○酒店 / 二次会：△△餐厅",
+    "zh-TW": "宴會：○○飯店 / 二次會：△△餐廳"
+  },
+  "ゲスト向けFAQ": {
+    "en": "Guest FAQ",
+    "ko": "게스트 FAQ",
+    "zh": "宾客常见问题",
+    "zh-TW": "賓客常見問題"
+  },
+  "ご祝儀": {
+    "en": "Gift money",
+    "ko": "축의금",
+    "zh": "礼金",
+    "zh-TW": "禮金"
+  },
+  "当日受付に。袋は不要。": {
+    "en": "Accept at reception on the day. No envelope needed.",
+    "ko": "당일 접수처에. 봉투 불필요.",
+    "zh": "当天在前台接受。无需信封。",
+    "zh-TW": "當天於櫃檯接受。無需信封。"
+  },
+  "披露宴は大人のみ。二次会は相談可。": {
+    "en": "Reception for adults only. After party negotiable.",
+    "ko": "피로연은 성인만. 2차 모임은 상담 가능.",
+    "zh": "宴会仅限成人。二次会可协商。",
+    "zh-TW": "宴會僅限成人。二次會可協商。"
+  },
+  "新居・ハウスwarming": {
+    "en": "New home / Housewarming",
+    "ko": "새 집 / 하우스워밍",
+    "zh": "新居 / 乔迁派对",
+    "zh-TW": "新居 / 喬遷派對"
+  },
+  "引っ越し祝い・パーティの日時・持ち物・住所を共有。": {
+    "en": "Share date, items to bring, and address for moving celebration party.",
+    "ko": "이사 축하 파티 날짜, 지참물, 주소 공유.",
+    "zh": "共享搬家庆祝派对的日期、携带物品和地址。",
+    "zh-TW": "共享搬家慶祝派對的日期、攜帶物品和地址。"
+  },
+  "新居パーティ": {
+    "en": "New home party",
+    "ko": "새 집 파티",
+    "zh": "新居派对",
+    "zh-TW": "新居派對"
+  },
+  "4/6（日）15:00〜。軽いおつまみだけでOK。": {
+    "en": "4/6 (Sun) from 15:00. Light snacks only OK.",
+    "ko": "4/6(일) 15:00부터. 가벼운 안주만 가능.",
+    "zh": "4月6日（日）15:00起。只需轻食小吃。",
+    "zh-TW": "4月6日（日）15:00起。只需輕食小吃。"
+  },
+  "パーティ導線": {
+    "en": "Party flow",
+    "ko": "파티 동선",
+    "zh": "派对流程",
+    "zh-TW": "派對流程"
+  },
+  "来てくれる人へ": {
+    "en": "For guests coming",
+    "ko": "오는 사람에게",
+    "zh": "给来宾",
+    "zh-TW": "給來賓"
+  },
+  "靴・お花より飲み物歓迎": {
+    "en": "Drinks welcome over shoes or flowers",
+    "ko": "신발·꽃보다 음료 환영",
+    "zh": "欢迎饮料胜过鞋或花",
+    "zh-TW": "歡迎飲料勝過鞋或花"
+  },
+  "新しいお家": {
+    "en": "New home",
+    "ko": "새 집",
+    "zh": "新家",
+    "zh-TW": "新家"
+  },
+  "○○市△△ マンション101（インターホン101）": {
+    "en": "City ○○, △△ Mansion 101 (Intercom 101)",
+    "ko": "○○시 △△ 맨션 101 (인터폰 101)",
+    "zh": "○○市△△公寓101（对讲机101）",
+    "zh-TW": "○○市△△大廈101（對講機101）"
+  },
+  "靴はスリッパあり。お花より飲み物やスナック歓迎。19時頃終わり予定。": {
+    "en": "Slippers available for shoes. Drinks and snacks welcome over flowers. Ends around 19:00.",
+    "ko": "신발은 슬리퍼 있음. 꽃보다 음료와 스낵 환영. 19시경 종료 예정.",
+    "zh": "有拖鞋替换鞋子。欢迎饮料和零食胜过鲜花。预计19点结束。",
+    "zh-TW": "有拖鞋替換鞋子。歡迎飲料和零食勝過鮮花。預計19點結束。"
+  },
+  "あると助かるもの": {
+    "en": "Helpful items",
+    "ko": "있으면 도움이 되는 것",
+    "zh": "有的话帮忙的物品",
+    "zh-TW": "有的話幫忙的物品"
+  },
+  "持参リスト": {
+    "en": "Bring list",
+    "ko": "지참 목록",
+    "zh": "携带清单",
+    "zh-TW": "攜帶清單"
+  },
+  "紙コップ（足りない）": {
+    "en": "Paper cups (insufficient)",
+    "ko": "종이컵 (부족함)",
+    "zh": "纸杯（不足）",
+    "zh-TW": "紙杯（不足）"
+  },
+  "アイス": {
+    "en": "Ice",
+    "ko": "얼음",
+    "zh": "冰块",
+    "zh-TW": "冰塊"
+  },
+  "リサイクル袋": {
+    "en": "Recycling bags",
+    "ko": "재활용 봉투",
+    "zh": "回收袋",
+    "zh-TW": "回收袋"
+  },
+  "オフ会・ファン交流会": {
+    "en": "Offline Meeting & Fan Gathering",
+    "ko": "오프 모임 및 팬 교류회",
+    "zh": "线下聚会·粉丝交流会",
+    "zh-TW": "線下聚會·粉絲交流會"
+  },
+  "推し活のオフ会。集合・ルール・会費を参加者に共有。": {
+    "en": "Offline meeting for fan activities. Share meeting place, rules, and fees with participants.",
+    "ko": "팬 활동 오프 모임. 참가자에게 모임 장소, 규칙, 회비 공유.",
+    "zh": "粉丝活动线下聚会。向参加者共享集合地点、规则和会费。",
+    "zh-TW": "粉絲活動線下聚會。向參加者共享集合地點、規則和會費。"
+  },
+  "○○ファンオフ会 #3": {
+    "en": "○○ Fan Offline Meeting #3",
+    "ko": "○○ 팬 오프 모임 #3",
+    "zh": "○○粉丝线下聚会 #3",
+    "zh-TW": "○○粉絲線下聚會 #3"
+  },
+  "5/10（土）14:00 / カフェ貸切": {
+    "en": "5/10 (Sat) 14:00 / Cafe Reserved",
+    "ko": "5/10 (토) 14:00 / 카페 전세",
+    "zh": "5/10（周六）14:00 / 咖啡厅包场",
+    "zh-TW": "5/10（週六）14:00 / 咖啡廳包場"
+  },
+  "オフ会メニュー": {
+    "en": "Offline Meeting Menu",
+    "ko": "오프 모임 메뉴",
+    "zh": "线下聚会菜单",
+    "zh-TW": "線下聚會菜單"
+  },
+  "参加表明": {
+    "en": "RSVP",
+    "ko": "참가 신청",
+    "zh": "报名参加",
+    "zh-TW": "報名參加"
+  },
+  "公式非公認・撮影・トレード": {
+    "en": "Unofficial, Photography, Trading",
+    "ko": "비공식, 촬영, 교환",
+    "zh": "非官方认可·拍摄·交易",
+    "zh-TW": "非官方認可·拍攝·交易"
+  },
+  "参加ルール": {
+    "en": "Participation Rules",
+    "ko": "참가 규칙",
+    "zh": "参加规则",
+    "zh-TW": "參加規則"
+  },
+  "公式非公認。撮影は参加者全員OKが出た場合のみ。トレードは会場内のみ。誹謗中傷禁止。": {
+    "en": "Unofficial. Photography allowed only if all participants agree. Trading only inside venue. No slander or insults.",
+    "ko": "비공식. 촬영은 참가자 전원이 동의한 경우에만 가능. 교환은 장소 내에서만. 비방 금지.",
+    "zh": "非官方认可。仅在所有参加者同意时允许拍摄。交易仅限会场内。禁止诽谤中伤。",
+    "zh-TW": "非官方認可。僅在所有參加者同意時允許拍攝。交易僅限會場內。禁止誹謗中傷。"
+  },
+  "流れ": {
+    "en": "Schedule",
+    "ko": "진행 순서",
+    "zh": "流程",
+    "zh-TW": "流程"
+  },
+  "名札・会費 500円": {
+    "en": "Name Tag & Fee ¥500",
+    "ko": "명찰·회비 500엔",
+    "zh": "名牌·会费 500日元",
+    "zh-TW": "名牌·會費 500日元"
+  },
+  "自己紹介": {
+    "en": "Self Introduction",
+    "ko": "자기소개",
+    "zh": "自我介绍",
+    "zh-TW": "自我介紹"
+  },
+  "1人30秒": {
+    "en": "30 seconds per person",
+    "ko": "1인 30초",
+    "zh": "每人30秒",
+    "zh-TW": "每人30秒"
+  },
+  "フリータイム": {
+    "en": "Free Time",
+    "ko": "자유 시간",
+    "zh": "自由时间",
+    "zh-TW": "自由時間"
+  },
+  "トレード・写真": {
+    "en": "Trading & Photos",
+    "ko": "교환·사진",
+    "zh": "交易·拍照",
+    "zh-TW": "交易·拍照"
+  },
+  "店外での追いコンは任意": {
+    "en": "After-party outside the venue is optional",
+    "ko": "가게 밖 뒤풀이 선택 사항",
+    "zh": "店外的送别会自愿参加",
+    "zh-TW": "店外的送別會自願參加"
+  },
+  "△△カフェ 2F（○○駅東口 徒歩3分）": {
+    "en": "△△ Cafe 2F (3 min walk from ○○ Station East Exit)",
+    "ko": "△△ 카페 2층 (○○역 동쪽 출구 도보 3분)",
+    "zh": "△△咖啡厅 2楼（○○站东口步行3分钟）",
+    "zh-TW": "△△咖啡廳 2樓（○○站東口步行3分鐘）"
+  },
+  "参加について": {
+    "en": "About Participation",
+    "ko": "참가에 대하여",
+    "zh": "关于参加",
+    "zh-TW": "關於參加"
+  },
+  "誰でも？": {
+    "en": "Anyone?",
+    "ko": "누구나?",
+    "zh": "任何人？",
+    "zh-TW": "任何人？"
+  },
+  "18歳以上。参加表明フォーム必須。": {
+    "en": "18 and over. Participation form required.",
+    "ko": "18세 이상. 참가 신청서 필수.",
+    "zh": "18岁以上。必须填写参加声明表。",
+    "zh-TW": "18歲以上。必須填寫參加聲明表。"
+  },
+  "コスプレ": {
+    "en": "Cosplay",
+    "ko": "코스프레",
+    "zh": "角色扮演",
+    "zh-TW": "角色扮演"
+  },
+  "可。更衣室はなし。": {
+    "en": "Allowed. No changing room.",
+    "ko": "가능. 탈의실 없음.",
+    "zh": "允许。无更衣室。",
+    "zh-TW": "允許。無更衣室。"
+  },
+  "利用できます": {
+    "en": "Available",
+    "ko": "이용 가능",
+    "zh": "可使用",
+    "zh-TW": "可使用"
+  },
+  "時間外": {
+    "en": "Outside hours",
+    "ko": "시간 외",
+    "zh": "非营业时间",
+    "zh-TW": "非營業時間"
+  },
+  "館内イメージ": {
+    "en": "Facility image",
+    "ko": "시설 이미지",
+    "zh": "馆内图片",
+    "zh-TW": "館內圖片"
+  },
+  "朝食イメージ": {
+    "en": "Breakfast image",
+    "ko": "조식 이미지",
+    "zh": "早餐图片",
+    "zh-TW": "早餐圖片"
+  },
+  "30分以上遅れるならLINE「京都いこ！」に次の集合場所を書いて。雨強い日は外回りやめて駅ビルとか屋内に逃げよう。": {
+    "en": "If you will be more than 30 minutes late, write the next meeting place in LINE \"Kyoto Iko!\". On heavy rain days, skip outdoor stops and take shelter in a station building or other indoor place.",
+    "ko": "30분 이상 늦으면 LINE \"교토 이코!\"에 다음 집합 장소를 적어 주세요. 비가 많이 오는 날은 야외 일정을 그만두고 역 건물 등 실내로 이동하세요.",
+    "zh": "如果迟到超过30分钟，请在LINE“京都行！”写下下一个集合地点。雨很大的日子请停止户外行程，到车站大楼等室内避雨。",
+    "zh-TW": "如果遲到超過30分鐘，請在LINE「京都行！」寫下下一個集合地點。雨很大的日子請停止戶外行程，到車站大樓等室內避雨。"
+  },
+  "投稿してね": {
+    "en": "Please post",
+    "ko": "게시해 주세요",
+    "zh": "请投稿",
+    "zh-TW": "請投稿"
+  },
+  "ホテルのレストラン": {
+    "en": "Hotel restaurant",
+    "zh": "酒店餐厅",
+    "ko": "호텔 레스토랑",
+    "zh-TW": "飯店餐廳"
+  },
+  "チキンと野菜を盛り付けたランチプレート": {
+    "en": "Lunch plate with chicken and vegetables",
+    "zh": "盛有鸡肉和蔬菜的午餐盘",
+    "ko": "치킨과 채소를 담은 런치 플레이트",
+    "zh-TW": "盛有雞肉與蔬菜的午餐盤"
+  },
+  "焼き魚と季節の副菜を添えた定食": {
+    "en": "Set meal with grilled fish and seasonal sides",
+    "zh": "配烤鱼和时令小菜的定食",
+    "ko": "구운 생선과 제철 반찬을 곁들인 정식",
+    "zh-TW": "搭配烤魚與時令小菜的定食"
+  },
+  "パスタとサラダ、ドリンクのランチセット": {
+    "en": "Lunch set with pasta, salad, and a drink",
+    "zh": "意大利面、沙拉和饮料的午餐套餐",
+    "ko": "파스타와 샐러드, 음료가 포함된 런치 세트",
+    "zh-TW": "義大利麵、沙拉與飲料的午餐套餐"
+  },
+  "レストランのディナーコース": {
+    "en": "Restaurant dinner course",
+    "zh": "餐厅晚餐套餐",
+    "ko": "레스토랑 디너 코스",
+    "zh-TW": "餐廳晚餐套餐"
+  },
+  "グラスに注いだ地ビール": {
+    "en": "Local beer poured into a glass",
+    "zh": "倒入杯中的当地啤酒",
+    "ko": "잔에 따른 지역 맥주",
+    "zh-TW": "倒入杯中的當地啤酒"
+  },
+  "グラスに注いだ赤ワインと白ワイン": {
+    "en": "Red and white wine poured into glasses",
+    "zh": "倒入杯中的红葡萄酒和白葡萄酒",
+    "ko": "잔에 따른 레드 와인과 화이트 와인",
+    "zh-TW": "倒入杯中的紅酒與白酒"
   }
 }

@@ -102,7 +102,7 @@ const DEFAULT_LABELS: Record<GuestShellTabType, LocalizedContent> = {
   home: { ja: "ホーム", en: "Home", "zh-TW": "首頁", zh: "首页", ko: "홈" },
   phone: { ja: "フロント", en: "Front desk", "zh-TW": "櫃檯", zh: "前台", ko: "프론트" },
   page: { ja: "FAQ", en: "FAQ", "zh-TW": "FAQ", zh: "FAQ", ko: "FAQ" },
-  locale: { ja: "言語", en: "Language", "zh-TW": "語言", zh: "语言", ko: "언어" },
+  locale: { ja: "Language", en: "Language", "zh-TW": "Language", zh: "Language", ko: "Language" },
 };
 
 /** Label seeded by "add link" before the user renames it. */

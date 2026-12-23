@@ -1,4 +1,5 @@
 import { landingLanguage } from "@/lib/lp/language";
+import { ogFonts } from "@/lib/og-font";
 import { siteText } from "@/lib/site/text";
 import { ImageResponse } from "next/og";
 import { getPostBySlug } from "@/lib/blog";
@@ -13,9 +14,10 @@ type ImageProps = { params: Promise<{ slug: string }> };
 export default async function BlogPostOgImage({ params }: ImageProps) {
   const lang = await landingLanguage();
   const tr = siteText(lang);
+  const { family, fonts } = await ogFonts(lang);
   const { slug } = await params;
   const post = getPostBySlug(slug, lang);
-  const title = post?.title?.trim() || "ホテル運営に効くQR案内ノウハウ";
+  const title = post?.title?.trim() || tr("ホテル運営に効くQR案内ノウハウ");
 
   return new ImageResponse(
     (
@@ -29,7 +31,7 @@ export default async function BlogPostOgImage({ params }: ImageProps) {
           padding: "72px",
           background: "linear-gradient(135deg, #022c22 0%, #065f46 40%, #10b981 100%)",
           color: "white",
-          fontFamily: "Noto Sans JP, sans-serif",
+          fontFamily: `${family}, sans-serif`,
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 30, fontWeight: 700, opacity: 0.95 }}>
@@ -55,6 +57,6 @@ export default async function BlogPostOgImage({ params }: ImageProps) {
         </div>
       </div>
     ),
-    { ...size },
+    { ...size, ...(fonts ? { fonts } : {}) },
   );
 }

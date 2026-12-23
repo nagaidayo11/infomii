@@ -6,6 +6,7 @@ import { AuthProvider } from "@/components/auth-provider";
 import { ButtonLiftProvider } from "@/components/providers/ButtonLiftProvider";
 import { MARKETING_GOOGLE_FONTS_HREF } from "@/lib/google-fonts";
 import { landingLanguage } from "@/lib/lp/language";
+import { languagePath } from "@/lib/seo/locales";
 import { SiteLanguage } from "@/components/SiteLanguage";
 import "./globals.css";
 
@@ -38,7 +39,7 @@ const siteMetadata = {
   },
   "zh-TW": {
     title: "Infomii | 飯店電子指南",
-    description: "幾分鐘即可製作飯店電子指南，住客掃描 QR Code就能檢視，飯店可隨時更新內容。",
+    description: "幾分鐘即可製作飯店電子指南，住客掃描 QR Code就能查看，飯店可隨時更新內容。",
     locale: "zh_TW",
   }, zh: {
     title: "Infomii | 酒店电子指南",
@@ -48,7 +49,9 @@ const siteMetadata = {
 };
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { title, description, locale } = siteMetadata[await landingLanguage()];
+  const lang = await landingLanguage();
+  const { title, description, locale } = siteMetadata[lang];
+  const ogImage = languagePath("/opengraph-image", lang);
   return {
     metadataBase,
     title: {
@@ -67,7 +70,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       images: [
         {
-          url: "/opengraph-image",
+          url: ogImage,
           width: 1200,
           height: 630,
           alt: title,
@@ -78,7 +81,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title,
       description,
-      images: ["/twitter-image"],
+      images: [languagePath("/twitter-image", lang)],
     },
     // Search Console 等の所有権確認。トークンは env で差し替え（未設定なら出力しない）。
     ...((process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION)

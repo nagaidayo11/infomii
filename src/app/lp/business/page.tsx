@@ -27,7 +27,7 @@ const japaneseMetadata: Metadata = {
     title: "スマホのホテル案内を、現場が作る | Infomii",
     description:
       "忙しい現場でも、ホテル案内を自分たちで作れます。テンプレから数分で公開し、変更もその場で直せます。",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Infomii" }],
+    images: [{ url: "/opengraph-image?lang=ja", width: 1200, height: 630, alt: "Infomii" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -41,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const alternates = alternatesFor(`${appUrl}/lp/business`, lang);
   if (lang === "ja") return { ...japaneseMetadata, alternates, openGraph: {
     ...japaneseMetadata.openGraph, locale: ogLocale.ja, url: alternates.canonical,
-  } };
+  }, twitter: { ...japaneseMetadata.twitter, images: ["/twitter-image?lang=ja"] } };
   const tr = lpText(lang);
   const title = tr("スマホのホテル案内を、現場が作る | Infomii");
   const description = tr("忙しい現場でも、ホテル案内を自分たちで作れます。テンプレから数分でスマホ公開し、Wi-Fiや朝食時間の変更も印刷を待たずに直せます。無料ではじめられます。");
@@ -51,11 +51,13 @@ export async function generateMetadata(): Promise<Metadata> {
       ...japaneseMetadata.openGraph, locale: ogLocale[lang], url: alternates.canonical,
       title: tr("スマホのホテル案内を、現場が作る | Infomii"),
       description: tr("忙しい現場でも、ホテル案内を自分たちで作れます。テンプレから数分で公開し、変更もその場で直せます。"),
+      images: [{ url: languagePath("/opengraph-image", lang), width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: "summary_large_image",
       title: tr("スマホのホテル案内を、現場が作る | Infomii"),
       description: tr("ホテル案内を現場で作成。テンプレから数分公開。無料ではじめられます。"),
+      images: [languagePath("/twitter-image", lang)],
     },
   };
 }

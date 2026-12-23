@@ -1552,6 +1552,7 @@ function QuickPresetRow({
   const [hoverOpen, setHoverOpen] = useState(false);
   const hoverPreviewEnabled = useEditorHoverPreviewEnabled();
   const expandInner = useLibraryPreviewExpandInner();
+  const previewTooltipId = useId();
 
   const previewCards = useMemo(() => {
     return preset.types.map((type, index) => {
@@ -1581,6 +1582,18 @@ function QuickPresetRow({
 
   useEffect(() => () => clearTimers(), []);
 
+  const keepPreviewOpen = () => {
+    if (!hoverPreviewEnabled || locked) return;
+    clearTimers();
+    setHoverOpen(true);
+  };
+
+  const scheduleClosePreview = () => {
+    if (!hoverPreviewEnabled) return;
+    clearTimers();
+    closeTimerRef.current = window.setTimeout(() => setHoverOpen(false), HOVER_CLOSE_DELAY_MS + 80);
+  };
+
   const handlePointerEnter = () => {
     if (!hoverPreviewEnabled || locked) return;
     clearTimers();
@@ -1588,9 +1601,7 @@ function QuickPresetRow({
   };
 
   const handlePointerLeave = () => {
-    if (!hoverPreviewEnabled) return;
-    clearTimers();
-    closeTimerRef.current = window.setTimeout(() => setHoverOpen(false), HOVER_CLOSE_DELAY_MS);
+    scheduleClosePreview();
   };
 
   return (
@@ -1602,9 +1613,13 @@ function QuickPresetRow({
         onPointerEnter={handlePointerEnter}
         onPointerLeave={handlePointerLeave}
         onFocus={() => {
-          if (hoverPreviewEnabled && !locked) setHoverOpen(true);
+          keepPreviewOpen();
         }}
-        onBlur={() => setHoverOpen(false)}
+        onBlur={(event) => {
+          const next = event.relatedTarget;
+          if (next instanceof Node && document.getElementById(previewTooltipId)?.contains(next)) return;
+          scheduleClosePreview();
+        }}
         className={
           "ui-pop-tap flex h-full flex-col items-start gap-1 rounded-lg border px-2 py-2 text-left transition " +
           (!locked
@@ -1640,9 +1655,12 @@ function QuickPresetRow({
       <QuickPresetPreviewPortal
         open={hoverPreviewEnabled && hoverOpen && !locked}
         anchorRef={rowRef}
+        tooltipId={previewTooltipId}
         title={tr(preset.label)}
         cards={previewCards}
         expandInner={expandInner}
+        onPointerEnter={keepPreviewOpen}
+        onPointerLeave={scheduleClosePreview}
       />
     </>
   );
@@ -1651,15 +1669,21 @@ function QuickPresetRow({
 function QuickPresetPreviewPortal({
   open,
   anchorRef,
+  tooltipId,
   title,
   cards,
   expandInner,
+  onPointerEnter,
+  onPointerLeave,
 }: {
   open: boolean;
   anchorRef: React.RefObject<HTMLElement | null>;
+  tooltipId: string;
   title: string;
   cards: EditorCard[];
   expandInner: boolean;
+  onPointerEnter: () => void;
+  onPointerLeave: () => void;
 }) {
   const tr = useSiteText();
   const tooltipRef = useRef<HTMLDivElement | null>(null);
@@ -1667,7 +1691,6 @@ function QuickPresetPreviewPortal({
   const [placed, setPlaced] = useState(false);
   const [entered, setEntered] = useState(false);
   const [position, setPosition] = useState({ left: 0, top: 0 });
-  const tooltipId = useId();
   const exitTimerRef = useRef<number | null>(null);
   const wasPlacedRef = useRef(false);
 
@@ -1773,13 +1796,15 @@ function QuickPresetPreviewPortal({
       ref={tooltipRef}
       id={tooltipId}
       role="tooltip"
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
       className={
-        "pointer-events-none fixed z-[9999] box-border w-max max-w-[min(calc(100vw-20px),360px)] min-w-[min(240px,calc(100vw-28px))] rounded-xl border border-slate-200 bg-white p-2.5 text-[11px] leading-snug text-slate-700 shadow-[0_10px_28px_rgba(15,23,42,0.2)] transition-opacity duration-200 ease-out will-change-[opacity] motion-reduce:transition-none " +
+        "pointer-events-auto fixed z-[9999] box-border w-max max-w-[min(calc(100vw-20px),360px)] min-w-[min(240px,calc(100vw-28px))] rounded-xl border border-slate-200 bg-white p-2.5 text-[11px] leading-snug text-slate-700 shadow-[0_10px_28px_rgba(15,23,42,0.2)] transition-opacity duration-200 ease-out will-change-[opacity] motion-reduce:transition-none " +
         (entered && open ? "opacity-100" : "opacity-0")
       }
       style={{ left: position.left, top: position.top }}
     >
-      <div className="max-h-[min(70vh,560px)] space-y-2 overflow-y-auto overflow-x-hidden">
+      <div className="max-h-[min(70vh,560px)] space-y-2 overflow-y-auto overflow-x-hidden overscroll-contain">
         {cards.map((card) => (
           <div key={card.id} className={expandInner ? "w-full overflow-hidden" : "flex justify-center overflow-hidden"}>
             <LiveCardPreview card={card} expandInner={expandInner} />

@@ -10,9 +10,36 @@ const { getAllPosts, getPostBySlug } = load("../src/lib/blog.ts");
 const locales = ["en","ko","zh","zh-TW"];
 const failures = [], warnings = [];
 const tokens = s => (s.match(/\$?\{\{?[\w.-]+\}?\}|%(?:\d+\$)?[ds]|https?:\/\/[^\s)?]*/g) ?? []).sort().join("|");
+function looksTruncated(source, text) {
+  const value = String(text ?? "").trim();
+  if (!value) return true;
+  if (/^(ing|s|:|ify|rate|Low)$/i.test(value) && source.length > 4 && !/^(低|低い|低め)$/.test(source)) return true;
+  if (/^(ing |s are |s and |s not |ation |ify |dow )/.test(value)) return true;
+  if (/\b(dow strength|Font b change|Breadcr|H dous|Peri al|APP ATION|Pro ted|arison Table)\b/.test(value)) return true;
+  if (/뚱 베어|팟캐스트/.test(value)) return true;
+  if (source.length >= 10 && value.length <= 3 && /[A-Za-z]/.test(value) && !/^(OK|ID|QR|URL|PDF|CSV|API|Pro)$/i.test(value)) return true;
+  return false;
+}
+function looksGarbage(source, text) {
+  const value = String(text ?? "");
+  if (/disco ed|디스코|迪斯科|Copyed|SUPABASE_SE ICE|NEXT_PUB _|HomeHomeAbout Us|ưμ㼯A|헤드링|科长|科長|회사연혁|의 특징|【특전】|왼손|벨트로|제출하기|用皮带|一张牌|一張牌|最后一个条目|最後一個條目|转 正 文|轉 正 文|Renewables|可再生能源/.test(value)) return true;
+  const exact = value.trim();
+  if (["- 연혁","- 한국어","기타 제품","퀵메뉴","의논문","의논하기","본문 바로가기","RECRUIT","숙박 플랜","숙박 약관","객실 수","관련 기사","관련 상품","제품 정보","회사 소개"].includes(exact)) {
+    if (exact === "RECRUIT" && /採用|リクルート|recruit/i.test(source)) return false;
+    if (exact === "숙박 플랜" && /宿泊プラン|숙박 플랜/.test(source)) return false;
+    if (exact === "숙박 약관" && /宿泊約款|利用規約/.test(source)) return false;
+    if (exact === "객실 수" && /客室数|객실 수/.test(source)) return false;
+    if (exact === "관련 기사" && /関連記事|관련 기사/.test(source)) return false;
+    if (exact === "관련 상품" && /関連商品|관련 상품/.test(source)) return false;
+    if (exact === "제품 정보" && /製品情報|商品情報|제품 정보/.test(source)) return false;
+    if (exact === "회사 소개" && /会社紹介|会社概要|制作会社/.test(source)) return false;
+    return true;
+  }
+  return false;
+}
 function check(source, text, lang, id) {
   if ((source.includes("チェックアウト") && lang.startsWith("zh") && !text?.includes("退房")) || !text?.trim() || /appeal block|호소 블록|上诉|离职|토토사이트|86-755-|prosecution|Infom\s+ii|infomiii|without credit card|make your first hotel for|起诉块/i.test(text) ||
-    /[ぁ-んァ-ヶ]/.test(text) || tokens(source)!==tokens(text)) failures.push([id,lang,source.slice(0,30),text?.slice(0,55)]);
+    /[ぁ-んァ-ヶ]/.test(text) || tokens(source)!==tokens(text) || looksTruncated(source, text) || looksGarbage(source, text)) failures.push([id,lang,source.slice(0,30),text?.slice(0,55)]);
   else if ((lang==="zh-TW" ? /[가-힣饭页码览费务语网图]/ : lang==="zh" ? /[가-힣體飯櫃頁碼瀏覽與設費務語網圖]/ : lang==="en" ? /[가-힣一-龥]/ : /[一-龥]/).test(text) ||
     ["Infomii","Free","Business","Pro"].some(name => new RegExp("(?<![a-zA-Z])"+name+"(?![a-zA-Z])").test(source) && !text.includes(name)))
     warnings.push([id,lang,source.slice(0,24),text.slice(0,50)]);

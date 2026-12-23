@@ -15,6 +15,19 @@ type PageQualityChecksPanelProps = {
   onContinue?: () => void;
 };
 
+function localizeQualityMessage(
+  tr: (source: string) => string,
+  finding: PageQualityFinding,
+): string {
+  let text = tr(finding.message);
+  if (!finding.params) return text;
+  for (const [name, value] of Object.entries(finding.params)) {
+    const localized = /[ぁ-んァ-ヶ一-龥]/.test(value) ? tr(value) : value;
+    text = text.split(`{${name}}`).join(localized);
+  }
+  return text;
+}
+
 export function PageQualityChecksPanel({
   findings,
   mode,
@@ -23,8 +36,8 @@ export function PageQualityChecksPanel({
   onContinue,
 }: PageQualityChecksPanelProps) {
   const tr = useSiteText();
-  const title = pageQualitySummaryTitle(findings, mode);
-  const continueLabel = mode === "preview" ? "このままプレビュー" : "このまま公開";
+  const title = tr(pageQualitySummaryTitle(findings, mode));
+  const continueLabel = tr(mode === "preview" ? "このままプレビュー" : "このまま公開");
   const showContinue = Boolean(onContinue);
   const fixable = findings.some((f) => Boolean(f.cardId));
 
@@ -53,7 +66,7 @@ export function PageQualityChecksPanel({
                 }
                 aria-hidden
               />
-              <span>{finding.message}</span>
+              <span>{localizeQualityMessage(tr, finding)}</span>
             </li>
           ))}
         </ul>

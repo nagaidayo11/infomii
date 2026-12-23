@@ -29,13 +29,13 @@ const japaneseMetadata: Metadata = {
     title: "リゾートホテル向けインフォメーション | Infomii",
     description:
       "滞在中の案内をスマホに。送迎・アクティビティ・食事時間をQRで統一。",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image?lang=ja"],
   },
   twitter: {
     card: "summary_large_image",
     title: "リゾートホテル向けインフォメーション | Infomii",
     description: "紙の館内案内をスマホへ。無料ではじめられます。",
-    images: ["/twitter-image"],
+    images: ["/twitter-image?lang=ja"],
   },
 };
 
@@ -55,11 +55,13 @@ export async function generateMetadata(): Promise<Metadata> {
       ...japaneseMetadata.openGraph, locale: ogLocale[lang], url: alternates.canonical,
       title: tr("リゾートホテル向けインフォメーション | Infomii"),
       description: tr("滞在中の案内をスマホに。送迎・アクティビティ・食事時間をQRで統一。"),
+      images: [languagePath("/opengraph-image", lang)],
     },
     twitter: {
       card: "summary_large_image",
       title: tr("リゾートホテル向けインフォメーション | Infomii"),
       description: tr("紙の館内案内をスマホへ。無料ではじめられます。"),
+      images: [languagePath("/twitter-image", lang)],
     },
   };
 }

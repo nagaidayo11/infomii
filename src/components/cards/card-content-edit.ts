@@ -3,6 +3,8 @@
 import { useCallback } from "react";
 import type { EditorCard } from "@/components/editor/types";
 import { useEditor2Store } from "@/components/editor/store";
+import { getEditorContentLocale } from "@/components/editor/editor-content-locale";
+import { writeEditorSource } from "@/lib/localized-content";
 import { useCardInlineEdit } from "./card-inline-edit";
 
 export function isLocalizedField(v: unknown): v is Record<string, string> {
@@ -10,13 +12,17 @@ export function isLocalizedField(v: unknown): v is Record<string, string> {
     typeof v === "object" &&
     v !== null &&
     !Array.isArray(v) &&
-    ("ja" in v || "en" in v || "zh" in v || "ko" in v)
+    ("ja" in v || "en" in v || "zh" in v || "ko" in v || "zh-TW" in v || "source" in v)
   );
 }
 
+function cloneGridRows(raw: unknown): unknown[][] {
+  if (!Array.isArray(raw)) return [];
+  return raw.map((row) => (Array.isArray(row) ? [...(row as unknown[])] : []));
+}
+
 export function writeLocalizedField(current: unknown, value: string): unknown {
-  if (isLocalizedField(current)) return { ...current, ja: value };
-  return value;
+  return writeEditorSource(current, value, getEditorContentLocale());
 }
 
 /** Canvas インライン編集 + content 更新ヘルパー */
@@ -84,15 +90,11 @@ export function useCardContentEditor(card: EditorCard) {
   const setGridCell = useCallback(
     (bodyRowIndex: number, colIndex: number, value: string) => {
       const hasHeader = content.hasHeader !== false;
-      const rows = Array.isArray(content.rows)
-        ? (content.rows as unknown[]).map((r) =>
-            Array.isArray(r) ? (r as unknown[]).map((c) => String(c ?? "")) : [],
-          )
-        : [];
+      const rows = cloneGridRows(content.rows);
       const absoluteRow = hasHeader ? bodyRowIndex + 1 : bodyRowIndex;
       if (!rows[absoluteRow]) return;
       const row = [...rows[absoluteRow]];
-      row[colIndex] = value;
+      row[colIndex] = writeEditorSource(row[colIndex], value, getEditorContentLocale());
       rows[absoluteRow] = row;
       patchContent({ rows });
     },
@@ -102,14 +104,10 @@ export function useCardContentEditor(card: EditorCard) {
   const setGridHeaderCell = useCallback(
     (colIndex: number, value: string) => {
       if (content.hasHeader === false) return;
-      const rows = Array.isArray(content.rows)
-        ? (content.rows as unknown[]).map((r) =>
-            Array.isArray(r) ? (r as unknown[]).map((c) => String(c ?? "")) : [],
-          )
-        : [];
+      const rows = cloneGridRows(content.rows);
       if (!rows[0]) return;
       const row = [...rows[0]];
-      row[colIndex] = value;
+      row[colIndex] = writeEditorSource(row[colIndex], value, getEditorContentLocale());
       rows[0] = row;
       patchContent({ rows });
     },

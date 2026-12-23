@@ -90,10 +90,10 @@
     "此標籤頁即將顯示住客檢視。"
   ],
   "- AI生成": [
-    "- AI generation",
-    "- AI 세대",
-    "- 人工智能生成",
-    "- 人工智慧生成"
+    "- AI-generated",
+    "- AI 생성",
+    "- AI 生成",
+    "- AI 生成"
   ],
   "- 列": [
     "- Columns",
@@ -168,16 +168,16 @@
     "(自 己 ) (自 己 )"
   ],
   "（除外": [
-    "( ed)",
-    "(? ? )",
-    "(编).",
-    "(編)."
+    "(excluded)",
+    "(제외)",
+    "（除外）",
+    "（除外）"
   ],
   "（承認待ちの公開申請があります）": [
-    "(There is a public application waiting for approval)",
-    "(승인을 위한 공공 신청 대기가 있습니다)",
-    "(有公开申请等待批准).",
-    "(有公開申請等待批准)."
+    "(A publish request is waiting for approval)",
+    "(승인 대기 중인 게시 요청이 있습니다)",
+    "（有待审批的发布申请）",
+    "（有待核准的發佈申請）"
   ],
   "（赤丸の表示確認）": [
     "(Confirmation of red circle)",
@@ -258,10 +258,10 @@
     "“App Store ” 和“改變計劃”"
   ],
   "「テンプレート」タブで近い型を選び、文言や写真を差し替えるだけ。白紙からでも大丈夫です。": [
-    "Just select the type close to the template tab and change the wording and photos. It is okay from blank paper.",
-    "템플릿 탭에 가까운 유형을 선택하고 단어와 사진을 변경하십시오. 빈 종이에서 괜찮습니다.",
-    "只需选择靠近模板标签的类型, 并更改措辞和照片。 从空白纸张中可以 。",
-    "只需選擇靠近範本標籤的型別, 並更改措辭和照片。 從空白紙張中可以 。"
+    "Choose a similar template, then replace the text and photos. Starting from a blank page is also fine.",
+    "‘템플릿’ 탭에서 비슷한 형식을 고른 뒤 문구와 사진만 바꾸면 됩니다. 빈 페이지에서 시작해도 됩니다.",
+    "在“模板”页选择接近的样式，替换文字和照片即可。从空白页开始也可以。",
+    "在「範本」頁選擇接近的樣式，替換文字和照片即可。從空白頁開始也可以。"
   ],
   "「ページを作成」またはテンプレートから案内を始められます。": [
     "You can start a guide from \"Create page\" or template.",
@@ -270,16 +270,16 @@
     "您可以從“ 建立頁面” 或範本開始引導 。"
   ],
   "「最終入場」は Last entry と対にします": [
-    "Last entry",
-    "관련 기사",
-    "最后一个条目",
-    "最後一個條目"
+    "Pair “最終入場” with “Last entry”.",
+    "「最終入場」은 Last entry와 짝을 맞춥니다.",
+    "将“最终入场”与 Last entry 对应。",
+    "將「最終入場」與 Last entry 對應。"
   ],
   "「最终入场」对应 Last entry": [
-    "Last entry",
-    "관련 기사",
-    "最后一个条目",
-    "最後一個條目"
+    "Pair “最终入场” with “Last entry”.",
+    "「最终入场」은 Last entry와 대응합니다.",
+    "将“最终入场”与 Last entry 对应。",
+    "將「最终入场」與 Last entry 對應。"
   ],
   "「縦アクセントバー」を選んだ列の線色です。": [
     "The line color of the column selected as \"vertical accent bar\".",
@@ -312,10 +312,10 @@
     "\"更新"
   ],
   "」を追加しました": [
-    "'Added",
-    "이름 *",
-    "已添加( E)",
-    "已新增( E)"
+    "” added",
+    "”을 추가했습니다",
+    "”已添加",
+    "」已新增"
   ],
   "/ 処理日時:": [
     "/ Processing Time:",
@@ -325,9 +325,9 @@
   ],
   "／ 対象:": [
     "/ Subject:",
-    "/ 제목:",
-    "主题 :",
-    "主題 :"
+    "/ 대상:",
+    "/ 对象:",
+    "/ 對象:"
   ],
   "/ 無制限": [
     "/ Unlimited",
@@ -354,10 +354,10 @@
     "/年"
   ],
   "#fff または空": [
-    "#fff or empty",
-    "#fff 또는 빈",
-    "#fff or empty",
-    "#fff or empty"
+    "#fff or leave empty",
+    "#fff 또는 비워 두기",
+    "#fff 或留空",
+    "#fff 或留空"
   ],
   "← ダッシュボード": [
     "← Dashboard",
@@ -474,10 +474,10 @@
     "1=2,2=3 繼續"
   ],
   "① 共感": [
-    "1 Sym",
-    "1 심?",
-    "1 赛姆?",
-    "1 賽姆?"
+    "1. Common on-site problems",
+    "1. 현장에서 자주 겪는 고민",
+    "1. 现场常见困扰",
+    "1. 現場常見困擾"
   ],
   "1,200円": [
     "¥1,200",
@@ -564,10 +564,10 @@
     "11月30日 11月30號"
   ],
   "11時〜21時": [
-    "11:00 to",
-    "11:00에서?",
-    "11点到?",
-    "11點到?"
+    "11:00–21:00",
+    "11:00~21:00",
+    "11:00–21:00",
+    "11:00–21:00"
   ],
   "11時。延長は1時間1,000円": [
     "11:00 a.m. Extension: 1,000 yen per hour",
@@ -642,10 +642,10 @@
     "下午3:00-2:00. 兒童髮型"
   ],
   "15:00–24:00 / 6:00–10:00。タオルは客室にございます。": [
-    "15:00– / 6:00–10:00. Towels are available in guest rooms.",
-    "15:00～ ? / 6:00～10:00. 수건은 객실 내에서 이용하실 수 있습니다.",
-    "15:00– / 6:00–10:00. Towels are available in guest rooms.",
-    "15:00– / 6:00–10:00. Towels are available in guest rooms."
+    "15:00–24:00 / 6:00–10:00. Towels are available in guest rooms.",
+    "15:00–24:00 / 6:00–10:00. 수건은 객실에 있습니다.",
+    "15:00–24:00 / 6:00–10:00。毛巾在客房内。",
+    "15:00–24:00 / 6:00–10:00。毛巾在客房內。"
   ],
   "15:00〜 / 客室・ロビー": [
     "15:00〜 / Guest room / Lobby",
@@ -870,10 +870,10 @@
     "一個人"
   ],
   "② 問題提起": [
-    "2 Proposal",
-    "2 제안",
-    "2 提议",
-    "2 提議"
+    "2. Where teams get stuck",
+    "2. 어디에서 막히는가",
+    "2. 容易卡住的地方",
+    "2. 容易卡住的地方"
   ],
   "2. 返金について": [
     "2. Refunds",
@@ -894,10 +894,10 @@
     "2025/12/31 (中文(簡體) )."
   ],
   "20時〜21時は混雑見込み": [
-    "ing time between 20:00 and",
-    "ing time between 20:00 and",
-    "ing time between 20:00 and",
-    "ing time between 20:00 and"
+    "Expect crowds from 20:00 to 21:00.",
+    "20시부터 21시까지 혼잡이 예상됩니다.",
+    "预计20:00至21:00较拥挤。",
+    "預計 20:00 至 21:00 人潮較多。"
   ],
   "20時まで内線6": [
     "Up to 20:00",
@@ -1062,10 +1062,10 @@
     "以兩欄進行對比(簡單)"
   ],
   "③ 解決策比較（比較表）": [
-    "3 Solution Comparison ( arison Table)",
-    "3 해결책 비교 (? arison 테이블)",
-    "3 解决方案比较(? ? arison table)",
-    "3 解決方案比較(? ? arison table)"
+    "3. Compare the options",
+    "3. 해결 방법 비교",
+    "3. 比较解决方法",
+    "3. 比較解決方法"
   ],
   "3,800円": [
     "¥3,800",
@@ -1110,10 +1110,10 @@
     "3 行"
   ],
   "④ ベストな方法": [
-    "4 Best Ways",
-    "4 최고의 방법",
-    "4 最佳办法",
-    "4 最佳辦法"
+    "4. Recommended approach",
+    "4. 권장하는 진행 방법",
+    "4. 推荐做法",
+    "4. 推薦做法"
   ],
   "4,400円": [
     "¥4,400",
@@ -1200,10 +1200,10 @@
     "從7800日元"
   ],
   "7:00〜10:00（最終入場9:30）": [
-    "〜10:00(Last Entry 9:30)",
-    "〜10:00(Last Entry 9:30)",
-    "* \\ 15:00(最后一条9:30)",
-    "* \\ 15:00(最後一條9:30)"
+    "7:00–10:00 (last entry 9:30)",
+    "7:00~10:00(마지막 입장 9:30)",
+    "7:00–10:00（最晚入场 9:30）",
+    "7:00–10:00（最晚入場 9:30）"
   ],
   "7. お問い合わせ": [
     "7. Contact",
@@ -1230,10 +1230,10 @@
     "7天時間"
   ],
   "7日間の閲覧": [
-    "7 days",
-    "7 일",
-    "7天时间",
-    "7天時間"
+    "Views in the last 7 days",
+    "최근 7일 조회",
+    "近7天浏览",
+    "近7天瀏覽"
   ],
   "7日間の内訳": [
     "7 days breakdown",
@@ -1260,10 +1260,10 @@
     "8月13-16日 (英語)."
   ],
   "8時台は混雑が予想されます": [
-    "8 hour car is expected to be",
-    "8 시간 자동차가 예상됩니까?",
-    "8小时的车预计是?",
-    "8小時的車預計是?"
+    "Crowds are expected around 8:00.",
+    "8시대에는 혼잡이 예상됩니다.",
+    "预计8点前后较为拥挤。",
+    "預計8點前後較為擁擠。"
   ],
   "9,800円〜": [
     "From 9,800 yen",
@@ -1308,10 +1308,10 @@
     "使用頁面生成等 AI 功能時的推理 API。可能會發送您輸入的文本。"
   ],
   "AIが情報を整理し、構成と導線を設計しています": [
-    "AI organizes information and designs configuration and leadwires",
-    "AI는 정보와 디자인 구성 및 Leadwires를 구성합니다",
-    "AI 组织信息和设计配置及导线",
-    "AI 組織資訊和設計配置及導線"
+    "AI is organizing the information and designing the structure and links.",
+    "AI가 정보를 정리하고 구성과 이동 경로를 설계하고 있습니다.",
+    "AI 正在整理信息，并设计结构和引导路径。",
+    "AI 正在整理資訊，並設計結構和引導路徑。"
   ],
   "AIが内容を読み取り、構成・ブロック・ナビゲーションまで最適化します。": [
     "AI uses your description to organize the page, blocks and navigation.",
@@ -1344,10 +1344,10 @@
     "用 AI 建立頁面"
   ],
   "AIで構成を最適化": [
-    "your configuration with AI",
-    "your configuration with AI",
-    "* Your 配置与 AI",
-    "* Your 配置與 AI"
+    "Optimize the structure with AI",
+    "AI로 구성을 최적화",
+    "用 AI 优化结构",
+    "用 AI 優化結構"
   ],
   "AIで作るか、テンプレートから始めると、ここに並びます。": [
     "Create with AI or start with templates.",
@@ -1491,7 +1491,7 @@
     "Download CSV files for reports with Business.",
     "Business에서는 보고서용 CSV 파일을 다운로드할 수 있습니다.",
     "使用 Business 可下载 CSV 文件制作运营报告。",
-    "使用 Business 可下載 CSV 檔案製作運營報告。"
+    "使用 Business 可下載 CSV 檔案製作營運報告。"
   ],
   "Businessプランで利用できます。未加入時は静的表示になります。": [
     "Available on Business. Other plans show a static version.",
@@ -1680,10 +1680,10 @@
     "使用 Google 繼續"
   ],
   "Googleマップの共有URL または iframe埋め込みコードを貼り付け": [
-    "the Google Map shared URL or iframe embedded code",
-    "the Google Map shared URL or iframe embedded code",
-    "* Google 地图共享 URL 或 iframe 嵌入式代码",
-    "* Google 地圖共享 URL 或 iframe 嵌入式程式碼"
+    "Paste a Google Maps share URL or iframe embed code",
+    "Google 지도 공유 URL 또는 iframe 삽입 코드를 붙여 넣으세요",
+    "粘贴 Google 地图共享链接或 iframe 嵌入代码",
+    "貼上 Google 地圖共享連結或 iframe 嵌入程式碼"
   ],
   "Googleマップ埋め込み": [
     "Google Map Embedded",
@@ -1872,10 +1872,10 @@
     "在Infomii中的頁面"
   ],
   "Infomii内ページ": [
-    "Infomii",
-    "Infomii",
-    "Infomii",
-    "Infomii"
+    "Infomii page",
+    "Infomii 페이지",
+    "Infomii 页面",
+    "Infomii 頁面"
   ],
   "Instagram・Xなどの導線": [
     "Links to Instagram, X, and similar",
@@ -1944,16 +1944,16 @@
     "最後一個入口 9: 00"
   ],
   "LINEでお知らせ": [
-    "LINE",
-    "퀵메뉴",
-    "线",
-    "線"
+    "Notify on LINE",
+    "LINE으로 안내",
+    "通过 LINE 通知",
+    "透過 LINE 通知"
   ],
   "LINEに書くこと": [
-    "LINE",
-    "퀵메뉴",
-    "线",
-    "線"
+    "What to write on LINE",
+    "LINE에 적을 내용",
+    "写在 LINE 上的内容",
+    "寫在 LINE 上的內容"
   ],
   "M 400円": [
     "M 400yen",
@@ -1968,10 +1968,10 @@
     "甲基溴"
   ],
   "MP4 / WebM / MOV（.mov）のみ対応しています": [
-    "MP4 / WebM / (.mov)",
-    "MP4 / WebM / (.mov)",
-    "MP4 / WebM / ? (. mov) (英语).",
-    "MP4 / WebM / ? (. mov) (英語)."
+    "Only MP4, WebM, and MOV (.mov) files are supported.",
+    "MP4 / WebM / MOV(.mov)만 지원합니다.",
+    "仅支持 MP4 / WebM / MOV（.mov）。",
+    "僅支援 MP4 / WebM / MOV（.mov）。"
   ],
   "MP4 / WebM / MOV（最大": [
     "MP4 / WebM / (Max)",
@@ -1980,16 +1980,16 @@
     "MP4 / WebM / ? (馬克斯)"
   ],
   "OFF: ゲストは閲覧できません。ONにするとURL・QRが有効になります。": [
-    "OFF: You cannot view the guest. If you turn on, the URL and QR will be activated.",
-    "OFF : 게스트를 볼 수 없습니다. 켜면 URL과 QR이 활성화됩니다.",
-    "关闭: 您无法查看嘉宾。 如果您打开, 将激活 URL 和 QR 。",
-    "關閉: 您無法檢視嘉賓。 如果您開啟, 將啟用 URL 和 QR 。"
+    "Off: guests cannot view this page. Turn it on to activate the URL and QR code.",
+    "꺼짐: 게스트는 이 페이지를 볼 수 없습니다. 켜면 URL과 QR 코드가 활성화됩니다.",
+    "关闭：住客无法查看此页面。开启后，URL 和二维码才会生效。",
+    "關閉：住客無法查看此頁面。開啟後，URL 和 QR 碼才會生效。"
   ],
   "OFF（閲覧不可）": [
-    "OFF (Unavailable)",
-    "(사용할 수 없음)",
-    "关闭( 无法使用)",
-    "關閉( 無法使用)"
+    "OFF (guests cannot view)",
+    "OFF(게스트 열람 불가)",
+    "关闭（住客无法查看）",
+    "關閉（住客無法查看）"
   ],
   "ON: 公開URL・QRから閲覧できます。OFFにするとゲストは閲覧できません（編集の反映とは別です）。": [
     "ON: You can view it from the public URL or QR. If you turn off, you cannot see the guest (not reflecting edits).",
@@ -1998,10 +1998,10 @@
     "ON: 您可以從公共 URL 或 QR 檢視它。 如果您關閉, 您無法看到客人( 不反映編輯) 。"
   ],
   "Pair 最終入場 with “Last entry”": [
-    "Last entry",
-    "관련 기사",
-    "最后一个条目",
-    "最後一個條目"
+    "Pair 最終入場 with “Last entry”.",
+    "最終入場을 “Last entry”와 짝을 맞춥니다.",
+    "将最終入場与 “Last entry” 对应。",
+    "將最終入場與 “Last entry” 對應。"
   ],
   "PDFに残す行": [
     "How to leave PDF",
@@ -2286,10 +2286,10 @@
     "顯示 QR"
   ],
   "QRを準備中…": [
-    "QR",
-    "QR 코드",
-    "QR吗?",
-    "QR嗎?"
+    "Preparing QR code…",
+    "QR 코드 준비 중…",
+    "正在准备二维码…",
+    "正在準備 QR 碼…"
   ],
   "QRを読み取りページを開く": [
     "Open QR reading page",
@@ -2304,16 +2304,16 @@
     "檢視 QR 程式碼"
   ],
   "QR閲覧": [
-    "QR View",
-    "QR 보기",
-    "QR 视图",
-    "QR 檢視"
+    "QR views",
+    "QR 조회수",
+    "QR 浏览量",
+    "QR 瀏覽量"
   ],
   "QR閲覧数": [
-    "QR View",
-    "QR 보기",
-    "QR 视图",
-    "QR 檢視"
+    "QR views",
+    "QR 조회수",
+    "QR 浏览量",
+    "QR 瀏覽量"
   ],
   "QR管理": [
     "QR codes",
@@ -2436,10 +2436,10 @@
     "SSID / 密碼"
   ],
   "Stay-Guest · 密码见房卡": [
-    "Stay-Guest",
-    "숙박 플랜",
-    "留下来的客人",
-    "留下來的客人"
+    "Stay-Guest · Password is on the room card",
+    "Stay-Guest · 비밀번호는 객실 카드에 있습니다",
+    "Stay-Guest · 密码见房卡",
+    "Stay-Guest · 密碼見房卡"
   ],
   "Stay-Guest（パスワードは客室カードに記載）": [
     "Stay-Guest (Passwords are listed on the room card)",
@@ -2520,10 +2520,10 @@
     "需要 Supabase 連線設定"
   ],
   "SVGアイコン・ラベル・補足": [
-    "SVG Label Supplements",
-    "SVG Label Supplements",
-    "SVG 标签补充",
-    "SVG 標籤補充"
+    "SVG icon, label, and note",
+    "SVG 아이콘, 라벨, 보조 설명",
+    "SVG 图标、标签和补充说明",
+    "SVG 圖示、標籤和補充說明"
   ],
   "URLから自動作成": [
     "Created automatically from URL",
@@ -2610,10 +2610,10 @@
     "網上有什麼新情況"
   ],
   "Webと入口の掲示を修正": [
-    "Web and entrance",
-    "웹 및 입구?",
-    "网络和入口?",
-    "網路和入口?"
+    "Update the website and entrance signs",
+    "웹과 입구 게시를 수정",
+    "修改网站和入口告示",
+    "修改網站和入口告示"
   ],
   "Web案内": [
     "Web Site",
@@ -2718,34 +2718,34 @@
     "嵌入 YouTube、Vimeo 或直接連結"
   ],
   "アイコン": [
-    "s",
-    "s",
-    "s",
-    "s"
+    "Icon",
+    "아이콘",
+    "图标",
+    "圖示"
   ],
   "アイコン・表示・影": [
-    ", display and dow",
-    ", display and dow",
-    ", display and dow",
-    ", display and dow"
+    "Icons, display and shadows",
+    "아이콘, 표시 및 그림자",
+    "图标、显示和阴影",
+    "圖示、顯示與陰影"
   ],
   "アイコン＋開閉": [
-    "+Open/Close",
-    "+Open/Close",
-    "* +打开/关闭",
-    "* +開啟/關閉"
+    "Icon with expand/collapse",
+    "아이콘 + 펼치기/접기",
+    "图标＋展开/收起",
+    "圖示＋展開／收合"
   ],
   "アイコンサイズ": [
-    "size",
-    "size",
-    "size",
-    "size"
+    "Icon size",
+    "아이콘 크기",
+    "图标大小",
+    "圖示大小"
   ],
   "アイコンショートカット": [
-    "Shortcut",
-    "Shortcut",
-    "Shortcut",
-    "Shortcut"
+    "Icon shortcut",
+    "아이콘 바로가기",
+    "图标快捷入口",
+    "圖示捷徑"
   ],
   "アイコンで開く案内": [
     "Icon guide",
@@ -2766,28 +2766,28 @@
     "圖示和簡短說明"
   ],
   "アイコンの影": [
-    "icon dow",
-    "icon dow",
-    "图标 * dow",
-    "圖示 * dow"
+    "Icon shadow",
+    "아이콘 그림자",
+    "图标阴影",
+    "圖示陰影"
   ],
   "アイコンの影の強さ": [
-    "dow strength",
-    "dow strength",
-    "dow strength",
-    "dow strength"
+    "Icon shadow intensity",
+    "아이콘 그림자 강도",
+    "图标阴影强度",
+    "圖示陰影強度"
   ],
   "アイコンは公式ロゴではなく、各SNSを示すオリジナルアイコンです。": [
-    "s are not official logos, but original icons representing each social network.",
-    "s are not official logos, but original icons representing each social network.",
-    "* s不是官方标志,而是代表每个社交网络的原始图标.",
-    "* s不是官方標誌,而是代表每個社交網路的原始圖示."
+    "These icons are original marks for each social network, not official logos.",
+    "이 아이콘은 공식 로고가 아니라 각 SNS를 나타내는 자체 아이콘입니다.",
+    "这些图标不是官方标志，而是表示各社交平台的原创图标。",
+    "這些圖示不是官方標誌，而是表示各社群平台的原創圖示。"
   ],
   "アイコンリンク": [
-    "link",
-    "link",
-    "link",
-    "link"
+    "Icon link",
+    "아이콘 링크",
+    "图标链接",
+    "圖示連結"
   ],
   "アイコンを押すとその場で説明が開く": [
     "Tap an icon to open its explanation",
@@ -2802,10 +2802,10 @@
     "圖示說明"
   ],
   "アイコン導線": [
-    "wire",
-    "wire",
-    "wire",
-    "wire"
+    "Icon navigation",
+    "아이콘 탐색",
+    "图标导航",
+    "圖示導覽"
   ],
   "アイコン付きメモ": [
     "Note with icon",
@@ -2820,10 +2820,10 @@
     "歡迎語"
   ],
   "あいさつ文の見え方": [
-    "How to see the",
-    "어떻게 볼까요?",
-    "如何看那个?",
-    "如何看那個?"
+    "How the greeting appears",
+    "인사말 표시",
+    "问候语的显示效果",
+    "問候語的顯示效果"
   ],
   "アイスコーヒー": [
     "Iced Coffee",
@@ -2880,10 +2880,10 @@
     "刪除帳號後，您將無法存取工作區資料。此操作無法復原。要繼續嗎？"
   ],
   "アカウント削除に失敗しました": [
-    "My account has been deleted.",
-    "내 계정이 삭제되었습니다.",
-    "我的账户被删除了。",
-    "我的帳戶被刪除了。"
+    "Could not delete the account.",
+    "계정을 삭제하지 못했습니다.",
+    "无法删除账号。",
+    "無法刪除帳號。"
   ],
   "アカウント情報（メールアドレス、表示名、認証プロバイダ識別子）": [
     "Account information (email address, display name, and authentication provider identifiers)",
@@ -2905,9 +2905,9 @@
   ],
   "アクション": [
     "Actions",
-    "팟캐스트",
-    "行动",
-    "行動"
+    "작업",
+    "操作",
+    "操作"
   ],
   "アクセス": [
     "Access",
@@ -2946,10 +2946,10 @@
     "星座顏色"
   ],
   "アクティブ帯の見出し": [
-    "Active Band Heading",
-    "Active Band 헤드링",
-    "活动带标题",
-    "活動帶標題"
+    "Active band heading",
+    "활성 띠 제목",
+    "当前色带标题",
+    "目前色帶標題"
   ],
   "アップグレード": [
     "Upgrade",
@@ -3138,22 +3138,22 @@
     "Infomii — 住客指南概覽"
   ],
   "ウェイト：細字": [
-    "Weight: Shred",
-    "무게: 슈레드",
-    "重量:切除",
-    "重量:切除"
+    "Font weight: Light",
+    "글자 굵기: 가늘게",
+    "字重：细",
+    "字重：細"
   ],
   "ウェイト：太字": [
-    "Weight: bold",
-    "무게: 대담한",
-    "重量:粗体",
-    "重量:粗體"
+    "Font weight: Bold",
+    "글자 굵기: 굵게",
+    "字重：粗",
+    "字重：粗"
   ],
   "ウェイト：標準": [
-    "Weight: Standard",
-    "무게: 표준",
-    "重量:标准",
-    "重量:標準"
+    "Font weight: Regular",
+    "글자 굵기: 보통",
+    "字重：常规",
+    "字重：一般"
   ],
   "エディタ": [
     "Editor",
@@ -3199,7 +3199,7 @@
   ],
   "エレベーター": [
     "Elevator",
-    "회사 소개",
+    "엘리베이터",
     "电梯",
     "電梯"
   ],
@@ -3246,10 +3246,10 @@
     "推薦指南"
   ],
   "おすすめの進め方": [
-    "How to proceed",
-    "진행 방법",
-    "如何着手",
-    "如何著手"
+    "Recommended approach",
+    "권장하는 진행 방법",
+    "推荐做法",
+    "推薦做法"
   ],
   "おすすめの朝食時間": [
     "Recommended breakfast time",
@@ -3258,10 +3258,10 @@
     "建議的早餐時間"
   ],
   "おすすめの入浴時間": [
-    "Recommended bathing time",
-    "숙박 플랜",
-    "建议的洗澡时间",
-    "建議的洗澡時間"
+    "Recommended bathing times",
+    "추천 입욕 시간",
+    "建议入浴时间",
+    "建議入浴時間"
   ],
   "おすすめメニューを強調": [
     "Highlight a recommended item",
@@ -3342,10 +3342,10 @@
     "返回程式"
   ],
   "お客様の閲覧状況を確認し、ゲストエンゲージメントを把握できます": [
-    "Check your browsing status and guest engagement",
-    "Check your browsing status and guest engagement",
-    "检查您的浏览状态和客人订婚",
-    "檢查您的瀏覽狀態和客人訂婚"
+    "See how guests browse the guide and where they spend time.",
+    "게스트가 안내를 어떻게 보는지, 어디에 머무는지 확인할 수 있습니다.",
+    "可以查看住客如何浏览指南，以及他们停留的内容。",
+    "可以查看住客如何瀏覽指南，以及他們停留的內容。"
   ],
   "お客様の声": [
     "Guest reviews",
@@ -3354,8 +3354,8 @@
     "客人評價"
   ],
   "お子さま": [
-    "Child",
-    "- 한국어",
+    "Children",
+    "어린이",
     "儿童",
     "兒童"
   ],
@@ -3403,9 +3403,9 @@
   ],
   "お席": [
     "Seating",
-    "관련 상품",
-    "席位",
-    "席位"
+    "좌석",
+    "座位",
+    "座位"
   ],
   "お知らせ": [
     "Notice",
@@ -3432,10 +3432,10 @@
     "通知批准程式"
   ],
   "お知らせ内容": [
-    "ERVE",
-    "ERVE",
-    "ERVE",
-    "ERVE"
+    "Announcement text",
+    "공지 내용",
+    "公告内容",
+    "公告內容"
   ],
   "お知らせ文": [
     "News Letter",
@@ -3450,10 +3450,10 @@
     "通知欄"
   ],
   "お得なペアコース": [
-    "Course",
-    "Course",
-    "当然",
-    "當然"
+    "Pair course",
+    "커플 코스",
+    "双人套餐",
+    "雙人套餐"
   ],
   "お届け": [
     "Delivery",
@@ -3540,22 +3540,22 @@
     "卡片網格"
   ],
   "カードタイルの影": [
-    "Card Tile dow",
-    "Card Tile dow",
-    "Card Tile dow",
-    "Card Tile dow"
+    "Tile shadow",
+    "타일 그림자",
+    "卡片阴影",
+    "卡片陰影"
   ],
   "カードタイルの影の強さ": [
-    "card tile dow strength",
-    "card tile dow strength",
-    "card tile dow strength",
-    "card tile dow strength"
+    "Tile shadow intensity",
+    "타일 그림자 강도",
+    "卡片阴影强度",
+    "卡片陰影強度"
   ],
   "カードの影の強さ": [
-    "card dow strength",
-    "card dow strength",
-    "card dow strength",
-    "card dow strength"
+    "Card shadow intensity",
+    "카드 그림자 강도",
+    "卡片阴影强度",
+    "卡片陰影強度"
   ],
   "カードの追加に失敗しました": [
     "Adding a card failed",
@@ -3600,10 +3600,10 @@
     "接收卡片"
   ],
   "カードを選択": [
-    "Select a Card",
+    "Select a card",
     "카드 선택",
-    "选择一张牌",
-    "選擇一張牌"
+    "选择卡片",
+    "選擇卡片"
   ],
   "カードを選択中。右パネルで編集": [
     "Select Card. Edit on the right panel",
@@ -3637,9 +3637,9 @@
   ],
   "カット": [
     "Cut",
-    "뚱 베어",
-    "剪切( E)",
-    "剪下( E)"
+    "잘라내기",
+    "剪切",
+    "剪下"
   ],
   "カップに入ったホットのブレンドコーヒー": [
     "Hot blended coffee in a cup",
@@ -3822,16 +3822,16 @@
     "在此選擇畫布上的塊並編輯您的內容和樣式"
   ],
   "キャンバスを表示": [
-    "View Canvas",
-    "캔버스보기",
-    "查看画像",
-    "檢視畫像"
+    "Show canvas",
+    "캔버스 보기",
+    "显示画布",
+    "顯示畫布"
   ],
   "キャンパスを表示": [
-    "View Campus",
-    "캠퍼스 뷰",
-    "查看校园",
-    "檢視校園"
+    "Show canvas",
+    "캔버스 보기",
+    "显示画布",
+    "顯示畫布"
   ],
   "キャンバス上": [
     "on canvas",
@@ -3960,10 +3960,10 @@
     "客座導航(共用設施)"
   ],
   "ゲストナビは最大": [
-    "Guest navigation",
-    "숙박 약관",
-    "来宾导航",
-    "來賓導航"
+    "Guest navigation is limited to",
+    "게스트 안내는 최대",
+    "住客导航最多",
+    "住客導覽最多"
   ],
   "ゲストに見せる文": [
     "Guest's Word",
@@ -4026,16 +4026,16 @@
     "顯示、儲存和列印來賓頁面的 QR 程式碼"
   ],
   "ゲスト案内": [
-    "Guest Rooms",
-    "객실 수",
-    "客房",
-    "客房"
+    "Guest guide",
+    "게스트 안내",
+    "住客指南",
+    "住客指南"
   ],
   "ゲスト案内・運用": [
     "Guest services",
     "투숙객 안내 및 운영",
     "住客服务与运营",
-    "住客服務與運營"
+    "住客服務與營運"
   ],
   "ゲスト案内・館内ハブ・混雑ボードなど、Infomiiで作れる宿泊ページの型から選べます。": [
     "Choose an Infomii template for a guest guide, hotel directory or live occupancy board.",
@@ -4044,28 +4044,28 @@
     "從 Infomii 範本中選擇住宿指南、飯店設施目錄或客流看板等頁面型別。"
   ],
   "ゲスト公開": [
-    "Guest Room",
-    "객실 시설",
-    "客室",
+    "Guest access",
+    "게스트 공개",
+    "向住客公开",
     "開放旅客瀏覽"
   ],
   "ゲスト公開をOFFにする": [
-    "OFF Guest Publication",
-    "객실 정보",
-    "特邀出版物",
-    "特邀出版物"
+    "Turn off guest access",
+    "게스트 공개 끄기",
+    "关闭住客公开",
+    "關閉旅客公開"
   ],
   "ゲスト公開をONにする": [
-    "Turn on Guest Publication",
-    "고객행동",
-    "开启特邀出版物",
-    "開啟特邀出版物"
+    "Turn on guest access",
+    "게스트 공개 켜기",
+    "开启住客公开",
+    "開啟旅客公開"
   ],
   "ゲスト向けの公開": [
-    "Guest Rooms",
-    "객실 수",
-    "客房",
-    "客房"
+    "Published for guests",
+    "게스트용 공개",
+    "面向住客公开",
+    "面向住客公開"
   ],
   "ゲスト向け案内ページの一覧と操作": [
     "List and operation of guest guide page",
@@ -4092,16 +4092,16 @@
     "客戶滿意度、審查、減少查詢和重複措施。"
   ],
   "ゲスト役": [
-    "Guest Rooms",
-    "객실 수",
-    "客房",
-    "客房"
+    "Guest role",
+    "게스트 역할",
+    "住客角色",
+    "住客角色"
   ],
   "ゲスト用": [
-    "Guest Rooms",
-    "객실 수",
-    "客房",
-    "客房"
+    "For guests",
+    "게스트용",
+    "住客用",
+    "住客用"
   ],
   "こういうブロックが欲しい、など。ざっくりで大丈夫です。": [
     "For example, a block you wish existed. A rough note is fine.",
@@ -4236,34 +4236,34 @@
     "此區塊僅限 {plan} 方案使用。"
   ],
   "このブロックは廃止予定です。新規追加は「よくある質問」をご利用ください（既存ページの表示・編集は継続できます）。ページを開き直すと「よくある質問」に統合されます。": [
-    "This BLOCK will be disco ed. Please use \"FAQ\" for new additions (you can continue to view and edit existing pages). When you open the page, it will be integrated into \"Frequently Questions\".",
-    "이 BLOCK은 디스코가 될 것입니까? ed. 새로운 추가를위한 \"FAQ\"을 사용하십시오 (당신은 기존 페이지를 계속보고 편집 할 수 있습니다). 페이지를 열 때, 그것은 \"Frequently ? 질문\"으로 통합됩니다.",
-    "BLOCK 将会是 Disco ? ? 。 请使用“ FAQ” 来添加新的页面( 您可以继续查看和编辑已有的页面) 。 当打开页面时, 它将被整合到“ 立即? ? 问题” 中 。",
-    "BLOCK 將會是 Disco ? ? 。 請使用“ FAQ” 來新增新的頁面( 您可以繼續檢視和編輯已有的頁面) 。 當開啟頁面時, 它將被整合到“ 立即? ? 問題” 中 。"
+    "This block is being retired. Use “FAQ” for new pages. Existing pages can still be viewed and edited. Reopening a page merges this block into FAQ.",
+    "이 블록은 곧 제공이 종료됩니다. 새로 추가할 때는 ‘자주 묻는 질문’을 사용하세요. 기존 페이지는 계속 보고 편집할 수 있습니다. 페이지를 다시 열면 이 블록이 자주 묻는 질문으로 통합됩니다.",
+    "此区块即将停用。新增时请使用“常见问题”。现有页面仍可查看和编辑。重新打开页面后，此区块会合并到常见问题。",
+    "此區塊即將停用。新增時請使用「常見問題」。現有頁面仍可查看和編輯。重新開啟頁面後，此區塊會合併到常見問題。"
   ],
   "このブロックは廃止予定です。新規追加は「写真ギャラリー」をご利用ください（ラベル表示切替・タップでリンクが可能です）。": [
-    "This block will be disco ed. Please use \"Photo Gallery\" for new additions (links can be made by changing labels and tapping).",
-    "이 블록은 디스코 입니까? ed. 새로운 추가 용 \"Photo Gallery\"를 사용하십시오 (링크는 라벨과 태핑을 변경하여 만들 수 있습니다).",
-    "此块将是迪斯科 ? ? 编辑。 请使用“ Photo 画廊 ” 来进行新的添加( 链接可以通过更改标签和调制) 。",
-    "此塊將是迪斯科 ? ? 編輯。 請使用“ Photo 畫廊 ” 來進行新的新增( 連結可以通過更改標籤和調變) 。"
+    "This block is being retired. Use “Photo gallery” for new pages. You can toggle labels and add tap links.",
+    "이 블록은 곧 제공이 종료됩니다. 새로 추가할 때는 ‘사진 갤러리’를 사용하세요. 라벨 표시를 바꾸고 탭하면 링크로 이동할 수 있습니다.",
+    "此区块即将停用。新增时请使用“照片图库”。可切换标签显示，点按后可跳转链接。",
+    "此區塊即將停用。新增時請使用「照片圖庫」。可切換標籤顯示，點按後可跳轉連結。"
   ],
   "このブロックは廃止予定です。新規追加は「写真ギャラリー」をご利用ください（既存ページの表示・編集は継続できます）。": [
-    "This block will be disco ed. Please use \"Photo Gallery\" for new additions (you can continue to view and edit existing pages).",
-    "이 블록은 디스코 입니까? ed. 새로운 추가를위한 \"Photo Gallery\"를 사용하십시오 (당신은 기존 페이지를보고 편집 할 수 있습니다).",
-    "此块将是迪斯科 ? 。 请使用“ 图片库” 来添加新内容( 您可以继续查看和编辑已有的页面) 。",
-    "此塊將是迪斯科 ? 。 請使用“ 圖片庫” 來新增新內容( 您可以繼續檢視和編輯已有的頁面) 。"
+    "This block is being retired. Use “Photo gallery” for new pages. Existing pages can still be viewed and edited.",
+    "이 블록은 곧 제공이 종료됩니다. 새로 추가할 때는 ‘사진 갤러리’를 사용하세요. 기존 페이지는 계속 보고 편집할 수 있습니다.",
+    "此区块即将停用。新增时请使用“照片图库”。现有页面仍可查看和编辑。",
+    "此區塊即將停用。新增時請使用「照片圖庫」。現有頁面仍可查看和編輯。"
   ],
   "このブロックは廃止予定です。新規追加は「他ページへの入口」をご利用ください（既存ページの表示・編集は継続できます）。": [
-    "This block will be deprecated. Please use the \"ent to another page\" for new additions (you can continue to view and edit existing pages).",
-    "This block will be deprecated. Please use the \"ent to another page\" for new additions (you can continue to view and edit existing pages).",
-    "此块将被贬值。 请使用“ ent? ? ” 到另一页来添加新内容( 您可以继续查看和编辑已有的页面 ) 。",
-    "此塊將被貶值。 請使用“ ent? ? ” 到另一頁來新增新內容( 您可以繼續檢視和編輯已有的頁面 ) 。"
+    "This block is being retired. Use “Link to another page” for new pages. Existing pages can still be viewed and edited.",
+    "이 블록은 곧 제공이 종료됩니다. 새로 추가할 때는 ‘다른 페이지로 이동’을 사용하세요. 기존 페이지는 계속 보고 편집할 수 있습니다.",
+    "此区块即将停用。新增时请使用“前往其他页面”。现有页面仍可查看和编辑。",
+    "此區塊即將停用。新增時請使用「前往其他頁面」。現有頁面仍可查看和編輯。"
   ],
   "このブロックは廃止予定です。新規追加はできません（既存ページの表示・編集は継続できます）。": [
-    "This BLOCK will be disco ed. No new additions are allowed (you can continue to view and edit existing pages).",
-    "이 BLOCK은 디스코가 될 것인가? ed. 새로운 추가는 허용되지 않습니다 (당신은 기존 페이지를보고 편집 할 수 있습니다).",
-    "此 BLOCK 将是迪斯科 。 。 不允许添加新内容( 您可以继续查看和编辑已有的页面 ) 。",
-    "此 BLOCK 將是迪斯科 。 。 不允許新增新內容( 您可以繼續檢視和編輯已有的頁面 ) 。"
+    "This block is being retired and can no longer be added. Existing pages can still be viewed and edited.",
+    "이 블록은 곧 제공이 종료되어 새로 추가할 수 없습니다. 기존 페이지는 계속 보고 편집할 수 있습니다.",
+    "此区块即将停用，无法再新增。现有页面仍可查看和编辑。",
+    "此區塊即將停用，無法再新增。現有頁面仍可查看和編輯。"
   ],
   "このブロックは文字スタイル設定の対象外です。": [
     "This block is not applicable to character style setting.",
@@ -4290,10 +4290,10 @@
     "僅更改"
   ],
   "このページで足りること": [
-    "ing",
-    "ing",
-    "ing",
-    "ing"
+    "What this page covers",
+    "이 페이지에서 확인할 수 있는 내용",
+    "本页可以解决的问题",
+    "本頁可以解決的問題"
   ],
   "このページのゲストナビを保存しました。": [
     "I saved the guest navigation on this page.",
@@ -4332,10 +4332,10 @@
     "仍要開啟預覽嗎？"
   ],
   "このまま公開": [
-    "Open now",
-    "지금 시작",
-    "现在打开",
-    "現在開啟"
+    "Publish anyway",
+    "그래도 게시",
+    "仍要发布",
+    "仍要發佈"
   ],
   "このメールアドレスは既に使用されています。メールでログインしてください。": [
     "This email address is already used. Please log in by e-mail.",
@@ -4452,8 +4452,8 @@
     "複製失敗"
   ],
   "コピー済": [
-    "Copyed",
-    "관련 기사",
+    "Copied",
+    "복사됨",
     "已复制",
     "已複製"
   ],
@@ -4482,10 +4482,10 @@
     "便利店"
   ],
   "ご案内の要点": [
-    "About Us",
-    "제품 정보",
-    "关于我们",
-    "關於我們"
+    "Key points",
+    "안내 요점",
+    "指南要点",
+    "指南要點"
   ],
   "ご案内確認": [
     "Please review this information",
@@ -4500,10 +4500,10 @@
     "意見與諮詢"
   ],
   "ご契約情報を同期しました。設定のプランからご確認ください。": [
-    "We have ed contract information. Please check the setting plan.",
-    "We have ed contract information. Please check the setting plan.",
-    "我们有 ed 合同信息 请检查设置计划",
-    "我們有 ed 合同資訊 請檢查設定計劃"
+    "Subscription details are synced. Check the plan in Settings.",
+    "계약 정보를 동기화했습니다. 설정의 요금제에서 확인하세요.",
+    "订阅信息已同步。请在设置的方案中确认。",
+    "訂閱資訊已同步。請在設定的方案中確認。"
   ],
   "ご契約中のお支払い周期": [
     "Payment period during the contract",
@@ -4596,10 +4596,10 @@
     "請隨意聯絡我們 任何問題。"
   ],
   "ご予約": [
-    "Reservation",
-    "【특전】",
-    "保留",
-    "保留"
+    "Reservations",
+    "예약",
+    "预订",
+    "預約"
   ],
   "ご利用ステップ": [
     "Steps to Use",
@@ -4650,10 +4650,10 @@
     "尺寸"
   ],
   "サイズ・価格": [
-    "Size/",
-    "크기 /?",
-    "尺寸/?",
-    "尺寸/?"
+    "Size and price",
+    "크기 및 가격",
+    "尺寸与价格",
+    "尺寸與價格"
   ],
   "サイズ・価格・備考付き": [
     "With size, price, and notes",
@@ -4752,10 +4752,10 @@
     "沙盒測試購買在通常的\"地址_訂閱\"中提供."
   ],
   "シートの高さを調整": [
-    "sheet height",
-    "sheet height",
-    "sheet height",
-    "sheet height"
+    "Adjust panel height",
+    "패널 높이 조절",
+    "调整面板高度",
+    "調整面板高度"
   ],
   "シェフおまかせコース": [
     "Chef's Omakase Course",
@@ -4801,9 +4801,9 @@
   ],
   "シングル": [
     "Single",
-    "의 특징",
-    "单身",
-    "單身"
+    "싱글",
+    "单人房",
+    "單人房"
   ],
   "シンプル": [
     "Simple",
@@ -4867,9 +4867,9 @@
   ],
   "スケジュール": [
     "Schedule",
-    "의논문",
-    "时间表",
-    "時間表"
+    "일정",
+    "日程",
+    "行程"
   ],
   "スタイル": [
     "Style",
@@ -4890,10 +4890,10 @@
     "僅限外地工作人員"
   ],
   "スタッフ役": [
-    "Staff",
-    "- 한국어",
-    "工作人员",
-    "工作人員"
+    "Staff role",
+    "스태프 역할",
+    "员工角色",
+    "員工角色"
   ],
   "スタッフ用": [
     "For staff",
@@ -5001,7 +5001,7 @@
     "View All",
     "모두 보기",
     "全部查看",
-    "全部檢視"
+    "全部查看"
   ],
   "スポット": [
     "Place",
@@ -5040,10 +5040,10 @@
     "手機預覽"
   ],
   "スマホでの見え方や、案内ページを更新する流れを確認できます。": [
-    "You can see how you can see on your smartphone or update the guide page.",
-    "스마트 폰에서 볼 수있는 방법을보고 또는 가이드 페이지를 업데이트 할 수 있습니다.",
-    "您可以在智能手机上看到如何或更新引导页.",
-    "您可以在智慧手機上看到如何或更新引導頁."
+    "See how the guide looks on a phone and how updates are published.",
+    "스마트폰에서 어떻게 보이는지, 안내 페이지를 어떻게 업데이트하는지 확인할 수 있습니다.",
+    "可以查看指南在手机上的显示效果，以及如何更新页面。",
+    "可以查看指南在手機上的顯示效果，以及如何更新頁面。"
   ],
   "スマホでプレビューを開く": [
     "Open Preview on your smartphone",
@@ -5106,10 +5106,10 @@
     "幻燈片影像"
   ],
   "スロット": [
-    "Slots",
-    "팟캐스트",
-    "槽数",
-    "槽數"
+    "Time slot",
+    "시간대",
+    "时段",
+    "時段"
   ],
   "スロット {n}": [
     "Slot {n}",
@@ -5124,10 +5124,10 @@
     "新增槽"
   ],
   "スロット削除": [
-    "Slot",
-    "슬롯?",
-    "槽吗?",
-    "槽嗎?"
+    "Delete time slot",
+    "시간대 삭제",
+    "删除时段",
+    "刪除時段"
   ],
   "セキュリティ保護のため、現在のパスワードを入力してください。": [
     "Please enter your current password for security protection.",
@@ -5142,10 +5142,10 @@
     "請輸入您的當前密碼以確認取消 。"
   ],
   "セクションの区切り": [
-    "De ed sections",
-    "De ed sections",
-    "De ed sections",
-    "De ed sections"
+    "Section divider",
+    "섹션 구분선",
+    "分区分隔线",
+    "區段分隔線"
   ],
   "セクションの視覚的な区切り": [
     "Visual divider between sections",
@@ -5166,10 +5166,10 @@
     "分隔各部分的大標題"
   ],
   "セクション見出し": [
-    "Section Heading",
-    "섹션 헤드링",
-    "科长",
-    "科長"
+    "Section heading",
+    "섹션 제목",
+    "分区标题",
+    "分區標題"
   ],
   "セッションがありません": [
     "No sessions",
@@ -5310,8 +5310,8 @@
     "寫標題和正文"
   ],
   "タイトルの色": [
-    "Title Color",
-    "이름 색깔",
+    "Title color",
+    "제목 색상",
     "标题颜色",
     "標題顏色"
   ],
@@ -5328,10 +5328,10 @@
     "時區"
   ],
   "タイムゾーン（IANA）": [
-    "(IANA)",
-    "(IANA)",
-    "(IANA) (英语).",
-    "(IANA) (英語)."
+    "Time zone (IANA)",
+    "시간대(IANA)",
+    "时区（IANA）",
+    "時區（IANA）"
   ],
   "ダウンロード": [
     "Download",
@@ -5473,9 +5473,9 @@
   ],
   "ダブル": [
     "Double",
-    "더블 더블",
-    "双倍",
-    "雙倍"
+    "더블",
+    "大床房",
+    "雙人房"
   ],
   "タブレットに固定": [
     "Fixed to tablet",
@@ -5514,10 +5514,10 @@
     "團隊"
   ],
   "チーム API のサーバー設定が不足しています。ローカルでは .env.local に SUPABASE_SERVICE_ROLE_KEY を設定してください。": [
-    "The server configuration of the team API is missing. Please set SUPABASE_SE ICE_ROLE_KEY in .env.local local.",
-    "The server configuration of the team API is missing. Please set SUPABASE_SE ICE_ROLE_KEY in .env.local local.",
-    "团队 API 的服务器配置缺失。 请设置 SUPABASE_ SE? ? ICE_ ROLE_ KEY 在 env.local local 中 。",
-    "團隊 API 的伺服器配置缺失。 請設定 SUPABASE_ SE? ? ICE_ ROLE_ KEY 在 env.local local 中 。"
+    "Team API server settings are missing. For local development, set SUPABASE_SERVICE_ROLE_KEY in .env.local.",
+    "팀 API 서버 설정이 없습니다. 로컬에서는 .env.local에 SUPABASE_SERVICE_ROLE_KEY를 설정하세요.",
+    "缺少团队 API 的服务器配置。本地开发请在 .env.local 中设置 SUPABASE_SERVICE_ROLE_KEY。",
+    "缺少團隊 API 的伺服器設定。本機開發請在 .env.local 中設定 SUPABASE_SERVICE_ROLE_KEY。"
   ],
   "チーム・招待": [
     "Team",
@@ -5526,10 +5526,10 @@
     "團隊"
   ],
   "チーム・履歴へ": [
-    "Team History",
-    "팀 역사",
-    "团队历史",
-    "團隊歷史"
+    "Team history",
+    "팀 기록",
+    "团队记录",
+    "團隊記錄"
   ],
   "チーム画面で確認できます": [
     "On the team screen",
@@ -5755,9 +5755,9 @@
   ],
   "ツイン": [
     "Twin",
-    "뚱 베어",
-    "双人",
-    "雙人"
+    "트윈",
+    "双床房",
+    "雙床房"
   ],
   "ツールバーの「再試行」で保存してから、もう一度 QR / URL を押してください。": [
     "Save the toolbar with \"Retry\" and then press QR/URL again.",
@@ -5809,9 +5809,9 @@
   ],
   "ディナー": [
     "Dinner",
-    "【특전】",
-    "晚饭",
-    "晚飯"
+    "디너",
+    "晚餐",
+    "晚餐"
   ],
   "データがありません": [
     "No data",
@@ -5875,19 +5875,19 @@
   ],
   "テキストを入力": [
     "Enter text",
-    "본문 바로가기",
-    "输入文本",
-    "輸入文本"
+    "텍스트 입력",
+    "输入文字",
+    "輸入文字"
   ],
   "でクイック挿入": [
-    "Quick In",
-    "?에서 빠른?",
-    "快进来?",
-    "快進來?"
+    "Quick insert",
+    "빠른 삽입",
+    "快速插入",
+    "快速插入"
   ],
   "デザート": [
     "Dessert",
-    "팟캐스트",
+    "디저트",
     "甜点",
     "甜點"
   ],
@@ -5922,22 +5922,22 @@
     "示範版不支援進階區塊樣式設定。"
   ],
   "デモモードではプレビュー・公開・QR発行はできません。無料登録で続きから編集できます。": [
-    "You can not preview, release or issue QR in demo mode.",
-    "데모 모드에서 QR을 미리보기, 릴리즈 또는 발행할 수 없습니다.",
-    "您无法在演示模式中预览、发布或发布 QR 。",
-    "您無法在示範模式中預覽、發佈或發佈 QR 。"
+    "Preview, publishing, and QR codes are unavailable in the demo. Create a free account to keep editing.",
+    "데모에서는 미리보기, 공개, QR 발급을 사용할 수 없습니다. 무료로 가입하면 이어서 편집할 수 있습니다.",
+    "演示模式无法预览、发布或生成二维码。免费注册后可继续编辑。",
+    "示範模式無法預覽、發布或產生 QR 碼。免費註冊後可繼續編輯。"
   ],
   "デモモードでは公開状態の変更は利用できません。無料登録で解放されます。": [
-    "In demo mode, you cannot change the public state. You will be free to register.",
-    "데모 모드에서는 공공 상태를 변경할 수 없습니다. 등록을 무료로 이용하실 수 있습니다.",
-    "在演示模式下, 您无法改变公共状态。 您将可以自由注册 。",
-    "在示範模式下, 您無法改變公共狀態。 您將可以自由註冊 。"
+    "Publishing status cannot be changed in the demo. Create a free account to unlock it.",
+    "데모에서는 공개 상태를 변경할 수 없습니다. 무료로 가입하면 사용할 수 있습니다.",
+    "演示模式无法更改发布状态。免费注册后即可使用。",
+    "示範模式無法變更發布狀態。免費註冊後即可使用。"
   ],
   "デモモードでは詳細設定は利用できません。無料登録で解放されます。": [
-    "In demo mode, you can't use detailed settings. Free registration will be released.",
-    "데모 모드에서는 상세한 설정을 사용할 수 없습니다. 무료 등록이 해제됩니다.",
-    "在演示模式下,您无法使用详细的设置。 免费注册将被发布 。",
-    "在示範模式下,您無法使用詳細的設定。 免費註冊將被髮布 。"
+    "Advanced settings are unavailable in the demo. Create a free account to unlock them.",
+    "데모에서는 상세 설정을 사용할 수 없습니다. 무료로 가입하면 사용할 수 있습니다.",
+    "演示模式无法使用详细设置。免费注册后即可使用。",
+    "示範模式無法使用詳細設定。免費註冊後即可使用。"
   ],
   "デモモード制限": [
     "Demo mode limit",
@@ -6084,10 +6084,10 @@
     "請告訴我們卡在哪裡。如果知道頁面名稱，寫上會更有幫助。"
   ],
   "どこでつまずくのか": [
-    "Where to get started",
-    "시작해야 할 곳",
-    "从哪里开始?",
-    "從哪裡開始?"
+    "Where things go wrong",
+    "어디에서 막히는가",
+    "容易卡住的地方",
+    "容易卡住的地方"
   ],
   "トップハブセット": [
     "Top hub set",
@@ -6102,8 +6102,8 @@
     "返回首頁"
   ],
   "トップ写真": [
-    "Top Photos",
-    "탑 사진",
+    "Cover photo",
+    "대표 사진",
     "顶部照片",
     "頂部照片"
   ],
@@ -6120,10 +6120,10 @@
     "封面圖與標題"
   ],
   "トップ写真の見え方": [
-    "How to see top photos",
-    "상단 사진을 볼 수있는 방법",
-    "如何看到顶部照片",
-    "如何看到頂部照片"
+    "Hero photo layout",
+    "대표 사진 레이아웃",
+    "顶部照片布局",
+    "頂部照片版面"
   ],
   "トマトソース": [
     "Tomato Sauce",
@@ -6222,10 +6222,10 @@
     "不顯示導航"
   ],
   "に\n              NEXT_PUBLIC_SUPABASE_URL と NEXT_PUBLIC_SUPABASE_ANON_KEY\n              を設定してください。": [
-    "Set NEXT_PUB _SUPABASE_URL and NEXT_PUB _SUPABASE_ANON_KEY.",
-    "Set NEXT_PUB _SUPABASE_URL and NEXT_PUB _SUPABASE_ANON_KEY.",
-    "设置 NEXT_PUB ? ? _SUPABASE_URL 和 NEXT_PUB ? _SUPABASE_ANON_KEY.",
-    "設定 NEXT_PUB ? ? _SUPABASE_URL 和 NEXT_PUB ? _SUPABASE_ANON_KEY."
+    "Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.",
+    "NEXT_PUBLIC_SUPABASE_URL과 NEXT_PUBLIC_SUPABASE_ANON_KEY를 설정하세요.",
+    "请设置 NEXT_PUBLIC_SUPABASE_URL 和 NEXT_PUBLIC_SUPABASE_ANON_KEY。",
+    "請設定 NEXT_PUBLIC_SUPABASE_URL 和 NEXT_PUBLIC_SUPABASE_ANON_KEY。"
   ],
   "に同意します": [
     "I agree",
@@ -6307,7 +6307,7 @@
   ],
   "のメニュー": [
     "Menu",
-    "Menu",
+    "메뉴",
     "菜单",
     "選單"
   ],
@@ -6384,10 +6384,10 @@
     "入門指南"
   ],
   "はじめての館内案内": [
-    "Hotels",
-    "Hotels",
-    "旅馆",
-    "旅館"
+    "Your first guest guide",
+    "처음 만드는 관내 안내",
+    "第一份馆内指南",
+    "第一份館內指南"
   ],
   "はじめのセットアップ": [
     "Initial setup",
@@ -6486,10 +6486,10 @@
     "快速"
   ],
   "パンくず": [
-    "Breadcr",
-    "Breadcr",
-    "面包师?",
-    "麵包師?"
+    "Breadcrumb",
+    "탐색 경로",
+    "面包屑导航",
+    "麵包屑導覽"
   ],
   "ハンドル": [
     "Handle",
@@ -6517,15 +6517,15 @@
   ],
   "ビジネス": [
     "Business",
-    "- 연혁",
-    "商业",
-    "商業"
+    "비즈니스",
+    "商务",
+    "商務"
   ],
   "ビジネスホテル・温泉旅館・リゾートの導入イメージ。実際の運用に近い構成から始められます。": [
-    "The introduction image of business hotel, hot spring ryokan and resort. It starts from the structure close to actual operation.",
-    "비즈니스 호텔, 온천 여관 및 리조트의 소개 이미지. 그것은 실제 운영에 가까운 구조에서 시작합니다.",
-    "商业酒店,温泉犀牛和度假胜地的介绍形象,从结构接近实际运营开始.",
-    "商業飯店,溫泉犀牛和度假勝地的介紹形象,從結構接近實際運營開始."
+    "Sample setups for business hotels, hot-spring inns, and resorts. Start from a structure close to real operations.",
+    "비즈니스 호텔, 온천 료칸, 리조트 도입 예시입니다. 실제 운영에 가까운 구성부터 시작할 수 있습니다.",
+    "商务酒店、温泉旅馆和度假酒店的导入示例。可以从接近实际运营的结构开始。",
+    "商務飯店、溫泉旅館和度假飯店的導入示例。可以從接近實際營運的結構開始。"
   ],
   "ビジネスホテルの館内案内ページ。Wi-Fi（SSID・パスワード）、朝食（時間・場所）、チェックアウト11:00、周辺の駅・コンビニ、フロント連絡先。": [
     "Business hotel guide with Wi-Fi name and password, breakfast hours and location, 11:00 check-out, nearby stations and convenience stores, and front desk contact details.",
@@ -6636,10 +6636,10 @@
     "字型大小( px)"
   ],
   "フォント一括変更": [
-    "Font b change",
-    "글꼴 b? 변경",
-    "字体 b 更改 ?",
-    "字型 b 更改 ?"
+    "Change fonts on all blocks",
+    "모든 블록 글꼴 변경",
+    "批量更改字体",
+    "批次更改字型"
   ],
   "フォント候補": [
     "Suggested fonts",
@@ -6648,10 +6648,10 @@
     "推薦字型"
   ],
   "プッシュ通知": [
-    "Push notification",
+    "Push notifications",
     "푸시 알림",
-    "推动通知",
-    "推動通知"
+    "推送通知",
+    "推播通知"
   ],
   "フッターメニュー": [
     "Use the bottom menu",
@@ -6720,10 +6720,10 @@
     "方案與帳單"
   ],
   "プランと請求 →": [
-    "Plans and Billing →",
-    "계획 및 청구 →",
-    "Plans and Billing →",
-    "Plans and Billing →"
+    "Plans and billing →",
+    "요금제 및 결제 →",
+    "方案与账单 →",
+    "方案與帳單 →"
   ],
   "プランの案内と、Business向けの設定項目です。": [
     "Manage your account, plan and Business features.",
@@ -6876,10 +6876,10 @@
     "您找不到要預覽的頁面。 請儲存並再次嘗試 。"
   ],
   "プレビューでカードを選択すると編集できます。左からカードを追加できます。": [
-    "Select a card in the preview and edit it. You can add a card from the left.",
-    "미리 카드를 선택하고 편집하십시오. 왼쪽에서 카드를 추가 할 수 있습니다.",
-    "在预览中选择一张牌并编辑它。您可以从左边添加一张牌。",
-    "在預覽中選擇一張牌並編輯它。您可以從左邊新增一張牌。"
+    "Select a card in the preview to edit it. Add cards from the left.",
+    "미리보기에서 카드를 선택하면 편집할 수 있습니다. 왼쪽에서 카드를 추가할 수 있습니다.",
+    "在预览中选择卡片即可编辑。可从左侧添加卡片。",
+    "在預覽中選擇卡片即可編輯。可從左側新增卡片。"
   ],
   "プレビューで構成を確認してから、自分のページとして作成できます。": [
     "You can check the configuration in the preview and create it as your own page.",
@@ -6984,10 +6984,10 @@
     "共 {count} 個區塊"
   ],
   "ブロックの色": [
-    "BLOCK COLOR",
-    "블럭 색상",
-    "砖块color",
-    "磚塊color"
+    "Block color",
+    "블록 색상",
+    "区块颜色",
+    "區塊顏色"
   ],
   "ブロックの分類": [
     "Block classification",
@@ -7062,10 +7062,10 @@
     "新增塊"
   ],
   "ブロックを並べて案内ページを作ります。": [
-    "Make a guide page by the block.",
-    "Make a guide page by the block.",
-    "做一个指导页 通过块。",
-    "做一個指導頁 通過塊。"
+    "Arrange blocks to build a guest guide.",
+    "블록을 배치해 안내 페이지를 만듭니다.",
+    "排列区块即可制作指南页面。",
+    "排列區塊即可製作指南頁面。"
   ],
   "ブロック移動": [
     "Block Move",
@@ -7173,13 +7173,13 @@
     "Digitalize front desk information",
     "프론트 데스크 정보",
     "将前台信息数字化",
-    "將櫃檯資訊數字化"
+    "將櫃檯資訊數位化"
   ],
   "フロントへのよくある質問": [
-    "Frequently Questions",
-    "자주 묻는 질문",
-    "经常有问题",
-    "經常有問題"
+    "Front desk FAQ",
+    "프런트 자주 묻는 질문",
+    "前台常见问题",
+    "櫃檯常見問題"
   ],
   "フロントへ鍵のご返却をお願いします。": [
     "Please return the key to the front desk.",
@@ -7260,10 +7260,10 @@
     "頁: 1"
   ],
   "ページ「": [
-    "Pages",
-    "의논하기",
-    "页 次",
-    "頁 次"
+    "Page “",
+    "페이지 “",
+    "页面“",
+    "頁面「"
   ],
   "ページエディタ": [
     "Page Editor",
@@ -7578,10 +7578,10 @@
     "頁名"
   ],
   "ページ名、フォント、フォントサイズを変更": [
-    "Change page name, font size",
-    "페이지 이름 변경, 글꼴 크기",
-    "更改页面名称, 字体大小",
-    "更改頁面名稱, 字型大小"
+    "Change page name, font, and font size",
+    "페이지 이름, 글꼴, 글꼴 크기 변경",
+    "更改页面名称、字体和字号",
+    "更改頁面名稱、字型和字號"
   ],
   "ページ名とヘッダー文字": [
     "Page name and header character",
@@ -7644,10 +7644,10 @@
     "開啟空白郵件至"
   ],
   "ポイント履歴を確認": [
-    "Check Point History",
-    "본문 바로가기",
-    "检查点历史",
-    "檢查點歷史"
+    "Check points history",
+    "포인트 내역 확인",
+    "查看积分记录",
+    "查看點數紀錄"
   ],
   "ホーム": [
     "Home",
@@ -7698,10 +7698,10 @@
     "海報"
   ],
   "ポスターの影": [
-    "Poster dow",
-    "Poster dow",
-    "贴画 道",
-    "貼畫 道"
+    "Poster shadow",
+    "포스터 그림자",
+    "海报阴影",
+    "海報陰影"
   ],
   "ボタン": [
     "Buttons",
@@ -7735,7 +7735,7 @@
   ],
   "ボックス": [
     "Box",
-    "제품 정보",
+    "박스",
     "方框",
     "方框"
   ],
@@ -7746,34 +7746,34 @@
     "旅館"
   ],
   "ホテル・宿泊施設のQR館内案内ノウハウ": [
-    "QR Hotel Information Know-how",
-    "QR 호텔 정보 알기",
-    "QR 酒店信息",
-    "QR 飯店資訊"
+    "QR guest-guide know-how for hotels and stays",
+    "호텔·숙소 QR 이용 안내 노하우",
+    "酒店与住宿设施的二维码指南经验",
+    "飯店與住宿設施的 QR 指南經驗"
   ],
   "ホテル・旅館・民泊など施設タイプ別の設計と季節運用。": [
-    "Design and seasonal operation by facility type such as hotel, ryokan, rental villa etc.",
-    "호텔, 료칸, 대여 빌라 등 시설 유형별 설계 및 계절 운영",
-    "按酒店,里冈,出租别墅等设施类型进行设计和季节性运营.",
-    "按飯店,裡岡,出租別墅等設施型別進行設計和季節性運營."
+    "Design and seasonal operations by property type, including hotels, inns, and vacation rentals.",
+    "호텔, 료칸, 민박 등 시설 유형별 설계와 계절 운영.",
+    "按酒店、旅馆、民宿等设施类型进行设计和季节性运营。",
+    "按飯店、旅館、民宿等設施類型進行設計和季節性營運。"
   ],
   "ホテルの館内案内の作り方、QRコード化、ホテルDX、紙からの置き換えまで。宿泊施設の現場向け実践記事。": [
-    "How to make hotel information, QR code, Hotel DX, paper replacement.",
-    "호텔 정보, QR 코드, Hotel DX, 종이 교체를 만드는 방법.",
-    "如何制作酒店信息,QR码,Hotel DX,换纸.",
-    "如何製作飯店資訊,QR碼,Hotel DX,換紙."
+    "How to create a hotel guest guide, share it by QR, and replace paper. Practical articles for property teams.",
+    "호텔 이용 안내 작성, QR 코드화, 호텔 DX, 종이 안내 교체까지. 숙소 현장을 위한 실무 기사입니다.",
+    "酒店指南制作、二维码化、酒店数字化，以及纸质指南替换。面向住宿现场的实务文章。",
+    "飯店指南製作、QR 碼化、飯店數位化，以及紙本指南替換。面向住宿現場的實務文章。"
   ],
   "ホテルの館内案内の作り方、QR化、ホテルDX、紙からの置き換えまで。宿泊施設の現場向け実践記事。": [
-    "How to make hotel information, QR, Hotel DX and paper replacement.",
-    "호텔 정보, QR, 호텔 DX 및 종이 교체를 만드는 방법.",
-    "如何制作酒店信息,QR,Hotel DX和换纸.",
-    "如何製作飯店資訊,QR,Hotel DX和換紙."
+    "How to create a hotel guest guide, add QR codes, and replace paper. Practical articles for property teams.",
+    "호텔 이용 안내 작성, QR화, 호텔 DX, 종이 안내 교체까지. 숙소 현장을 위한 실무 기사입니다.",
+    "酒店指南制作、二维码化、酒店数字化，以及纸质指南替换。面向住宿现场的实务文章。",
+    "飯店指南製作、QR 碼化、飯店數位化，以及紙本指南替換。面向住宿現場的實務文章。"
   ],
   "ホテルの朝食ビュッフェ": [
-    "Hotel Breakfast",
-    "호텔 아침 식사?",
-    "酒店早餐吗?",
-    "飯店早餐嗎?"
+    "Hotel breakfast buffet",
+    "호텔 조식 뷔페",
+    "酒店早餐自助",
+    "飯店早餐自助"
   ],
   "ホテルの朝食会場": [
     "Hotel breakfast venue",
@@ -7782,22 +7782,22 @@
     "旅館早餐會場"
   ],
   "ホテル運営に効くQR案内ノウハウ": [
-    "QR Guide Know-how for Hotel Management",
-    "호텔 관리에 대한 QR 가이드 Know-how",
-    "QR 旅馆管理专门知识指南",
-    "QR 旅館管理專門知識指南"
+    "QR guest-guide know-how for hotel operations",
+    "호텔 운영에 도움이 되는 QR 안내 노하우",
+    "适用于酒店运营的二维码指南经验",
+    "適用於飯店營運的 QR 指南經驗"
   ],
   "ホテル運営の実践記事": [
     "Practical guides for hoteliers",
     "호텔 운영 가이드",
     "酒店运营指南",
-    "飯店運營指南"
+    "飯店營運指南"
   ],
   "ホテル運営をラクにする実践記事": [
     "Practical guides for hotel teams",
     "호텔 운영 실무 가이드",
     "酒店运营实用指南",
-    "飯店運營實用指南"
+    "飯店營運實用指南"
   ],
   "ホテル公式サイト": [
     "Hotel website",
@@ -7808,8 +7808,8 @@
   "ホテル公式サイトURL": [
     "Official website",
     "공식 웹 사이트",
-    "官方网站 (中文(简体) ).",
-    "官方網站 (中文(簡體) )."
+    "酒店官网网址",
+    "飯店官網網址"
   ],
   "ホテル公式サイトのURLから、内容に合う構成とブロックをAIが設計します。\n        写真・ロゴは著作権保護のため取り込みません。": [
     "AI designs the configuration and block that fits your content from the URL of the Hotel’s official website. Photo and logo are not included in this site for copyright protection.",
@@ -7878,10 +7878,10 @@
     "徘徊時停止"
   ],
   "マグロやサーモンなどの刺身盛り": [
-    "Sashimi sashimi such as tuna and salmon",
-    "사시미사시미 등 튜나와 연어",
-    "Sashimi sashimi such as tuna and salmon",
-    "Sashimi sashimi such as tuna and salmon"
+    "Assorted sashimi such as tuna and salmon",
+    "참치, 연어 등 모둠 회",
+    "金枪鱼、三文鱼等刺身拼盘",
+    "鮪魚、鮭魚等生魚片拼盤"
   ],
   "まずは案内ページを1つ作成し、QRでお客様へ届けましょう。ダッシュボードからすぐに始められます。": [
     "First, let’s create a guide page and send it to you using QR. You can start from the dashboard immediately.",
@@ -8046,10 +8046,10 @@
     "電子郵件確認尚未完成。 請檢查您的電子郵件地址 。"
   ],
   "メッセージ": [
-    "Messages",
-    "이름 *",
-    "信件",
-    "信件"
+    "Message",
+    "메시지",
+    "消息",
+    "訊息"
   ],
   "メッセージ {n}": [
     "Message {n}",
@@ -8172,10 +8172,10 @@
     "獲取以上列表失敗"
   ],
   "メンバー管理 / 承認 / 招待管理 / 履歴確認": [
-    "Management / Approval / Invited Management / History Verification",
-    "Management / Approval / Invited Management / History Verification",
-    "* 管理/核准/邀请管理/历史核查",
-    "* 管理/核准/邀請管理/歷史核查"
+    "Members, approvals, invitations, and history",
+    "멤버 관리 / 승인 / 초대 관리 / 기록 확인",
+    "成员管理／审批／邀请管理／历史记录",
+    "成員管理／核准／邀請管理／歷史紀錄"
   ],
   "メンバー招待と公開申請の承認": [
     "Invite members and review publication requests",
@@ -8268,10 +8268,10 @@
     "常用指南"
   ],
   "よくあるご質問": [
-    "Frequently Questions",
+    "FAQ",
     "자주 묻는 질문",
-    "经常有问题",
-    "經常有問題"
+    "常见问题",
+    "常見問題"
   ],
   "よくある質問": [
     "Frequently asked questions",
@@ -8280,10 +8280,10 @@
     "常見問題"
   ],
   "よくある質問（旧）": [
-    "Frequently Questions",
-    "자주 묻는 질문",
-    "经常有问题",
-    "經常有問題"
+    "FAQ (legacy)",
+    "자주 묻는 질문(이전)",
+    "常见问题（旧）",
+    "常見問題（舊）"
   ],
   "よく使うご案内": [
     "Quick links",
@@ -8437,9 +8437,9 @@
   ],
   "リゾート": [
     "Resort",
-    "팟캐스트",
-    "度假区",
-    "度假區"
+    "리조트",
+    "度假酒店",
+    "度假飯店"
   ],
   "リダイレクト中…": [
     "Redirecting...",
@@ -8508,10 +8508,10 @@
     "無法複製連結"
   ],
   "リンクは最大": [
-    "Links max",
-    "링크 최대",
-    "最大链接",
-    "最大連結"
+    "You can add up to",
+    "링크는 최대",
+    "链接最多",
+    "連結最多"
   ],
   "リンクボタン": [
     "Link button",
@@ -8533,7 +8533,7 @@
   ],
   "リンクをコピー": [
     "Copy link",
-    "관련 링크",
+    "링크 복사",
     "复制链接",
     "複製連結"
   ],
@@ -8629,13 +8629,13 @@
   ],
   "レイアウト": [
     "Layout",
-    "팟캐스트",
-    "版式",
-    "版式"
+    "레이아웃",
+    "布局",
+    "版面配置"
   ],
   "レストラン": [
     "Restaurant",
-    "【특전】",
+    "레스토랑",
     "餐厅",
     "餐廳"
   ],
@@ -8797,7 +8797,7 @@
   ],
   "を切替": [
     "Switch",
-    "기타 제품",
+    "전환",
     "切换",
     "切換"
   ],
@@ -8934,10 +8934,10 @@
     "這是利用指導作為客戶服務實務的教材的一個例子。"
   ],
   "以前と同じパスワードは設定できません。別のパスワードを入力してください。": [
-    "You can not set the same password as before. Please enter another password.",
-    "이전과 같은 암호를 설정할 수 없습니다. 다른 암호를 입력하십시오.",
-    "您无法设置与以前相同的密码。 请输入另一个密码 。",
-    "您無法設定與以前相同的密碼。 請輸入另一個密碼 。"
+    "You cannot reuse your previous password. Enter a different password.",
+    "이전과 같은 비밀번호는 사용할 수 없습니다. 다른 비밀번호를 입력하세요.",
+    "不能使用与之前相同的密码。请输入其他密码。",
+    "不能使用與之前相同的密碼。請輸入其他密碼。"
   ],
   "一つの文で一つの行動を伝えます。": [
     "One sentence tells one action.",
@@ -8946,22 +8946,22 @@
     "一句話說一個動作。"
   ],
   "一括フォント切替": [
-    "Bulk Font Switching",
-    "대량 글꼴 전환",
-    "大块字体切换",
-    "大塊字型切換"
+    "Apply one font to all blocks",
+    "모든 블록에 글꼴 적용",
+    "统一更换字体",
+    "統一更換字型"
   ],
   "一括適用": [
     "Apply to all",
-    "모두 적용",
+    "전체 적용",
     "全部应用",
-    "全部應用"
+    "全部套用"
   ],
   "一括翻訳中...": [
-    "...",
-    "? ...",
-    "...",
-    "..."
+    "Translating…",
+    "번역 중…",
+    "正在翻译…",
+    "正在翻譯…"
   ],
   "一周后，如果早餐来电减少一半": [
     "One lap, half of the halves",
@@ -9012,10 +9012,10 @@
     "重新整理列表"
   ],
   "印在房卡背面": [
-    "Back",
-    "기타 제품",
-    "回来",
-    "回來"
+    "Printed on the back of the room card",
+    "객실 카드 뒷면에 인쇄",
+    "印在房卡背面",
+    "印在房卡背面"
   ],
   "印刷テンプレートはProプラン以上で利用できます（印刷設定画面で選択）。": [
     "Print templates can be used with Pro plan or higher (Select on the print setting screen).",
@@ -9066,10 +9066,10 @@
     "引用"
   ],
   "引用・メッセージ": [
-    "Messages",
-    "이름 *",
-    "信件",
-    "信件"
+    "Quote / message",
+    "인용 / 메시지",
+    "引用／消息",
+    "引用／訊息"
   ],
   "引用元の色": [
     "Original Color Quote",
@@ -9085,15 +9085,15 @@
   ],
   "右": [
     "Right",
-    "의 특징",
-    "对",
-    "對"
+    "오른쪽",
+    "右",
+    "右"
   ],
   "右タイトル": [
-    "Right Title",
-    "회사연혁",
-    "右标题",
-    "右標題"
+    "Right title",
+    "오른쪽 제목",
+    "右侧标题",
+    "右側標題"
   ],
   "右パネルから画像をアップロード": [
     "Upload images from the right panel",
@@ -9171,7 +9171,7 @@
     "Operator",
     "운영 책임자",
     "运营负责人",
-    "運營負責人"
+    "營運負責人"
   ],
   "運転再開": [
     "Restart",
@@ -9183,13 +9183,13 @@
     "Operations",
     "운영",
     "运营",
-    "運營"
+    "營運"
   ],
   "運用・チーム": [
     "Team operations",
     "팀 운영",
     "团队运营",
-    "團隊運營"
+    "團隊營運"
   ],
   "営業": [
     "Business Hours",
@@ -9246,10 +9246,10 @@
     "營業時間資訊缺失,請在發佈後重新申請."
   ],
   "営業状況": [
-    "Business",
-    "- 연혁",
-    "商业",
-    "商業"
+    "Business status",
+    "영업 상태",
+    "营业状态",
+    "營業狀態"
   ],
   "営業中": [
     "Open",
@@ -9337,7 +9337,7 @@
   ],
   "閲覧のみ": [
     "View only",
-    "만보기",
+    "보기만",
     "仅查看",
     "僅檢視"
   ],
@@ -9366,16 +9366,16 @@
     "檢視權限"
   ],
   "閲覧権限のため、ページの作成・編集はできません。オーナーに編集権限の付与を依頼してください。": [
-    "You can not create or edit pages because you have permission to view. Please ask the owner to grant editing rights.",
-    "페이지를 만들거나 편집 할 수 없습니다. 권한이 있기 때문에 페이지를 작성할 수 없습니다. 편집 권리를 부여하는 소유자에게 문의하십시오.",
-    "您不能创建或编辑页面, 因为您有权限查看 。 请要求所有者授予编辑权限 。",
-    "您不能建立或編輯頁面, 因為您有權限檢視 。 請要求所有者授予編輯權限 。"
+    "You have view-only access, so you cannot create or edit pages. Ask the owner to grant edit access.",
+    "보기 권한만 있어 페이지를 만들거나 편집할 수 없습니다. 소유자에게 편집 권한을 요청하세요.",
+    "您目前只有查看权限，无法创建或编辑页面。请联系所有者授予编辑权限。",
+    "您目前只有檢視權限，無法建立或編輯頁面。請聯絡擁有者授予編輯權限。"
   ],
   "閲覧権限のため更新できません。オーナーに編集権限の付与を依頼してください。": [
-    "You can not update this file because you are browsing. Please ask the owner to grant editing permissions.",
-    "검색하기 때문에이 파일을 업데이트 할 수 없습니다. 소유자에게 서면 허가를 부여하십시오.",
-    "您无法更新此文件, 原因是您正在浏览。 请请所有者批准编辑权限 。",
-    "您無法更新此檔案, 原因是您正在瀏覽。 請請所有者批准編輯權限 。"
+    "You have view-only access, so you cannot update this. Ask the owner to grant edit access.",
+    "보기 권한만 있어 업데이트할 수 없습니다. 소유자에게 편집 권한을 요청하세요.",
+    "您目前只有查看权限，无法更新。请联系所有者授予编辑权限。",
+    "您目前只有檢視權限，無法更新。請聯絡擁有者授予編輯權限。"
   ],
   "閲覧者の国（Vercel/CF  geo）": [
     "Country of viewer( cel/CF geo)",
@@ -9384,10 +9384,10 @@
     "收視國 (? cel/CF 地理)."
   ],
   "閲覧数": [
-    "View more",
-    "더 보기",
-    "查看更多",
-    "檢視更多"
+    "Views",
+    "조회수",
+    "浏览量",
+    "瀏覽量"
   ],
   "閲覧数 · 7日間": [
     "Views · 7 days",
@@ -9480,10 +9480,10 @@
     "橫向滾動的重要通知（Pro）"
   ],
   "横位置": [
-    "position",
-    "position",
-    "position",
-    "position"
+    "Horizontal position",
+    "가로 위치",
+    "水平位置",
+    "水平位置"
   ],
   "横並び行": [
     "Horizontal rows",
@@ -9510,10 +9510,10 @@
     "溫泉、膳食和設施流動"
   ],
   "温泉旅館": [
-    "Hot spring",
-    "숙박 플랜",
-    "温泉",
-    "溫泉"
+    "Hot-spring inn",
+    "온천 료칸",
+    "温泉旅馆",
+    "溫泉旅館"
   ],
   "音が苦手な方は中庭側のお部屋をご相談ください": [
     "If you are not good at sound, please consult the room on the courtyard.",
@@ -9522,10 +9522,10 @@
     "聲音不擅長的,請到院子裡諮詢房間."
   ],
   "音の目安": [
-    "Sound Guide",
-    "본문 바로가기",
-    "音响指南",
-    "音響指南"
+    "Noise guide",
+    "소음 안내",
+    "音量参考",
+    "音量參考"
   ],
   "下タブ": [
     "Bottom tabs",
@@ -9588,16 +9588,16 @@
     "你可以在寫下時編輯,並用公開開關向對方展示."
   ],
   "下層ページあり": [
-    "Lower Pages",
-    "더 낮은 페이지",
-    "下页",
-    "下頁"
+    "Has child pages",
+    "하위 페이지 있음",
+    "含下级页面",
+    "含下層頁面"
   ],
   "下配置": [
-    "Submit",
-    "제출하기",
-    "提交",
-    "提交"
+    "Below photo",
+    "사진 아래",
+    "图片下方",
+    "圖片下方"
   ],
   "何人で更新を担当するか": [
     "How many people are responsible for updating?",
@@ -9834,10 +9834,10 @@
     "鋪滿寬度時，照片會超出頁面左右邊距，延伸到邊緣。"
   ],
   "画面いっぱいに写真と大きな見出しを置く": [
-    "Put photos and large head full of screen",
-    "사진과 큰 머리를 두세요? 화면 전체",
-    "Put photos and large head full of screen",
-    "Put photos and large head full of screen"
+    "Place a full-bleed photo with a large heading",
+    "화면 가득 사진과 큰 제목을 배치",
+    "用满屏照片搭配大标题",
+    "用滿版照片搭配大標題"
   ],
   "画面右の通話ボタン。夜間もつながります": [
     "Call button on the screen. Even nighttime",
@@ -9871,9 +9871,9 @@
   ],
   "会場 / Venue": [
     "Venue",
-    "- 연혁",
-    "地点",
-    "地點"
+    "장소",
+    "会场",
+    "會場"
   ],
   "会場、時刻、最終入場の順は言語が違っても同じ": [
     "The order of the venue, time and final admission is the same even if the language is different",
@@ -9906,10 +9906,10 @@
     "若不解決"
   ],
   "解決方法を比較する": [
-    "Compare solutions",
-    "솔루션 비교",
-    "比较解决方案",
-    "比較解決方案"
+    "Compare the options",
+    "해결 방법 비교",
+    "比较解决方法",
+    "比較解決方法"
   ],
   "解除する": [
     "Remove",
@@ -9930,10 +9930,10 @@
     "可在應用方案頁面的“在 App Store 取消或更改方案”，或在 iPhone 的“設定”→“Apple ID”→“訂閱”中取消或更改方案。"
   ],
   "解約・周期変更は契約チャネル（WebまたはApp Store）から行います。": [
-    "s and cycle changes are made through the contract channel (Web or App Store).",
-    "s and cycle changes are made through the contract channel (Web or App Store).",
-    "* 更改周期和周期是通过合同频道(Web或App Store)进行的。",
-    "* 更改週期和週期是通過合同頻道(Web或App Store)進行的。"
+    "Cancel or change the billing cycle from the channel where you subscribed (Web or App Store).",
+    "해지와 결제 주기 변경은 계약한 채널(웹 또는 App Store)에서 진행합니다.",
+    "取消订阅或更改计费周期，请通过签约渠道（网页或 App Store）办理。",
+    "取消訂閱或更改計費週期，請透過簽約管道（網頁或 App Store）辦理。"
   ],
   "解約・返金": [
     "Cancellation and refunds",
@@ -10002,10 +10002,10 @@
     "抱歉, 本條目只可用日文提供 。"
   ],
   "回酒店的路和今天的班车": [
-    "Restaurant",
-    "【특전】",
-    "餐厅",
-    "餐廳"
+    "Route back to the hotel and today’s shuttle",
+    "호텔로 돌아가는 길과 오늘의 셔틀",
+    "回酒店的路和今天的班车",
+    "回飯店的路和今天的接駁車"
   ],
   "回答": [
     "Answer",
@@ -10069,7 +10069,7 @@
   ],
   "開始": [
     "Start",
-    "을 시작",
+    "시작",
     "开始",
     "開始"
   ],
@@ -10080,10 +10080,10 @@
     "開始( HH: MM)"
   ],
   "開始時": [
-    "Start",
-    "을 시작",
-    "开始",
-    "開始"
+    "At start",
+    "시작 시",
+    "开始时",
+    "開始時"
   ],
   "開始時刻": [
     "Start time",
@@ -10212,10 +10212,10 @@
     "隨時傳送信件"
   ],
   "各フロア廊下": [
-    "Gallery",
-    "- 연혁",
-    "图片库",
-    "圖片庫"
+    "Hallways on each floor",
+    "각 층 복도",
+    "各楼层走廊",
+    "各樓層走廊"
   ],
   "各列は写真とテキストの2カラムです。左右の入れ替え・写真幅・文字位置・ページ遷移は列ごとに設定できます。": [
     "Each column is two columns of photos and text. You can set the left/right switch, photo width, character position, page transition by column.",
@@ -10224,10 +10224,10 @@
     "每個列是兩列照片和文本。您可以設定左/右切換,照片寬度,字元位置,頁面切換按列排列."
   ],
   "確定した営業時間と行き方だけ": [
-    "ed business hours and how to go",
-    "ed business hours and how to go",
-    "ed business hours and how to go",
-    "ed business hours and how to go"
+    "Only confirmed hours and directions",
+    "확정된 영업시간과 가는 길만",
+    "只保留已确认的营业时间和路线",
+    "只保留已確認的營業時間和路線"
   ],
   "確定した営業時間のみ掲載": [
     "Only the confirmed business hours",
@@ -10242,16 +10242,16 @@
     "確認"
   ],
   "確認・共有": [
-    "ation and sharing",
-    "ation and sharing",
-    "ation and sharing",
-    "ation and sharing"
+    "Review and share",
+    "확인 및 공유",
+    "确认并分享",
+    "確認與分享"
   ],
   "確認・送る": [
-    "ation and sending",
-    "ation and sending",
-    "配方和发送",
-    "配方和傳送"
+    "Review and send",
+    "확인 후 보내기",
+    "确认并发送",
+    "確認並傳送"
   ],
   "確認が完了": [
     "Completed confirmation",
@@ -10308,10 +10308,10 @@
     "正在確認…"
   ],
   "確認用（承認待ちはありません）": [
-    "ation (No waiting for approval)",
-    "ation (No waiting for approval)",
-    "* 说明(不等待批准)",
-    "* 說明(不等待批准)"
+    "For review (nothing is waiting for approval)",
+    "확인용(승인 대기 없음)",
+    "仅供确认（没有待审批项）",
+    "僅供確認（沒有待核准項目）"
   ],
   "確認用パスワードが一致しません。": [
     "The confirmation password does not match.",
@@ -10350,10 +10350,10 @@
     "歡迎語或開場說明"
   ],
   "歓迎メッセージ": [
-    "Welcome Message",
-    "회사연혁",
-    "欢迎留言",
-    "歡迎留言"
+    "Welcome message",
+    "환영 메시지",
+    "欢迎语",
+    "歡迎語"
   ],
   "監査ログ（CSV）": [
     "Audit log (CSV)",
@@ -10500,10 +10500,10 @@
     "飯店資訊智慧"
   ],
   "館内施設": [
-    "Facilities",
-    "- 연혁",
-    "设施",
-    "設施"
+    "Hotel facilities",
+    "관내 시설",
+    "馆内设施",
+    "館內設施"
   ],
   "館内施設のご案内": [
     "Facilities in the facility",
@@ -10554,22 +10554,22 @@
     "輸入您的姓名和聯絡資訊"
   ],
   "丸アイコン": [
-    "Round",
-    "Round",
-    "圆?",
-    "圓?"
+    "Round icon",
+    "원형 아이콘",
+    "圆形图标",
+    "圓形圖示"
   ],
   "丸アイコンの影": [
-    "Round icon dow",
-    "Round icon dow",
-    "Round icon dow",
-    "Round icon dow"
+    "Round icon shadow",
+    "원형 아이콘 그림자",
+    "圆形图标阴影",
+    "圓形圖示陰影"
   ],
   "丸アイコンの影の強さ": [
-    "Round icon dow strength",
-    "둥근 아이콘? 도우 힘",
-    "Round icon dow strength",
-    "Round icon dow strength"
+    "Round icon shadow intensity",
+    "원형 아이콘 그림자 강도",
+    "圆形图标阴影强度",
+    "圓形圖示陰影強度"
   ],
   "含まれている主なブロック": [
     "Main Blocks Included",
@@ -10578,10 +10578,10 @@
     "包含的主要塊"
   ],
   "危険な操作": [
-    "H dous operation",
-    "H dous operation",
-    "*H dous operation * 手术",
-    "*H dous operation * 手術"
+    "Dangerous action",
+    "위험한 작업",
+    "危险操作",
+    "危險操作"
   ],
   "器に盛り付けた特製スープ": [
     "Special soup with a bowl",
@@ -10632,10 +10632,10 @@
     "寄送"
   ],
   "寄存时间为9点至18点": [
-    "9 to 18 stops during dis al time",
-    "9 to 18 stops during dis al time",
-    "9 to 18 stops during dis al time",
-    "9 to 18 stops during dis al time"
+    "Luggage storage is available from 9:00 to 18:00.",
+    "짐 보관은 9시부터 18시까지입니다.",
+    "寄存时间为9点至18点。",
+    "寄存時間為9點至18點。"
   ],
   "既存の案内からページを作る": [
     "Create a page from an existing guide",
@@ -10651,7 +10651,7 @@
   ],
   "期間": [
     "Period",
-    "- 연혁",
+    "기간",
     "期间",
     "期間"
   ],
@@ -10680,10 +10680,10 @@
     "功能或模組需求"
   ],
   "帰館": [
-    "Home",
-    "의 의",
-    "ưμ㼯A",
-    "ưμ㼯A"
+    "Return to hotel",
+    "호텔로 돌아가기",
+    "返回酒店",
+    "返回飯店"
   ],
   "帰館の道と本日の送迎": [
     "Return to home and pick up today",
@@ -10806,10 +10806,10 @@
     "拒絕"
   ],
   "却下を確定": [
-    "De y",
-    "De y",
-    "? 吗?",
-    "? 嗎?"
+    "Confirm rejection",
+    "거절 확정",
+    "确认驳回",
+    "確認駁回"
   ],
   "却下済み": [
     "Rejected",
@@ -10945,9 +10945,9 @@
   ],
   "客室のタオルをお持ちください": [
     "Please bring your room towel",
-    "객실 수건을 가져다주십시오",
-    "请带回房间的毛巾",
-    "請帶回房間的毛巾"
+    "객실 수건을 가져오세요",
+    "请带上房间毛巾",
+    "請帶上房間毛巾"
   ],
   "客室の案内カード": [
     "Guest room guide card",
@@ -10962,10 +10962,10 @@
     "客房小冊子"
   ],
   "客室フロア": [
-    "Guest Rooms",
-    "객실 수",
-    "客房",
-    "客房"
+    "Guest-room floors",
+    "객실 층",
+    "客房楼层",
+    "客房樓層"
   ],
   "客室案内と朝食と採用を分けるなら3ページ": [
     "3 pages for room guide and breakfast",
@@ -11016,10 +11016,10 @@
     "飯店內外有不同的接觸方式."
   ],
   "客房指南、早餐和招聘分开的话是3页": [
-    "Home >",
-    "Home >",
-    "家吗?",
-    "家嗎?"
+    "If the room guide, breakfast, and hiring notes are separate, that is 3 pages.",
+    "객실 안내, 조식, 채용 안내를 나누면 3페이지입니다.",
+    "客房指南、早餐和招聘分开的话是3页。",
+    "客房指南、早餐和招聘分開的話是3頁。"
   ],
   "客房走廊和消防楼梯照常": [
     "Guest house lane and fire tower",
@@ -11142,16 +11142,16 @@
     "選擇一個業務範本並編輯準備出版的語言。 讓我們儘快讓您體驗一下 。"
   ],
   "勤務開始時の案内確認": [
-    "ation of guidance at work start",
-    "ation of guidance at work start",
-    "* 工作开始时指导的配方",
-    "* 工作開始時指導的配方"
+    "Review the guide at the start of a shift",
+    "근무 시작 시 안내 확인",
+    "上班时确认指南内容",
+    "上班時確認指南內容"
   ],
   "緊急": [
     "Emergency",
-    "- 연혁",
-    "紧急情况",
-    "緊急情況"
+    "긴급",
+    "紧急",
+    "緊急"
   ],
   "緊急のお知らせ": [
     "Emergency notice",
@@ -11346,16 +11346,16 @@
     "合約資訊仍在同步。請稍後再試。"
   ],
   "掲示期間": [
-    "Date of",
-    "날짜?",
-    "约会?",
-    "約會?"
+    "Display period",
+    "게시 기간",
+    "展示期间",
+    "展示期間"
   ],
   "携带物品": [
-    "Products",
-    "제품 정보",
-    "产品",
-    "產品"
+    "What to bring",
+    "준비물",
+    "携带物品",
+    "攜帶物品"
   ],
   "罫線を表示": [
     "Show ruled lines",
@@ -11532,10 +11532,10 @@
     " 條結果"
   ],
   "件です。言語切替・多言語はBusinessプランで利用できます（ヘッダーの Language）。": [
-    " items. Business supports multiple languages via Language in the header.",
-    "개입니다. Business에서는 상단 Language 메뉴에서 언어를 전환할 수 있습니다.",
-    "项。Business 支持多语言，可通过顶部的 Language 切换语言。",
-    "項。Business 支援多語言，可通過頂部的 Language 切換語言。"
+    " links. Business supports language switching from the header language control.",
+    "개입니다. Business에서는 헤더의 언어 메뉴에서 언어를 전환할 수 있습니다.",
+    "个。Business 支持多语言，可通过页眉中的语言切换来选择语言。",
+    "個。Business 支援多語言，可透過頁首中的語言切換來選擇語言。"
   ],
   "件のうち QR 経由": [
     "via QR",
@@ -11544,10 +11544,10 @@
     "通過 QR"
   ],
   "件のブロックを追加しました": [
-    "Adding block",
-    "블록 추가",
-    "添加块",
-    "新增塊"
+    "blocks added",
+    "개의 블록을 추가했습니다",
+    "个区块已添加",
+    "個區塊已新增"
   ],
   "件まで CSV\n        で保存できます。経理・内部共有用にご利用ください。": [
     "records of publishing, invitations and billing activity as a CSV file.",
@@ -11556,16 +11556,16 @@
     "條發佈、邀請和帳單相關操作記錄，儲存為 CSV 檔案。"
   ],
   "件までです。不要なリンクを削除すると追加できます。": [
-    "This is the case. You can add it if you delete unwanted links.",
-    "이 경우입니다. 원치 않는 링크를 삭제하면 추가 할 수 있습니다.",
-    "就是这样。 如果您删除了不想要的链接, 您可以添加它 。",
-    "就是這樣。 如果您刪除了不想要的連結, 您可以新增它 。"
+    "links. Delete unused links to add another.",
+    "개까지입니다. 쓰지 않는 링크를 삭제하면 추가할 수 있습니다.",
+    "个。删除不用的链接后即可再添加。",
+    "個。刪除不用的連結後即可再新增。"
   ],
   "件まで表示できます。言語切替はBusinessプランの機能です（ヘッダーの Language）。": [
-    " items can be shown. Switching languages in the header (Language) requires Business.",
-    "개까지 표시할 수 있습니다. 상단 Language 메뉴의 언어 전환은 Business 전용입니다.",
-    "项。通过顶部 Language 切换语言需要 Business。",
-    "項。通過頂部 Language 切換語言需要 Business。"
+    " links can be shown. Language switching from the header language control requires Business.",
+    "개까지 표시할 수 있습니다. 헤더의 언어 전환은 Business 전용입니다.",
+    "个。通过页眉语言切换来选择语言需要 Business。",
+    "個。透過頁首語言切換來選擇語言需要 Business。"
   ],
   "建物の外から": [
     "From outside of the building",
@@ -11598,10 +11598,10 @@
     "清除搜尋"
   ],
   "見え方を確認": [
-    "See how you look",
-    "어떻게 보일까요?",
-    "看你的样子",
-    "看你的樣子"
+    "Check how it looks",
+    "표시 상태 확인",
+    "确认显示效果",
+    "確認顯示效果"
   ],
   "見た目": [
     "Appearance",
@@ -11743,9 +11743,9 @@
   ],
   "原文を確認": [
     "Check the original text",
-    "본문 바로가기",
-    "检查原始文本",
-    "檢查原始文本"
+    "원문 확인",
+    "查看原文",
+    "查看原文"
   ],
   "現在": [
     "Current",
@@ -11826,10 +11826,10 @@
     "現在開啟"
   ],
   "現場でよくある悩み": [
-    "Common troubles in the field",
-    "현장의 일반적인 문제",
-    "外地常见的麻烦",
-    "外地常見的麻煩"
+    "Common on-site problems",
+    "현장에서 자주 겪는 고민",
+    "现场常见困扰",
+    "現場常見困擾"
   ],
   "現場担当": [
     "On-site staff",
@@ -11844,10 +11844,10 @@
     "與本地標語一樣的顏色和文字告訴你如何訂購."
   ],
   "言語": [
-    "Language:",
-    "언어:",
-    "语言 :",
-    "語言 :"
+    "Language",
+    "언어",
+    "语言",
+    "語言"
   ],
   "言語が変わっても同じ順番で場所と時間を確認できます。": [
     "You can check the location and time in the same order even if the language changes.",
@@ -11856,16 +11856,16 @@
     "即使語言發生變化,也可以在同一順序檢查位置和時間."
   ],
   "言語切替はゲストページ右上の「Language」からシートで行います。ナビ（下タブ / ハンバーガー）には言語項目を置きません。": [
-    "The language switch is made from \"Language\" in the upper right of guest page.",
-    "언어 스위치는 손님 페이지의 오른쪽 상단에있는 \"Language\"에서 이루어집니다.",
-    "语言切换由宾客页右上方的\"Language\"制成.",
-    "語言切換由賓客頁右上方的\"Language\"製成."
+    "Guests switch languages from Language at the top right of the guest page. Language is not placed in the bottom tabs or hamburger menu.",
+    "언어 전환은 게스트 페이지 오른쪽 위의 언어 메뉴에서 합니다. 하단 탭이나 햄버거 메뉴에는 언어 항목을 두지 않습니다.",
+    "住客通过页面右上角的语言切换来选择语言。底部标签和汉堡菜单中不放置语言项。",
+    "住客透過頁面右上角的語言切換來選擇語言。底部標籤和漢堡選單中不放置語言項。"
   ],
   "言語別": [
-    "Language:",
-    "언어:",
-    "语言 :",
-    "語言 :"
+    "By language",
+    "언어별",
+    "按语言",
+    "按語言"
   ],
   "言語別ビュー": [
     "View by language",
@@ -11934,10 +11934,10 @@
     "比較選項和價格"
   ],
   "候補を選ぶと即時プレビューされます。確定は「一括適用」です。": [
-    "Selecting a candidate will immediately preview it. The final is \"B Application\".",
-    "Selecting a candidate will immediately preview it. The final is \"B Application\".",
-    "Selecting a candidate will immediately preview it. The final is \"B Application\".",
-    "Selecting a candidate will immediately preview it. The final is \"B Application\"."
+    "Select a font to preview it, then choose “Apply to all” to confirm.",
+    "글꼴을 선택하면 바로 미리 볼 수 있습니다. ‘전체 적용’을 눌러 확정하세요.",
+    "选择字体即可预览，点击“全部应用”确认。",
+    "選取字型即可預覽，點選「全部套用」確認。"
   ],
   "公開": [
     "Publish",
@@ -12108,10 +12108,10 @@
     "公共上限"
   ],
   "公開状態": [
-    "Public state",
-    "공공 상태",
-    "公共状态",
-    "公共狀態"
+    "Publish status",
+    "공개 상태",
+    "发布状态",
+    "發布狀態"
   ],
   "公開状態の変更に失敗しました": [
     "Could not update publication status.",
@@ -12120,10 +12120,10 @@
     "無法更新發布狀態。"
   ],
   "公開状態の変更に失敗しました。": [
-    "Changes in public status failed.",
-    "공공 상태의 변화가 실패했습니다.",
-    "公共地位的改变失败.",
-    "公共地位的改變失敗."
+    "Could not update publish status.",
+    "공개 상태를 변경하지 못했습니다.",
+    "无法更改发布状态。",
+    "無法變更發布狀態。"
   ],
   "公開状態を切替中…": [
     "Switching the public...",
@@ -12174,16 +12174,16 @@
     "獲取公開申請列表失敗"
   ],
   "公開申請対象ページが見つかりません。": [
-    "You can not find the page for public application.",
-    "공공 신청에 대한 페이지를 찾을 수 없습니다.",
-    "您无法找到用于公开应用的页面 。",
-    "您無法找到用於公開應用的頁面 。"
+    "The page requested for publishing was not found.",
+    "공개 신청 대상 페이지를 찾을 수 없습니다.",
+    "找不到要申请发布的页面。",
+    "找不到要申請發布的頁面。"
   ],
   "公開設定": [
-    "Open Settings",
-    "설정 열기",
-    "打开设置",
-    "開啟設定"
+    "Publish settings",
+    "공개 설정",
+    "公开设置",
+    "公開設定"
   ],
   "公開前": [
     "Before Public",
@@ -12204,10 +12204,10 @@
     "發佈前可獲得多種語言資料."
   ],
   "公開前の確認": [
-    "ation before publication",
-    "ation before publication",
-    "* 发布前的配方",
-    "* 發佈前的配方"
+    "Check before publishing",
+    "게시 전 확인",
+    "发布前确认",
+    "發佈前確認"
   ],
   "公開中": [
     "Published",
@@ -12276,10 +12276,10 @@
     "al"
   ],
   "口頭でご案内": [
-    "al guidance",
-    "al guidance",
-    "al guidance",
-    "al guidance"
+    "Spoken directions",
+    "구두 안내",
+    "口头指引",
+    "口頭指引"
   ],
   "口頭での説明": [
     "Oral Description",
@@ -12319,15 +12319,15 @@
   ],
   "広い": [
     "Wide",
-    "팟캐스트",
+    "매우 넓게",
     "宽",
     "寬"
   ],
   "控える数字": [
-    "Subtitles",
-    "관련 기사",
-    "副标题",
-    "副標題"
+    "Numbers to note",
+    "메모할 숫자",
+    "需要记下的数字",
+    "需要記下的數字"
   ],
   "更新": [
     "Updated",
@@ -12336,10 +12336,10 @@
     "更新於"
   ],
   "更新:": [
-    ":",
-    ":",
-    ":",
-    ":"
+    "Updated:",
+    "업데이트:",
+    "更新：",
+    "更新："
   ],
   "更新する": [
     "Update",
@@ -12504,10 +12504,10 @@
     "可按行列自由編輯的表格"
   ],
   "行を下へ移動": [
-    "Back",
-    "뒤로?",
-    "回来?",
-    "回來?"
+    "Move row down",
+    "행을 아래로 이동",
+    "将行下移",
+    "將列下移"
   ],
   "行を上へ移動": [
     "Go up the line",
@@ -12528,28 +12528,28 @@
     "行距"
   ],
   "行間：狭め": [
-    "Line: Narrow",
-    "라인: 좁은",
-    "线条: 窄",
-    "線條: 窄"
+    "Line spacing: Tight",
+    "줄 간격: 좁게",
+    "行距：紧凑",
+    "行距：緊密"
   ],
   "行間：広い": [
-    "Interlining: Wide",
-    "행렬: 넓은",
-    "中间线: 宽",
-    "中間線: 寬"
+    "Line spacing: Wide",
+    "줄 간격: 매우 넓게",
+    "行距：宽",
+    "行距：寬"
   ],
   "行間：広め": [
-    "Line: Wide",
-    "라인: 넓은",
-    "线条:宽",
-    "線條:寬"
+    "Line spacing: Relaxed",
+    "줄 간격: 넓게",
+    "行距：较宽",
+    "行距：較寬"
   ],
   "行間：標準": [
-    "Interline: Standard",
-    "간선: 표준",
-    "线间:标准",
-    "線間:標準"
+    "Line spacing: Normal",
+    "줄 간격: 보통",
+    "行距：标准",
+    "行距：標準"
   ],
   "購入の復元に失敗しました": [
     "Purchase restore failed",
@@ -12573,7 +12573,7 @@
     "Item",
     "항목",
     "项目",
-    "專案"
+    "項目"
   ],
   "項目 {n}": [
     "Item {n}",
@@ -12642,10 +12642,10 @@
     "高度"
   ],
   "号码无法通过时": [
-    "No. Law",
-    "아니. ? 법",
-    "法律吗?",
-    "法律嗎?"
+    "If the number does not go through",
+    "번호가 연결되지 않을 때",
+    "号码无法接通时",
+    "號碼無法接通時"
   ],
   "告知・注意事項": [
     "Notices and Notes",
@@ -12702,10 +12702,10 @@
     "9:30 開放"
   ],
   "今天浴场拥挤情况和临时停业": [
-    "Hot spring bath",
-    "숙박 플랜",
-    "温泉浴",
-    "溫泉浴"
+    "Today’s bath crowding and temporary closures",
+    "오늘 욕장 혼잡과 임시 휴장",
+    "今天浴场拥挤情况和临时停业",
+    "今天浴場擁擠情況和臨時停業"
   ],
   "今日": [
     "Today",
@@ -12732,10 +12732,10 @@
     "課程時間表"
   ],
   "今日的包场和临时停业": [
-    "Today's",
-    "오늘 ?",
-    "今天吗?",
-    "今天嗎?"
+    "Today’s private bookings and temporary closures",
+    "오늘의 대관과 임시 휴업",
+    "今日的包场和临时停业",
+    "今日的包場和臨時停業"
   ],
   "今夜19時 ミニコンサート": [
     "Night 19 o'clock Mini Concert",
@@ -12762,10 +12762,10 @@
     "你可以在時間和你想要的時間之間做出選擇."
   ],
   "混雑する場所と代わりの時間を案内します。": [
-    "We will guide you to the place where it is .",
-    "우리는 어디있는 장소에 안내 할 것인가? .",
-    "We will guide you to the place where it is .",
-    "We will guide you to the place where it is ."
+    "Shows crowded spots and quieter times.",
+    "붐비는 장소와 한산한 시간을 안내합니다.",
+    "提示拥挤地点和较空闲的时段。",
+    "提示擁擠地點和較空閒的時段。"
   ],
   "混雑のいま": [
     "Congestion",
@@ -12793,15 +12793,15 @@
   ],
   "左": [
     "Left",
-    "왼손",
-    "左边",
-    "左邊"
+    "왼쪽",
+    "左",
+    "左"
   ],
   "左からカードを追加": [
     "Add a card from the left",
-    "왼쪽에서 카드를 추가",
-    "从左侧添加一张牌",
-    "從左側新增一張牌"
+    "왼쪽에서 카드 추가",
+    "从左侧添加卡片",
+    "從左側新增卡片"
   ],
   "左タイトル": [
     "Left Title",
@@ -12882,16 +12882,16 @@
     "左側"
   ],
   "左揃え": [
-    "Left",
-    "왼손",
-    "左边",
-    "左邊"
+    "Align left",
+    "왼쪽 정렬",
+    "左对齐",
+    "靠左對齊"
   ],
   "座位": [
     "Seating",
-    "관련 상품",
-    "席位",
-    "席位"
+    "좌석",
+    "座位",
+    "座位"
   ],
   "座位号和馆内简图": [
     "Seat number and floor plan",
@@ -12913,7 +12913,7 @@
   ],
   "再試行": [
     "Retry",
-    "퀵메뉴",
+    "다시 시도",
     "重试",
     "重試"
   ],
@@ -12924,10 +12924,10 @@
     "重新整理"
   ],
   "再申請": [
-    "Re-apply",
-    "재 승인",
-    "重新应用",
-    "重新應用"
+    "Submit again",
+    "다시 신청",
+    "重新申请",
+    "重新申請"
   ],
   "再設定メールの送信に失敗しました。時間をおいて再度お試しください。": [
     "You have failed to send a reconfiguration email. Try again for a while.",
@@ -12960,10 +12960,10 @@
     "請通過電子郵件傳送您的重設指令 。"
   ],
   "再送まで": [
-    "Resend",
-    "이름 *",
-    "重新发送",
-    "重新發送"
+    "Until you can resend",
+    "재전송까지",
+    "距离可重新发送",
+    "距離可重新傳送"
   ],
   "再読み込み": [
     "Reload",
@@ -13014,10 +13014,10 @@
     "我用它很久了,我一直用它來著"
   ],
   "最広": [
-    "Close",
-    "뚱 베어",
-    "关闭",
-    "關閉"
+    "Widest",
+    "가장 넓게",
+    "最宽",
+    "最寬"
   ],
   "最終確認": [
     "Final confirmation",
@@ -13044,22 +13044,22 @@
     "最後更新：2026年6月"
   ],
   "最終入場": [
-    "Last Entry",
+    "Last entry",
     "마지막 입장",
-    "最后一个条目",
-    "最後一個條目"
+    "最晚入场",
+    "最晚入場"
   ],
   "最終入場 / Last entry": [
     "Last entry",
-    "관련 기사",
-    "最后一个条目",
-    "最後一個條目"
+    "마지막 입장 / Last entry",
+    "最晚入场 / Last entry",
+    "最晚入場 / Last entry"
   ],
   "最終入場9時半・閉店10時": [
-    "Last entry 9:30 a.m., closing 10:00 p.m.",
-    "최종 입장 9:30 a.m., 폐관 10:00 p.m.",
-    "最后一个条目: 上午9时30分,晚上10时闭幕",
-    "最後一個條目: 上午9時30分,晚上10時閉幕"
+    "Last entry 9:30, closing 10:00",
+    "마지막 입장 9:30, 폐점 10:00",
+    "最晚入场 9:30，10:00 结束",
+    "最晚入場 9:30，10:00 結束"
   ],
   "最終入場と閉店の違いが一目で分かるようにします。": [
     "The difference between the last admission and closing.",
@@ -13182,10 +13182,10 @@
     "放大顯示最高優先順序提醒"
   ],
   "最晚入场": [
-    "Dinner",
-    "【특전】",
-    "晚饭",
-    "晚飯"
+    "Last entry",
+    "마지막 입장",
+    "最晚入场",
+    "最晚入場"
   ],
   "在英文画面确认时间仍是9:00": [
     "Check-in time is 9:00",
@@ -13201,7 +13201,7 @@
   ],
   "在庫": [
     "Inventory",
-    "회사 소개",
+    "재고",
     "库存",
     "庫存"
   ],
@@ -13212,16 +13212,16 @@
     "如果庫存用完"
   ],
   "在前台口头说的": [
-    "ral in front",
-    "ral in front",
-    "ral in front",
-    "ral in front"
+    "Said aloud at the front desk",
+    "프런트에서 구두로 안내한 내용",
+    "在前台口头说明的内容",
+    "在櫃檯口頭說明的內容"
   ],
   "在早班交接本上写一行新的最晚入场": [
-    "New Year's Eve",
-    "새해 전날",
-    "元旦夜,你来这干什么?",
-    "元旦夜,你來這幹什麼?"
+    "Add one line with the new last-entry time to the morning handover notes.",
+    "오전 인수인계 노트에 새 마지막 입장 시간을 한 줄 적습니다.",
+    "在早班交接本上写一行新的最晚入场。",
+    "在早班交接本上寫一行新的最晚入場。"
   ],
   "在哪里打开": [
     "Where to open",
@@ -13662,10 +13662,10 @@
     "設施與周邊指南"
   ],
   "施設イメージ": [
-    "Facility Image",
-    "회사연혁",
-    "设施图像",
-    "設施影像"
+    "Property image",
+    "시설 이미지",
+    "设施图片",
+    "設施圖片"
   ],
   "施設ごとの時間を一覧表示": [
     "List hours for each facility",
@@ -13992,10 +13992,10 @@
     "顯示時間"
   ],
   "次は「": [
-    "Next",
-    "이름 *",
-    "ưμ㼯A",
-    "ưμ㼯A"
+    "Next: “",
+    "다음: “",
+    "接下来：“",
+    "接下來：「"
   ],
   "次へ": [
     "Next",
@@ -14070,10 +14070,10 @@
     "自動翻譯失敗。 您可以重試時間或繼續預覽時間 。"
   ],
   "自分の施設なら、どんな案内になる？": [
-    "What kind of guide do I need to know if my facility is?",
-    "어떤 종류의 가이드가 내 시설이 있는지 알 필요가 있습니까?",
-    "什么样的导师 我需要知道 我的设施是?",
-    "什麼樣的導師 我需要知道 我的設施是?"
+    "What would a guide look like for your property?",
+    "우리 시설이라면 어떤 안내가 될까요?",
+    "如果是您的住宿，指南会是什么样？",
+    "如果是您的住宿，指南會是什麼樣？"
   ],
   "自分用のリンク集ページ。ポートフォリオ、Instagram、ブログ、仕事の相談フォーム。短い自己紹介と、DMよりフォーム推奨のメモ。": [
     "Your own link collection page. Portfolio, Instagram, blog, work consultation form. Short self-introduction and DM recommendation notes.",
@@ -14154,10 +14154,10 @@
     "實線"
   ],
   "写在LINE里的": [
-    "LINE",
-    "퀵메뉴",
-    "线",
-    "線"
+    "What to write on LINE",
+    "LINE에 적을 내용",
+    "写在 LINE 上的内容",
+    "寫在 LINE 上的內容"
   ],
   "写真": [
     "Photo Gallery",
@@ -14286,22 +14286,22 @@
     "用標籤切換照片和正文"
   ],
   "写真の下": [
-    "Under the picture",
+    "Below the photo",
     "사진 아래",
-    "在画面下",
-    "在畫面下"
+    "图片下方",
+    "圖片下方"
   ],
   "写真の下に置いた見出しの色に使われます。": [
-    "Used for the color of headings placed under the photo.",
-    "사진 아래에 배치 된 헤드링의 색상에 사용됩니다.",
-    "用于图片下标题的颜色。",
-    "用於圖片下標題的顏色。"
+    "Used for headings placed below the photo.",
+    "사진 아래 제목 색상에 사용됩니다.",
+    "用于图片下方标题的颜色。",
+    "用於圖片下方標題的顏色。"
   ],
   "写真の上": [
-    "Photo",
-    "의 특징",
-    "图片",
-    "圖片"
+    "On the photo",
+    "사진 위",
+    "图片上方",
+    "圖片上方"
   ],
   "写真の上に文字を重ねる": [
     "Overlay characters on the photo",
@@ -14449,9 +14449,9 @@
   ],
   "首页": [
     "Home",
-    "의 의",
-    "ưμ㼯A",
-    "ưμ㼯A"
+    "홈",
+    "首页",
+    "首頁"
   ],
   "受け取る": [
     "Collect",
@@ -14502,10 +14502,10 @@
     "將您的履歷從接待處移走。"
   ],
   "受付待ちの間に": [
-    "ing the waiting list",
-    "ing the waiting list",
-    "正在等待名单中",
-    "正在等待名單中"
+    "While guests wait at reception",
+    "프런트 대기 중에",
+    "在前台等候期间",
+    "在櫃檯等候期間"
   ],
   "受付番号を入力": [
     "Enter your registration number",
@@ -14526,10 +14526,10 @@
     "每週17到21圈,雨天取消"
   ],
   "周辺スポットを追加できます": [
-    "Add",
-    "추가?",
-    "添加吗?",
-    "新增嗎?"
+    "You can add nearby places.",
+    "주변 명소를 추가할 수 있습니다.",
+    "可以添加周边地点。",
+    "可以新增周邊地點。"
   ],
   "周辺のおすすめ": [
     "Nearby recommendations",
@@ -14538,16 +14538,16 @@
     "周邊推薦"
   ],
   "周辺ピン": [
-    "Peri al Pins",
-    "Peri al Pins",
-    "佩里 皮尔斯",
-    "佩裡 皮爾斯"
+    "Nearby pins",
+    "주변 핀",
+    "周边标记",
+    "周邊標記"
   ],
   "周辺案内": [
-    "ing Area",
-    "ing Area",
-    "ing Area",
-    "ing Area"
+    "Local guide",
+    "주변 안내",
+    "周边指南",
+    "周邊指南"
   ],
   "周辺案内セット": [
     "Local area guide",
@@ -14556,10 +14556,10 @@
     "周邊指南"
   ],
   "周辺観光のご案内": [
-    "ing Area Sightseeing",
-    "ing Area Sightseeing",
-    "* Eng 地区观察",
-    "* Eng 地區觀察"
+    "Local attractions",
+    "주변 관광 안내",
+    "周边景点",
+    "周邊景點"
   ],
   "修改前的开门时间和最晚入场": [
     "Before the maintenance time and the first night",
@@ -14568,10 +14568,10 @@
     "在維修時間和第一個晚上之前"
   ],
   "修正する": [
-    "ify",
-    "ify",
-    "ify",
-    "ify"
+    "Edit",
+    "수정",
+    "修改",
+    "修改"
   ],
   "終わりの色": [
     "Finish Color",
@@ -14652,10 +14652,10 @@
     "結束日期"
   ],
   "週次で見る実顧客・公開・課金のスナップショット（ops admin）": [
-    "s admin: A snapshot of real customers, public and billing",
-    "s admin: A snapshot of real customers, public and billing",
-    "* 管理员:真实顾客、公众和账单的快照",
-    "* 管理員:真實顧客、公眾和帳單的快照"
+    "Weekly snapshot of real customers, publishing, and billing (ops admin)",
+    "실제 고객, 게시, 결제를 주간으로 보는 스냅샷(ops admin)",
+    "每周查看真实客户、发布与计费的快照（ops admin）",
+    "每週查看真實客戶、發佈與計費的快照（ops admin）"
   ],
   "集計期間": [
     "Total period",
@@ -14826,10 +14826,10 @@
     "住宿"
   ],
   "宿泊施設": [
-    "Accommodations",
-    "숙박 약관",
-    "住宿",
-    "住宿"
+    "Lodging",
+    "숙박 시설",
+    "住宿设施",
+    "住宿設施"
   ],
   "宿泊施設向け": [
     "For accommodation providers",
@@ -14892,16 +14892,16 @@
     "作者數"
   ],
   "春のキャンペーン": [
-    "Campaign",
-    "Campaign",
-    "Campaign",
-    "Campaign"
+    "Spring promotion",
+    "봄 프로모션",
+    "春季优惠",
+    "春季優惠"
   ],
   "春の特典キャンペーン実施中です。": [
-    "benefits campaign is underway.",
-    "benefits campaign is underway.",
-    "利益运动正在进行中。",
-    "利益運動正在進行中。"
+    "A spring offer is now available.",
+    "봄 혜택 프로모션을 진행 중입니다.",
+    "春季优惠活动进行中。",
+    "春季優惠活動進行中。"
   ],
   "準備と現地でのお願いを順番に分けます。": [
     "Prepare and ask locally in order.",
@@ -14952,10 +14952,10 @@
     "第一次公開檢查"
   ],
   "初めて訪れる方の行動に沿って施設を紹介します。": [
-    "We will introduce the facility according to the actions of the first visitor.",
-    "우리는 첫번째 방문자의 행동에 따라 시설을 소개할 것입니다.",
-    "我们将根据第一批访客的行动介绍该设施。",
-    "我們將根據第一批訪客的行動介紹該設施。"
+    "This sample follows the path of a first-time guest.",
+    "처음 방문하는 손님의 동선에 맞춰 시설을 소개합니다.",
+    "这份示例按首次到访住客的行动顺序介绍设施。",
+    "這份示例按首次到訪住客的行動順序介紹設施。"
   ],
   "初期チェック": [
     "Initial check",
@@ -14994,10 +14994,10 @@
     "所在地"
   ],
   "所需物品": [
-    "Products",
-    "제품 정보",
-    "产品",
-    "產品"
+    "What to bring",
+    "준비물",
+    "所需物品",
+    "所需物品"
   ],
   "所需时间": [
     "Time needed",
@@ -15048,10 +15048,10 @@
     "小店與課程"
   ],
   "承認 / 招待管理 / メンバー管理（オーナー除く）": [
-    "Authorization / Invited Management / Private Management ( ing Owner)",
-    "인증 / Invited Management / 개인 관리 (? ing Owner)",
-    "授权/特邀管理/私人管理(或所有者)",
-    "授權/特邀管理/私人管理(或所有者)"
+    "Approvals, invitations, and member management except the owner",
+    "승인 / 초대 관리 / 멤버 관리(소유자 제외)",
+    "审批／邀请管理／成员管理（所有者除外）",
+    "核准／邀請管理／成員管理（擁有者除外）"
   ],
   "承認が要るもの": [
     "What is required for approval",
@@ -15060,10 +15060,10 @@
     "需要批准的內容"
   ],
   "承認して公開": [
-    "Approve and Publish",
-    "Approve 및 출판",
-    "核准和出版",
-    "核准和出版"
+    "Approve and publish",
+    "승인 후 게시",
+    "批准并发布",
+    "核准並發佈"
   ],
   "承認済み": [
     "Approved",
@@ -15282,10 +15282,10 @@
     "上移"
   ],
   "上へ移動": [
-    "Top",
-    "상단 ?",
-    "顶部?",
-    "頂部?"
+    "Move up",
+    "위로 이동",
+    "上移",
+    "上移"
   ],
   "上下のすき間を調整": [
     "Adjust space above and below",
@@ -15313,7 +15313,7 @@
   ],
   "場所": [
     "Location",
-    "- 연혁",
+    "장소",
     "地点",
     "地點"
   ],
@@ -15385,9 +15385,9 @@
   ],
   "色帯": [
     "Color band",
-    "색깔 밴드",
-    "颜色带",
-    "顏色帶"
+    "색 띠",
+    "色带",
+    "色帶"
   ],
   "色味": [
     "Color",
@@ -15666,10 +15666,10 @@
     "水費"
   ],
   "水着とタオル。浮き輪の持込は不可": [
-    "imsuit and towel. Cannot bring the float",
-    "imsuit and towel. Cannot bring the float",
-    "imsuit and towel. Cannot bring the float",
-    "imsuit and towel. Cannot bring the float"
+    "Bring a swimsuit and towel. Float rings are not allowed.",
+    "수영복과 수건을 준비하세요. 튜브는 반입할 수 없습니다.",
+    "请携带泳衣和毛巾。不可自带泳圈。",
+    "請攜帶泳衣和毛巾。不可自帶泳圈。"
   ],
   "水着や部屋着のままはご遠慮ください": [
     "Please refrain from wearing swimwear or room wear.",
@@ -15714,10 +15714,10 @@
     "有限數量"
   ],
   "制作会社": [
-    "Company Profile",
-    "회사 소개",
-    "公司简介",
-    "公司簡介"
+    "Production company",
+    "제작사",
+    "制作公司",
+    "製作公司"
   ],
   "姓名不一致时": [
     "Last nameUnmatched time",
@@ -15780,10 +15780,10 @@
     "清潔完成"
   ],
   "生成してキャンバスに追加": [
-    "rate and add to the canvas",
-    "rate and add to the canvas",
-    "rate and add to the canvas",
-    "rate and add to the canvas"
+    "Generate and add to canvas",
+    "생성 후 캔버스에 추가",
+    "生成并添加到画布",
+    "產生並加入畫布"
   ],
   "生成に失敗しました": [
     "Failed to generate",
@@ -15792,10 +15792,10 @@
     "生成失敗"
   ],
   "生成中…": [
-    "rate",
-    "rate",
-    "rate",
-    "rate"
+    "Generating…",
+    "생성 중…",
+    "正在生成…",
+    "正在產生…"
   ],
   "精算と返却の場所を別々に示します。": [
     "The location of the settlement and return is shown separately.",
@@ -15858,10 +15858,10 @@
     "請安靜一點"
   ],
   "静音": [
-    "Sound",
-    "의 특징",
-    "声音",
-    "聲音"
+    "Quiet hours",
+    "정숙",
+    "静音时段",
+    "靜音時段"
   ],
   "席": [
     "Seats",
@@ -15912,10 +15912,10 @@
     "當連線目的地出現問題時, 將聯絡人資訊放置在同一螢幕上 。"
   ],
   "接続先は Stay-Guest": [
-    "Stay-Guest",
-    "숙박 플랜",
-    "留下来的客人",
-    "留下來的客人"
+    "Connect to Stay-Guest",
+    "연결 대상은 Stay-Guest",
+    "连接至 Stay-Guest",
+    "連線至 Stay-Guest"
   ],
   "折りたたみ案内": [
     "Collapsible guide",
@@ -16098,10 +16098,10 @@
     "您可以選擇預覽 。"
   ],
   "選択:": [
-    ":",
-    ":",
-    ":",
-    ":"
+    "Selected:",
+    "선택:",
+    "已选择：",
+    "已選取："
   ],
   "選択ブロック:": [
     "Indoor Block:",
@@ -16110,10 +16110,10 @@
     "室內遮蔽 :"
   ],
   "選択中カテゴリ": [
-    "Category",
-    "Category",
-    "类别",
-    "類別"
+    "Selected category",
+    "선택한 카테고리",
+    "当前分类",
+    "目前分類"
   ],
   "選択中ブロックを編集": [
     "Edit indoor blocks",
@@ -16146,10 +16146,10 @@
     "之前的區別"
   ],
   "前台": [
-    "Home",
-    "의 의",
-    "ưμ㼯A",
-    "ưμ㼯A"
+    "Front desk",
+    "프런트",
+    "前台",
+    "櫃檯"
   ],
   "前日17時までにツアーデスクへ": [
     "Go to tour desk by 17:00 the day before",
@@ -16213,9 +16213,9 @@
   ],
   "操作:": [
     "Operation:",
-    "가동:",
-    "操作 :",
-    "操作 :"
+    "작업:",
+    "操作:",
+    "操作:"
   ],
   "操作メニュー": [
     "Operation Menu",
@@ -16254,10 +16254,10 @@
     "蘇,借錢和疏散"
   ],
   "早餐餐厅和自动售货机": [
-    "Restaurant",
-    "【특전】",
-    "餐厅",
-    "餐廳"
+    "Breakfast restaurant and vending machines",
+    "조식 레스토랑과 자판기",
+    "早餐餐厅和自动售货机",
+    "早餐餐廳和自動販賣機"
   ],
   "早朝出発": [
     "Early morning departure",
@@ -16296,10 +16296,10 @@
     "早期操作手冊"
   ],
   "早番の申し送りノートに新しい最終入場を一行": [
-    "One new final entry to the early- feed note",
-    "초기에 새로운 최종 항목? 피드 노트",
-    "One new final entry to the early- feed note",
-    "One new final entry to the early- feed note"
+    "Add one line with the new last-entry time to the morning handover notes.",
+    "오전 인수인계 노트에 새 마지막 입장 시간을 한 줄 적습니다.",
+    "在早班交接笔记中补一行新的最晚入场时间。",
+    "在早班交接筆記中補一行新的最晚入場時間。"
   ],
   "窓辺にソファが並ぶラウンジ": [
     "Lounge with sofas on the windows",
@@ -16470,10 +16470,10 @@
     "粗細"
   ],
   "打开和客人相同的画面，按照片顺序用手指走一遍": [
-    "ing and hand-finished hand-finished hand-finished hand-finding",
-    "ing and hand-finished hand-finished hand-finished hand-finding",
-    "ing and hand-finished hand-finished hand-finished hand-finding",
-    "ing and hand-finished hand-finished hand-finished hand-finding"
+    "Open the same screen guests see and swipe through it in photo order.",
+    "게스트가 보는 화면을 열고 사진 순서대로 손가락으로 넘겨 보세요.",
+    "打开与住客相同的画面，按照片顺序用手指滑动一遍。",
+    "打開與住客相同的畫面，按照片順序用手指滑過一遍。"
   ],
   "体験・ライブ・メニュー": [
     "Activities, events and menus",
@@ -16506,10 +16506,10 @@
     "以下是一個將目標與下一個更新方法分開的通知的例子."
   ],
   "対象なし": [
-    "Not Available",
-    "이용안내",
-    "不详",
-    "不詳"
+    "None",
+    "대상 없음",
+    "无对象",
+    "無對象"
   ],
   "対象ページ": [
     "Select page",
@@ -16536,10 +16536,10 @@
     "目標時間"
   ],
   "対象商品": [
-    "Products",
-    "제품 정보",
-    "产品",
-    "產品"
+    "Eligible items",
+    "대상 상품",
+    "适用商品",
+    "適用商品"
   ],
   "対象設備": [
     "Facility",
@@ -16548,10 +16548,10 @@
     "適用設施"
   ],
   "対象日": [
-    "Date",
-    "의논하기",
-    "日期",
-    "日期"
+    "Target date",
+    "대상일",
+    "目标日期",
+    "目標日期"
   ],
   "対象年齢": [
     "Target age",
@@ -16560,16 +16560,16 @@
     "目標年齡"
   ],
   "帯の色": [
-    "Band Color",
-    "밴드 색깔",
-    "带颜色",
-    "帶顏色"
+    "Band color",
+    "띠 색상",
+    "色带颜色",
+    "色帶顏色"
   ],
   "帯付き": [
-    "With belt",
-    "벨트로",
-    "用皮带",
-    "用皮帶"
+    "Color band",
+    "색 띠",
+    "色带",
+    "色帶"
   ],
   "待ち合わせや会場の住所": [
     "Meeting point or venue address",
@@ -16632,10 +16632,10 @@
     "選擇你留下來的指南"
   ],
   "貸出品": [
-    "Rental Items",
-    "관련 상품",
-    "租赁项目",
-    "租賃專案"
+    "Rental items",
+    "대여 물품",
+    "出借物品",
+    "出借物品"
   ],
   "貸切のため17時閉店": [
     "Closed at 17:00",
@@ -16651,9 +16651,9 @@
   ],
   "貸切風呂": [
     "Private bath",
-    "숙박 약관",
-    "个人洗澡",
-    "個人洗澡"
+    "전세 목욕탕",
+    "包场浴池",
+    "包場浴池"
   ],
   "退室時刻・補足・詳細リンク": [
     "Checkout time, notes, and detail link",
@@ -16806,10 +16806,10 @@
     "大浴場擁擠情況"
   ],
   "大浴場の混雑いま": [
-    "of the large public bath",
-    "of the large public bath",
-    "大型公共浴场",
-    "大型公共浴場"
+    "Large bath crowd now",
+    "현재 대욕장 혼잡",
+    "当前大浴场拥挤情况",
+    "目前大浴場擁擠情況"
   ],
   "大浴場の混雑のいま": [
     "Current public bath occupancy",
@@ -16854,10 +16854,10 @@
     "大型浴場"
   ],
   "大约是交谈的音量。没有钻孔声": [
-    "al volume. Immersive hole",
-    "al volume. Immersive hole",
-    "al volume. Immersive hole",
-    "al volume. Immersive hole"
+    "About as loud as a conversation. No drilling noise.",
+    "대화 정도의 음량입니다. 드릴 소리는 없습니다.",
+    "大约是交谈的音量。没有钻孔声。",
+    "大約是交談的音量。沒有鑽孔聲。"
   ],
   "第1条（適用）": [
     "Article 1 (Application)",
@@ -16908,10 +16908,10 @@
     "第8條（準據法與管轄）"
   ],
   "第一页": [
-    "Home",
-    "의 의",
-    "ưμ㼯A",
-    "ưμ㼯A"
+    "First page",
+    "첫 페이지",
+    "第一页",
+    "第一頁"
   ],
   "宅配受付": [
     "Parcel desk",
@@ -16944,10 +16944,10 @@
     "只有確定的營業時間和路線"
   ],
   "只发明天的变更。旧消息会被刷走": [
-    "ed by the old recessions",
-    "ed by the old recessions",
-    "ed by the old recessions",
-    "ed by the old recessions"
+    "Post only tomorrow’s changes. Older messages get buried.",
+    "내일의 변경만 올리세요. 이전 메시지는 밀려 내려갑니다.",
+    "只发布明天的变更。旧消息会被刷走。",
+    "只發佈明天的變更。舊訊息會被刷走。"
   ],
   "只说房号和电梯刷卡方法": [
     "How to apply",
@@ -17125,9 +17125,9 @@
   ],
   "中止": [
     "Cancel",
-    "뚱 베어",
-    "取消( E)",
-    "取消( E)"
+    "취소",
+    "取消",
+    "取消"
   ],
   "中庭での朝食を始めました": [
     "We started breakfast in the courtyard",
@@ -17244,10 +17244,10 @@
     "早上6: 00 - 10: 00 時間:"
   ],
   "朝6時から精算可能": [
-    "ulation from 6am",
-    "ulation from 6am",
-    "ulation from 6am",
-    "ulation from 6am"
+    "Checkout is available from 6:00.",
+    "오전 6시부터 체크아웃할 수 있습니다.",
+    "早上6点起可以退房结算。",
+    "早上6點起可以退房結算。"
   ],
   "朝8時から無料で提供": [
     "Free service from 8am",
@@ -17304,10 +17304,10 @@
     "早餐擁擠情況"
   ],
   "朝食の混雑いま": [
-    "breakfast",
-    "? 아침 식사",
-    "breakfast",
-    "breakfast"
+    "Breakfast crowd now",
+    "현재 조식 혼잡",
+    "当前早餐拥挤情况",
+    "目前早餐擁擠情況"
   ],
   "朝食の最終入場を9時に変更": [
     "Last entry for breakfast was changed at 9 am.",
@@ -17346,10 +17346,10 @@
     "早餐可以拿起,可以下車"
   ],
   "朝食ビュッフェ": [
-    "Breakfast",
-    "아침 식사?",
-    "早餐吗?",
-    "早餐嗎?"
+    "Breakfast buffet",
+    "조식 뷔페",
+    "早餐自助",
+    "早餐自助"
   ],
   "朝食ビュッフェのご案内": [
     "Breakfast buffet",
@@ -17394,10 +17394,10 @@
     "早餐會場路上的問題"
   ],
   "朝食混雑": [
-    "Breakfast",
-    "아침 식사?",
-    "早餐吗?",
-    "早餐嗎?"
+    "Breakfast crowd",
+    "조식 혼잡",
+    "早餐拥挤情况",
+    "早餐擁擠情況"
   ],
   "朝食混雑クイック切替": [
     "Breakfast occupancy",
@@ -17448,10 +17448,10 @@
     "按住並按住塊內容"
   ],
   "直す場所": [
-    "Locations",
-    "- 연혁",
-    "地点",
-    "地點"
+    "Where to fix",
+    "수정할 위치",
+    "需要修改的位置",
+    "需要修改的位置"
   ],
   "直近": [
     "Recent",
@@ -17556,10 +17556,10 @@
     "正常的鑽石離港時間每小時30分鐘"
   ],
   "通常営業": [
-    "Regular business",
-    "회사연혁",
-    "正常业务",
-    "正常業務"
+    "Open as usual",
+    "정상 영업",
+    "正常营业",
+    "正常營業"
   ],
   "通信できないとき": [
     "When communication is not possible",
@@ -17617,9 +17617,9 @@
   ],
   "庭園露天風呂": [
     "Garden open-air bath",
-    "숙박 플랜",
-    "花园露天浴池",
-    "花園露天浴池"
+    "정원 노천탕",
+    "庭园露天浴池",
+    "庭園露天浴池"
   ],
   "提供時期": [
     "When the service starts",
@@ -17706,10 +17706,10 @@
     "呼叫指導說明"
   ],
   "電話台本とWebの両方に最終入場を書く": [
-    "Write last entry on both phone and web",
-    "전화 및 웹에서 마지막 항목 작성",
-    "在电话和网络上写上最后一个条目",
-    "在電話和網路上寫上最後一個條目"
+    "Write last entry on both the phone script and the website",
+    "전화 스크립트와 웹 모두에 마지막 입장을 적습니다",
+    "电话稿和网页都写上最晚入场时间",
+    "電話稿和網頁都寫上最晚入場時間"
   ],
   "電話番号": [
     "Phone Number",
@@ -17767,9 +17767,9 @@
   ],
   "登録": [
     "Sign up",
-    "이름 *",
-    "报名",
-    "報名"
+    "가입",
+    "注册",
+    "註冊"
   ],
   "登録しました": [
     "Sign up now",
@@ -17778,28 +17778,28 @@
     "現在就報名"
   ],
   "登録しました。確認メールをご確認の上、メールアドレスでログインしてください。": [
-    "Please confirm your confirmation email and log in to us.",
-    "확인 이메일을 확인하고 로그인하십시오.",
-    "请确认您的确认邮件 并登录到我们。",
-    "請確認您的確認郵件 並登入到我們。"
+    "Account created. Check your email, then sign in with your email address.",
+    "가입이 완료되었습니다. 확인 메일을 확인한 뒤 이메일로 로그인하세요.",
+    "注册完成。请查收确认邮件，然后使用邮箱登录。",
+    "註冊完成。請查收確認郵件，然後使用電子郵件登入。"
   ],
   "登録なしでデモを見る →": [
-    "View Demo without Registration →",
-    "등록없이 데모보기 →",
-    "查看Demo而不注册_",
-    "檢視Demo而不註冊_"
+    "View the demo without signing up →",
+    "가입 없이 데모 보기 →",
+    "无需注册即可查看演示 →",
+    "無需註冊即可查看示範 →"
   ],
   "登録なしでデモを試す": [
-    "Try a demo without registration",
-    "등록없이 데모를 시도하십시오.",
-    "尝试未注册的演示",
-    "嘗試未註冊的示範"
+    "Try the demo without signing up",
+    "가입 없이 데모 체험",
+    "无需注册即可试用演示",
+    "無需註冊即可試用示範"
   ],
   "登録なしでデモを試す →": [
-    "Try a demo without registration →",
-    "등록없이 데모를 시도 →",
-    "尝试没有注册的演示 {}",
-    "嘗試沒有註冊的示範 {}"
+    "Try the demo without signing up →",
+    "가입 없이 데모 체험 →",
+    "无需注册即可试用演示 →",
+    "無需註冊即可試用示範 →"
   ],
   "登録の必要性を比べて選べるようにします。": [
     "Choose the need for registration.",
@@ -17826,10 +17826,10 @@
     "東京日現場表演集 終極列車,是開行後地點,持有量,貨欄,表演和收尾的指南."
   ],
   "度假酒店": [
-    "Restaurant",
-    "【특전】",
-    "餐厅",
-    "餐廳"
+    "Resort hotel",
+    "리조트 호텔",
+    "度假酒店",
+    "度假飯店"
   ],
   "土曜日": [
     "Sat",
@@ -17862,10 +17862,10 @@
     "浴缸的氛圍 和早上和晚上的利用時間在一起。"
   ],
   "灯光": [
-    "Light",
-    "제품 정보",
-    "光线",
-    "光線"
+    "Lighting",
+    "조명",
+    "灯光",
+    "燈光"
   ],
   "当 Web サイトは次のサービスを利用します。各サービスのポリシーもご確認ください。": [
     "The website uses the following services. Please also review each service's policy.",
@@ -17886,10 +17886,10 @@
     "本服務按現狀提供，不保證適合特定目的或完整無缺。除故意或重大過失外，我們對因使用本服務造成的損害不承擔責任。"
   ],
   "当天可在一楼寄存至18点": [
-    "18 s",
-    "18 s",
-    "18号?",
-    "18號?"
+    "Bags can be left on the 1st floor until 18:00 today.",
+    "오늘은 1층에서 18시까지 짐을 맡길 수 있습니다.",
+    "当天可在一楼寄存至18点。",
+    "當天可在一樓寄存至18點。"
   ],
   "当日18時まで1階でお預かりします": [
     "We will keep your luggage on the first floor until 18:00 on the day.",
@@ -18240,10 +18240,10 @@
     "內容"
   ],
   "内容と構成を解析中…": [
-    "ing content and configuration...",
-    "ing content and configuration...",
-    "* 正在修改内容和配置...",
-    "* 正在修改內容和配置..."
+    "Analyzing content and structure…",
+    "내용과 구조 분석 중…",
+    "正在分析内容和结构…",
+    "正在分析內容與結構…"
   ],
   "内容に合わせて、ブロックの種類・順番・見せ方を設計します。": [
     "We design the type, order and how to show block according to the contents.",
@@ -18282,10 +18282,10 @@
     "2樓"
   ],
   "二维码后面": [
-    "2nd",
-    "2nd ? ? ·",
-    "2号?",
-    "2號?"
+    "Behind the QR code",
+    "QR 코드 뒤",
+    "二维码后面",
+    "QR 碼後面"
   ],
   "日": [
     " days",
@@ -18336,10 +18336,10 @@
     "新增日期"
   ],
   "日程項目": [
-    "Schedule",
-    "의논문",
-    "时间表",
-    "時間表"
+    "Schedule item",
+    "일정 항목",
+    "日程项目",
+    "行程項目"
   ],
   "日付・時刻・予定を並べる": [
     "List dates, times, and plans",
@@ -18390,10 +18390,10 @@
     "每日變動情況"
   ],
   "日別ビュー": [
-    "Day View",
-    "데이 뷰",
-    "日视图",
-    "日檢視"
+    "Daily views",
+    "일별 조회",
+    "每日浏览",
+    "每日瀏覽"
   ],
   "日別一覧 · 直近3日が展開された状態で始まります": [
     "Daily list · Last 3 days are expanded",
@@ -18414,10 +18414,10 @@
     "週日"
   ],
   "入口の掲示物を確認": [
-    "Check the entrance",
-    "입구를 체크합니까?",
-    "检查入口?",
-    "檢查入口?"
+    "Check the signs at the entrance",
+    "입구 게시물 확인",
+    "确认入口告示",
+    "確認入口告示"
   ],
   "入口の見え方": [
     "How to see entrance",
@@ -18600,10 +18600,10 @@
     "發貨"
   ],
   "抜けていた条件": [
-    "ments that were missing",
-    "ments that were missing",
-    "ments that were missing",
-    "ments that were missing"
+    "Missing conditions",
+    "빠져 있던 조건",
+    "遗漏的条件",
+    "遺漏的條件"
   ],
   "判定モード": [
     "Determination mode",
@@ -18654,10 +18654,10 @@
     "對比與步驟"
   ],
   "比較・料金": [
-    "Comparison/",
-    "비교/?",
-    "比较/?",
-    "比較/?"
+    "Comparison and pricing",
+    "비교 및 요금",
+    "比较与价格",
+    "比較與價格"
   ],
   "比較・料金表": [
     "Comparison / Price List",
@@ -18822,10 +18822,10 @@
     "顯示"
   ],
   "表示 · PNG保存 · 印刷 · URLコピー": [
-    "Display · Save PNG · · URL Copy",
-    "디스플레이 · PNG 저장 ·? · URL 복사",
-    "显示 ^ 保存 PNG ~ ? ? — URL 复制",
-    "顯示 ^ 儲存 PNG ~ ? ? — URL 複製"
+    "View · Save PNG · Print · Copy URL",
+    "보기 · PNG 저장 · 인쇄 · URL 복사",
+    "查看 · 保存 PNG · 打印 · 复制 URL",
+    "查看 · 儲存 PNG · 列印 · 複製 URL"
   ],
   "表示・PNG保存・A4印刷・URLコピー": [
     "Display, Save PNG, Print A4, Copy URL",
@@ -18990,10 +18990,10 @@
     "專案影像的替代文本"
   ],
   "不能寄存的物品": [
-    "Disco ed Items",
-    "디스코? ed 아이템",
-    "迪斯科 编剧项目",
-    "迪斯科 編劇專案"
+    "Items that cannot be stored",
+    "맡길 수 없는 물품",
+    "不能寄存的物品",
+    "不能寄存的物品"
   ],
   "不配送的时间": [
     "Undelivery Time",
@@ -19014,10 +19014,10 @@
     "如有任何問題,請與櫃檯聯絡。"
   ],
   "付款": [
-    "Company Profile",
-    "회사 소개",
-    "公司简介",
-    "公司簡介"
+    "Payment",
+    "결제",
+    "付款",
+    "付款"
   ],
   "布草角7点至21点开放": [
     "7 to 21 fountains",
@@ -19074,9 +19074,9 @@
     "寬度"
   ],
   "服装": [
-    "Clothing",
-    "뚱 베어",
-    "服装",
+    "Dress code",
+    "복장",
+    "着装",
     "服裝"
   ],
   "複数の写真をきれいに並べる": [
@@ -19272,10 +19272,10 @@
     "變更前的開放和最後接納"
   ],
   "変更対象と次回の更新時刻をひと目で伝えます。": [
-    "The next update time and subject to change will be reported at a g .",
-    "다음 업데이트 시간 및 변경 주제는 g에보고 될 것인가? .",
-    "下一次更新时间和可能改变的时间将在 g 上报告。",
-    "下一次更新時間和可能改變的時間將在 g 上報告。"
+    "Show what changed and when the next update will appear.",
+    "변경 대상과 다음 업데이트 시각을 한눈에 전합니다.",
+    "一眼就能看出变更对象和下次更新时间。",
+    "一眼就能看出變更對象和下次更新時間。"
   ],
   "編集": [
     "Edit",
@@ -19284,10 +19284,10 @@
     "編輯"
   ],
   "編集 / 公開申請": [
-    "Editing / Public Application",
-    "편집/공유",
-    "编辑/ 公开应用程序",
-    "編輯/ 公開應用程式"
+    "Editing and publication requests",
+    "편집 / 게시 요청",
+    "编辑／发布申请",
+    "編輯／發佈申請"
   ],
   "編集する": [
     "Edit",
@@ -19303,7 +19303,7 @@
   ],
   "編集を続ける": [
     "Continue editing",
-    "Continue 편집",
+    "편집 계속",
     "继续编辑",
     "繼續編輯"
   ],
@@ -19393,9 +19393,9 @@
   ],
   "返却": [
     "Return",
-    "의논하기",
-    "返回( E)",
-    "返回( E)"
+    "반납",
+    "归还",
+    "歸還"
   ],
   "返金・キャンセルポリシー": [
     "Refund and cancellation policy",
@@ -19488,10 +19488,10 @@
     "儲存並執行公開處理"
   ],
   "保存と公開設定を実行しています": [
-    "Save and ose public settings",
-    "Save and ose public settings",
-    "Save and ose public settings",
-    "Save and ose public settings"
+    "Saving and applying publishing settings…",
+    "저장 후 공개 설정을 적용하는 중…",
+    "正在保存并应用发布设置…",
+    "正在儲存並套用發佈設定…"
   ],
   "保存と公開内容の反映を実行しています": [
     "Save and reflect the contents of publication.",
@@ -19548,10 +19548,10 @@
     "顯示補充說明"
   ],
   "補足未設定": [
-    "Unset",
-    "기타 제품",
-    "未设置",
-    "未設定"
+    "Notes not set",
+    "보충 설명 없음",
+    "未设置补充说明",
+    "未設定補充說明"
   ],
   "放在客人手机上": [
     "On the hand desk",
@@ -19560,10 +19560,10 @@
     "在手寫臺上"
   ],
   "放到二维码页的": [
-    "Home",
-    "의 의",
-    "ưμ㼯A",
-    "ưμ㼯A"
+    "Shown on the QR page",
+    "QR 페이지에 표시",
+    "放到二维码页的内容",
+    "放到 QR 碼頁的內容"
   ],
   "法令に基づく場合を除き、本人の同意なく第三者に提供しません。業務委託先には、業務遂行に必要な範囲で提供することがあります。": [
     "Except as required by law, we do not share personal information with third parties without consent. We may share it with service providers to the extent needed to perform their work.",
@@ -19575,7 +19575,7 @@
     "You may not violate laws or public order, infringe others' rights, access systems without authorization, publish false or illegal content, or interfere with operation of the Service.",
     "법령 위반, 공공질서 위반, 제3자 권리 침해, 부정 접근, 허위 또는 위법한 공개 콘텐츠 게시, 서비스 운영을 방해하는 행위를 금지합니다.",
     "禁止违反法律法规或公序良俗、侵害第三方权利、未经授权访问、发布虚假或违法的公开内容，以及妨碍服务运营的行为。",
-    "禁止違反法律法規或公序良俗、侵害第三方權利、未經授權訪問、發佈虛假或違法的公開內容，以及妨礙服務運營的行為。"
+    "禁止違反法律法規或公序良俗、侵害第三方權利、未經授權訪問、發佈虛假或違法的公開內容，以及妨礙服務營運的行為。"
   ],
   "訪日客対応と多言語案内のノウハウ。": [
     "Know-how of multilingual guidance and support for visitors to Japan.",
@@ -19638,10 +19638,10 @@
     "我們會依法在合理範圍內回應本人請求。可在應用的“設定”中刪除帳號。"
   ],
   "本人確認": [
-    "ation of identity",
-    "ation of identity",
-    "* 身份说明",
-    "* 身份說明"
+    "Identity check",
+    "본인 확인",
+    "身份确认",
+    "身分確認"
   ],
   "本日": [
     "Today's Day",
@@ -19686,10 +19686,10 @@
     "今天的麵條"
   ],
   "本日の閲覧": [
-    "Today's View",
-    "오늘의 보기",
-    "今日视图",
-    "今日檢視"
+    "Views today",
+    "오늘 조회",
+    "今日浏览",
+    "今日瀏覽"
   ],
   "本日の全ページ合計": [
     "Across all pages today",
@@ -19758,10 +19758,10 @@
     "正文"
   ],
   "本文の色": [
-    "Color of body",
-    "몸의 색깔",
-    "身体颜色",
-    "身體顏色"
+    "Body text color",
+    "본문 색상",
+    "正文颜色",
+    "內文顏色"
   ],
   "本文は4000文字以内にしてください。": [
     "Please keep the message within 4000 characters.",
@@ -19872,8 +19872,8 @@
     "未指定"
   ],
   "未設定": [
-    "Unset",
-    "기타 제품",
+    "Not set",
+    "미설정",
     "未设置",
     "未設定"
   ],
@@ -19914,10 +19914,10 @@
     "有更改沒有反映。 要檢視預覽和QR, 請先參考工具欄“ Publish Update” 中的公開頁面 。"
   ],
   "未反映の変更を公開ページへ反映します": [
-    "Unapproved changes will be reflected on the page",
-    "Unapproved 변경은 페이지에 반영됩니다.",
-    "未经核准的更改将反映在页面上",
-    "未經核准的更改將反映在頁面上"
+    "Apply pending changes to the published page.",
+    "게시된 페이지에 변경 사항을 적용합니다.",
+    "将待更新的内容应用到已发布的页面。",
+    "將待更新的內容套用至已發佈的頁面。"
   ],
   "未反映の編集があります。プレビュー・QRを表示するには、先にツールバーの「公開申請」を送信するか、承認後に公開ページへ反映してください。": [
     "There is an unapproved edit. To view the preview and QR, please click \"Publish Application\" on the toolbar or reflect it to the public page after approval.",
@@ -19956,16 +19956,16 @@
     "未關聯"
   ],
   "民宿要加的区块": [
-    "Guest house",
-    "숙박 약관",
-    "宾馆",
-    "賓館"
+    "Blocks to add for a guesthouse",
+    "민박에 추가할 블록",
+    "民宿要加的区块",
+    "民宿要加的區塊"
   ],
   "民泊": [
-    "REN VILLA",
-    "REN VILLA",
-    "REN 维拉",
-    "REN 維拉"
+    "Vacation rental",
+    "민박",
+    "民宿",
+    "民宿"
   ],
   "民泊・セルフチェックイン": [
     "Self check-in",
@@ -20088,10 +20088,10 @@
     "當名稱不同時"
   ],
   "名前変更": [
-    "Name Change",
-    "이름 변경",
-    "名称更改",
-    "名稱更改"
+    "Rename",
+    "이름 바꾸기",
+    "重命名",
+    "重新命名"
   ],
   "名前列（0始まり）": [
     "Name column (starting 0)",
@@ -20178,10 +20178,10 @@
     "目錄"
   ],
   "戻す": [
-    "Back",
-    "기타 제품",
-    "回来",
-    "回來"
+    "Undo",
+    "되돌리기",
+    "撤销",
+    "復原"
   ],
   "戻る": [
     "Back",
@@ -20220,28 +20220,28 @@
     "行李儲存入口"
   ],
   "夜間": [
-    "Nighttime",
-    "이름 *",
-    "夜间时间",
-    "夜間時間"
+    "Night",
+    "야간",
+    "夜间",
+    "夜間"
   ],
   "夜間のお問い合わせ": [
-    "Nighttime inquiry",
-    "Nighttime 조회",
-    "夜间调查",
-    "夜間調查"
+    "Nighttime inquiries",
+    "야간 문의",
+    "夜间咨询",
+    "夜間諮詢"
   ],
   "夜间": [
-    "Nights",
-    "이름 *",
-    "夜 间",
-    "夜 間"
+    "Night",
+    "야간",
+    "夜间",
+    "夜間"
   ],
   "夜间入口": [
-    "Nights",
-    "이름 *",
-    "夜 间",
-    "夜 間"
+    "Night entrance",
+    "야간 입구",
+    "夜间入口",
+    "夜間入口"
   ],
   "薬局": [
     "pharmacy",
@@ -20328,10 +20328,10 @@
     "失效日期:2026/12/31"
   ],
   "有料サブスク": [
-    "Paid Subs",
-    "유료 서브?",
-    "付过钱的潜艇?",
-    "付過錢的潛艇?"
+    "Paid subscription",
+    "유료 구독",
+    "付费订阅",
+    "付費訂閱"
   ],
   "有料プランの契約・決済に関する情報（Stripe が決済を処理。当社はクレジットカード番号等の支払手段の詳細を保持しません）": [
     "Paid-plan contract and payment information. Stripe processes payment, and we do not store card numbers or other payment details.",
@@ -20358,10 +20358,10 @@
     "開通付費方案時進行首次扣款，並按所選的月付或年付週期自動續訂扣款。"
   ],
   "夕の湯": [
-    "Sunset bath",
-    "숙박 플랜",
-    "日落浴场",
-    "日落浴場"
+    "Evening bath",
+    "저녁 목욕",
+    "晚间浴池",
+    "晚間浴池"
   ],
   "夕食・ラウンジ": [
     "Dinner & Lounge",
@@ -20376,10 +20376,10 @@
     "晚餐擁擠情況"
   ],
   "夕食の混雑いま": [
-    "Dinner",
-    "Dinner",
-    "晚餐吗?",
-    "晚餐嗎?"
+    "Dinner crowd now",
+    "현재 석식 혼잡",
+    "当前晚餐拥挤情况",
+    "目前晚餐擁擠情況"
   ],
   "夕食の席と湯の男女入替": [
     "Dinner seat and hot water changing",
@@ -20394,10 +20394,10 @@
     "晚飯會場和溫泉"
   ],
   "夕食混雑": [
-    "Dinner",
-    "Dinner",
-    "晚餐吗?",
-    "晚餐嗎?"
+    "Dinner crowd",
+    "석식 혼잡",
+    "晚餐拥挤情况",
+    "晚餐擁擠情況"
   ],
   "夕食混雑クイック切替": [
     "Dinner occupancy",
@@ -20443,9 +20443,9 @@
   ],
   "予定・日程": [
     "Schedule",
-    "의논문",
-    "时间表",
-    "時間表"
+    "일정",
+    "日程",
+    "行程"
   ],
   "予定と待ち合わせを共有": [
     "Share the schedule and meeting point",
@@ -20520,10 +20520,10 @@
     "輸入保留日文的首字母, 而不是 Romaji 。"
   ],
   "予約照合": [
-    "Reservation",
-    "【특전】",
-    "保留",
-    "保留"
+    "Reservation lookup",
+    "예약 확인",
+    "预订核对",
+    "預約核對"
   ],
   "予約前に知りたい影響範囲を具体的に書きます。": [
     "Write the affected area you want to know before booking.",
@@ -20562,10 +20562,10 @@
     "9時至6時"
   ],
   "預けられないもの": [
-    "Undepositable items",
-    "관련 상품",
-    "不可撤销的项目",
-    "不可撤銷的專案"
+    "Items that cannot be stored",
+    "맡길 수 없는 물품",
+    "不能寄存的物品",
+    "不能寄存的物品"
   ],
   "預ける": [
     "Leave with staff",
@@ -20574,10 +20574,10 @@
     "寄存"
   ],
   "曜日": [
-    "Day",
-    "- 한국어",
-    "日数",
-    "日數"
+    "Day of week",
+    "요일",
+    "星期",
+    "星期"
   ],
   "曜日・区分": [
     "Day/Segment",
@@ -20640,10 +20640,10 @@
     "需要處理"
   ],
   "要撤下的内容": [
-    "ments",
-    "ments",
-    "ments",
-    "ments"
+    "Items to take down",
+    "내려야 할 내용",
+    "需要撤下的内容",
+    "需要撤下的內容"
   ],
   "要予約": [
     "Reservation required",
@@ -20940,16 +20940,16 @@
     "看價錢"
   ],
   "料金表・比較表（複数列）": [
-    "Price List/ arison Table (Multiple Rows)",
-    "Price List/ arison Table (Multiple Rows)",
-    "价格列表/? ? 阿里逊表(多行)",
-    "價格列表/? ? 阿里遜表(多行)"
+    "Price list / comparison table (multiple columns)",
+    "요금표/비교표(여러 열)",
+    "价格表／比较表（多列）",
+    "價格表／比較表（多欄）"
   ],
   "料金目安": [
-    "Price guide",
-    "가격 안내",
-    "价格指南",
-    "價格指南"
+    "Estimated rate",
+    "예상 요금",
+    "参考价格",
+    "參考房價"
   ],
   "料理・サービスの一覧": [
     "List of dishes and services",
@@ -20959,9 +20959,9 @@
   ],
   "領収書": [
     "Receipt",
-    "회사연혁",
-    "收款",
-    "收款"
+    "영수증",
+    "收据",
+    "收據"
   ],
   "緑 = QR経由 / 灰 = その他": [
     "Green = via QR / Ash = Others",
@@ -21102,10 +21102,10 @@
     "示例:能力"
   ],
   "例: 東京都渋谷区": [
-    "Example:",
-    "Example:",
-    "举例说:?",
-    "舉例說:?"
+    "Example: Shibuya, Tokyo",
+    "예: 도쿄도 시부야구",
+    "例如：东京都涩谷区",
+    "例如：東京都澀谷區"
   ],
   "列": [
     "Column",
@@ -21132,10 +21132,10 @@
     "還沒有列。 在 SQL 編輯器中執行以下一次並嘗試儲存它 。"
   ],
   "列に並ぶ": [
-    "Lines in",
-    "라인은?",
-    "排队吗?",
-    "排隊嗎?"
+    "Wait in line",
+    "줄을 서다",
+    "排队",
+    "排隊"
   ],
   "列に並ぶ前に済ませられる準備を先に見せます。": [
     "We will show you the preparations that are completed before in a column.",
@@ -21276,8 +21276,8 @@
     "如何建立"
   ],
   "儿童": [
-    "Child",
-    "- 한국어",
+    "Children",
+    "어린이",
     "儿童",
     "兒童"
   ],
@@ -21324,10 +21324,10 @@
     "熨斗兩臺。使用中可能需要等候"
   ],
   "网络名 Stay-Guest。密码在房卡上": [
-    "Stay-Guest",
-    "숙박 플랜",
-    "留下来的客人",
-    "留下來的客人"
+    "Network name Stay-Guest. Password is on the room card.",
+    "네트워크 이름 Stay-Guest. 비밀번호는 객실 카드에 있습니다.",
+    "网络名 Stay-Guest。密码在房卡上。",
+    "網路名稱 Stay-Guest。密碼在房卡上。"
   ],
   "东口的蓝色指示牌也放在本页": [
     "The blue sign at the east exit is also shown here.",
@@ -21354,10 +21354,10 @@
     "主廳為清酒釀酒廠."
   ],
   "关闭飞行模式后拨分机9，并告知房号": [
-    "- - - - - - - -",
-    "- - - - - - - -",
-    "- - - - - - - -",
-    "- - - - - - - -"
+    "After turning off airplane mode, call extension 9 and give your room number.",
+    "비행기 모드를 끈 뒤 내선 9번으로 전화하고 객실 번호를 알려 주세요.",
+    "关闭飞行模式后拨分机9，并告知房号。",
+    "關閉飛航模式後撥分機9，並告知房號。"
   ],
   "别馆7:20和7:50发车，到本馆门口": [
     "Departures from the annex at 7:20 and 7:50 to the main entrance",
@@ -21378,22 +21378,22 @@
     "發佈後，不登入開啟客房QR Code"
   ],
   "发布前确认": [
-    "Check",
-    "【특전】",
-    "检查",
-    "檢查"
+    "Check before publishing",
+    "공개 전 확인",
+    "发布前确认",
+    "發布前確認"
   ],
   "咖啡8:00–11:00。杯子请放回架上": [
-    "–11:00. Free Wi-Fi",
-    "–11:00. Free Wi-Fi",
-    "* –11:00. 免费无线",
-    "* –11:00. 免費無線"
+    "Coffee 8:00–11:00. Please return cups to the rack.",
+    "커피 8:00–11:00. 컵은 선반에 다시 놓아 주세요.",
+    "咖啡 8:00–11:00。杯子请放回架上。",
+    "咖啡 8:00–11:00。杯子請放回架上。"
   ],
   "场地、时间、最晚入场的顺序各语言相同": [
-    "Location, Time, and",
-    "Location, Time, and",
-    "地点,时间,然后呢?",
-    "地點,時間,然後呢?"
+    "Keep the order of venue, time, and last entry the same in every language.",
+    "장소, 시간, 마지막 입장 순서는 모든 언어에서 같게 합니다.",
+    "场地、时间、最晚入场的顺序各语言相同。",
+    "場地、時間、最晚入場的順序各語言相同。"
   ],
   "垃圾日和对邻居的安静时间": [
     "trash day and night life",
@@ -21456,10 +21456,10 @@
     "每人. 提前收養"
   ],
   "电话稿和网页都写上最晚入场": [
-    "HomeHomeAbout Us",
-    "홈회사 소개",
-    "关于我们的家",
-    "關於我們的家"
+    "Write last entry on both the phone script and the website",
+    "전화 스크립트와 웹 모두에 마지막 입장을 적습니다",
+    "电话稿和网页都写上最晚入场",
+    "電話稿和網頁都寫上最晚入場"
   ],
   "离店后的积分和下次预订": [
     "Points after check-out and your next booking",
@@ -21486,10 +21486,10 @@
     "語文"
   ],
   "请勿穿着泳衣或睡衣入座": [
-    "imsuits or water suits",
-    "imsuits or water suits",
-    "imsuits or water suits",
-    "imsuits or water suits"
+    "Do not sit down in a swimsuit or sleepwear.",
+    "수영복이나 잠옷 차림으로는 착석하지 마세요.",
+    "请勿穿着泳衣或睡衣入座。",
+    "請勿穿著泳衣或睡衣入座。"
   ],
   "请于11点前到一楼前台办理": [
     "11-point front door",
@@ -21498,10 +21498,10 @@
     "11分前門"
   ],
   "贵重物品和生鲜恕不寄存": [
-    "s and s",
-    "s and s",
-    "s and s",
-    "s and s"
+    "Valuables and perishable food cannot be stored.",
+    "귀중품과 신선식품은 맡길 수 없습니다.",
+    "贵重物品和生鲜恕不寄存。",
+    "貴重物品和生鮮恕不寄存。"
   ],
   "较空的时间": [
     "More empty time",
@@ -21510,10 +21510,10 @@
     "更多空閒時間"
   ],
   "过敏": [
-    "RECRUIT",
-    "관련 상품",
-    "转 正 文",
-    "轉 正 文"
+    "Allergies",
+    "알레르기",
+    "过敏",
+    "過敏"
   ],
   "运单在前台。16点揽收": [
     ". 16 points",
@@ -21522,10 +21522,10 @@
     "* 16點"
   ],
   "进货价和员工私人电话": [
-    "Company Profile",
-    "회사 소개",
-    "公司简介",
-    "公司簡介"
+    "Purchase prices and staff personal phone numbers",
+    "매입가와 직원 개인 전화번호",
+    "进货价和员工私人电话",
+    "進貨價和員工私人電話"
   ],
   "适用日期": [
     "Applicable dates",
@@ -21720,16 +21720,16 @@
     "標籤會在預覽、發佈或更新已發佈頁面時，從當前編輯語言自動譯成其他語言。"
   ],
   "ゲストナビは最大{count}件まで表示できます。言語切替はBusinessプランの機能です（ヘッダーの Language）。": [
-    "Guest navigation can show up to {count} links. Language switching is a Business plan feature (Language in the header).",
-    "게스트 내비게이션은 최대 {count}개까지 표시할 수 있습니다. 언어 전환은 Business 플랜 기능입니다(헤더의 Language).",
-    "访客导航最多可显示{count}个链接。语言切换是Business方案功能（页眉中的 Language）。",
-    "訪客導航最多可顯示{count}個連結。語言切換是Business方案功能（頁首中的 Language）。"
+    "Guest navigation can show up to {count} links. Language switching is a Business plan feature (the language control in the header).",
+    "게스트 내비게이션은 최대 {count}개까지 표시할 수 있습니다. 언어 전환은 Business 플랜 기능입니다(헤더의 언어 메뉴).",
+    "访客导航最多可显示{count}个链接。语言切换是 Business 方案功能（页眉中的语言切换）。",
+    "訪客導航最多可顯示{count}個連結。語言切換是 Business 方案功能（頁首中的語言切換）。"
   ],
   "Freeではゲストナビの表示リンクは最大{count}件です。言語切替・多言語はBusinessプランで利用できます（ヘッダーの Language）。": [
-    "On Free, guest navigation can show up to {count} links. Language switching and multilingual pages are on the Business plan (Language in the header).",
-    "Free에서는 게스트 내비게이션 표시 링크가 최대 {count}개입니다. 언어 전환과 다국어는 Business 플랜에서 이용할 수 있습니다(헤더의 Language).",
-    "Free方案下，访客导航最多显示{count}个链接。语言切换和多语言可在Business方案使用（页眉中的 Language）。",
-    "Free方案下，訪客導航最多顯示{count}個連結。語言切換和多語言可在Business方案使用（頁首中的 Language）。"
+    "On Free, guest navigation can show up to {count} links. Language switching and multilingual pages are on the Business plan (the language control in the header).",
+    "Free에서는 게스트 내비게이션 표시 링크가 최대 {count}개입니다. 언어 전환과 다국어는 Business 플랜에서 이용할 수 있습니다(헤더의 언어 메뉴).",
+    "Free 方案下，访客导航最多显示{count}个链接。语言切换和多语言可在 Business 方案使用（页眉中的语言切换）。",
+    "Free 方案下，訪客導航最多顯示{count}個連結。語言切換和多語言可在 Business 方案使用（頁首中的語言切換）。"
   ],
   "印刷テンプレート": [
     "Print template",
@@ -22545,7 +22545,7 @@
     "Active floors:",
     "운영 층수:",
     "运营楼层：",
-    "運營樓層："
+    "營運樓層："
   ],
   "所持金": [
     "Cash",
@@ -23181,7 +23181,7 @@
     "An 18-page guide based on kurekake-info.com.",
     "kurekake-info.com의 운영 방식을 반영한 18페이지 구성입니다.",
     "参照 kurekake-info.com 的实际运营方式，共 18 页。",
-    "參照 kurekake-info.com 的實際運營方式，共 18 頁。"
+    "參照 kurekake-info.com 的實際營運方式，共 18 頁。"
   ],
   "推定利用者数 {n}（テストアカウント {m} 件を除外）": [
     "Estimated users: {n} (excluding {m} test accounts)",
@@ -23470,5 +23470,845 @@
     "장소 {n}",
     "地点 {n}",
     "地點 {n}"
+  ],
+  "標準（システム）": [
+    "System default",
+    "시스템 기본값",
+    "系统默认",
+    "系統預設"
+  ],
+  "ゴシック体：Noto Sans JP（読みやすい標準）": [
+    "Noto Sans JP (sans serif)",
+    "Noto Sans JP (고딕체)",
+    "Noto Sans JP（黑体）",
+    "Noto Sans JP（黑體）"
+  ],
+  "丸ゴシック体：M PLUS Rounded 1c": [
+    "M PLUS Rounded 1c (rounded)",
+    "M PLUS Rounded 1c (둥근 고딕체)",
+    "M PLUS Rounded 1c（圆体）",
+    "M PLUS Rounded 1c（圓體）"
+  ],
+  "明朝体：Noto Serif JP": [
+    "Noto Serif JP (serif)",
+    "Noto Serif JP (명조체)",
+    "Noto Serif JP（宋体）",
+    "Noto Serif JP（明體）"
+  ],
+  "明朝体：しっぽり明朝（Shippori Mincho）": [
+    "Shippori Mincho (serif)",
+    "Shippori Mincho (명조체)",
+    "Shippori Mincho（宋体）",
+    "Shippori Mincho（明體）"
+  ],
+  "狭め": [
+    "Tight",
+    "좁게",
+    "紧凑",
+    "緊密"
+  ],
+  "広め": [
+    "Relaxed",
+    "넓게",
+    "较宽",
+    "較寬"
+  ],
+  "細字": [
+    "Light",
+    "가늘게",
+    "细体",
+    "細體"
+  ],
+  "太字": [
+    "Bold",
+    "굵게",
+    "粗体",
+    "粗體"
+  ],
+  "{label}のパレット": [
+    "{label} palette",
+    "{label} 팔레트",
+    "{label}调色板",
+    "{label}調色盤"
+  ],
+  "{label}のカラーコード": [
+    "{label} hex code",
+    "{label} 색상 코드",
+    "{label}色值",
+    "{label}色碼"
+  ],
+  "時計・時間": [
+    "Clock",
+    "시계",
+    "时钟",
+    "時鐘"
+  ],
+  "スパ・温泉": [
+    "Spa and hot springs",
+    "스파 및 온천",
+    "水疗与温泉",
+    "SPA 與溫泉"
+  ],
+  "車": [
+    "Car",
+    "자동차",
+    "汽车",
+    "汽車"
+  ],
+  "ピン": [
+    "Map pin",
+    "지도 핀",
+    "地图标记",
+    "地圖標記"
+  ],
+  "周辺": [
+    "Nearby",
+    "주변",
+    "周边",
+    "周邊"
+  ],
+  "ベル": [
+    "Bell",
+    "벨",
+    "铃铛",
+    "鈴鐺"
+  ],
+  "バス": [
+    "Bus",
+    "버스",
+    "公交车",
+    "公車"
+  ],
+  "歯ブラシ": [
+    "Toothbrush",
+    "칫솔",
+    "牙刷",
+    "牙刷"
+  ],
+  "ハンガー": [
+    "Hanger",
+    "옷걸이",
+    "衣架",
+    "衣架"
+  ],
+  "掃除": [
+    "Cleaning",
+    "청소",
+    "清洁",
+    "清潔"
+  ],
+  "ベッド": [
+    "Bed",
+    "침대",
+    "床",
+    "床"
+  ],
+  "情報（i）": [
+    "Information",
+    "정보",
+    "信息",
+    "資訊"
+  ],
+  "買い物袋": [
+    "Shopping bag",
+    "쇼핑백",
+    "购物袋",
+    "購物袋"
+  ],
+  "ギフト": [
+    "Gift",
+    "선물",
+    "礼物",
+    "禮物"
+  ],
+  "ベビー": [
+    "Baby",
+    "아기",
+    "婴儿",
+    "嬰兒"
+  ],
+  "シールド": [
+    "Shield",
+    "방패",
+    "盾牌",
+    "盾牌"
+  ],
+  "チェック": [
+    "Check mark",
+    "체크 표시",
+    "对勾",
+    "勾號"
+  ],
+  "比較": [
+    "Comparison",
+    "비교",
+    "对比",
+    "比較"
+  ],
+  "KPI・数値": [
+    "Key figures",
+    "주요 수치",
+    "关键指标",
+    "關鍵指標"
+  ],
+  "スイート": [
+    "Suite",
+    "스위트",
+    "套房",
+    "套房"
+  ],
+  "定員": [
+    "Capacity",
+    "정원",
+    "可住人数",
+    "入住人數"
+  ],
+  "設備": [
+    "Amenities",
+    "편의 시설",
+    "设施",
+    "設施"
+  ],
+  "おすすめ": [
+    "Recommended",
+    "추천",
+    "推荐",
+    "推薦"
+  ],
+  "公開更新": [
+    "Update published page",
+    "게시 내용 업데이트",
+    "更新已发布页面",
+    "更新已發佈頁面"
+  ],
+  "開頭放体验的集合地点": [
+    "Put the meeting point for the experience first",
+    "체험 집합 장소를 맨 앞에 두세요",
+    "开头先写体验的集合地点",
+    "開頭先寫體驗的集合地點"
+  ],
+  "ホテル案内ページを最短3分で公開": [
+    "Publish a hotel guest guide in as little as 3 minutes",
+    "호텔 이용 안내서를 최단 3분 만에 공개",
+    "最快 3 分钟发布酒店指南",
+    "最快 3 分鐘發布飯店指南"
+  ],
+  "1画面編集で即時更新 / QR運用対応": [
+    "Edit on one screen, update instantly, share by QR",
+    "한 화면에서 수정하고 바로 반영, QR로 운영",
+    "一屏编辑，即时更新，支持二维码运营",
+    "一畫面編輯，即時更新，支援 QR 營運"
+  ],
+  "会社名": [
+    "Company",
+    "회사명",
+    "公司",
+    "公司"
+  ],
+  "料金": [
+    "Price",
+    "요금",
+    "费用",
+    "費用"
+  ],
+  "台数": [
+    "Capacity",
+    "수용 대수",
+    "车位数",
+    "車位數"
+  ],
+  "強調ブロック": [
+    "Highlight block",
+    "강조 블록",
+    "强调模块",
+    "強調區塊"
+  ],
+  "公開前の要修正": [
+    "Fix before publishing",
+    "게시 전 수정 필요",
+    "发布前需要修改",
+    "發佈前需要修改"
+  ],
+  "プレビュー前の要修正": [
+    "Fix before preview",
+    "미리보기 전 수정 필요",
+    "预览前需要修改",
+    "預覽前需要修改"
+  ],
+  "プレビュー前の確認": [
+    "Check before preview",
+    "미리보기 전 확인",
+    "预览前确认",
+    "預覽前確認"
+  ],
+  "項目リストに項目がありません": [
+    "The item list has no items",
+    "항목 목록에 항목이 없습니다",
+    "项目列表中没有项目",
+    "專案列表中沒有項目"
+  ],
+  "項目リストの{n}行目が未入力です": [
+    "Row {n} of the item list is incomplete",
+    "항목 목록 {n}행이 입력되지 않았습니다",
+    "项目列表第{n}行尚未填写",
+    "專案列表第{n}列尚未填寫"
+  ],
+  "{type}のタイトルが空です": [
+    "{type} title is empty",
+    "{type} 제목이 비어 있습니다",
+    "{type}的标题为空",
+    "{type}的標題為空"
+  ],
+  "{type}の「{field}」が空です": [
+    "{type}: {field} is empty",
+    "{type}의 「{field}」가 비어 있습니다",
+    "{type}的「{field}」为空",
+    "{type}的「{field}」為空"
+  ],
+  "{label}の入力が空です": [
+    "{label} is empty",
+    "{label} 입력이 비어 있습니다",
+    "{label}尚未填写",
+    "{label}尚未填寫"
+  ],
+  "チェックアウトの補足が空です": [
+    "Check-out note is empty",
+    "체크아웃 보충 설명이 비어 있습니다",
+    "退房补充说明为空",
+    "退房補充說明為空"
+  ],
+  "トップ写真がありません": [
+    "Cover photo is missing",
+    "표지 사진이 없습니다",
+    "缺少封面图",
+    "缺少封面圖"
+  ],
+  "写真スライドに画像がありません": [
+    "The slideshow has no images",
+    "사진 슬라이드에 이미지가 없습니다",
+    "图片幻灯片中没有图片",
+    "圖片投影片中沒有圖片"
+  ],
+  "地図の住所が空です": [
+    "Map address is empty",
+    "지도 주소가 비어 있습니다",
+    "地图地址为空",
+    "地圖地址為空"
+  ],
+  "周辺スポットがありません": [
+    "No nearby spots",
+    "주변 장소가 없습니다",
+    "没有周边地点",
+    "沒有周邊地點"
+  ],
+  "周辺案内のスポット名が空です": [
+    "A nearby spot name is empty",
+    "주변 안내의 장소명이 비어 있습니다",
+    "周边指南的地点名称为空",
+    "周邊指南的地點名稱為空"
+  ],
+  "周辺案内のスポット名が空です（{count}件）": [
+    "Nearby spot names are empty ({count})",
+    "주변 안내의 장소명이 비어 있습니다({count}건)",
+    "周边指南的地点名称为空（{count}项）",
+    "周邊指南的地點名稱為空（{count}項）"
+  ],
+  "緊急連絡先の番号が空です": [
+    "Emergency contact numbers are empty",
+    "긴급 연락처 번호가 비어 있습니다",
+    "紧急联系电话为空",
+    "緊急聯絡電話為空"
+  ],
+  "連絡先の電話番号が空です": [
+    "Contact phone number is empty",
+    "연락처 전화번호가 비어 있습니다",
+    "联系电话为空",
+    "聯絡電話為空"
+  ],
+  "FAQに質問がありません": [
+    "FAQ has no questions",
+    "FAQ에 질문이 없습니다",
+    "常见问题中没有问题",
+    "常見問題中沒有問題"
+  ],
+  "画像がありません": [
+    "Image is missing",
+    "이미지가 없습니다",
+    "缺少图片",
+    "缺少圖片"
+  ],
+  "{label}の最終更新がありません": [
+    "{label} has no last update",
+    "{label}의 최종 업데이트가 없습니다",
+    "{label}没有最后更新时间",
+    "{label}沒有最後更新時間"
+  ],
+  "{label}が{hours}時間以上更新されていません": [
+    "{label} has not been updated for {hours} hours or more",
+    "{label}이 {hours}시간 이상 업데이트되지 않았습니다",
+    "{label}已超过{hours}小时未更新",
+    "{label}已超過{hours}小時未更新"
+  ],
+  "ゲストナビのページ先が未設定です": [
+    "A guest navigation page is not set",
+    "게스트 내비게이션의 페이지가 설정되지 않았습니다",
+    "住客导航的目标页面尚未设置",
+    "旅客導覽的目標頁面尚未設定"
+  ],
+  "ゲストナビのページ先が未設定です（{count}件）": [
+    "Guest navigation pages are not set ({count})",
+    "게스트 내비게이션의 페이지가 설정되지 않았습니다({count}건)",
+    "住客导航的目标页面尚未设置（{count}项）",
+    "旅客導覽的目標頁面尚未設定（{count}項）"
+  ],
+  "ゲストナビに存在しないページがあります": [
+    "Guest navigation links to a page that does not exist",
+    "게스트 내비게이션에 존재하지 않는 페이지가 있습니다",
+    "住客导航中有不存在的页面",
+    "旅客導覽中有不存在的頁面"
+  ],
+  "ゲストナビに存在しないページがあります（{count}件）": [
+    "Guest navigation links to pages that do not exist ({count})",
+    "게스트 내비게이션에 존재하지 않는 페이지가 있습니다({count}건)",
+    "住客导航中有不存在的页面（{count}项）",
+    "旅客導覽中有不存在的頁面（{count}項）"
+  ],
+  "ゲストナビの電話番号が空です": [
+    "Guest navigation phone number is empty",
+    "게스트 내비게이션 전화번호가 비어 있습니다",
+    "住客导航的电话号码为空",
+    "旅客導覽的電話號碼為空"
+  ],
+  "ブロックが1つもありません": [
+    "There are no blocks",
+    "블록이 하나도 없습니다",
+    "没有任何模块",
+    "沒有任何區塊"
+  ],
+  "余白・区切り以外のブロックがありません": [
+    "There are no blocks other than spacing and dividers",
+    "여백과 구분선 외의 블록이 없습니다",
+    "除空白和分隔线外没有其他模块",
+    "除空白與分隔線外沒有其他區塊"
+  ],
+  "本文が入ったブロックがありません": [
+    "No block has body text",
+    "본문이 있는 블록이 없습니다",
+    "没有包含正文的模块",
+    "沒有包含正文的區塊"
+  ],
+  "余白ブロックが連続しています": [
+    "Spacing blocks are consecutive",
+    "여백 블록이 연속되어 있습니다",
+    "空白模块连续出现",
+    "空白區塊連續出現"
+  ],
+  "ページタイトルが空です": [
+    "Page title is empty",
+    "페이지 제목이 비어 있습니다",
+    "页面标题为空",
+    "頁面標題為空"
+  ],
+  "{label}が{count}つあります": [
+    "There are {count} {label} blocks",
+    "{label}이 {count}개 있습니다",
+    "有{count}个{label}",
+    "有{count}個{label}"
+  ],
+  "朝食ブロックがありません（混雑のみ）": [
+    "Breakfast block is missing (crowd status only)",
+    "조식 블록이 없습니다(혼잡만 있음)",
+    "缺少早餐模块（仅有拥挤情况）",
+    "缺少早餐區塊（僅有人潮狀況）"
+  ],
+  "大浴場ブロックがありません（混雑のみ）": [
+    "Public bath block is missing (crowd status only)",
+    "대욕장 블록이 없습니다(혼잡만 있음)",
+    "缺少大浴场模块（仅有拥挤情况）",
+    "缺少大眾浴池區塊（僅有人潮狀況）"
+  ],
+  "見る": [
+    "View",
+    "보기",
+    "查看",
+    "查看"
+  ],
+  "ファイルを選択": [
+    "Choose file",
+    "파일 선택",
+    "选择文件",
+    "選擇檔案"
+  ],
+  "選択されていません": [
+    "No file selected",
+    "선택된 파일 없음",
+    "未选择文件",
+    "未選擇檔案"
+  ],
+  "システム": [
+    "System",
+    "시스템",
+    "系统",
+    "系統"
+  ],
+  "ページ: {id}": [
+    "Page: {id}",
+    "페이지: {id}",
+    "页面: {id}",
+    "頁面: {id}"
+  ],
+  "ユーザー: {id}": [
+    "User: {id}",
+    "사용자: {id}",
+    "用户: {id}",
+    "使用者: {id}"
+  ],
+  "招待: {id}": [
+    "Invite: {id}",
+    "초대: {id}",
+    "邀请: {id}",
+    "邀請: {id}"
+  ],
+  "公開申請: {id}": [
+    "Publication request: {id}",
+    "게시 요청: {id}",
+    "发布申请: {id}",
+    "發佈申請: {id}"
+  ],
+  "多言語翻訳を実行しました": [
+    "Ran multilingual translation",
+    "다국어 번역을 실행했습니다",
+    "已执行多语言翻译",
+    "已執行多語言翻譯"
+  ],
+  "Customer Portalセッションを生成しました": [
+    "Created a Customer Portal session",
+    "Customer Portal 세션을 생성했습니다",
+    "已创建 Customer Portal 会话",
+    "已建立 Customer Portal 工作階段"
+  ],
+  "インフォメーションを白紙で新規作成しました": [
+    "Created a blank information page",
+    "빈 안내 페이지를 새로 만들었습니다",
+    "已新建空白指南页面",
+    "已新增空白指南頁面"
+  ],
+  "スタッフ招待コードを無効化しました": [
+    "Disabled the staff invitation code",
+    "직원 초대 코드를 비활성화했습니다",
+    "已停用员工邀请码",
+    "已停用員工邀請碼"
+  ],
+  "ゲストナビを更新しました": [
+    "Updated guest navigation",
+    "게스트 탐색을 업데이트했습니다",
+    "已更新住客导航",
+    "已更新住客導覽"
+  ],
+  "ゲストナビをOFFにしました": [
+    "Turned guest navigation off",
+    "게스트 탐색을 껐습니다",
+    "已关闭住客导航",
+    "已關閉住客導覽"
+  ],
+  "checkout未完了リマインドから決済再開をクリックしました": [
+    "Clicked resume checkout from the incomplete-checkout reminder",
+    "결제 미완료 알림에서 결제 재개를 클릭했습니다",
+    "从未完成结账提醒中点击了继续结账",
+    "從未完成結帳提醒中點了繼續結帳"
+  ],
+  "インフォメーションを公開しました（{detail}）": [
+    "Published the information page ({detail})",
+    "안내 페이지를 게시했습니다({detail})",
+    "已发布指南页面（{detail}）",
+    "已發佈指南頁面（{detail}）"
+  ],
+  "インフォメーションを下書きに戻しました（{detail}）": [
+    "Returned the information page to draft ({detail})",
+    "안내 페이지를 임시저장으로 되돌렸습니다({detail})",
+    "已将指南页面恢复为草稿（{detail}）",
+    "已將指南頁面恢復為草稿（{detail}）"
+  ],
+  "インフォメーションを新規作成しました（{detail}）": [
+    "Created an information page ({detail})",
+    "안내 페이지를 새로 만들었습니다({detail})",
+    "已新建指南页面（{detail}）",
+    "已新增指南頁面（{detail}）"
+  ],
+  "インフォメーションを削除しました（{detail}）": [
+    "Deleted the information page ({detail})",
+    "안내 페이지를 삭제했습니다({detail})",
+    "已删除指南页面（{detail}）",
+    "已刪除指南頁面（{detail}）"
+  ],
+  "テンプレートを選択しました（{detail}）": [
+    "Selected a template ({detail})",
+    "템플릿을 선택했습니다({detail})",
+    "已选择模板（{detail}）",
+    "已選擇範本（{detail}）"
+  ],
+  "施設名を更新しました（{detail}）": [
+    "Updated the facility name ({detail})",
+    "시설명을 업데이트했습니다({detail})",
+    "已更新设施名称（{detail}）",
+    "已更新設施名稱（{detail}）"
+  ],
+  "契約プランを更新しました（{detail}）": [
+    "Updated the subscription plan ({detail})",
+    "계약 요금제를 업데이트했습니다({detail})",
+    "已更新订阅方案（{detail}）",
+    "已更新訂閱方案（{detail}）"
+  ],
+  "スタッフ招待コードを発行しました（{detail}）": [
+    "Issued a staff invitation code ({detail})",
+    "직원 초대 코드를 발급했습니다({detail})",
+    "已发放员工邀请码（{detail}）",
+    "已發放員工邀請碼（{detail}）"
+  ],
+  "招待コードで施設に参加しました（{detail}）": [
+    "Joined the facility with an invitation code ({detail})",
+    "초대 코드로 시설에 참여했습니다({detail})",
+    "已使用邀请码加入设施（{detail}）",
+    "已使用邀請碼加入設施（{detail}）"
+  ],
+  "公開申請を作成しました（{detail}）": [
+    "Created a publication request ({detail})",
+    "게시 요청을 만들었습니다({detail})",
+    "已创建发布申请（{detail}）",
+    "已建立發佈申請（{detail}）"
+  ],
+  "公開申請を承認して公開しました（{detail}）": [
+    "Approved and published a publication request ({detail})",
+    "게시 요청을 승인하고 게시했습니다({detail})",
+    "已批准并发布申请（{detail}）",
+    "已核准並發佈申請（{detail}）"
+  ],
+  "公開申請を却下しました（{detail}）": [
+    "Rejected a publication request ({detail})",
+    "게시 요청을 거절했습니다({detail})",
+    "已拒绝发布申请（{detail}）",
+    "已拒絕發佈申請（{detail}）"
+  ],
+  "アップグレード導線をクリックしました（{detail}）": [
+    "Clicked an upgrade link ({detail})",
+    "업그레이드 경로를 클릭했습니다({detail})",
+    "已点击升级入口（{detail}）",
+    "已點擊升級入口（{detail}）"
+  ],
+  "再開導線をクリックしました（{detail}）": [
+    "Clicked a resume link ({detail})",
+    "재개 경로를 클릭했습니다({detail})",
+    "已点击恢复入口（{detail}）",
+    "已點擊恢復入口（{detail}）"
+  ],
+  "公開後共有をクリックしました（{detail}）": [
+    "Clicked share after publishing ({detail})",
+    "게시 후 공유를 클릭했습니다({detail})",
+    "已在发布后点击分享（{detail}）",
+    "已在發佈後點擊分享（{detail}）"
+  ],
+  "休眠通知テンプレをコピーしました（{detail}）": [
+    "Copied a dormancy notice template ({detail})",
+    "휴면 알림 템플릿을 복사했습니다({detail})",
+    "已复制休眠通知模板（{detail}）",
+    "已複製休眠通知範本（{detail}）"
+  ],
+  "テンプレお気に入りを更新しました（{detail}）": [
+    "Updated a template favorite ({detail})",
+    "템플릿 즐겨찾기를 업데이트했습니다({detail})",
+    "已更新模板收藏（{detail}）",
+    "已更新範本收藏（{detail}）"
+  ],
+  "休眠通知を送信しました（{detail}）": [
+    "Sent a dormancy notice ({detail})",
+    "휴면 알림을 보냈습니다({detail})",
+    "已发送休眠通知（{detail}）",
+    "已傳送休眠通知（{detail}）"
+  ],
+  "休眠通知の反応を記録しました（{detail}）": [
+    "Recorded a dormancy notice response ({detail})",
+    "휴면 알림 반응을 기록했습니다({detail})",
+    "已记录休眠通知反馈（{detail}）",
+    "已記錄休眠通知回應（{detail}）"
+  ],
+  "再開勝ち導線を固定しました（{detail}）": [
+    "Locked the winning resume path ({detail})",
+    "재개 성공 경로를 고정했습니다({detail})",
+    "已固定恢复成功路径（{detail}）",
+    "已固定恢復成功路徑（{detail}）"
+  ],
+  "Pro転換の阻害要因を記録しました（{detail}）": [
+    "Recorded a Pro conversion blocker ({detail})",
+    "Pro 전환 저해 요인을 기록했습니다({detail})",
+    "已记录 Pro 转化阻碍因素（{detail}）",
+    "已記錄 Pro 轉換阻礙因素（{detail}）"
+  ],
+  "ページを全削除しました（{detail}）": [
+    "Deleted all pages ({detail})",
+    "페이지를 모두 삭제했습니다({detail})",
+    "已删除全部页面（{detail}）",
+    "已刪除全部頁面（{detail}）"
+  ],
+  "DEV Business override を DB 契約へ反映しました（{detail}）": [
+    "Applied the DEV Business override to the database subscription ({detail})",
+    "DEV Business override를 DB 계약에 반영했습니다({detail})",
+    "已将 DEV Business 覆盖写入数据库订阅（{detail}）",
+    "已將 DEV Business 覆寫寫入資料庫訂閱（{detail}）"
+  ],
+  "初回公開ウィザード: {action}": [
+    "First-publish wizard: {action}",
+    "첫 게시 마법사: {action}",
+    "首次发布向导: {action}",
+    "首次發佈精靈: {action}"
+  ],
+  "Infomii 分析データエクスポート": [
+    "Infomii analytics export",
+    "Infomii 분석 데이터 내보내기",
+    "Infomii 分析数据导出",
+    "Infomii 分析資料匯出"
+  ],
+  "出力日時": [
+    "Exported at",
+    "내보낸 시각",
+    "导出时间",
+    "匯出時間"
+  ],
+  "サマリー": [
+    "Summary",
+    "요약",
+    "摘要",
+    "摘要"
+  ],
+  "総ページビュー（直近30日）": [
+    "Total page views (last 30 days)",
+    "총 페이지뷰(최근 30일)",
+    "总页面浏览量（近30天）",
+    "總頁面瀏覽量（近30天）"
+  ],
+  "QR経由（本日）": [
+    "via QR (today)",
+    "QR을 통해 (오늘)",
+    "通过QR（今天）",
+    "通過QR（今天）"
+  ],
+  "日付": [
+    "Date",
+    "날짜",
+    "日期",
+    "日期"
+  ],
+  "国・地域別": [
+    "By country/region",
+    "국가·지역별",
+    "按国家/地区",
+    "按國家/地區"
+  ],
+  "国・地域": [
+    "Country/region",
+    "국가·지역",
+    "国家/地区",
+    "國家/地區"
+  ],
+  "人気ページ（直近7日・上位）": [
+    "Top pages (last 7 days)",
+    "인기 페이지(최근 7일·상위)",
+    "热门页面（近7天·前列）",
+    "熱門頁面（近7天·前列）"
+  ],
+  "順位": [
+    "Rank",
+    "순위",
+    "排名",
+    "排名"
+  ],
+  "日時": [
+    "Date and time",
+    "일시",
+    "日期时间",
+    "日期時間"
+  ],
+  "操作": [
+    "Action",
+    "작업",
+    "操作",
+    "操作"
+  ],
+  "対象種別": [
+    "Target type",
+    "대상 유형",
+    "对象类型",
+    "對象類型"
+  ],
+  "対象ID": [
+    "Target ID",
+    "대상 ID",
+    "对象 ID",
+    "對象 ID"
+  ],
+  "Checkout中止: すでに有料プランです": [
+    "Checkout stopped: already on a paid plan",
+    "Checkout 중단: 이미 유료 요금제입니다",
+    "已停止结账：当前已是付费方案",
+    "已停止結帳：目前已是付費方案"
+  ],
+  "Checkout中止: 非オーナーによる課金操作": [
+    "Checkout stopped: billing action by a non-owner",
+    "Checkout 중단: 소유자가 아닌 사용자의 결제 작업",
+    "已停止结账：非所有者执行了计费操作",
+    "已停止結帳：非擁有者執行了計費操作"
+  ],
+  "Checkout中止: 有料契約中だがStripe顧客情報が未設定": [
+    "Checkout stopped: paid plan is active but Stripe customer details are missing",
+    "Checkout 중단: 유료 계약 중이지만 Stripe 고객 정보가 없습니다",
+    "已停止结账：已是付费合约，但尚未设置 Stripe 客户信息",
+    "已停止結帳：已是付費合約，但尚未設定 Stripe 客戶資訊"
+  ],
+  "Checkout要求をPortalへリダイレクトしました": [
+    "Redirected the checkout request to the billing portal",
+    "Checkout 요청을 결제 포털로 리디렉션했습니다",
+    "已将结账请求重定向到账单门户",
+    "已將結帳請求重新導向至帳單入口"
+  ],
+  "Checkoutセッションを生成しました": [
+    "Created a checkout session",
+    "Checkout 세션을 생성했습니다",
+    "已创建结账会话",
+    "已建立結帳工作階段"
+  ],
+  "メンバーを削除しました": [
+    "Removed a member",
+    "멤버를 삭제했습니다",
+    "已移除成员",
+    "已移除成員"
+  ],
+  "ゲスト下タブナビを更新しました": [
+    "Updated the guest bottom tab navigation",
+    "게스트 하단 탭 탐색을 업데이트했습니다",
+    "已更新住客底部标签导航",
+    "已更新住客底部標籤導覽"
+  ],
+  "ログインしました": [
+    "Signed in",
+    "로그인했습니다",
+    "已登录",
+    "已登入"
+  ],
+  "公開ページ速度計測: {metric} {ms}ms": [
+    "Public page speed: {metric} {ms}ms",
+    "공개 페이지 속도: {metric} {ms}ms",
+    "公开页面速度：{metric} {ms}ms",
+    "公開頁面速度：{metric} {ms}ms"
+  ],
+  "Portal例外: {detail}": [
+    "Portal error: {detail}",
+    "Portal 오류: {detail}",
+    "门户错误：{detail}",
+    "入口錯誤：{detail}"
+  ],
+  "Apple IAP 検証失敗: {detail}": [
+    "Apple IAP verification failed: {detail}",
+    "Apple IAP 검증 실패: {detail}",
+    "Apple IAP 验证失败：{detail}",
+    "Apple IAP 驗證失敗：{detail}"
   ]
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { useSiteText } from "@/components/SiteLanguage";
 import type { CSSProperties, ReactNode } from "react";
 
 export type StyleChoiceOption = {
@@ -32,10 +33,11 @@ export function StyleChoiceBar({
   ariaLabel,
   className = "",
 }: StyleChoiceBarProps) {
+  const tr = useSiteText();
   return (
     <div
       role="radiogroup"
-      aria-label={ariaLabel}
+      aria-label={ariaLabel && tr(ariaLabel)}
       className={"flex flex-wrap gap-1 " + className}
     >
       {options.map((opt) => {
@@ -46,8 +48,8 @@ export function StyleChoiceBar({
             type="button"
             role="radio"
             aria-checked={active}
-            aria-label={opt.ariaLabel}
-            title={opt.title ?? opt.ariaLabel}
+            aria-label={tr(opt.ariaLabel)}
+            title={tr(opt.title ?? opt.ariaLabel)}
             onClick={() => onChange(opt.value)}
             className={
               "inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded-md border px-2 text-xs transition " +
@@ -61,7 +63,7 @@ export function StyleChoiceBar({
                 {opt.icon}
               </span>
             ) : (
-              <span style={opt.labelStyle}>{opt.label}</span>
+              <span style={opt.labelStyle}>{opt.label && tr(opt.label)}</span>
             )}
           </button>
         );
@@ -93,6 +95,7 @@ export function StyleStepSlider({
   className = "",
   showAllLabels = false,
 }: StyleStepSliderProps) {
+  const tr = useSiteText();
   // Prefer explicit 標準 stop; fall back to empty-value stop, then first.
   const standardIdx = options.findIndex((o) => o.label === "標準");
   const emptyIdx = options.findIndex((o) => o.value === "");
@@ -116,7 +119,7 @@ export function StyleStepSlider({
             transform: labelTransform,
           }}
         >
-          {current?.label ?? current?.title ?? ""}
+          {tr(current?.label ?? current?.title ?? "")}
         </span>
       </div>
       <input
@@ -125,8 +128,8 @@ export function StyleStepSlider({
         max={max}
         step={1}
         value={idx}
-        aria-label={ariaLabel}
-        aria-valuetext={current?.ariaLabel ?? current?.label ?? ""}
+        aria-label={ariaLabel && tr(ariaLabel)}
+        aria-valuetext={tr(current?.ariaLabel ?? current?.label ?? "")}
         onChange={(e) => {
           const next = options[Number(e.target.value)];
           if (next) onChange(next.value);
@@ -135,8 +138,8 @@ export function StyleStepSlider({
       />
       {!showAllLabels ? (
         <div className="mt-0.5 flex justify-between px-0.5 text-[10px] text-slate-400">
-          <span>{options[0]?.label}</span>
-          <span>{options[max]?.label}</span>
+          <span>{options[0]?.label && tr(options[0]?.label)}</span>
+          <span>{options[max]?.label && tr(options[max]?.label)}</span>
         </div>
       ) : (
         <div className="mt-1 flex justify-between gap-1 px-0.5">
@@ -149,9 +152,9 @@ export function StyleStepSlider({
                 "min-w-0 flex-1 whitespace-nowrap text-center text-[10px] transition " +
                 (i === idx ? "font-semibold text-slate-800" : "text-slate-400 hover:text-slate-600")
               }
-              aria-label={opt.ariaLabel}
+              aria-label={tr(opt.ariaLabel)}
             >
-              {opt.label}
+              {opt.label && tr(opt.label)}
             </button>
           ))}
         </div>

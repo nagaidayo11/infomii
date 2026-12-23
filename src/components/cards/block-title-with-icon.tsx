@@ -31,11 +31,11 @@ export function BlockTitleWithIcon({
   }
 
   return (
-    <div className="flex items-start gap-2.5">
+    <div className="inline-flex max-w-full items-start gap-2.5 align-top text-left">
       <span className="mt-0.5 flex shrink-0 text-slate-600" aria-hidden>
         <LineIcon name={name} className="h-[1.15em] w-[1.15em]" style={titleStyle} />
       </span>
-      <p className={`min-w-0 flex-1 ${titleClassName}`} style={titleStyle}>
+      <p className={`min-w-0 ${titleClassName}`} style={titleStyle}>
         {children}
       </p>
     </div>

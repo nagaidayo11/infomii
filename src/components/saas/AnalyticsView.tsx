@@ -1,6 +1,6 @@
 "use client";
 
-import { useSiteText } from "@/components/SiteLanguage";
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 
 import Link from "next/link";
 import { triggerAnalyticsCsvDownload } from "@/lib/analytics-csv-export";
@@ -59,6 +59,7 @@ function SimpleBarRow({
  */
 export function AnalyticsView() {
   const tr = useSiteText();
+  const lang = useSiteLanguage();
   const { isAppShell } = useClientShell();
   const dashboard = useAnalyticsDashboard();
 
@@ -142,7 +143,7 @@ export function AnalyticsView() {
           {plan === "business" && !loading ? (
             <button
               type="button"
-              onClick={() => triggerAnalyticsCsvDownload(metrics, pageViews)}
+              onClick={() => triggerAnalyticsCsvDownload(metrics, pageViews, lang)}
               className="app-button-native inline-flex min-h-[44px] items-center justify-center rounded-md border border-[#e6e8eb] bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 sm:min-h-0"
             >
               {tr("CSVをダウンロード（Business）")}

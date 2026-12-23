@@ -311,12 +311,12 @@ export function MenuTimeBandNativeSettings({
 const GRID_MIN = 2;
 const GRID_MAX = 6;
 
-function normalizeRows(rawRows: unknown, columns: number): string[][] {
+function normalizeRows(rawRows: unknown, columns: number): LocalizedString[][] {
   if (!Array.isArray(rawRows)) return [];
   return rawRows
     .filter((row) => Array.isArray(row))
     .map((row) => {
-      const next = (row as unknown[]).slice(0, columns).map((cell) => String(cell ?? ""));
+      const next = (row as unknown[]).slice(0, columns).map((cell) => (cell ?? "") as LocalizedString);
       while (next.length < columns) next.push("");
       return next;
     });
@@ -350,7 +350,7 @@ export function MenuGridNativeSettings({
     });
     onPatchContent({ columns: clamped, rows: nextRows });
   };
-  const setRows = (nextRows: string[][]) => onPatchContent({ columns, rows: nextRows });
+  const setRows = (nextRows: LocalizedString[][]) => onPatchContent({ columns, rows: nextRows });
 
   return (
     <div className="app-native-settings space-y-5">
@@ -464,10 +464,10 @@ export function MenuGridNativeSettings({
                         {hasHeader && ri === 0 ? tr("列{n}（ヘッダー）").replace("{n}", String(ci + 1)) : tr("列{n}").replace("{n}", String(ci + 1))}
                       </AppFieldLabel>
                       <AppFieldInput
-                        value={cell}
+                        value={readJaText(cell)}
                         onChange={(e) => {
                           const next = rows.map((r) => [...r]);
-                          next[ri][ci] = e.target.value;
+                          next[ri][ci] = writeEditorSource(next[ri][ci], e.target.value, getEditorContentLocale());
                           setRows(next);
                         }}
                         placeholder="—"

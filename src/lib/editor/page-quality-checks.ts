@@ -27,8 +27,11 @@ export type PageQualitySeverity = "error" | "warning";
 export type PageQualityFinding = {
   severity: PageQualitySeverity;
   code: string;
+  /** Japanese source string; UI translates this with the site dictionary. */
   message: string;
   cardId?: string;
+  /** Values substituted into `{name}` placeholders in `message`. */
+  params?: Record<string, string>;
 };
 
 export type PageQualityCheckOptions = {
@@ -140,8 +143,9 @@ function checkFacilityInfoRows(card: EditorCard, out: PageQualityFinding[]): voi
     out.push({
       severity: "error",
       code: `${card.type}_title_empty`,
-      message: `${typeLabel}のタイトルが空です`,
+      message: "{type}のタイトルが空です",
       cardId: card.id,
+      params: { type: typeLabel },
     });
   }
 
@@ -153,8 +157,9 @@ function checkFacilityInfoRows(card: EditorCard, out: PageQualityFinding[]): voi
     out.push({
       severity: "error",
       code: `${card.type}_${field.key}_empty`,
-      message: `${typeLabel}の「${fieldLabel}」が空です`,
+      message: "{type}の「{field}」が空です",
       cardId: card.id,
+      params: { type: typeLabel, field: fieldLabel },
     });
   }
 }
@@ -172,8 +177,9 @@ function checkRequiredTextFields(card: EditorCard, out: PageQualityFinding[]): v
       out.push({
         severity: "error",
         code: `${rule.type}_${key}_empty`,
-        message: `${rule.label}の入力が空です`,
+        message: "{label}の入力が空です",
         cardId: card.id,
+        params: { label: rule.label },
       });
     }
   }
@@ -197,8 +203,9 @@ function checkRequiredTextFields(card: EditorCard, out: PageQualityFinding[]): v
           out.push({
             severity: "error",
             code: "info_row_incomplete",
-            message: `項目リストの${i + 1}行目が未入力です`,
+            message: "項目リストの{n}行目が未入力です",
             cardId: card.id,
+            params: { n: String(i + 1) },
           });
         }
       });
@@ -287,8 +294,9 @@ function checkNearby(card: EditorCard, out: PageQualityFinding[]): void {
       message:
         unnamed === 1
           ? "周辺案内のスポット名が空です"
-          : `周辺案内のスポット名が空です（${unnamed}件）`,
+          : "周辺案内のスポット名が空です（{count}件）",
       cardId: card.id,
+      params: unnamed === 1 ? undefined : { count: String(unnamed) },
     });
   }
 }
@@ -382,8 +390,9 @@ function checkLiveOpsCrowd(
     out.push({
       severity: "warning",
       code: "live_ops_updated_at_missing",
-      message: `${label}の最終更新がありません`,
+      message: "{label}の最終更新がありません",
       cardId: card.id,
+      params: { label },
     });
     return;
   }
@@ -392,8 +401,9 @@ function checkLiveOpsCrowd(
     out.push({
       severity: "warning",
       code: "live_ops_stale",
-      message: `${label}が${hours}時間以上更新されていません`,
+      message: "{label}が{hours}時間以上更新されていません",
       cardId: card.id,
+      params: { label, hours: String(hours) },
     });
   }
 }
@@ -429,7 +439,8 @@ function checkGuestNav(
       message:
         emptySlug === 1
           ? "ゲストナビのページ先が未設定です"
-          : `ゲストナビのページ先が未設定です（${emptySlug}件）`,
+          : "ゲストナビのページ先が未設定です（{count}件）",
+      params: emptySlug === 1 ? undefined : { count: String(emptySlug) },
     });
   }
   if (unknownSlug > 0) {
@@ -439,7 +450,8 @@ function checkGuestNav(
       message:
         unknownSlug === 1
           ? "ゲストナビに存在しないページがあります"
-          : `ゲストナビに存在しないページがあります（${unknownSlug}件）`,
+          : "ゲストナビに存在しないページがあります（{count}件）",
+      params: unknownSlug === 1 ? undefined : { count: String(unknownSlug) },
     });
   }
   if (emptyPhone > 0) {
@@ -531,8 +543,9 @@ function checkDuplicateLiveOps(cards: EditorCard[], out: PageQualityFinding[]): 
     out.push({
       severity: "warning",
       code: "live_ops_duplicate",
-      message: `${label}が${count}つあります`,
+      message: "{label}が{count}つあります",
       cardId: firstId,
+      params: { label, count: String(count) },
     });
   }
 }

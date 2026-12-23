@@ -28,13 +28,13 @@ const japaneseMetadata: Metadata = {
     url: `${appUrl}/lp/spa`,
     title: "温浴・スパ向けインフォメーション | Infomii",
     description: "混雑時の案内やハウスルールをQRで統一。スマホからその場で更新。",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image?lang=ja"],
   },
   twitter: {
     card: "summary_large_image",
     title: "温浴・スパ向けインフォメーション | Infomii",
     description: "紙の案内をスマホへ。無料ではじめられます。",
-    images: ["/twitter-image"],
+    images: ["/twitter-image?lang=ja"],
   },
 };
 
@@ -54,11 +54,13 @@ export async function generateMetadata(): Promise<Metadata> {
       ...japaneseMetadata.openGraph, locale: ogLocale[lang], url: alternates.canonical,
       title: tr("温浴・スパ向けインフォメーション | Infomii"),
       description: tr("混雑時の案内やハウスルールをQRで統一。スマホからその場で更新。"),
+      images: [languagePath("/opengraph-image", lang)],
     },
     twitter: {
       card: "summary_large_image",
       title: tr("温浴・スパ向けインフォメーション | Infomii"),
       description: tr("紙の案内をスマホへ。無料ではじめられます。"),
+      images: [languagePath("/twitter-image", lang)],
     },
   };
 }

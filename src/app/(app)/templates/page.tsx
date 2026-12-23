@@ -1,6 +1,7 @@
 "use client";
 
 import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
+import { localizeTemplatePreviewContent } from "@/lib/template-preview-locale";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
@@ -355,6 +356,7 @@ function usePreviewPaintReady(enabled: boolean, nonce: string) {
  */
 export default function TemplatesPage() {
   const tr = useSiteText();
+  const lang = useSiteLanguage();
   const clientShell = useClientShell();
   const { isAppShell } = clientShell;
   const router = useRouter();
@@ -604,10 +606,13 @@ export default function TemplatesPage() {
     return stripDeprecatedIconCards(template.cards ?? []).map((card, index) => ({
       id: `${template.id}-${index}`,
       type: (card.type ?? "text") as CardType,
-      content: normalizeTemplatePreviewContent(
-        (card.type ?? "text") as CardType,
-        card.content,
-        template,
+      content: localizeTemplatePreviewContent(
+        normalizeTemplatePreviewContent(
+          (card.type ?? "text") as CardType,
+          card.content,
+          template,
+        ),
+        lang,
       ),
       order: typeof card.order === "number" ? card.order : index,
     }));

@@ -29,12 +29,16 @@ function clampColumns(value: unknown): number {
   return Math.min(MAX_COLUMNS, Math.max(MIN_COLUMNS, Math.round(parsed)));
 }
 
-function normalizeRows(raw: unknown, columns: number): string[][] {
+function cellText(cell: unknown, locale: string): string {
+  return getLocalizedContent(cell as LocalizedString, locale).trim();
+}
+
+function normalizeRows(raw: unknown, columns: number, locale: string): string[][] {
   if (!Array.isArray(raw)) return [];
   return raw
     .filter((row) => Array.isArray(row))
     .map((row) => {
-      const cells = (row as unknown[]).slice(0, columns).map((cell) => String(cell ?? "").trim());
+      const cells = (row as unknown[]).slice(0, columns).map((cell) => cellText(cell, locale));
       while (cells.length < columns) cells.push("");
       return cells;
     })
@@ -55,7 +59,7 @@ export function MenuGridCard({ card, locale = "ja" }: MenuGridCardProps) {
   const bind = { editable: editor.editable, onActivate: editor.onActivate };
   const title = getLocalizedContent(c?.title as LocalizedString | undefined, locale);
   const columns = clampColumns(c?.columns);
-  const rows = normalizeRows(c?.rows, columns);
+  const rows = normalizeRows(c?.rows, columns, locale);
   const hasHeader = c?.hasHeader !== false;
   const showBorder = c?.showBorder !== false;
   const cellPaddingClass = getCellPaddingClass(c?.cellPadding);

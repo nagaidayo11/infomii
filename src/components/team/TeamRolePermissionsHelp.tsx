@@ -32,8 +32,8 @@ export function TeamRolePermissionsHelp({ className = "" }: { className?: string
             key={role.title}
             className="rounded-lg border border-slate-100 bg-slate-50/80 px-3 py-2"
           >
-            <p className="text-xs font-semibold text-slate-800">{role.title}</p>
-            <p className="mt-0.5 text-[11px] leading-relaxed text-slate-600">{role.body}</p>
+            <p className="text-xs font-semibold text-slate-800">{tr(role.title)}</p>
+            <p className="mt-0.5 text-[11px] leading-relaxed text-slate-600">{tr(role.body)}</p>
           </div>
         ))}
       </div>

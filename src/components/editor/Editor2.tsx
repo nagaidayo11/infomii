@@ -1965,7 +1965,7 @@ export function Editor2({
                   }
                   style={opt.value ? { fontFamily: opt.value } : undefined}
                 >
-                  {opt.label}
+                  {tr(opt.label)}
                 </button>
               ))}
             </div>

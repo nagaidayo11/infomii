@@ -171,6 +171,14 @@
   margin-bottom: var(--app-gap-sm);
 }
 
+/* Keep the icon and title together when the card is center-aligned. */
+[data-client-shell="app"] .app-section-header:not(:has(> .ml-auto)) {
+  display: inline-flex;
+  max-width: 100%;
+  vertical-align: top;
+  text-align: left;
+}
+
 [data-client-shell="app"] .app-section-header__icon {
   display: inline-flex;
   align-items: center;

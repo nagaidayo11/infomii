@@ -20,9 +20,9 @@ export function buildLineShareUrl(message: string): string {
 export function buildXShareUrl(
   pageTitle: string,
   publicUrl: string,
-  options?: { shell?: "web" | "app" },
+  options?: { shell?: "web" | "app"; message?: string },
 ): string {
-  const message = buildPublishShareMessage(pageTitle, publicUrl, options);
+  const message = options?.message ?? buildPublishShareMessage(pageTitle, publicUrl, options);
   const text = message.split("\n")[0] ?? (pageTitle.trim() || "Infomii");
   return `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(publicUrl)}`;
 }

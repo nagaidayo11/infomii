@@ -23,7 +23,7 @@ export function AppSectionHeader({
   return (
     <div className={"app-section-header " + className}>
       {icon ? <span className="app-section-header__icon">{icon}</span> : null}
-      <Tag className="app-section-header__title min-w-0 flex-1">{title}</Tag>
+      <Tag className={"app-section-header__title min-w-0" + (trailing ? " flex-1" : "")}>{title}</Tag>
       {trailing ? <div className="ml-auto shrink-0">{trailing}</div> : null}
     </div>
   );

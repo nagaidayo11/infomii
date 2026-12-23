@@ -111,7 +111,7 @@
     "See Business",
     "Business 보기",
     "查看 Business",
-    "檢視 Business"
+    "查看 Business"
   ],
   "Freeでまず1ページ公開してから広げられる": [
     "Publish one page on Free, then expand",
@@ -225,13 +225,13 @@
     "Yes. Start with one Free page and run it with just the activity list and whether booking is required.",
     "네. Free로 1페이지부터 시작해 체험 메뉴와 예약 필요 여부만 올려도 운영할 수 있습니다.",
     "可以。先用 Free 做一页，只放体验项目和是否需要预约也能运营。",
-    "可以。先用 Free 做一頁，只放體驗專案和是否需要預約也能運營。"
+    "可以。先用 Free 做一頁，只放體驗專案和是否需要預約也能營運。"
   ],
   "はい。Freeで1ページから始め、入浴ルールと営業時間だけ載せても運用できます。": [
     "Yes. Start with one Free page and run it with just the bathing rules and hours.",
     "네. Free로 1페이지부터 시작해 입욕 규칙과 영업시간만 올려도 운영할 수 있습니다.",
     "可以。先用 Free 做一页，只放入浴规则和营业时间也能运营。",
-    "可以。先用 Free 做一頁，只放入浴規則和營業時間也能運營。"
+    "可以。先用 Free 做一頁，只放入浴規則和營業時間也能營運。"
   ],
   "はい。チェックイン案内・ハウスルール・周辺情報など、少人数運用でもQR1つで案内をまとめられます。": [
     "Yes. Check-in notes, house rules, and nearby information can sit behind one QR code, even with a small team.",
@@ -261,7 +261,7 @@
     "Make one page and publish it",
     "먼저 하나 만들어 공개하기",
     "先做一个并发布",
-    "先做一個併發布"
+    "先做一個並發布"
   ],
   "まずFreeで試してからでもOK": [
     "You can try Free first",
@@ -291,7 +291,7 @@
     "Digitize the bathing cautions, hours, and changing-room notes first, and point the room and changing-room QR codes to the same URL.",
     "먼저 입욕 주의, 시간, 탈의 안내 세 가지를 디지털로 바꾸고, 객실과 탈의실 QR을 같은 URL로 맞추면 효과가 나기 쉽습니다.",
     "先把入浴注意、时间和更衣说明数字化，并让客房与更衣室的二维码指向同一链接，效果通常更明显。",
-    "先把入浴注意、時間和更衣說明數字化，並讓客房與更衣室的QR Code 指向同一連結，效果通常更明顯。"
+    "先把入浴注意、時間和更衣說明數位化，並讓客房與更衣室的QR Code 指向同一連結，效果通常更明顯。"
   ],
   "アクティビティと送迎案内を整理": [
     "Organize activities and shuttle information",
@@ -411,7 +411,7 @@
     "Team invites and role permissions",
     "팀 초대와 권한 관리",
     "团队邀请与权限管理",
-    "團隊邀請與許可權管理"
+    "團隊邀請與權限管理"
   ],
   "テンプレから始めて、必要な項目だけ足す運用。IT専任がいなくても更新できます。": [
     "Start from a template and add only what you need. Updates do not require a dedicated IT person.",
@@ -501,7 +501,7 @@
     "Guest-guide operations for hotels",
     "호텔용 안내 운영",
     "面向酒店的指南运营",
-    "面向飯店的指南運營"
+    "面向飯店的指南營運"
   ],
   "ホテル向けテンプレから始めて、今日聞かれやすい項目だけ整えれば公開できます。": [
     "Start from a hotel template, fill in the questions guests ask today, and publish.",
@@ -609,7 +609,7 @@
     "Run the main languages together (Business)",
     "주요 언어를 함께 운영할 수 있습니다(Business)",
     "可统一运营主要语言（Business）",
-    "可統一運營主要語言（Business）"
+    "可統一營運主要語言（Business）"
   ],
   "体験メニューの情報がバラつかない": [
     "Activity details stay consistent",
@@ -651,7 +651,7 @@
     "From creation and publishing to on-site updates, languages, permissions, and improvement. The front desk can run it without a dedicated IT person.",
     "작성부터 공개, 현장 수정, 다국어, 권한, 개선까지. IT 전담이 없어도 프런트가 주도해 운영할 수 있습니다.",
     "从制作、发布到现场更新、多语言、权限和改进。没有专职IT，前台也能主导运营。",
-    "從製作、發佈到現場更新、多語言、許可權和改進。沒有專職IT，櫃檯也能主導運營。"
+    "從製作、發佈到現場更新、多語言、權限和改進。沒有專職IT，櫃檯也能主導營運。"
   ],
   "入浴マナーや禁止事項を主要言語でそろえられます（多言語反映はBusiness）。": [
     "Bathing etiquette and prohibited items can be prepared in the main languages. Multilingual publishing is on Business.",
@@ -723,7 +723,7 @@
     "Analytics CSV and operational controls",
     "분석 CSV와 운영 통제",
     "分析CSV与运营管控",
-    "分析CSV與運營管控"
+    "分析CSV與營運管控"
   ],
   "動的ブロック（期間・時間帯）": [
     "Dynamic blocks for dates and time slots",
@@ -783,7 +783,7 @@
     "Run languages, a team, and the property together",
     "다국어, 팀, 시설 단위로 운영하기",
     "按多语言、团队和设施一起运营",
-    "按多語言、團隊和設施一起運營"
+    "按多語言、團隊和設施一起營運"
   ],
   "多言語案内が英語だけで不足": [
     "Multilingual guidance in English alone is not enough",
@@ -819,7 +819,7 @@
     "Run public-bath and spa guidance on a phone",
     "대욕장·스파 안내를 스마트폰으로 운영",
     "用手机运营大浴场和水疗说明",
-    "用手機運營大浴場和水療說明"
+    "用手機營運大浴場和水療說明"
   ],
   "大規模システムではなく、まず温浴案内の1ページから始められます。": [
     "This is not a large system replacement. You can start with one bathing-guide page.",
@@ -855,7 +855,7 @@
     "A small team can run it even in peak season",
     "성수기에도 소수 인원으로 운영할 수 있습니다",
     "旺季人手少也能运营",
-    "旺季人手少也能運營"
+    "旺季人手少也能營運"
   ],
   "客室QRから当日のアクティビティと予約要否を開いてもらうので、フロントの繰り返し説明を抑えられます。": [
     "Guests open today’s activities and booking needs from the room QR code, so the front desk repeats fewer explanations.",
@@ -921,13 +921,13 @@
     "A small team can run the bathing floor",
     "소수 인원으로도 온욕 층을 운영할 수 있습니다",
     "人手少也能运营洗浴楼层",
-    "人手少也能運營洗浴樓層"
+    "人手少也能營運洗浴樓層"
   ],
   "少人数フロントでも回せる": [
     "A small front desk can run it",
     "소수 인원 프런트에서도 운영할 수 있습니다",
     "前台人手少也能运营",
-    "櫃檯人手少也能運營"
+    "櫃檯人手少也能營運"
   ],
   "当日の天候や催し変更を、その場の更新でゲストへ届ける": [
     "Send same-day weather or event changes to guests as soon as you update them",
@@ -975,7 +975,7 @@
     "You can expand to fit the property type, starting with one guide page.",
     "시설 유형에 맞춰 넓힐 수 있습니다. 먼저 1페이지 안내 운영부터 시작할 수 있습니다.",
     "可按设施类型扩展，先从一页指南运营开始。",
-    "可按設施型別擴充套件，先從一頁指南運營開始。"
+    "可按設施型別擴充套件，先從一頁指南營運開始。"
   ],
   "施設タイプ別のテンプレがあります。温泉・入浴ブロックを中心に組み立てられます。": [
     "There are templates by property type. You can build around hot-spring and bathing blocks.",
@@ -1035,7 +1035,7 @@
     "Turn guide operations into one flow",
     "안내의 ‘운영’을 하나의 흐름으로",
     "把指南运营收成一条流程",
-    "把指南運營收成一條流程"
+    "把指南營運收成一條流程"
   ],
   "機能の多さより、毎日の温浴案内がどう変わるかを重視しています。": [
     "The point is how daily bathing guidance changes, more than the number of features.",
@@ -1137,7 +1137,7 @@
     "Run stay guidance on a phone",
     "숙박 중 안내를 스마트폰으로 운영",
     "用手机运营入住期间的说明",
-    "用手機運營入住期間的說明"
+    "用手機營運入住期間的說明"
   ],
   "滞在型リゾート": [
     "Stay-focused resorts",
@@ -1173,7 +1173,7 @@
     "Can I run it on the free plan alone?",
     "무료 플랜만으로도 운영할 수 있나요?",
     "只用免费方案也能运营吗？",
-    "只用免費方案也能運營嗎？"
+    "只用免費方案也能營運嗎？"
   ],
   "現場が自分で回す。": [
     "your team can update.",
@@ -1185,7 +1185,7 @@
     "Split pages by purpose",
     "용도별로 페이지를 나눠 운영",
     "按用途拆分页面运营",
-    "按用途拆分頁面運營"
+    "按用途拆分頁面營運"
   ],
   "登録前に、リゾート案内の軽さを確かめる": [
     "Try how light resort guidance feels before you sign up",
@@ -1197,7 +1197,7 @@
     "Try how light guide operations feel before you sign up",
     "가입 전에 안내 운영의 가벼움을 확인하기",
     "注册前先体验指南运营有多轻便",
-    "註冊前先體驗指南運營有多輕便"
+    "註冊前先體驗指南營運有多輕便"
   ],
   "登録前に、温浴案内の軽さを確かめる": [
     "Try how light bathing guidance feels before you sign up",
@@ -1227,7 +1227,7 @@
     "From paper activity guides to phone-based operations",
     "종이 체험 안내에서 스마트폰 운영으로",
     "从纸质体验说明，到手机上的运营",
-    "從紙質體驗說明，到手機上的運營"
+    "從紙質體驗說明，到手機上的營運"
   ],
   "紙の入浴ルールから、": [
     "From paper bathing rules,",
@@ -1245,13 +1245,13 @@
     "From paper bathing guides to phone-based operations",
     "종이 입욕 안내에서 스마트폰 운영으로",
     "从纸质入浴说明，到手机上的运营",
-    "從紙質入浴說明，到手機上的運營"
+    "從紙質入浴說明，到手機上的營運"
   ],
   "紙の館内案内から、現場更新の運用へ": [
     "From printed room guides to updates made on site",
     "종이 관내 안내에서 현장 수정 운영으로",
     "从纸质馆内指南，到现场可更新的运营",
-    "從紙質館內指南，到現場可更新的運營"
+    "從紙質館內指南，到現場可更新的營運"
   ],
   "紙の館内案内を都度印刷・配布": [
     "Print and hand out room guides each time",
@@ -1263,13 +1263,13 @@
     "Edit, publish, and every QR code shows the change",
     "수정하고 공개하면 모든 QR에 반영",
     "修改并发布后，所有二维码都会更新",
-    "修改併發布後，所有QR Code 都會更新"
+    "修改並發布後，所有QR Code 都會更新"
   ],
   "編集して公開するだけで反映": [
     "Edit and publish, and the change appears",
     "수정하고 공개하면 반영",
     "修改并发布即可生效",
-    "修改併發布即可生效"
+    "修改並發布即可生效"
   ],
   "脱衣所やフロントのQRからハウスルールを開いてもらうので、口頭の繰り返し説明を抑えられます。": [
     "Guests open the house rules from a changing-room or front-desk QR code, so spoken explanations repeat less often.",
@@ -1317,7 +1317,7 @@
     "For ongoing operations across locations and staff",
     "여러 거점·담당자의 지속 운영용",
     "适合多据点和多名负责人持续运营",
-    "適合多據點和多名負責人持續運營"
+    "適合多據點和多名負責人持續營運"
   ],
   "訴求ブロック（ティッカー・クーポン等）": [
     "Promotional blocks such as tickers and coupons",
@@ -1383,7 +1383,7 @@
     "Staff benefits",
     "직원에게 좋은 점",
     "员工使用优势",
-    "員工使用優勢"
+    "現場人員的好處"
   ],
   "デモ": [
     "Demo",
@@ -1443,7 +1443,7 @@
     "See the 30-second demo",
     "30초 데모 보기",
     "查看30秒演示",
-    "檢視30秒示範"
+    "查看30秒示範"
   ],
   "クレジットカード不要 · 登録だけで2ページまで公開": [
     "No credit card required · Publish up to 2 pages after signup",
@@ -1461,13 +1461,13 @@
     "Check the breakfast guide",
     "조식 안내를 확인합니다",
     "查看早餐说明",
-    "檢視早餐說明"
+    "查看早餐說明"
   ],
   "Wi-Fiとチェックアウトへ進む": [
     "Continue to Wi-Fi and checkout",
     "Wi-Fi와 체크아웃으로 이동합니다",
     "继续查看 Wi-Fi 和退房",
-    "繼續檢視 Wi-Fi 和退房"
+    "繼續查看 Wi-Fi 和退房"
   ],
   "先頭の案内に戻る": [
     "Return to the first guide",
@@ -1569,7 +1569,7 @@
     "A traveler checking the phone guide in the lobby",
     "로비에서 스마트폰 안내를 확인하는 여행자",
     "在大堂用手机查看指南的旅客",
-    "在大堂用手機檢視指南的旅客"
+    "在大廳用手機查看指南的旅客"
   ],
   "フロント": [
     "Front desk",
@@ -1611,7 +1611,7 @@
     "View the sample page",
     "샘플 페이지 보기",
     "查看示例页面",
-    "檢視示例頁面"
+    "查看示例頁面"
   ],
   "デモは体験用です。公開・QR共有は無料登録後のダッシュボードから。": [
     "The demo is for trying it. Publishing and QR sharing start from the dashboard after free signup.",
@@ -1665,7 +1665,7 @@
     "See the detailed feature comparison",
     "기능 상세 비교 보기",
     "查看功能详细对比",
-    "檢視功能詳細對比"
+    "查看功能詳細對比"
   ],
   "プラン別の詳細比較": [
     "Detailed comparison by plan",
@@ -1752,10 +1752,10 @@
     "。"
   ],
   "置き換えの手順や想定導入事例は": [
-    "Steps for replacing paper guides and sample rollout cases are collected in",
+    "Steps for replacing paper guides and sample rollout cases are collected in ",
     "교체 절차와 예상 도입 사례는",
     "替换步骤和设想的导入案例整理在",
-    "替換步驟和設想的匯入案例整理在"
+    "替換步驟與導入案例整理在"
   ],
   "にもまとめています。": [
     ".",
@@ -1770,16 +1770,16 @@
     "常見問題"
   ],
   "館内案内の作り方": [
-    "How to make a room guide",
-    "관내 안내 만드는 방법",
-    "馆内指南的做法",
-    "館內指南的做法"
+    "How to create a guest guide",
+    "이용 안내 만드는 방법",
+    "如何制作入住指南",
+    "如何製作住宿指南"
   ],
   "ホテルDX": [
     "Hotel digital operations",
     "호텔 DX",
     "酒店数字化",
-    "飯店數字化"
+    "飯店數位化"
   ],
   "ご意見・ご相談": [
     "Feedback and questions",
@@ -2049,7 +2049,7 @@
     "Share spa rules and opening hours on guests’ phones. Update details without reprinting and publish your first page for free.",
     "스파 이용 수칙과 운영 시간을 스마트폰으로 안내하세요. 인쇄물 교체 없이 첫 페이지를 무료로 게시할 수 있습니다.",
     "让宾客用手机查看温泉和水疗中心的使用须知与营业时间。无需更换印刷品，首个页面可免费发布。",
-    "讓賓客用手機檢視溫泉和水療中心的使用須知與營業時間。無需更換印刷品，首個頁面可免費發佈。"
+    "讓賓客用手機查看溫泉和水療中心的使用須知與營業時間。無需更換印刷品，首個頁面可免費發佈。"
   ],
   "温浴・スパ向けインフォメーション | Infomii": [
     "Bath and spa information | Infomii",
@@ -2079,7 +2079,7 @@
     "Give resort guests mobile access to activities, dining times and stay information. Update details without reprinting. Publish your first page for free.",
     "리조트 이용 안내, 체험 프로그램, 식사 시간을 스마트폰으로 안내하세요. 인쇄물을 교체할 필요 없이 첫 페이지를 무료로 게시할 수 있습니다.",
     "让住客用手机查看度假酒店的入住指南、体验活动和用餐时间。更新无需重印，首个页面可免费发布。",
-    "讓住客用手機檢視度假飯店的住宿指南、體驗活動和用餐時間。更新無需重印，首個頁面可免費發佈。"
+    "讓住客用手機查看度假飯店的住宿指南、體驗活動和用餐時間。更新無需重印，首個頁面可免費發佈。"
   ],
   "リゾートホテル向けインフォメーション | Infomii": [
     "Resort hotel information | Infomii",

@@ -22,11 +22,11 @@ export function GeneratePageFromUrl({ className = "" }: { className?: string }) 
     e.preventDefault();
     const trimmed = url.trim();
     if (source === "website" && !/^https?:\/\//i.test(trimmed)) {
-      setError("有効なホテル公式サイトURLを入力してください");
+      setError(tr("有効なホテル公式サイトURLを入力してください"));
       return;
     }
     if (source === "pdf" && !file) {
-      setError("PDFを選択してください");
+      setError(tr("PDFを選択してください"));
       return;
     }
     setLoading(true);
@@ -37,7 +37,7 @@ export function GeneratePageFromUrl({ className = "" }: { className?: string }) 
         ? await supabase.auth.getSession()
         : { data: { session: null } };
       if (!session?.access_token) {
-        setError("ログインが必要です");
+        setError(tr("ログインが必要です"));
         return;
       }
 
@@ -60,17 +60,17 @@ export function GeneratePageFromUrl({ className = "" }: { className?: string }) 
       });
       const data = await response.json() as ApiResponse;
       if (!response.ok) {
-        setError(data.details ?? data.error ?? data.message ?? "取り込みに失敗しました");
+        setError(data.details ?? data.error ?? data.message ?? tr("取り込みに失敗しました"));
         return;
       }
       const pageId = data.page_id ?? data.pageId;
       if (!pageId) {
-        setError("ページの作成に失敗しました");
+        setError(tr("ページの作成に失敗しました"));
         return;
       }
       router.push(`/editor/${pageId}`);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "エラーが発生しました");
+      setError(caught instanceof Error ? caught.message : tr("エラーが発生しました"));
     } finally {
       setLoading(false);
     }
@@ -86,7 +86,7 @@ export function GeneratePageFromUrl({ className = "" }: { className?: string }) 
       </div>
       <form onSubmit={handleSubmit} className="rounded-lg border border-[#e6e8eb] bg-white p-4">
         <div className="mb-4 inline-flex rounded-md border border-[#e6e8eb] bg-slate-50 p-0.5">
-          {([{"id":"pdf","label":"PDF"},{"id":"website","label":"ホテル公式サイト"}] as const).map((option) => (
+          {([{"id":"pdf","label":"PDF"},{"id":"website","label":tr("ホテル公式サイト")}] as const).map((option) => (
             <button
               key={option.id}
               type="button"
@@ -108,14 +108,25 @@ export function GeneratePageFromUrl({ className = "" }: { className?: string }) 
         {source === "pdf" ? (
           <div key="pdf">
             <label htmlFor="ai-pdf" className="mb-1 block text-sm font-medium text-slate-700">{tr("案内PDF")}</label>
-            <input
-              id="ai-pdf"
-              type="file"
-              accept="application/pdf,.pdf"
-              onChange={(event) => setFile(event.target.files?.[0] ?? null)}
-              disabled={loading}
-              className="block w-full rounded-md border border-[#e6e8eb] bg-white px-3 py-2 text-sm text-slate-700 file:mr-3 file:rounded file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 file:text-xs file:font-medium"
-            />
+            <div className="flex flex-wrap items-center gap-3 rounded-md border border-[#e6e8eb] bg-white px-3 py-2">
+              <label
+                htmlFor="ai-pdf"
+                className="inline-flex cursor-pointer rounded bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-800"
+              >
+                {tr("ファイルを選択")}
+              </label>
+              <span className="min-w-0 truncate text-sm text-slate-600">
+                {file?.name ?? tr("選択されていません")}
+              </span>
+              <input
+                id="ai-pdf"
+                type="file"
+                accept="application/pdf,.pdf"
+                onChange={(event) => setFile(event.target.files?.[0] ?? null)}
+                disabled={loading}
+                className="sr-only"
+              />
+            </div>
             <p className="mt-2 text-xs text-slate-500">{tr("15MBまで。原本はInfomiiに保存せず、生成処理後に破棄します。")}</p>
           </div>
         ) : (

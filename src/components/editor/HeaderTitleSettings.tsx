@@ -41,7 +41,7 @@ export function HeaderTitleSettings() {
         >
           {EDITOR_FONT_OPTIONS.map((opt) => (
             <option key={opt.label + opt.value} value={opt.value} style={opt.value ? { fontFamily: opt.value } : undefined}>
-              {opt.label}
+              {tr(opt.label)}
             </option>
           ))}
         </select>

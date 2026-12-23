@@ -104,7 +104,11 @@ export function PublishModal({
 
   const qrImageUrl = qrCodeImageUrl(publicUrl, QR_SIZE);
   const shareShell = isAppShell ? "app" : "web";
-  const shareMessage = buildPublishShareMessage(pageTitle, publicUrl, { shell: shareShell });
+  const shareTitle = pageTitle.trim() || "Infomii";
+  const shareMessage =
+    shareShell === "app"
+      ? buildPublishShareMessage(pageTitle, publicUrl, { shell: shareShell })
+      : `${tr("{title}のしおり").replace("{title}", shareTitle)}\n${publicUrl}`;
 
   const handleCopyUrl = async () => {
     try {
@@ -140,7 +144,7 @@ export function PublishModal({
       try {
         await navigator.share({
           title: pageTitle,
-          text: isAppShell ? buildAppSharePageLabel(pageTitle) : tr("{title}のしおり").replace("{title}", pageTitle),
+          text: isAppShell ? buildAppSharePageLabel(pageTitle) : tr("{title}のしおり").replace("{title}", shareTitle),
           url: publicUrl,
         });
         return;
@@ -166,13 +170,13 @@ export function PublishModal({
       id: "x",
       label: "X",
       onClick: () => {
-        openShareWindow(buildXShareUrl(pageTitle, publicUrl, { shell: shareShell }));
+        openShareWindow(buildXShareUrl(pageTitle, publicUrl, { shell: shareShell, message: shareMessage }));
         setShareMenuOpen(false);
       },
     },
     {
       id: "mail",
-      label: "メール",
+      label: tr("メール"),
       onClick: () => {
         void trackShareClick("mail");
         window.location.href = buildMailShareUrl(pageTitle, shareMessage);
@@ -184,21 +188,21 @@ export function PublishModal({
   const actionButtons = [
     {
       id: "share",
-      label: isAppShell ? "送る" : "共有",
+      label: isAppShell ? tr("送る") : tr("共有"),
       className: "publish-share-btn publish-share-btn--share",
       icon: <ShareIcon className="h-5 w-5" />,
       onClick: () => void handleShare(),
     },
     {
       id: "copy",
-      label: copyUrlStatus === "ok" ? "コピー済" : copyUrlStatus === "fail" ? "失敗" : isAppShell ? "リンクコピー" : "リンク",
+      label: copyUrlStatus === "ok" ? tr("コピー済") : copyUrlStatus === "fail" ? tr("コピーに失敗しました") : isAppShell ? tr("リンクコピー") : tr("リンク"),
       className: "publish-share-btn publish-share-btn--copy",
       icon: <CopyIcon className="h-5 w-5" />,
       onClick: () => void handleCopyUrl(),
     },
     {
       id: "open",
-      label: isAppShell ? "見る" : "開く",
+      label: isAppShell ? tr("見る") : tr("開く"),
       className: "publish-share-btn publish-share-btn--open",
       icon: <OpenPageIcon className="h-5 w-5" />,
       onClick: handleOpenPage,
@@ -329,7 +333,7 @@ export function PublishModal({
               onFocus={(e) => e.currentTarget.select()}
               onClick={(e) => e.currentTarget.select()}
               className="w-full rounded-lg border border-slate-200 bg-slate-50/80 px-3 py-2.5 text-sm text-slate-700"
-              aria-label="Public page URL"
+              aria-label={tr("公開URL")}
             />
           </div>
 

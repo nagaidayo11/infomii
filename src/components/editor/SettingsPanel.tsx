@@ -3090,7 +3090,7 @@ function ComparePricingSettings({
                 type="text"
                 value={readJaText(headers[i])}
                 onChange={(e) => updateHeader(i, e.target.value)}
-                placeholder={planPlaceholders[i] ?? tr("見出し")}
+                placeholder={tr(planPlaceholders[i] ?? "見出し")}
                 className={cellInputClass + " w-full min-w-0"}
                 aria-label={tr("列{n}の見出し").replace("{n}", String(i + 1))}
               />
@@ -3118,7 +3118,7 @@ function ComparePricingSettings({
                       type="text"
                       value={readJaText((row as Record<string, unknown>).label)}
                       onChange={(e) => updateRowLabel(ri, e.target.value)}
-                      placeholder={rowLabelPlaceholders[ri] ?? tr("例: 定員")}
+                      placeholder={tr(rowLabelPlaceholders[ri] ?? "例: 定員")}
                       className={cellInputClass + " w-full min-w-0"}
                       aria-label={tr("行{n}の見出し").replace("{n}", String(ri + 1))}
                     />
@@ -3989,12 +3989,12 @@ function MenuTimeBandSlotsEditor({
   );
 }
 
-function normalizeMenuGridRows(rawRows: unknown, columns: number): string[][] {
+function normalizeMenuGridRows(rawRows: unknown, columns: number): LocalizedString[][] {
   if (!Array.isArray(rawRows)) return [];
   return rawRows
     .filter((row) => Array.isArray(row))
     .map((row) => {
-      const next = (row as unknown[]).slice(0, columns).map((cell) => String(cell ?? ""));
+      const next = (row as unknown[]).slice(0, columns).map((cell) => (cell ?? "") as LocalizedString);
       while (next.length < columns) next.push("");
       return next;
     });
@@ -6787,7 +6787,7 @@ export function CardSettings({
                   });
                   onUpdate(card.id, { content: { ...content, columns: clamped, rows: nextRows } });
                 };
-                const setRows = (nextRows: string[][]) => onUpdate(card.id, { content: { ...content, columns, rows: nextRows } });
+                const setRows = (nextRows: LocalizedString[][]) => onUpdate(card.id, { content: { ...content, columns, rows: nextRows } });
                 const addRow = () => {
                   const blank = Array.from({ length: columns }, () => "");
                   setRows([...rows, blank]);
@@ -6804,7 +6804,7 @@ export function CardSettings({
                 const updateCell = (rowIndex: number, colIndex: number, value: string) => {
                   const next = rows.map((row) => [...row]);
                   if (!next[rowIndex]) return;
-                  next[rowIndex][colIndex] = value;
+                  next[rowIndex][colIndex] = writeEditorSource(next[rowIndex][colIndex], value, getEditorContentLocale());
                   setRows(next);
                 };
                 return (
@@ -6908,7 +6908,7 @@ export function CardSettings({
                             <div key={`menu-grid-cell-${rowIndex}-${colIndex}`} className="w-full">
                               <label className={labelClass}>{tr("列")} {colIndex + 1}</label>
                               <textarea
-                                value={cell}
+                                value={readJaText(cell)}
                                 onChange={(e) => updateCell(rowIndex, colIndex, e.target.value)}
                                 rows={2}
                                 className={`${inputClass} min-h-[44px]`}

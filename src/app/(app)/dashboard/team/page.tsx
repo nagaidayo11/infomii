@@ -1,6 +1,7 @@
 "use client";
 
-import { useSiteText } from "@/components/SiteLanguage";
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
+import { auditDateLocale, localizeAuditMessage } from "@/lib/team/localize-audit-message";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AuthGate } from "@/components/auth-gate";
@@ -132,14 +133,14 @@ function nowJstDayKey(): string {
 }
 
 /** 見出し: 同じ年なら年省略、年をまたぐ場合は年付き */
-function formatAuditDayHeading(dayKey: string, todayKey: string): string {
+function formatAuditDayHeading(dayKey: string, todayKey: string, locale: string): string {
   const anchor = new Date(`${dayKey}T12:00:00+09:00`);
   const yLog = dayKey.slice(0, 4);
   const yNow = todayKey.slice(0, 4);
   if (yLog === yNow) {
-    return new Intl.DateTimeFormat(undefined, { timeZone: JST, month: "long", day: "numeric", weekday: "short" }).format(anchor);
+    return new Intl.DateTimeFormat(locale, { timeZone: JST, month: "long", day: "numeric", weekday: "short" }).format(anchor);
   }
-  return new Intl.DateTimeFormat(undefined, {
+  return new Intl.DateTimeFormat(locale, {
     timeZone: JST,
     year: "numeric",
     month: "long",
@@ -148,8 +149,8 @@ function formatAuditDayHeading(dayKey: string, todayKey: string): string {
   }).format(anchor);
 }
 
-function formatAuditTimeJst(iso: string): string {
-  return new Intl.DateTimeFormat(undefined, { timeZone: JST, hour: "2-digit", minute: "2-digit", hour12: false }).format(
+function formatAuditTimeJst(iso: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale, { timeZone: JST, hour: "2-digit", minute: "2-digit", hour12: false }).format(
     new Date(iso),
   );
 }
@@ -157,7 +158,7 @@ function formatAuditTimeJst(iso: string): string {
 type AuditLogDayGroup = { dayKey: string; label: string; items: TeamAuditLogRow[] };
 
 /** API の新しい順（＝JST 日付も新しい日が先）を維持しつつ日付で束ねる */
-function groupAuditLogsByDay(logs: TeamAuditLogRow[], todayJst: string): AuditLogDayGroup[] {
+function groupAuditLogsByDay(logs: TeamAuditLogRow[], todayJst: string, locale: string): AuditLogDayGroup[] {
   const order: string[] = [];
   const byDay = new Map<string, TeamAuditLogRow[]>();
   for (const log of logs) {
@@ -170,13 +171,15 @@ function groupAuditLogsByDay(logs: TeamAuditLogRow[], todayJst: string): AuditLo
   }
   return order.map((dayKey) => ({
     dayKey,
-    label: formatAuditDayHeading(dayKey, todayJst),
+    label: formatAuditDayHeading(dayKey, todayJst, locale),
     items: byDay.get(dayKey) ?? [],
   }));
 }
 
 export default function TeamPage() {
   const tr = useSiteText();
+  const lang = useSiteLanguage();
+  const dateLocale = auditDateLocale(lang);
   const { isAppShell } = useClientShell();
   const { isBusiness, resolved: planResolved } = useHotelPlanAccess();
   const { hotelName } = useHotelName();
@@ -209,7 +212,7 @@ export default function TeamPage() {
   const canReviewApprovals = currentRole === "owner" || currentRole === "admin";
   const canViewAuditLogs = currentRole === "owner" || currentRole === "admin";
 
-  const auditLogGroups = useMemo(() => groupAuditLogsByDay(auditLogs, nowJstDayKey()), [auditLogs]);
+  const auditLogGroups = useMemo(() => groupAuditLogsByDay(auditLogs, nowJstDayKey(), dateLocale), [auditLogs, dateLocale]);
   const auditLogSig = useMemo(() => auditLogs.map((l) => l.id).join(","), [auditLogs]);
   const pendingApprovalCount = useMemo(
     () => approvals.filter((a) => a.status === "pending").length,
@@ -450,11 +453,11 @@ export default function TeamPage() {
   }
 
   function formatAuditTarget(log: TeamAuditLogRow): string {
-    if (log.targetType === "information" && log.targetId) return `ページ: ${log.targetId.slice(0, 8)}…`;
-    if (log.targetType === "user" && log.targetId) return `ユーザー: ${log.targetId.slice(0, 8)}…`;
-    if (log.targetType === "invite" && log.targetId) return `招待: ${log.targetId}`;
-    if (log.targetType === "approval_request" && log.targetId) return `公開申請: ${log.targetId.slice(0, 8)}…`;
-    return "対象なし";
+    if (log.targetType === "information" && log.targetId) return tr("ページ: {id}").replace("{id}", `${log.targetId.slice(0, 8)}…`);
+    if (log.targetType === "user" && log.targetId) return tr("ユーザー: {id}").replace("{id}", `${log.targetId.slice(0, 8)}…`);
+    if (log.targetType === "invite" && log.targetId) return tr("招待: {id}").replace("{id}", log.targetId);
+    if (log.targetType === "approval_request" && log.targetId) return tr("公開申請: {id}").replace("{id}", `${log.targetId.slice(0, 8)}…`);
+    return tr("対象なし");
   }
 
   async function handleApprovalAction(requestId: string, action: "approve" | "reject", comment = "") {
@@ -1255,14 +1258,18 @@ export default function TeamPage() {
                                             dateTime={log.createdAt}
                                             className="shrink-0 text-xs text-slate-500 tabular-nums"
                                           >
-                                            {formatAuditTimeJst(log.createdAt)}
+                                            {formatAuditTimeJst(log.createdAt, dateLocale)}
                                           </time>
                                           <p className="min-w-0 flex-1 text-sm font-medium leading-snug text-slate-900">
-                                            {log.message}
+                                            {localizeAuditMessage(log.message, tr)}
                                           </p>
                                         </div>
                                         <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                                          {tr("操作:")} {log.actorLabel?.trim() || tr("不明")} {tr("／ 対象:")} {formatAuditTarget(log)}
+                                          {tr("操作:")} {(() => {
+                                            const actor = log.actorLabel?.trim();
+                                            if (!actor) return tr("不明");
+                                            return actor === "システム" ? tr("システム") : actor;
+                                          })()} {tr("／ 対象:")} {formatAuditTarget(log)}
                                         </p>
                                       </li>
                                     ))}

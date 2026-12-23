@@ -112,7 +112,7 @@ export function ColorField({
         <button
           ref={trigger}
           type="button"
-          aria-label={label + "のパレット"}
+          aria-label={tr("{label}のパレット").replace("{label}", label)}
           aria-expanded={open}
           onClick={() => setOpen((prev) => !prev)}
           className="h-7 w-7 shrink-0 rounded-full border border-slate-200 p-0.5"
@@ -135,11 +135,11 @@ export function ColorField({
             }
           }}
           className="pointer-events-none absolute bottom-0 left-0 h-px w-px opacity-0"
-          aria-label={label}
+          aria-label={tr(label)}
         />
         <input
           type="text"
-          aria-label={label + "のカラーコード"}
+          aria-label={tr("{label}のカラーコード").replace("{label}", label)}
           value={shown}
           onChange={(e) => {
             const next = e.target.value.trim();
@@ -156,7 +156,7 @@ export function ColorField({
               rememberColor(next);
             }
           }}
-          placeholder={fallback || emptyLabel}
+          placeholder={fallback || tr(emptyLabel)}
           className="w-[6.75rem] rounded-md border border-slate-200 px-2 py-1 font-mono text-xs text-slate-700"
         />
         {value ? (

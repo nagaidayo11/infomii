@@ -95,7 +95,7 @@ export const exampleExtras: Record<string, [Row, Row]> = {
     r(t("連絡先", "Contact", "연락처", "联系方式", "聯絡方式"), t("この館のフロントは内線21", "This building’s desk is extension 21", "이 관의 프런트는 내선 21", "本馆前台是分机21", "本館櫃檯是分機21")),
   ],
   "guest-info-multilingual-basics": [
-    r(t("言語", "Language", "언어", "语言", "語言"), t("右上の Language から切り替え", "Switch from Language at the top right", "오른쪽 위 Language에서 전환", "从右上角 Language 切换", "從右上角 Language 切換")),
+    r(t("Language", "Language", "Language", "Language", "Language"), t("右上の Language から切り替え", "Switch from Language at the top right", "오른쪽 위 Language에서 전환", "从右上角 Language 切换", "從右上角 Language 切換")),
     r(t("同じ順番", "Same order", "같은 순서", "相同顺序", "相同順序"), t("会場、時刻、最終入場の順は言語が違っても同じ", "Venue, time, then last entry — in every language", "장소, 시간, 입장 마감 순서는 언어가 달라도 같음", "场地、时间、最晚入场的顺序各语言相同", "場地、時間、最晚入場的順序各語言相同")),
   ],
   "guest-info-proactive-complaint-guardrails": [

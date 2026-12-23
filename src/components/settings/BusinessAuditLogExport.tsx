@@ -1,6 +1,6 @@
 "use client";
 
-import { useSiteText } from "@/components/SiteLanguage";
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 
 import { useCallback, useEffect, useState } from "react";
 import { triggerAuditLogCsvDownload } from "@/lib/audit-log-csv-export";
@@ -13,6 +13,7 @@ const AUDIT_EXPORT_LIMIT = 500;
 /** Business のみ（Web）: 施設の監査ログを CSV でダウンロード */
 export function BusinessAuditLogExport() {
   const tr = useSiteText();
+  const lang = useSiteLanguage();
   const { isAppShell } = useClientShell();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -36,13 +37,13 @@ export function BusinessAuditLogExport() {
         return;
       }
       const logs = await listCurrentHotelAuditLogs(AUDIT_EXPORT_LIMIT);
-      triggerAuditLogCsvDownload(logs);
+      triggerAuditLogCsvDownload(logs, lang);
     } catch (e) {
       setError(e instanceof Error ? e.message : "ダウンロードに失敗しました");
     } finally {
       setBusy(false);
     }
-  }, []);
+  }, [lang]);
 
   if (isAppShell) return null;
 

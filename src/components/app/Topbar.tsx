@@ -1,6 +1,6 @@
 "use client";
 
-import { useSiteText } from "@/components/SiteLanguage";
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 import { SiteLanguageSwitcher } from "@/components/SiteLanguageSwitcher";
 
 import { usePathname } from "next/navigation";
@@ -44,6 +44,7 @@ function getSectionTitle(pathname: string | null): string {
 
 export function Topbar({ title: _title, subtitle: _subtitle, actions, onOpenMobileNav }: TopbarProps) {
   const tr = useSiteText();
+  const lang = useSiteLanguage();
   const pathname = usePathname();
   const { user, signOut } = useAuth();
   const { displayName } = useProfileDisplayName();
@@ -199,7 +200,7 @@ export function Topbar({ title: _title, subtitle: _subtitle, actions, onOpenMobi
           className="app-button-native flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[11px] font-semibold text-slate-700 ring-1 ring-slate-200/80 transition hover:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-300"
           aria-expanded={menuOpen}
           aria-haspopup="true"
-          aria-label={displayName ? `${displayName}${tr("のメニュー")}` : tr("ユーザーメニュー")}
+          aria-label={displayName ? (lang === "ja" ? `${displayName}${tr("のメニュー")}` : `${displayName} ${tr("のメニュー")}`) : tr("ユーザーメニュー")}
         >
           {initials}
         </button>
