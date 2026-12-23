@@ -294,7 +294,7 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
                     </span>
                     <span className="pres-link-list__copy">
                       {label ? (
-                        <span className="pres-link-list__label" data-block-title="" style={getTitleFontSizeStyle()}>
+                        <span className="pres-link-list__label">
                           <InlineEditable
                             value={label}
                             onSave={(v) => saveLabel(i, v)}
@@ -305,7 +305,7 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
                         </span>
                       ) : null}
                       {description ? (
-                        <span className="pres-link-list__desc" style={getBodyFontSizeStyle()}>
+                        <span className="pres-link-list__desc">
                           <InlineEditable
                             value={description}
                             onSave={(v) => saveDescription(i, v)}
@@ -354,7 +354,7 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
                       <LineIcon name={iconDisplay} className="h-5 w-5" />
                     </span>
                     {label ? (
-                      <span className="pres-link-poster__label" data-block-title="" style={getTitleFontSizeStyle()}>
+                      <span className="pres-link-poster__label">
                         <InlineEditable
                           value={label}
                           onSave={(v) => saveLabel(i, v)}
@@ -365,7 +365,7 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
                       </span>
                     ) : null}
                     {description ? (
-                      <span className="pres-link-poster__desc" style={getBodyFontSizeStyle()}>
+                      <span className="pres-link-poster__desc">
                         <InlineEditable
                           value={description}
                           onSave={(v) => saveDescription(i, v)}
@@ -484,7 +484,7 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
 
   const titleNode =
     editable || title ? (
-      <h3 className="pres-block__title">
+      <h3 className="pres-block__title" style={getTitleFontSizeStyle()}>
         <InlineEditable
           value={title}
           onSave={(v) => update({ title: v })}
@@ -525,7 +525,7 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
                     <LineIcon name={iconDisplay} className={tileIconSizes.icon} />
                   </span>
                   {label ? (
-                    <span className="pres-card-grid__label" data-block-title="" style={getTitleFontSizeStyle()}>
+                    <span className="pres-card-grid__label">
                       <InlineEditable
                         value={label}
                         onSave={(v) => saveLabel(i, v)}
@@ -536,7 +536,7 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
                     </span>
                   ) : null}
                   {description ? (
-                    <span className="pres-card-grid__desc" style={getBodyFontSizeStyle()}>
+                    <span className="pres-card-grid__desc">
                       <InlineEditable
                         value={description}
                         onSave={(v) => saveDescription(i, v)}
@@ -613,7 +613,7 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
                   </span>
                   <span className="pres-link-list__copy">
                     {label ? (
-                      <span className="pres-link-list__label" data-block-title="" style={getTitleFontSizeStyle()}>
+                      <span className="pres-link-list__label">
                         <InlineEditable
                           value={label}
                           onSave={(v) => saveLabel(i, v)}
@@ -624,7 +624,7 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
                       </span>
                     ) : null}
                     {description ? (
-                      <span className="pres-link-list__desc" style={getBodyFontSizeStyle()}>
+                      <span className="pres-link-list__desc">
                         <InlineEditable
                           value={description}
                           onSave={(v) => saveDescription(i, v)}
@@ -701,7 +701,7 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
                     <LineIcon name={iconDisplay} className="h-5 w-5" />
                   </span>
                   {label ? (
-                    <span className="pres-link-poster__label" data-block-title="" style={getTitleFontSizeStyle()}>
+                    <span className="pres-link-poster__label">
                       <InlineEditable
                         value={label}
                         onSave={(v) => saveLabel(i, v)}
@@ -712,7 +712,7 @@ export function PageLinksCard({ card, locale = "ja" }: PageLinksCardProps) {
                     </span>
                   ) : null}
                   {description ? (
-                    <span className="pres-link-poster__desc" style={getBodyFontSizeStyle()}>
+                    <span className="pres-link-poster__desc">
                       <InlineEditable
                         value={description}
                         onSave={(v) => saveDescription(i, v)}

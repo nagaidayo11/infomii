@@ -190,17 +190,47 @@
   line-height: 1.3;
 }
 
-/* Icon accordion — pageLinks-like tiles; body spans full row width */
+/* Icon accordion — pageLinks-like tiles; body spans full row width.
+ * Rows are separate grids so an opened body can sit under that row.
+ * Drop the per-row vertical padding and use the pageLinks gap, otherwise
+ * each row's inset stacks and the cards sit farther apart than 館内のご案内. */
 .pres-icon-accordion {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.625rem;
+}
+
+.pres-icon-accordion:has(.pres-icon-accordion__circle-grid) {
+  gap: 0.5rem;
 }
 
 .pres-icon-accordion__row {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0;
+}
+
+.pres-icon-accordion__row:has(.pres-collapse[data-open="true"]) {
+  gap: 0.625rem;
+}
+
+.pres-icon-accordion .pres-card-grid,
+.pres-icon-accordion .pres-link-poster,
+.pres-icon-accordion .pres-icon-accordion__circle-grid {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.pres-icon-accordion__row:first-child > .pres-card-grid,
+.pres-icon-accordion__row:first-child > .pres-link-poster,
+.pres-icon-accordion__row:first-child > .pres-icon-accordion__circle-grid {
+  padding-top: 0.5rem;
+}
+
+.pres-icon-accordion__row:last-child > .pres-card-grid,
+.pres-icon-accordion__row:last-child > .pres-link-poster,
+.pres-icon-accordion__row:last-child > .pres-icon-accordion__circle-grid {
+  padding-bottom: 0.5rem;
 }
 
 .pres-icon-accordion__trigger {
