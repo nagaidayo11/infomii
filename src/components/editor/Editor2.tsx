@@ -908,9 +908,8 @@ export function Editor2({
 
       const usage = await getCurrentHotelTranslationUsage().catch(() => null);
       if (usage && usage.usedRuns >= usage.includedRuns) {
-        return flow === "preview"
-          ? tr("未翻訳項目があります。今月の翻訳実行枠（{count}回）に達しているためプレビューできません。").replace("{count}", String(usage.includedRuns))
-          : tr("未翻訳項目があります。今月の翻訳実行枠（{count}回）に達しているため公開できません。").replace("{count}", String(usage.includedRuns));
+        if (flow === "publish") return null;
+        return tr("未翻訳項目があります。今月の翻訳実行枠（{count}回）に達しているためプレビューできません。").replace("{count}", String(usage.includedRuns));
       }
 
       setLocaleTranslating(true);
@@ -958,15 +957,15 @@ export function Editor2({
             lastFailure =
               flow === "preview"
                 ? tr("一部の文章を翻訳できませんでした。プレビューは訳が揃ってから開きます。")
-                : tr("一部の文章を翻訳できませんでした。時間をおいて再試行してください。");
+                : null;
           } catch {
             lastFailure =
               flow === "preview"
                 ? tr("自動翻訳に失敗しました。時間をおいて再試行するか、そのままプレビューを続けられます。")
-                : tr("自動翻訳に失敗しました。時間をおいて再試行してください。");
+                : null;
           }
         }
-        return lastFailure;
+        return flow === "publish" ? null : lastFailure;
       } finally {
         setLocaleTranslating(false);
       }
