@@ -1,6 +1,7 @@
 "use client";
 
-import { useSiteText } from "@/components/SiteLanguage";
+import { readEditorText } from "@/lib/localized-content";
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 
 import { type ReactNode } from "react";
 import { NativeItemSectionToolbar } from "@/components/editor/NativeItemSectionToolbar";
@@ -31,6 +32,7 @@ export function NativeCollapsibleItemSection({
   children,
 }: NativeCollapsibleItemSectionProps) {
   const tr = useSiteText();
+  const displayLabel = readEditorText(label, useSiteLanguage()).trim();
   return (
     <div className="border-b border-[var(--app-border)] last:border-b-0">
       <div className="flex items-center gap-2 px-3 py-2">
@@ -47,7 +49,7 @@ export function NativeCollapsibleItemSection({
           className="flex min-w-0 flex-1 items-center gap-2 rounded-[var(--app-radius-md)] px-2 py-1.5 text-left transition hover:bg-[var(--app-surface-muted)]"
         >
           <span className="min-w-0 flex-1 truncate text-sm font-semibold text-[var(--app-text)]">
-            {label.trim() ? tr(label.trim()) : tr("項目")}
+            {displayLabel ? tr(displayLabel) : tr("項目")}
           </span>
           <svg
             className={

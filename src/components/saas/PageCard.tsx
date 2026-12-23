@@ -141,7 +141,7 @@ export function PageCard({
             type="button"
             onClick={() => {
               if (status !== "published") {
-                window.alert("非公開ページのため、公開ページを開けません。先に公開してください。");
+                window.alert(tr("非公開ページのため、公開ページを開けません。先に公開してください。"));
                 return;
               }
               window.open(publicUrl, "_blank", "noopener,noreferrer");

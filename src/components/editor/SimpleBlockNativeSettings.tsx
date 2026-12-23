@@ -1,6 +1,7 @@
 "use client";
 
-import { useSiteText } from "@/components/SiteLanguage";
+import { readEditorText } from "@/lib/localized-content";
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 
 import { useState, type ReactNode } from "react";
 import { BRAND_ACCENT } from "@/lib/brand-accent";
@@ -232,6 +233,7 @@ export function MapNativeSettings({
   content?: Record<string, unknown>;
 }) {
   const tr = useSiteText();
+  const mapLocale = useSiteLanguage();
   const pins = (Array.isArray(content?.pins) ? content.pins : []) as Array<{
     name?: string;
     walk?: string;
@@ -301,7 +303,7 @@ export function MapNativeSettings({
               return (
                 <NativeCollapsibleItemSection
                   key={i}
-                  label={pin.name?.trim() || `スポット ${i + 1}`}
+                  label={readEditorText(pin.name, mapLocale).trim() || tr("スポット {n}").replace("{n}", String(i + 1))}
                   expanded={expanded}
                   onToggle={() => setExpandedIndex(expanded ? null : i)}
                   index={i}

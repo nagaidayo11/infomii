@@ -22,6 +22,8 @@ export function AppSettingsAccountDeleteSection() {
   async function handleDelete() {
     if (busy) return;
 
+    const confirmation = tr("削除");
+    const instruction = tr("確認のため「{word}」と入力してください").replace("{word}", confirmation);
     const ok = isAppShell
       ? await confirm({
           title: "アカウントを削除",
@@ -31,21 +33,21 @@ export function AppSettingsAccountDeleteSection() {
           destructive: true,
         })
       : window.confirm(
-          "アカウントを削除すると、ワークスペースのデータにアクセスできなくなります。\nこの操作は取り消せません。続行しますか？",
+          tr("アカウントを削除すると、ワークスペースのデータにアクセスできなくなります。この操作は取り消せません。続行しますか？"),
         );
     if (!ok) return;
 
     const typed = isAppShell
       ? await prompt({
           title: "最終確認",
-          message: "確認のため「削除」と入力してください",
-          placeholder: "削除",
+          message: instruction,
+          placeholder: confirmation,
           confirmLabel: "削除する",
-          validate: (value) => (value === "削除" ? null : "入力が一致しませんでした。"),
+          validate: (value) => (value === confirmation ? null : "入力が一致しませんでした。"),
         })
-      : window.prompt("確認のため「削除」と入力してください");
+      : window.prompt(instruction);
 
-    if (typed !== "削除") {
+    if (typed !== confirmation) {
       if (typed != null && !isAppShell) setError("入力が一致しませんでした。");
       return;
     }

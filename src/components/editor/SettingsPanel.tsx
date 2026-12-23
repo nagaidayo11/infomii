@@ -1969,7 +1969,7 @@ function TickerItemsEditor({
     useCollapsibleItemIndex(items.length);
   const updateItem = (index: number, value: string) => {
     const next = [...items];
-    next[index] = value;
+    next[index] = writeJaTextPreserving(next[index], value);
     setItems(next);
   };
   const addItem = () => {
@@ -1988,7 +1988,7 @@ function TickerItemsEditor({
       {items.map((item, i) => (
         <CollapsibleItemSection
           key={i}
-          label={(item ?? "").trim() || tr("メッセージ {n}").replace("{n}", String(i + 1))}
+          label={readJaText(item).trim() || tr("メッセージ {n}").replace("{n}", String(i + 1))}
           expanded={expandedIndex === i}
           onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
           index={i}
@@ -2288,7 +2288,7 @@ function SocialLinksItemsEditor({
         isSocialPlatform(value) ? value : "other",
       );
       // Keep custom labels; only sync when empty or still a known platform name.
-      const currentLabel = (prev.label ?? "").trim();
+      const currentLabel = readJaText(prev.label).trim();
       if (
         !currentLabel ||
         SOCIAL_PLATFORM_OPTIONS.some((o) => o.label === currentLabel)
@@ -2337,7 +2337,7 @@ function SocialLinksItemsEditor({
         return (
           <CollapsibleItemSection
             key={i}
-            label={(item.label ?? "").trim() || defaultLabelForPlatform(platform)}
+            label={readJaText(item.label).trim() || defaultLabelForPlatform(platform)}
             expanded={expandedIndex === i}
             onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
             index={i}
@@ -3512,7 +3512,7 @@ function MenuItemsEditor({
       {items.map((item, i) => (
         <CollapsibleItemSection
             key={i}
-            label={item.name || tr("メニュー {n}").replace("{n}", String(i + 1))}
+            label={readJaText(item.name) || tr("メニュー {n}").replace("{n}", String(i + 1))}
             expanded={expandedIndex === i}
             onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
             index={i}
@@ -3593,7 +3593,7 @@ function MenuTagItemsEditor({
       {items.map((item, i) => (
         <CollapsibleItemSection
           key={i}
-          label={item.name || tr("品目 {n}").replace("{n}", String(i + 1))}
+          label={readJaText(item.name) || tr("品目 {n}").replace("{n}", String(i + 1))}
           expanded={expandedIndex === i}
           onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
           index={i}
@@ -3684,7 +3684,7 @@ function MenuCategoriesGroupsEditor({
       {categories.map((cat, ci) => (
         <CollapsibleItemSection
             key={ci}
-            label={cat.title || tr("カテゴリ {n}").replace("{n}", String(ci + 1))}
+            label={readJaText(cat.title) || tr("カテゴリ {n}").replace("{n}", String(ci + 1))}
             expanded={expandedIndex === ci}
             onToggle={() => setExpandedIndex(expandedIndex === ci ? null : ci)}
             index={ci}
@@ -3760,7 +3760,7 @@ function DrinkItemsEditor({
       {items.map((item, i) => (
         <CollapsibleItemSection
             key={i}
-            label={item.name || tr("ドリンク {n}").replace("{n}", String(i + 1))}
+            label={readJaText(item.name) || tr("ドリンク {n}").replace("{n}", String(i + 1))}
             expanded={expandedIndex === i}
             onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
             index={i}
@@ -3820,7 +3820,7 @@ function SalonItemsEditor({
       {items.map((item, i) => (
         <CollapsibleItemSection
             key={i}
-            label={item.name || tr("施術 {n}").replace("{n}", String(i + 1))}
+            label={readJaText(item.name) || tr("施術 {n}").replace("{n}", String(i + 1))}
             expanded={expandedIndex === i}
             onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
             index={i}
@@ -3887,7 +3887,7 @@ function ComboItemsEditor({
       {items.map((item, i) => (
         <CollapsibleItemSection
             key={i}
-            label={item.name || tr("セット {n}").replace("{n}", String(i + 1))}
+            label={readJaText(item.name) || tr("セット {n}").replace("{n}", String(i + 1))}
             expanded={expandedIndex === i}
             onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
             index={i}
@@ -3957,7 +3957,7 @@ function MenuTimeBandSlotsEditor({
       {slots.map((slot, si) => (
         <CollapsibleItemSection
             key={si}
-            label={slot.label || tr("スロット {n}").replace("{n}", String(si + 1))}
+            label={readJaText(slot.label) || tr("スロット {n}").replace("{n}", String(si + 1))}
             expanded={expandedIndex === si}
             onToggle={() => setExpandedIndex(expandedIndex === si ? null : si)}
             index={si}

@@ -172,22 +172,22 @@ export function Editor2({
   const notifyUser = useCallback(
     (message: string, tone: "success" | "error" | "info" = "info") => {
       if (useAppEditorChrome) showToast(message, tone);
-      else if (typeof window !== "undefined") window.alert(message);
+      else if (typeof window !== "undefined") window.alert(tr(message));
     },
-    [useAppEditorChrome, showToast],
+    [useAppEditorChrome, showToast, tr],
   );
 
   const confirmUser = useCallback(
     async (options: AppConfirmOptions | string) => {
       if (typeof options === "string") {
         if (useAppEditorChrome) return appConfirm({ title: tr("確認"), message: options });
-        return typeof window !== "undefined" ? window.confirm(options) : false;
+        return typeof window !== "undefined" ? window.confirm(tr(options)) : false;
       }
       if (useAppEditorChrome) return appConfirm(options);
-      const msg = [options.title, options.message].filter(Boolean).join("\n\n");
+      const msg = [options.title, options.message].filter((part): part is string => Boolean(part)).map(tr).join("\n\n");
       return typeof window !== "undefined" ? window.confirm(msg) : false;
     },
-    [useAppEditorChrome, appConfirm],
+    [useAppEditorChrome, appConfirm, tr],
   );
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);

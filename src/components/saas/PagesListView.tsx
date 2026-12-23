@@ -91,11 +91,11 @@ function PagesListViewWeb() {
 
   async function handleCreatePage() {
     if (createBusyRef.current) return;
-    const entered = window.prompt("新規ページ名を入力してください");
+    const entered = window.prompt(tr("新規ページ名を入力してください"));
     if (entered == null) return;
     const normalizedTitle = entered.trim();
     if (!normalizedTitle) {
-      alert("ページ名を入力してください。");
+      alert(tr("ページ名を入力してください。"));
       return;
     }
     createBusyRef.current = true;
@@ -110,7 +110,7 @@ function PagesListViewWeb() {
     } catch (e) {
       const err = e as Error & { code?: string };
       if (err.code === PAGE_LIMIT_REACHED) setPlanLimitModalOpen(true);
-      else alert(err.message || "作成に失敗しました");
+      else alert(tr(err.message || "作成に失敗しました"));
     } finally {
       createBusyRef.current = false;
       if (!navigated) setCreating(false);
@@ -132,7 +132,7 @@ function PagesListViewWeb() {
       await deletePage(page.id);
       await load();
     } catch (e) {
-      alert(e instanceof Error ? e.message : "削除に失敗しました");
+      alert(tr(e instanceof Error ? e.message : "削除に失敗しました"));
     } finally {
       setDeletingPageId(null);
       deleteBusyRef.current = false;
@@ -166,7 +166,7 @@ function PagesListViewWeb() {
       setPublishedCount((count) =>
         nextStatus === "published" ? Math.max(0, count - 1) : count + 1,
       );
-      alert(e instanceof Error ? e.message : "公開状態の変更に失敗しました");
+      alert(tr(e instanceof Error ? e.message : "公開状態の変更に失敗しました"));
     } finally {
       toggleBusyRef.current = false;
       setTogglingPageId(null);
@@ -175,7 +175,7 @@ function PagesListViewWeb() {
 
   async function handleRenamePage(page: PageRow) {
     const current = page.title ?? "";
-    const next = window.prompt("ページ名を入力してください", current);
+    const next = window.prompt(tr("ページ名を入力してください"), current);
     if (next == null) return;
     const normalized = next.trim();
     if (normalized === current.trim()) return;
@@ -183,7 +183,7 @@ function PagesListViewWeb() {
       await updatePageTitle(page.id, normalized);
       await load();
     } catch (e) {
-      alert(e instanceof Error ? e.message : "ページ名の更新に失敗しました");
+      alert(tr(e instanceof Error ? e.message : "ページ名の更新に失敗しました"));
     }
   }
 

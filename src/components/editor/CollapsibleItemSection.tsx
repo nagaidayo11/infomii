@@ -1,6 +1,7 @@
 "use client";
 
-import { useSiteText } from "@/components/SiteLanguage";
+import { readEditorText } from "@/lib/localized-content";
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 
 import { useId, useState, type ReactNode } from "react";
 import { moveListItem } from "@/lib/editor/move-list-item";
@@ -95,6 +96,7 @@ export function CollapsibleItemSection({
   children,
 }: CollapsibleItemSectionProps) {
   const tr = useSiteText();
+  const displayLabel = readEditorText(label, useSiteLanguage()).trim();
   const panelId = useId();
   return (
     <div data-settings-item="" className="rounded-xl border border-slate-200 bg-slate-50/50">
@@ -187,7 +189,7 @@ export function CollapsibleItemSection({
           className="flex min-w-0 flex-1 items-center gap-2 rounded-md px-1 py-1.5 text-left transition hover:bg-white/80"
         >
           <span className="min-w-0 flex-1 truncate text-sm font-medium text-slate-800">
-            {label.trim() ? tr(label.trim()) : tr("項目")}
+            {displayLabel ? tr(displayLabel) : tr("項目")}
           </span>
           <svg
             className={

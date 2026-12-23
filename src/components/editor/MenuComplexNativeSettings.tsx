@@ -89,7 +89,7 @@ export function MenuCategoriesNativeSettings({
         ) : (
           categories.map((cat, ci) => {
             const expanded = expandedIndex === ci;
-            const title = readJaText(cat.title) || `カテゴリ ${ci + 1}`;
+            const title = readJaText(cat.title) || tr("カテゴリ {n}").replace("{n}", String(ci + 1));
             return (
               <NativeCollapsibleItemSection
                 key={ci}
@@ -237,7 +237,7 @@ export function MenuTimeBandNativeSettings({
           ) : (
             slots.map((slot, si) => {
               const expanded = expandedIndex === si;
-              const label = slot.label?.trim() || `スロット ${si + 1}`;
+              const label = readJaText(slot.label).trim() || tr("スロット {n}").replace("{n}", String(si + 1));
               return (
                 <NativeCollapsibleItemSection
                   key={si}
@@ -434,8 +434,8 @@ export function MenuGridNativeSettings({
           ) : (
             rows.map((row, ri) => {
               const expanded = expandedRow === ri;
-              const preview = row.filter(Boolean).slice(0, 2).join(" / ") || `行 ${ri + 1}`;
-              const label = hasHeader && ri === 0 ? `ヘッダー: ${preview}` : preview;
+              const preview = row.map(readJaText).filter(Boolean).slice(0, 2).join(" / ") || tr("行 {n}").replace("{n}", String(ri + 1));
+              const label = hasHeader && ri === 0 ? `${tr("ヘッダー")}: ${preview}` : preview;
               return (
                 <NativeCollapsibleItemSection
                   key={ri}

@@ -464,8 +464,8 @@ export function EditorTopBar({
           onClick={onUndo}
           disabled={!canUndo || !onUndo}
           className="ui-pop-tap grid size-8 place-items-center rounded-md text-lg leading-none text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-50"
-          title={tr("戻る")}
-          aria-label={tr("戻る")}
+          title={tr("元に戻す")}
+          aria-label={tr("元に戻す")}
         >
           <span aria-hidden="true">↶</span>
         </button>
@@ -474,8 +474,8 @@ export function EditorTopBar({
           onClick={onRedo}
           disabled={!canRedo || !onRedo}
           className="ui-pop-tap grid size-8 place-items-center rounded-md text-lg leading-none text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-50"
-          title={tr("進む")}
-          aria-label={tr("進む")}
+          title={tr("やり直す")}
+          aria-label={tr("やり直す")}
         >
           <span aria-hidden="true">↷</span>
         </button>
@@ -607,18 +607,18 @@ export function EditorTopBar({
             onClick={onUndo}
             disabled={!canUndo || !onUndo}
             className="ui-pop-tap rounded-md border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium text-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
-            title={tr("ひとつ前に戻す")}
+            title={tr("元に戻す")}
           >
-            {tr("戻る")}
+            {tr("元に戻す")}
           </button>
           <button
             type="button"
             onClick={onRedo}
             disabled={!canRedo || !onRedo}
             className="ui-pop-tap rounded-md border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium text-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
-            title={tr("ひとつ先に進む")}
+            title={tr("やり直す")}
           >
-            {tr("進む")}
+            {tr("やり直す")}
           </button>
         </div>
 

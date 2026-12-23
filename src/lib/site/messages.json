@@ -2874,10 +2874,10 @@
     "如果您刪除您的帳戶, 您將無法再訪問您工作空間中的資料 。 您不能取消此操作 。 您想要繼續嗎 ?"
   ],
   "アカウントを削除すると、ワークスペースのデータにアクセスできなくなります。この操作は取り消せません。続行しますか？": [
-    "If you delete your account, you will no longer be able to access the data in your workspace. You can’t cancel this operation. Do you want to continue?",
-    "계정을 삭제하면 더 이상 작업 공간에서 데이터를 액세스 할 수 없습니다. 이 작업을 취소 할 수 없습니다. 계속하려면?",
-    "如果您删除您的账户, 您将无法再访问您工作空间中的数据 。 您不能取消此操作 。 您想要继续吗 ?",
-    "如果您刪除您的帳戶, 您將無法再訪問您工作空間中的資料 。 您不能取消此操作 。 您想要繼續嗎 ?"
+    "Deleting your account will remove your access to workspace data. This cannot be undone. Continue?",
+    "계정을 삭제하면 워크스페이스 데이터에 접근할 수 없습니다. 이 작업은 취소할 수 없습니다. 계속하시겠어요?",
+    "删除账号后，您将无法访问工作区数据。此操作无法撤销。是否继续？",
+    "刪除帳號後，您將無法存取工作區資料。此操作無法復原。要繼續嗎？"
   ],
   "アカウント削除に失敗しました": [
     "My account has been deleted.",
@@ -5916,10 +5916,10 @@
     "示範"
   ],
   "デモではブロックスタイル詳細設定は利用できません": [
-    "No block style setting is available in demo",
-    "블록 스타일 설정은 데모에서 사용할 수 없습니다.",
-    "演示中不可用块样式设置",
-    "示範中不可用塊樣式設定"
+    "Advanced block styling is unavailable in the demo.",
+    "데모에서는 블록의 세부 스타일을 설정할 수 없습니다.",
+    "演示版不支持高级区块样式设置。",
+    "示範版不支援進階區塊樣式設定。"
   ],
   "デモモードではプレビュー・公開・QR発行はできません。無料登録で続きから編集できます。": [
     "You can not preview, release or issue QR in demo mode.",
@@ -7524,10 +7524,10 @@
     "頁面設定"
   ],
   "ページ遷移を有効化": [
-    "Enable page transition",
-    "페이지 전환 사용",
-    "启用页面跳转",
-    "啟用頁面跳轉"
+    "Enable link",
+    "링크 사용",
+    "启用链接",
+    "啟用連結"
   ],
   "ページ内ブロックのフォントを一括変更": [
     "Change fonts in page blocks at once",
@@ -7596,16 +7596,16 @@
     "頁面名稱更新失敗"
   ],
   "ページ名を入力してください": [
-    "Please enter your name.",
-    "이름에 입력하세요.",
-    "请入名.",
-    "請入名."
+    "Enter the page name.",
+    "페이지 이름을 입력하세요.",
+    "请输入页面名称。",
+    "請輸入頁面名稱。"
   ],
   "ページ名を入力してください。": [
-    "Please enter the name of the page.",
-    "페이지의 이름을 입력하세요.",
-    "请输入页面名称 。",
-    "請輸入頁面名稱 。"
+    "Enter a page name.",
+    "페이지 이름을 입력하세요.",
+    "请输入页面名称。",
+    "請輸入頁面名稱。"
   ],
   "ページ名を変更": [
     "Change page name",
@@ -11604,16 +11604,16 @@
     "看你的樣子"
   ],
   "見た目": [
-    "Look",
-    "모양",
+    "Appearance",
+    "디자인",
     "外观",
     "外觀"
   ],
   "見た目の調整": [
-    "ing the look",
-    "ing the look",
-    "ing the look",
-    "ing the look"
+    "Appearance settings",
+    "디자인 설정",
+    "外观设置",
+    "外觀設定"
   ],
   "見てほしいURLへ誘導": [
     "Send people to a URL you want them to open",
@@ -12421,9 +12421,9 @@
   ],
   "行 {n}": [
     "Row {n}",
-    "행 {n}",
+    "{n}행",
     "第 {n} 行",
-    "第 {n} 行"
+    "第 {n} 列"
   ],
   "行（ラベル・値）": [
     "Line (Label/Value)",
@@ -15486,10 +15486,10 @@
     "建立新頁面"
   ],
   "新規ページ名を入力してください": [
-    "Please enter your new page name",
-    "새 페이지 이름 입력",
-    "请输入您的新页面名称",
-    "請輸入您的新頁面名稱"
+    "Enter a name for the new page.",
+    "새 페이지 이름을 입력하세요.",
+    "请输入新页面名称。",
+    "請輸入新頁面名稱。"
   ],
   "新規メニュー": [
     "New menu",
@@ -18462,10 +18462,10 @@
     "洗澡時間"
   ],
   "入力が一致しませんでした。": [
-    "The input was not matched.",
-    "입력은 일치하지 않았습니다.",
-    "输入没有匹配 。",
-    "輸入沒有匹配 。"
+    "The text does not match.",
+    "입력한 문구가 일치하지 않습니다.",
+    "输入的内容不匹配。",
+    "輸入的內容不符。"
   ],
   "任意": [
     "Optional",
@@ -18696,10 +18696,10 @@
     "取消發佈"
   ],
   "非公開ページのため、公開ページを開けません。先に公開してください。": [
-    "Please do not open the public page because it is a private page.",
-    "개인 페이지이기 때문에 공공 페이지를 열지 마십시오.",
-    "请不要打开公共页面,因为它是一个私人页面。",
-    "請不要開啟公共頁面,因為它是一個私人頁面。"
+    "Publish this page before opening its public link.",
+    "공개 링크를 열려면 먼저 페이지를 게시하세요.",
+    "请先发布此页面，再打开公开链接。",
+    "請先發佈此頁面，再開啟公開連結。"
   ],
   "非表示": [
     "Hidden",
@@ -19884,16 +19884,16 @@
     "尚未應用"
   ],
   "未反映があれば公開に反映し、QRコードと公開URLを表示します": [
-    "QR code and public URL will be displayed if unapproved.",
-    "QR 코드 및 공개 URL이 unapproved 경우 표시됩니다.",
-    "如果未获批准, QR 代码和公共 URL 将会显示 。",
-    "如果未獲批准, QR 程式碼和公共 URL 將會顯示 。"
+    "Publish pending changes and show the QR code and public URL.",
+    "변경 사항을 게시한 후 QR 코드와 공개 URL을 표시합니다.",
+    "发布待更新的内容，并显示二维码和公开网址。",
+    "發佈待更新的內容，並顯示 QR Code 和公開網址。"
   ],
   "未反映があれば公開に反映し、ゲスト表示を別タブで開きます": [
-    "If not reflected, it will be reflected on the public and open guest display in a separate tab",
-    "반사되지 않은 경우, 공개 및 별도의 탭에서 열린 게스트 디스플레이에 반영됩니다.",
-    "如果不反映,将在公众上反映,并在单独的标签中开放嘉宾显示",
-    "如果不反映,將在公眾上反映,並在單獨的標籤中開放嘉賓顯示"
+    "Publish pending changes and open the guest view in a new tab.",
+    "변경 사항을 게시한 후 새 탭에서 투숙객 화면을 엽니다.",
+    "发布待更新的内容，在新标签页中打开住客视图。",
+    "發佈待更新的內容，並在新分頁開啟住客畫面。"
   ],
   "未反映の変更があります。プレビュー・QR・公開更新で反映できます": [
     "There is a change that has not been reflected. It can be reflected by preview, QR, and public update",
@@ -23452,5 +23452,23 @@
     "숙소 안내 템플릿",
     "住宿指南模板",
     "住宿指南範本"
+  ],
+  "確認のため「{word}」と入力してください": [
+    "Type “{word}” to confirm.",
+    "확인하려면 “{word}”을 입력하세요.",
+    "请输入“{word}”以确认。",
+    "請輸入「{word}」以確認。"
+  ],
+  "ヘッダー": [
+    "Header",
+    "머리글",
+    "表头",
+    "表頭"
+  ],
+  "スポット {n}": [
+    "Place {n}",
+    "장소 {n}",
+    "地点 {n}",
+    "地點 {n}"
   ]
 }

@@ -61,18 +61,23 @@ type AppDialogContextValue = {
 
 const AppDialogContext = createContext<AppDialogContextValue | null>(null);
 
+function dialogText(title?: string, message?: string) {
+  const tr = browserSiteText();
+  return [title, message].filter((part): part is string => Boolean(part)).map(tr).join("\n\n");
+}
+
 function fallbackConfirm(options: AppConfirmOptions): Promise<boolean> {
-  const msg = [options.title, options.message].filter(Boolean).join("\n\n");
+  const msg = dialogText(options.title, options.message);
   return Promise.resolve(typeof window !== "undefined" ? window.confirm(msg) : false);
 }
 
 function fallbackPrompt(options: AppPromptOptions): Promise<string | null> {
   if (typeof window === "undefined") return Promise.resolve(null);
-  const entered = window.prompt(options.message ? `${options.title}\n\n${options.message}` : options.title, options.defaultValue ?? "");
+  const entered = window.prompt(dialogText(options.title, options.message), options.defaultValue ?? "");
   if (entered == null) return Promise.resolve(null);
   const err = options.validate?.(entered);
   if (err) {
-    window.alert(err);
+    window.alert(browserSiteText()(err));
     return Promise.resolve(null);
   }
   return Promise.resolve(entered);
@@ -82,7 +87,7 @@ function fallbackAlert(options: AppAlertOptions | string): Promise<void> {
   const message = typeof options === "string" ? options : options.message;
   const title = typeof options === "string" ? undefined : options.title;
   if (typeof window !== "undefined") {
-    window.alert(title ? `${title}\n\n${message}` : message);
+    window.alert(dialogText(title, message));
   }
   return Promise.resolve();
 }
@@ -250,7 +255,7 @@ function AppDialogSheet({
                 submitPrompt(active, promptDraft, onPromptErrorChange);
               }}
             />
-            {promptError ? <p className="mt-2 text-xs text-rose-600">{promptError}</p> : null}
+            {promptError ? <p className="mt-2 text-xs text-rose-600">{tr(promptError)}</p> : null}
           </>
         ) : null}
 

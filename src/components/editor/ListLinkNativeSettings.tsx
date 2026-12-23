@@ -162,7 +162,7 @@ export function SocialLinksNativeSettings({
     if (field === "platform") {
       prev.platform = value;
       const platformLabel = defaultLabelForPlatform(isSocialPlatform(value) ? value : "other");
-      const currentLabel = (prev.label ?? "").trim();
+      const currentLabel = readJaText(prev.label).trim();
       if (!currentLabel || SOCIAL_PLATFORM_OPTIONS.some((o) => o.label === currentLabel)) {
         prev.label = platformLabel;
       }
@@ -225,7 +225,7 @@ export function SocialLinksNativeSettings({
               const platform = resolveSocialPlatform(item);
               const rowTitle =
                 (item.handle || "").trim() ||
-                (item.label || "").trim() ||
+                readJaText(item.label).trim() ||
                 defaultLabelForPlatform(platform);
               return (
                 <NativeCollapsibleItemSection
