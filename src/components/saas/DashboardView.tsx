@@ -57,7 +57,7 @@ function DashboardViewWeb() {
   const lang = useSiteLanguage();
   const router = useRouter();
   const { displayName, loaded: profileLoaded } = useProfileDisplayName();
-  const greetingName = displayName ? formatDisplayNameWithSan(displayName) : null;
+  const greetingName = lang === "ja" && displayName ? formatDisplayNameWithSan(displayName) : displayName || null;
   const [bootstrap, setBootstrap] = useState<DashboardBootstrapData | null>(null);
   const [chartDays, setChartDays] = useState<7 | 30>(7);
   const [viewMetrics, setViewMetrics] = useState<HotelViewMetrics | null>(null);

@@ -1,6 +1,6 @@
 "use client";
 
-import { useSiteText } from "@/components/SiteLanguage";
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 
 import type { PageViewAnalytics } from "@/lib/storage";
 import {
@@ -54,6 +54,7 @@ function AppAnalyticsBarRow({
 
 export function AppPageViewAnalyticsView({ plan, data, loading, error }: AppPageViewAnalyticsViewProps) {
   const tr = useSiteText();
+  const lang = useSiteLanguage();
   const byDay = buildAnalyticsDayBuckets(data?.byDay ?? [], 30);
   const byCountry = data?.byCountry ?? [];
   const byLanguage = data?.byLanguage ?? [];
@@ -88,7 +89,7 @@ export function AppPageViewAnalyticsView({ plan, data, loading, error }: AppPage
             <AppMetricTile
               icon={<AppFeatureIconViewsTotal size={28} />}
               label={tr("総ビュー")}
-              value={loading ? "—" : (data?.totalViews ?? 0).toLocaleString("ja-JP")}
+              value={loading ? "—" : (data?.totalViews ?? 0).toLocaleString(lang)}
               sub={tr("直近30日")}
             />
           </div>

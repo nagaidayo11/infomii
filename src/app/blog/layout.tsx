@@ -18,13 +18,16 @@ import type { Metadata } from "next";
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://infomii.com";
 
-export const metadata: Metadata = {
-  alternates: {
-    types: {
-      "application/rss+xml": `${appUrl}/blog/rss.xml`,
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await landingLanguage();
+  return {
+    alternates: {
+      types: {
+        "application/rss+xml": `${appUrl}/blog/rss.xml${lang === "ja" ? "" : "?lang=" + lang}`,
+      },
     },
-  },
-};
+  };
+}
 
 export default async function BlogLayout({
   children,

@@ -1,6 +1,6 @@
 "use client";
 
-import { useSiteText } from "@/components/SiteLanguage";
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
 import { GeneratePageFromDescription } from "@/components/ai/GeneratePageFromDescription";
@@ -87,6 +87,7 @@ function sortPagesByRecent(
 
 export function AppDashboardView() {
   const tr = useSiteText();
+  const lang = useSiteLanguage();
   const initialCache = getDashboardViewCache();
   const [bootstrap, setBootstrap] = useState<DashboardBootstrapData | null>(
     initialCache?.bootstrap ?? null,
@@ -167,7 +168,7 @@ export function AppDashboardView() {
   }, [load]);
 
   const displayName = profileDisplayName?.trim() ?? "";
-  const greetingName = displayName ? formatDisplayNameWithSan(displayName) : null;
+  const greetingName = lang === "ja" && displayName ? formatDisplayNameWithSan(displayName) : displayName || null;
 
   const infoBySlug = useMemo(
     () => new Map((bootstrap?.informations ?? []).map((info) => [info.slug, info])),
@@ -263,10 +264,7 @@ export function AppDashboardView() {
                         setSharePage({
                           title: continuePage.title.trim() || "無題",
                           slug: continuePage.slug,
-                          publicUrl: buildPagePublicUrl(
-                            continuePage.slug,
-                            continuePage.kind === "stamp" ? "stamp" : "guide",
-                          ),
+                          publicUrl: buildPagePublicUrl(continuePage.slug),
                         })
                     : undefined
                 }

@@ -12,7 +12,6 @@ import {
   listPageConnectionSetsForHotel,
   PAGE_LIMIT_REACHED,
   setInformationStatusBySlug,
-  publishStampProgram,
   type PageConnectionSet,
   type PageRow,
 } from "@/lib/storage";
@@ -172,11 +171,7 @@ export function AppPagesListView() {
     setTogglingId(id);
 
     try {
-      if (target.kind === "stamp") {
-        await publishStampProgram(target.id, nextStatus === "published");
-      } else {
-        await setInformationStatusBySlug(target.slug, nextStatus);
-      }
+      await setInformationStatusBySlug(target.slug, nextStatus);
       showToast(
         nextStatus === "published" ? "公開しました" : "下書きに戻しました",
         "success",

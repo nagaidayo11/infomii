@@ -15,7 +15,6 @@ export type PageCardProps = {
   editHref?: string | null;
   title: string;
   slug: string;
-  kind?: "guide" | "stamp";
   status: "draft" | "published";
   updatedAt: string;
   views7d?: number;
@@ -40,7 +39,6 @@ export function PageCard({
   editHref,
   title,
   slug,
-  kind,
   status,
   updatedAt,
   views7d = 0,
@@ -53,7 +51,7 @@ export function PageCard({
   liveOpsKeys = [],
 }: PageCardProps) {
   const tr = useSiteText();
-  const publicUrl = buildPagePublicUrl(slug, kind);
+  const publicUrl = buildPagePublicUrl(slug);
   const resolvedEditHref = editHref === undefined ? `/editor/${id}` : editHref;
   const [editingTitle, setEditingTitle] = useState(false);
   const [titleValue, setTitleValue] = useState(title ?? "");

@@ -1,7 +1,7 @@
 import { cache } from "react";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { GuestCardPageView } from "@/components/guest/GuestCardPageView";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, SEO_APP_URL } from "@/lib/seo/structured-data";
@@ -94,7 +94,7 @@ const loadGuestPageCore = cache(async (slug: string) => {
     supabase.from("pages").select("id,title,slug,hotel_id,kind").eq("slug", slug).maybeSingle(),
     supabase.from("informations").select("status,hotel_id").eq("slug", slug).maybeSingle(),
   ]);
-  if (pageError || !page) return null;
+  if (pageError || !page || page.kind !== "guide") return null;
   const hotelId =
     page.hotel_id ??
     (infoRow && typeof infoRow === "object" && "hotel_id" in infoRow
@@ -166,10 +166,6 @@ export default async function PublicCardPageBySlug({ params, searchParams }: Pag
   const core = await loadGuestPageCore(slug);
   if (!core) notFound();
   const { page, infoRow, hotelId: hotelIdForLocaleToggle, hotelName } = core;
-
-  if ((page as { kind?: string | null }).kind === "stamp") {
-    redirect(`/s/p/${encodeURIComponent(slug)}`);
-  }
 
   const isPublished = infoRow?.status === "published";
   // Soft-200 for unpublished URLs confuses crawlers; preview=1 still works for operators.

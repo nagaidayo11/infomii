@@ -41,12 +41,6 @@
     "尚未设置活动时间",
     "尚未設定活動時間"
   ],
-  "スタンプ設定が見つかりません": [
-    "Stamp settings were not found",
-    "스탬프 설정을 찾을 수 없습니다",
-    "找不到印章设置",
-    "找不到印章設定"
-  ],
   "エラー": [
     "Error",
     "오류",
@@ -58,30 +52,6 @@
     "코드",
     "代码",
     "程式碼"
-  ],
-  "回転式押印QR": [
-    "Rotating stamp QR code",
-    "자동 갱신 스탬프 QR 코드",
-    "动态集章二维码",
-    "動態集章QR Code"
-  ],
-  "QRを取得できませんでした": [
-    "Could not load the QR code",
-    "QR 코드를 불러오지 못했습니다",
-    "无法加载二维码",
-    "無法載入QR Code"
-  ],
-  "スタッフ端末に表示してお客様に読み取ってもらいます": [
-    "Show this QR code on a staff device for guests to scan.",
-    "직원 기기에 이 QR 코드를 표시하고 투숙객이 스캔하도록 안내하세요.",
-    "请在员工设备上显示此二维码，供住客扫描。",
-    "請在員工裝置上顯示此QR Code，供住客掃描。"
-  ],
-  "約{seconds}秒後に更新 · カメラ不可時は短いコードを口頭で伝えられます": [
-    "Refreshes in about {seconds} s. If guests cannot scan, read them the short code.",
-    "약 {seconds}초 후 갱신됩니다. 스캔이 어려우면 짧은 코드를 불러 주세요.",
-    "约 {seconds} 秒后刷新。若住客无法扫码，可口述短码。",
-    "約 {seconds} 秒後重新整理。若住客無法掃描 QR Code，可口述短碼。"
   ],
   "認証を処理しています…": [
     "Signing you in…",
@@ -2502,10 +2472,10 @@
     "條紋客戶資訊"
   ],
   "subscriptions 行": [
-    "subscriptions Line",
-    "구독 라인",
-    "订阅行",
-    "訂閱行"
+    "Subscription records",
+    "구독 기록 수",
+    "订阅记录数",
+    "訂閱紀錄筆數"
   ],
   "Supabase が設定されていません": [
     "Supabase is not set",
@@ -3192,10 +3162,10 @@
     "編輯器"
   ],
   "エディタ pages": [
-    "Edit pages",
-    "관련 기사",
-    "编辑页面",
-    "編輯頁面"
+    "Pages in the editor",
+    "편집기 페이지 수",
+    "编辑器中的页面",
+    "編輯器中的頁面"
   ],
   "エディタ（アプリ）": [
     "Editor (App)",
@@ -4955,12 +4925,6 @@
     "标准双",
     "標準雙"
   ],
-  "スタンプカード": [
-    "Stamp card",
-    "스탬프 카드",
-    "印章卡",
-    "印章卡"
-  ],
   "ステータス:": [
     "Status:",
     "상태:",
@@ -5460,10 +5424,10 @@
     "此名稱顯示在控制台和帳戶選單中。"
   ],
   "ダッシュボードの説明": [
-    "Dashboard Description",
-    "대시보드 Description",
-    "盘片描述",
-    "碟片描述"
+    "Dashboard help",
+    "대시보드 도움말",
+    "控制台帮助",
+    "管理總覽說明"
   ],
   "ダッシュボードへ": [
     "Back to dashboard",
@@ -5601,7 +5565,7 @@
     "Team invites and permissions",
     "팀 초대와 권한",
     "团队邀请与权限",
-    "團隊邀請與許可權"
+    "團隊邀請與權限"
   ],
   "チーム招待・公開申請の承認フローは Business プランでご利用いただけます。現在のプランではこの画面の操作はできません。": [
     "Inviting team members and approving publishing requests require Business. These actions are unavailable on your current plan.",
@@ -6048,7 +6012,7 @@
     "範本的真實預覽"
   ],
   "テンプレートプレビュー": [
-    "Template Preview",
+    "Template preview",
     "템플릿 미리보기",
     "模板预览",
     "範本預覽"
@@ -6090,10 +6054,10 @@
     "當您選擇範本時,會自動建立多個引導頁面."
   ],
   "テンプレート一覧（横スクロール）": [
-    "List of templates (hor tal scroll)",
-    "List of templates (hor tal scroll)",
-    "模板列表 (hor? tal 滚动)",
-    "範本列表 (hor? tal 滾動)"
+    "Scroll horizontally",
+    "가로로 스크롤",
+    "横向滚动",
+    "橫向捲動"
   ],
   "テンプレから始める": [
     "Start with a Tempe",
@@ -6351,7 +6315,7 @@
     "You can invite members and give edit or browsing permissions.",
     "회원을 초대하고 편집 또는 검색 권한을 부여 할 수 있습니다.",
     "您可以邀请成员并给予编辑或浏览权限.",
-    "您可以邀請成員並給予編輯或瀏覽許可權."
+    "您可以邀請成員並給予編輯或瀏覽權限."
   ],
   "のメンバー招待と公開申請の承認": [
     "Member invitation and approval of public application",
@@ -8721,7 +8685,7 @@
     "Role permissions",
     "역할 권한",
     "角色权限",
-    "角色許可權"
+    "角色權限"
   ],
   "ログアウト": [
     "Sign out",
@@ -9399,19 +9363,19 @@
     "Permission to view",
     "관람안내",
     "查看权限",
-    "檢視許可權"
+    "檢視權限"
   ],
   "閲覧権限のため、ページの作成・編集はできません。オーナーに編集権限の付与を依頼してください。": [
     "You can not create or edit pages because you have permission to view. Please ask the owner to grant editing rights.",
     "페이지를 만들거나 편집 할 수 없습니다. 권한이 있기 때문에 페이지를 작성할 수 없습니다. 편집 권리를 부여하는 소유자에게 문의하십시오.",
     "您不能创建或编辑页面, 因为您有权限查看 。 请要求所有者授予编辑权限 。",
-    "您不能建立或編輯頁面, 因為您有許可權檢視 。 請要求所有者授予編輯許可權 。"
+    "您不能建立或編輯頁面, 因為您有權限檢視 。 請要求所有者授予編輯權限 。"
   ],
   "閲覧権限のため更新できません。オーナーに編集権限の付与を依頼してください。": [
     "You can not update this file because you are browsing. Please ask the owner to grant editing permissions.",
     "검색하기 때문에이 파일을 업데이트 할 수 없습니다. 소유자에게 서면 허가를 부여하십시오.",
     "您无法更新此文件, 原因是您正在浏览。 请请所有者批准编辑权限 。",
-    "您無法更新此檔案, 原因是您正在瀏覽。 請請所有者批准編輯許可權 。"
+    "您無法更新此檔案, 原因是您正在瀏覽。 請請所有者批准編輯權限 。"
   ],
   "閲覧者の国（Vercel/CF  geo）": [
     "Country of viewer( cel/CF geo)",
@@ -13635,7 +13599,7 @@
     "You may not have access to this page, or it may have been deleted.",
     "접근 권한이 없거나 페이지가 삭제되었을 수 있습니다.",
     "您可能没有访问权限，或该页面已被删除。",
-    "您可能沒有訪問許可權，或該頁面已被刪除。"
+    "您可能沒有訪問權限，或該頁面已被刪除。"
   ],
   "支払い": [
     "Payment",
@@ -13686,10 +13650,10 @@
     "設施"
   ],
   "施設 新規28日": [
-    "Facility New 28 days",
-    "시설 새로운 28 일",
-    "设施 新28天",
-    "設施 新28天"
+    "New properties in the last 28 days",
+    "최근 28일간 신규 숙소",
+    "过去28天新增住宿设施",
+    "近 28 天新增的住宿場所"
   ],
   "施設・周辺案内": [
     "Facilities and local area",
@@ -13731,7 +13695,7 @@
     "Invite team members as editors or viewers.",
     "멤버를 편집자 또는 뷰어로 초대하세요.",
     "邀请团队成员并授予编辑或查看权限。",
-    "邀請團隊成員並授予編輯或檢視許可權。"
+    "邀請團隊成員並授予編輯或檢視權限。"
   ],
   "施設の写真に、使える人とサービスの条件を添えます。": [
     "We will provide you with the conditions of service and people that can be used in the photo of the facility.",
@@ -15048,10 +15012,10 @@
     "非附屬組織"
   ],
   "所属付き施設": [
-    "Member properties",
-    "소속 시설",
-    "所属设施",
-    "所屬設施"
+    "Properties with members",
+    "구성원이 있는 숙소",
+    "有成员的住宿设施",
+    "有成員的住宿場所"
   ],
   "所要時間": [
     "Time required",
@@ -15126,10 +15090,10 @@
     "申請等待批准"
   ],
   "招待": [
-    "Invited",
-    "지원하다",
-    "应邀",
-    "應邀"
+    "Invite members",
+    "멤버 초대",
+    "邀请成员",
+    "邀請成員"
   ],
   "招待:": [
     "Invited:",
@@ -18132,10 +18096,10 @@
     "匯入諮詢、使用方法等，都可以寫。"
   ],
   "導入事例テンプレ": [
-    "Tempe",
-    "? 템피",
-    "Tempe",
-    "Tempe"
+    "Example templates",
+    "도입 사례 템플릿",
+    "应用示例模板",
+    "應用範例範本"
   ],
   "道に迷ったら内線9": [
     "Inside line 9 if you are unsure on the road",
@@ -19164,10 +19128,10 @@
     "瀏覽數據分析"
   ],
   "分析CSV・運用統制": [
-    "Analytics CSV and operational controls",
-    "분석 CSV와 운영 통제",
-    "分析CSV与运营管控",
-    "分析CSV與運營管控"
+    "Analytics exports (CSV) and operational controls",
+    "분석 자료 CSV 내보내기 및 운영 관리",
+    "分析数据 CSV 导出和运营管理",
+    "匯出分析資料（CSV）與營運管理"
   ],
   "分析ダッシュボード": [
     "Analytics dashboard",
@@ -20004,10 +19968,10 @@
     "REN 維拉"
   ],
   "民泊・セルフチェックイン": [
-    "Vacation rentals and self check-in",
-    "공유 숙소 및 셀프 체크인",
-    "民宿与自助入住",
-    "民宿與自助入住"
+    "Self check-in",
+    "셀프 체크인",
+    "民宿自助入住",
+    "民宿自助入住"
   ],
   "民泊で足すブロック": [
     "Blocks for rented villas",
@@ -20334,10 +20298,10 @@
     "有效邀請"
   ],
   "有効な招待コード": [
-    "Valid invitation code",
-    "유효한 초대 부호",
-    "有效邀请代码",
-    "有效邀請程式碼"
+    "Active invitation codes",
+    "사용 가능한 초대 코드",
+    "有效邀请码",
+    "有效的邀請碼"
   ],
   "有効な招待コードはありません": [
     "No valid invitation code",
@@ -20802,10 +20766,10 @@
     "您可以使用 QR 來引導網站的頁面 。"
   ],
   "利用状況を読み込み中": [
-    "Loading usage status",
-    "적재 사용 상태",
-    "装入使用状态",
-    "裝入使用狀態"
+    "Loading usage data",
+    "이용 현황을 불러오는 중",
+    "正在加载使用情况",
+    "正在載入使用情形"
   ],
   "利用目的の達成に必要な期間、または法令で定められた期間保存し、その後削除または匿名化します。": [
     "We keep information for as long as needed for these purposes, or as required by law, and then delete or anonymize it.",
@@ -20958,10 +20922,10 @@
     "方案與費用"
   ],
   "料金プランの確認とアップグレード。お支払いは安全な決済ページで行います。": [
-    "Check and upgrade your pricing plan. Payments are made on the secure payment page.",
-    "결제는 안전한 결제 페이지에서 확인 및 업그레이드합니다.",
-    "检查并更新您的定价计划。在安全支付页面上进行支付。",
-    "檢查並更新您的定價計劃。在安全支付頁面上進行支付。"
+    "Review or upgrade your plan. Payments are processed on a secure checkout page.",
+    "현재 요금제를 확인하고 업그레이드하세요. 결제는 안전한 결제 페이지에서 진행됩니다.",
+    "查看或升级您的套餐。付款将在安全的结算页面完成。",
+    "查看或升級您的方案。付款將在安全的結帳頁面完成。"
   ],
   "料金ページ": [
     "pricing page",
@@ -21971,59 +21935,11 @@
     "桌面迷你",
     "桌面迷你"
   ],
-  "試作画面のため保存されません。右側で見え方を確認できます。": [
-    "This preview does not save. You can check the look on the right.",
-    "시험 화면이라 저장되지 않습니다. 오른쪽에서 보이는 모습을 확인할 수 있습니다.",
-    "这是试用画面，不会保存。可在右侧确认显示效果。",
-    "這是試用畫面，不會儲存。可在右側確認顯示效果。"
-  ],
-  "公開状態の更新に失敗しました": [
-    "Could not update publish status",
-    "공개 상태를 바꾸지 못했습니다",
-    "无法更新发布状态",
-    "無法更新發布狀態"
-  ],
-  "試作画面では実際のカードは変更しません。": [
-    "This preview does not change a real card.",
-    "시험 화면에서는 실제 카드를 바꾸지 않습니다.",
-    "试用画面不会改动真实卡片。",
-    "試用畫面不會改動真實卡片。"
-  ],
-  "お客様カードのトークン（URLの /s/ 以降）を入力してください": [
-    "Enter the guest card token (the part after /s/ in the URL)",
-    "고객 카드 토큰(URL의 /s/ 이후)을 입력해 주세요",
-    "请输入客人卡片令牌（网址中 /s/ 之后的部分）",
-    "請輸入客人卡片令牌（網址中 /s/ 之後的部分）"
-  ],
   "操作に失敗しました": [
     "The action failed",
     "작업에 실패했습니다",
     "操作失败",
     "操作失敗"
-  ],
-  "再発行しました（アカウント紐付けは引き継ぎ）。新しいURL: {url}": [
-    "Reissued. The account link was kept. New URL: {url}",
-    "재발급했습니다(계정 연결은 유지). 새 URL: {url}",
-    "已重新发放（账号关联已保留）。新网址：{url}",
-    "已重新發放（帳號關聯已保留）。新網址：{url}"
-  ],
-  "提示中の交換を確定しました（余りスタンプは残ります）": [
-    "Confirmed the pending reward. Extra stamps stay on the card.",
-    "제시 중인 교환을 확정했습니다(남은 스탬프는 유지).",
-    "已确认正在出示的兑换（剩余印章会保留）。",
-    "已確認正在出示的兌換（剩餘印章會保留）。"
-  ],
-  "手動でスタンプを付与しました（現在 {count}／1日1回制限の対象外）": [
-    "Added a stamp by hand (now {count}; not counted toward the once-a-day limit)",
-    "수동으로 스탬프를 찍었습니다(현재 {count} / 하루 1회 제한 대상 아님)",
-    "已手动盖章（当前 {count}／不受每日一次限制）",
-    "已手動蓋章（當前 {count}／不受每日一次限制）"
-  ],
-  "デザイン確認用の試作です。保存・公開・実際の押印は行いません。": [
-    "This is a design preview. It does not save, publish, or stamp a real card.",
-    "디자인 확인용 시험입니다. 저장, 공개, 실제 날인은 하지 않습니다.",
-    "这是设计试用。不会保存、发布或实际盖章。",
-    "這是設計試用。不會儲存、發佈或實際蓋章。"
   ],
   "一覧": [
     "List",
@@ -22031,257 +21947,11 @@
     "列表",
     "列表"
   ],
-  "更新中…": [
-    "Updating…",
-    "업데이트 중…",
-    "更新中…",
-    "更新中…"
-  ],
-  "スタンプカードの編集": [
-    "Edit stamp card",
-    "스탬프 카드 편집",
-    "编辑印章卡",
-    "編輯印章卡"
-  ],
-  "カードをつくる": [
-    "Design the card",
-    "카드 만들기",
-    "制作卡片",
-    "製作卡片"
-  ],
-  "配布・運用": [
-    "Share and operate",
-    "배포·운영",
-    "发放与运营",
-    "發放與運營"
-  ],
-  "カードの名前": [
-    "Card name",
-    "카드 이름",
-    "卡片名称",
-    "卡片名稱"
-  ],
-  "ため方の設定": [
-    "How stamps are earned",
-    "모으는 방법 설정",
-    "集章方式设置",
-    "集章方式設定"
-  ],
-  "押印ルール": [
-    "Stamp rule",
-    "날인 규칙",
-    "盖章规则",
-    "蓋章規則"
-  ],
-  "1日1回（午前4時リセット）": [
-    "Once a day (resets at 4:00)",
-    "하루 1회(오전 4시 초기화)",
-    "每天一次（凌晨4点重置）",
-    "每天一次（凌晨4點重置）"
-  ],
-  "制限なし": [
-    "No limit",
-    "제한 없음",
-    "无限制",
-    "無限制"
-  ],
-  "施設のタイムゾーン": [
-    "Facility time zone",
-    "시설 시간대",
-    "设施时区",
-    "設施時區"
-  ],
-  "QRの表示方法": [
-    "How the QR is shown",
-    "QR 표시 방법",
-    "二维码显示方式",
-    "QR Code 顯示方式"
-  ],
-  "スタッフの画面にQRを表示する": [
-    "Show the QR on a staff screen",
-    "직원 화면에 QR 표시",
-    "在员工屏幕上显示二维码",
-    "在員工螢幕上顯示QR Code"
-  ],
-  "スタッフ端末に約90秒ごとに変わるQRを表示。写真の使い回しを防げます。印刷して貼る運用の場合はオフのままにしてください。": [
-    "Show a QR that changes about every 90 seconds on a staff device. This helps prevent reused photos. Leave it off if you print and post the QR.",
-    "직원 기기에 약 90초마다 바뀌는 QR을 표시합니다. 사진 재사용을 막을 수 있습니다. 인쇄해서 붙이는 운영이면 꺼 두세요.",
-    "在员工设备上显示约每90秒变化的二维码，可防止重复使用照片。如果打印张贴，请保持关闭。",
-    "在員工裝置上顯示約每90秒變化的QR Code，可防止重複使用照片。如果列印張貼，請保持關閉。"
-  ],
-  "カードは常に10枠。ゲストは5個特典と10個特典を好きなタイミングで選べます。1日1回の場合、施設タイムゾーンの午前4時にリセットされます。": [
-    "The card always has 10 slots. Guests can choose the 5-stamp or 10-stamp reward when they like. With the once-a-day rule, it resets at 4:00 in the facility time zone.",
-    "카드는 항상 10칸입니다. 게스트는 5개 혜택과 10개 혜택을 원하는 때에 고를 수 있습니다. 하루 1회인 경우 시설 시간대 오전 4시에 초기화됩니다.",
-    "卡片始终有10格。客人可随时选择5枚或10枚奖励。若每天一次，会在设施时区凌晨4点重置。",
-    "卡片始終有10格。客人可隨時選擇5枚或10枚獎勵。若每天一次，會在設施時區凌晨4點重置。"
-  ],
-  "集めたら、何をプレゼント？": [
-    "What do guests get when they collect stamps?",
-    "모으면 무엇을 드리나요?",
-    "集齐后送什么？",
-    "集齊後送什麼？"
-  ],
-  "特典を使うと、その個数のスタンプが引かれます。": [
-    "Using a reward subtracts that many stamps.",
-    "혜택을 쓰면 그 개수만큼 스탬프가 빠집니다.",
-    "使用奖励时会扣除相应数量的印章。",
-    "使用獎勵時會扣除相應數量的印章。"
-  ],
-  "5個特典": [
-    "5-stamp reward",
-    "5개 혜택",
-    "5枚奖励",
-    "5枚獎勵"
-  ],
-  "10個特典": [
-    "10-stamp reward",
-    "10개 혜택",
-    "10枚奖励",
-    "10枚獎勵"
-  ],
-  "お店に似合う印と色を選んでください。": [
-    "Choose a stamp mark and color that fit the shop.",
-    "가게에 어울리는 도장과 색을 골라 주세요.",
-    "请选择适合店铺的印章和颜色。",
-    "請選擇適合店鋪的印章和顏色。"
-  ],
-  "お客さまに渡す・スタンプを押す": [
-    "Hand out cards and stamp them",
-    "손님에게 건네고 스탬프 찍기",
-    "发给客人并盖章",
-    "發給客人並蓋章"
-  ],
-  "入口QRはカード発行用（客室・フロントなど）。押印QRは会計時にスタッフが提示します。カメラが使えない場合のみ、押印コードを口頭で伝えてください。": [
-    "The entry QR issues a card (room, front desk, and so on). Staff show the stamp QR at checkout. Only if the camera cannot be used, tell the guest the stamp code.",
-    "입구 QR은 카드 발급용입니다(객실, 프런트 등). 날인 QR은 계산할 때 직원이 보여 줍니다. 카메라를 쓸 수 없을 때만 날인 코드를 말로 전해 주세요.",
-    "入口二维码用于发卡（客房、前台等）。盖章二维码由员工在结账时出示。只有相机无法使用时，才口头告知盖章码。",
-    "入口QR Code 用於髮卡（客房、櫃檯等）。蓋章QR Code 由員工在結賬時出示。只有相機無法使用時，才口頭告知蓋章碼。"
-  ],
-  "入口QR": [
-    "Entry QR",
-    "입구 QR",
-    "入口二维码",
-    "入口QR Code"
-  ],
-  "カードをはじめる": [
-    "Start a card",
-    "카드 시작",
-    "开始卡片",
-    "開始卡片"
-  ],
-  "押印QR": [
-    "Stamp QR",
-    "날인 QR",
-    "盖章二维码",
-    "蓋章QR Code"
-  ],
-  "会計時（印刷して掲示）": [
-    "At checkout (print and post)",
-    "계산할 때(인쇄해서 게시)",
-    "结账时（打印张贴）",
-    "結賬時（列印張貼）"
-  ],
-  "押印コード（手入力用）": [
-    "Stamp code (for typing)",
-    "날인 코드(직접 입력용)",
-    "盖章码（手动输入）",
-    "蓋章碼（手動輸入）"
-  ],
-  "ゲスト画面の「コードで付与する」に入力します。通常はQRスキャンを使ってください。": [
-    "Guests enter this in Add with a code. Usually, scan the QR instead.",
-    "게스트 화면의 ‘코드로 지급’에 입력합니다. 보통은 QR 스캔을 사용하세요.",
-    "客人在“用代码添加”中输入。通常请扫描二维码。",
-    "客人在“用程式碼新增”中輸入。通常請掃描QR Code。"
-  ],
-  "回転式のため押印QRは印刷できません。下のQRを会計時にスタッフ端末で表示してください。": [
-    "A rotating stamp QR cannot be printed. Show the QR below on a staff device at checkout.",
-    "회전식이라 날인 QR은 인쇄할 수 없습니다. 계산할 때 아래 QR을 직원 기기에 표시해 주세요.",
-    "旋转式盖章二维码无法打印。结账时请在员工设备上显示下方二维码。",
-    "旋轉式蓋章QR Code 無法列印。結賬時請在員工裝置上顯示下方QR Code。"
-  ],
-  "困ったときの個別対応": [
-    "Manual help when something goes wrong",
-    "문제가 있을 때의 개별 대응",
-    "出问题时的单独处理",
-    "出問題時的單獨處理"
-  ],
-  "通常の特典利用はゲストがカード上で確認ダイアログを進めて完了します。ここはトラブル時の手動対応用です。再発行時はアカウント紐付けを引き継ぎます。": [
-    "Guests normally finish a reward on the card with the confirm dialog. This area is for manual help. Reissuing keeps the account link.",
-    "일반 혜택 이용은 게스트가 카드에서 확인 창을 진행해 끝냅니다. 여기는 문제 발생 시 수동 대응용입니다. 재발급 때는 계정 연결을 이어받습니다.",
-    "正常兑换由客人在卡片上完成确认。这里用于出问题时的手动处理。重新发放时会保留账号关联。",
-    "正常兌換由客人在卡片上完成確認。這裡用於出問題時的手動處理。重新發放時會保留帳號關聯。"
-  ],
-  "カードトークン": [
-    "Card token",
-    "카드 토큰",
-    "卡片令牌",
-    "卡片令牌"
-  ],
-  "手動＋1（制限対象外）": [
-    "Add 1 by hand (no daily limit)",
-    "수동 +1(제한 대상 아님)",
-    "手动+1（不受限制）",
-    "手動+1（不受限制）"
-  ],
-  "提示中の交換を確定": [
-    "Confirm the pending reward",
-    "제시 중인 교환 확정",
-    "确认正在出示的兑换",
-    "確認正在出示的兌換"
-  ],
-  "再発行（紐付け引き継ぎ）": [
-    "Reissue (keep the account link)",
-    "재발급(연결 유지)",
-    "重新发放（保留关联）",
-    "重新發放（保留關聯）"
-  ],
-  "「提示中の交換を確定」は旧フロー（pending_redeem）向けです。通常のゲスト自己利用では不要です。": [
-    "Confirm the pending reward is for the older pending_redeem flow. Guests do not need it for normal self-service.",
-    "‘제시 중인 교환 확정’은 이전 흐름(pending_redeem)용입니다. 일반 게스트 자가 이용에는 필요 없습니다.",
-    "“确认正在出示的兑换”用于旧流程（pending_redeem）。客人自行兑换时通常不需要。",
-    "“確認正在出示的兌換”用於舊流程（pending_redeem）。客人自行兌換時通常不需要。"
-  ],
-  "お客さまにはこう見えます": [
-    "This is how guests see it",
-    "손님에게는 이렇게 보입니다",
-    "客人会看到这样",
-    "客人會看到這樣"
-  ],
-  "{count}個": [
-    "{count}",
-    "{count}개",
-    "{count}个",
-    "{count}個"
-  ],
   "ゲスト画面プレビュー": [
     "Guest screen preview",
     "게스트 화면 미리보기",
     "客人画面预览",
     "客人畫面預覽"
-  ],
-  "公開中プレビュー": [
-    "Published preview",
-    "공개 중 미리보기",
-    "已发布预览",
-    "已發佈預覽"
-  ],
-  "下書きプレビュー": [
-    "Draft preview",
-    "초안 미리보기",
-    "草稿预览",
-    "草稿預覽"
-  ],
-  "お試し表示です。実際のスタンプは増えません。": [
-    "This is a trial view. Real stamps do not increase.",
-    "시험 표시입니다. 실제 스탬프는 늘지 않습니다.",
-    "这是试用显示。真实印章不会增加。",
-    "這是試用顯示。真實印章不會增加。"
-  ],
-  "スタンプを押してみる": [
-    "Try adding a stamp",
-    "스탬프를 찍어 보기",
-    "试着盖一个章",
-    "試著蓋一個章"
   ],
   "キャンペーン": [
     "Promotion",
@@ -22565,521 +22235,17 @@
     "大浴场拥挤程度已更新。",
     "大浴場擁擠程度已更新。"
   ],
-  "{count}個特典": [
-    "Reward for {count} stamps",
-    "스탬프 {count}개 혜택",
-    "{count} 枚印章奖励",
-    "{count} 枚印章獎勵"
-  ],
-  "あと{count}個": [
-    "Stamps needed: {count}",
-    "{count}개 남음",
-    "还差 {count} 枚",
-    "還差 {count} 枚"
-  ],
-  "次の特典まであと{count}個": [
-    "Stamps until your next reward: {count}",
-    "다음 혜택까지 {count}개 남음",
-    "距下一份奖励还差 {count} 枚",
-    "距下一份獎勵還差 {count} 枚"
-  ],
-  "10個特典まであと{count}個": [
-    "Stamps to reach 10: {count}",
-    "10개 혜택까지 {count}개 남음",
-    "距 10 枚奖励还差 {count} 枚",
-    "距 10 枚獎勵還差 {count} 枚"
-  ],
-  "{count}個のスタンプと交換": [
-    "Redeem {count} stamps",
-    "스탬프 {count}개로 교환",
-    "使用 {count} 枚印章兑换",
-    "使用 {count} 枚印章兌換"
-  ],
-  "この画面をスタッフにお見せください。使うと{count}個減り、残りのスタンプはそのまま残ります。取り消しはできません。": [
-    "Show this screen to staff. This will deduct {count} stamps and keep the rest. This cannot be undone.",
-    "직원에게 이 화면을 보여 주세요. 스탬프 {count}개만 차감되며 나머지는 유지됩니다. 취소할 수 없습니다.",
-    "请向工作人员出示此页面。兑换将扣除 {count} 枚印章，其余保留。此操作无法撤销。",
-    "請向工作人員出示此頁面。兌換將扣除 {count} 枚印章，其餘保留。此操作無法撤銷。"
-  ],
-  "スタンプ {count} 個 · 保存済みカードは無効化されます": [
-    "Stamps: {count} · Your saved card will be deactivated",
-    "스탬프 {count}개 · 저장된 카드가 비활성화됩니다",
-    "印章 {count} 枚 · 已保存的卡片将失效",
-    "印章 {count} 枚 · 已儲存的卡片將失效"
-  ],
-  "スタンプ {count} 個 · こちらを開きます": [
-    "Stamps: {count} · Open this card",
-    "스탬프 {count}개 · 이 카드를 엽니다",
-    "印章 {count} 枚 · 打开此卡",
-    "印章 {count} 枚 · 開啟此卡"
-  ],
-  "{capacity}個中{count}個のスタンプがたまっています": [
-    "{count} of {capacity} stamps collected",
-    "스탬프 {capacity}개 중 {count}개 적립",
-    "已集 {count} 枚，共 {capacity} 枚",
-    "已集 {count} 枚，共 {capacity} 枚"
-  ],
-  "ブックマークかホーム画面追加もおすすめです。": [
-    "Bookmark this page or add it to your home screen.",
-    "북마크하거나 홈 화면에 추가하세요.",
-    "建议收藏此页或添加到主屏幕。",
-    "建議收藏此頁或新增到主螢幕。"
-  ],
-  "本日分は済み · 次は {time} 以降": [
-    "Collected today · Next stamp available from {time}",
-    "오늘 적립 완료 · 다음 적립은 {time} 이후",
-    "今日已集章 · 下次可在 {time} 后集章",
-    "今日已集章 · 下次可在 {time} 後集章"
-  ],
-  "カードを読み込めません": [
-    "Couldn’t load the card",
-    "카드를 불러오지 못했습니다",
-    "无法加载卡片",
-    "無法載入卡片"
-  ],
-  "保存済みのカードを開きます。": [
-    "Opening your saved card.",
-    "저장된 카드를 엽니다.",
-    "正在打开已保存的卡片。",
-    "正在開啟已儲存的卡片。"
-  ],
-  "アカウントに保存しました。別の端末からも復元できます。": [
-    "Saved to your account. You can restore your card on another device.",
-    "계정에 저장했습니다. 다른 기기에서도 복원할 수 있습니다.",
-    "已保存到账户，可在其他设备上恢复。",
-    "已儲存到帳戶，可在其他裝置上恢復。"
-  ],
-  "スタンプを付けられませんでした": [
-    "Couldn’t add the stamp",
-    "스탬프를 적립하지 못했습니다",
-    "无法集章",
-    "無法集章"
-  ],
-  "特典の使用に失敗しました": [
-    "Couldn’t redeem the reward",
-    "혜택을 사용하지 못했습니다",
-    "兑换失败",
-    "兌換失敗"
-  ],
-  "認証の準備ができていません": [
-    "Sign-in isn’t ready yet",
-    "로그인 준비 중입니다",
-    "登录功能尚未就绪",
-    "登入功能尚未就緒"
-  ],
-  "ログインを開始できませんでした": [
-    "Couldn’t start sign-in",
-    "로그인을 시작하지 못했습니다",
-    "无法启动登录",
-    "無法啟動登入"
-  ],
-  "なくした場合は入口QRから再開するか、アカウント保存済みなら同じアカウントで復元できます。": [
-    "Lost your card? Scan the entry QR code again or sign in to the account you saved it to.",
-    "카드를 잃어버렸다면 입구 QR 코드를 다시 스캔하거나 저장한 계정으로 복원하세요.",
-    "卡片丢失时，请重新扫描入口二维码，或登录原账户恢复。",
-    "卡片丟失時，請重新掃描入口QR Code，或登入原帳戶恢復。"
-  ],
-  "なくした場合は入口QRから再開してください。": [
-    "Lost your card? Scan the entry QR code again.",
-    "카드를 잃어버렸다면 입구 QR 코드를 다시 스캔하세요.",
-    "卡片丢失时，请重新扫描入口二维码。",
-    "卡片丟失時，請重新掃描入口QR Code。"
-  ],
-  "今日のスタンプは受け取り済み": [
-    "You’ve collected today’s stamp",
-    "오늘 스탬프를 받았습니다",
-    "今天已集章",
-    "今天已集章"
-  ],
-  "QRを読んでスタンプをためる": [
-    "Scan the QR code to collect a stamp",
-    "QR 코드를 스캔해 스탬프 적립",
-    "扫码集章",
-    "掃描 QR Code 集章"
-  ],
-  "コード入力を閉じる": [
-    "Close code entry",
-    "코드 입력 닫기",
-    "关闭代码输入",
-    "關閉程式碼輸入"
-  ],
-  "カメラが使えない場合（コード入力）": [
-    "Can’t use the camera? Enter a code",
-    "카메라를 사용할 수 없나요? 코드 입력",
-    "无法使用相机？输入集章码",
-    "無法使用相機？輸入集章碼"
-  ],
-  "スタッフから伝えられた押印コードを入力してください。": [
-    "Enter the stamp code from the staff.",
-    "직원이 알려 준 적립 코드를 입력하세요.",
-    "请输入工作人员提供的集章码。",
-    "請輸入工作人員提供的集章碼。"
-  ],
-  "押印コード": [
-    "Stamp code",
-    "적립 코드",
-    "集章码",
-    "集章碼"
-  ],
-  "アカウントに保存済み · 別端末でも復元できます": [
-    "Saved to your account · Restore on another device",
-    "계정에 저장됨 · 다른 기기에서도 복원 가능",
-    "已保存到账户 · 可在其他设备上恢复",
-    "已儲存到帳戶 · 可在其他裝置上恢復"
-  ],
-  "任意：Google / Appleで保存すると、機種変更後もカードを復元できます": [
-    "Optional · Save with Google or Apple to restore your card on a new device.",
-    "선택 사항 · Google 또는 Apple 계정에 저장하면 새 기기에서 복원할 수 있습니다.",
-    "可选 · 保存到 Google 或 Apple 账户，换设备后也可恢复卡片。",
-    "可選 · 儲存到 Google 或 Apple 帳戶，換裝置後也可恢復卡片。"
-  ],
-  "どちらのカードを使いますか？": [
-    "Which card would you like to use?",
-    "어떤 카드를 사용하시겠어요?",
-    "要使用哪张卡片？",
-    "要使用哪張卡片？"
-  ],
-  "このアカウントには保存済みのカードがあります。統合はされません。使う方を選んでください。": [
-    "This account already has a card. Choose one to use. Cards can’t be merged.",
-    "이미 계정에 저장된 카드가 있습니다. 카드는 합칠 수 없으니 사용할 카드를 선택하세요.",
-    "此账户已保存一张卡片。卡片无法合并，请选择要使用的卡片。",
-    "此帳戶已儲存一張卡片。卡片無法合併，請選擇要使用的卡片。"
-  ],
-  "今の端末のカードを使う": [
-    "Use the card on this device",
-    "이 기기의 카드 사용",
-    "使用本机卡片",
-    "使用本機卡片"
-  ],
-  "保存済みのカードを使う": [
-    "Use the saved card",
-    "저장된 카드 사용",
-    "使用已保存的卡片",
-    "使用已儲存的卡片"
-  ],
-  "あとで決める": [
-    "Decide later",
-    "나중에 선택",
-    "稍后决定",
-    "稍後決定"
-  ],
-  "10個たまりました。特典を選べます。": [
-    "10 stamps collected! Choose a reward.",
-    "스탬프 10개 적립 완료! 혜택을 선택하세요.",
-    "已集满 10 枚印章，可选择奖励。",
-    "已集滿 10 枚印章，可選擇獎勵。"
-  ],
   "利用可": [
     "Available",
     "사용 가능",
     "可用",
     "可用"
   ],
-  "この特典を使う": [
-    "Redeem this reward",
-    "이 혜택 사용",
-    "兑换此奖励",
-    "兌換此獎勵"
-  ],
-  "スタンプを受け取りました": [
-    "Stamp collected",
-    "스탬프 적립 완료",
-    "集章成功",
-    "集章成功"
-  ],
-  "ひとつ、たまりました。": [
-    "One more stamp!",
-    "스탬프 하나 추가!",
-    "又集到一枚印章！",
-    "又集到一枚印章！"
-  ],
-  "10個達成。特典を選べます。": [
-    "10 stamps collected! Choose a reward.",
-    "스탬프 10개 적립 완료! 혜택을 선택하세요.",
-    "已集满 10 枚印章，可选择奖励。",
-    "已集滿 10 枚印章，可選擇獎勵。"
-  ],
-  "5個達成。最初の特典を使えます。": [
-    "5 stamps collected! Your first reward is ready.",
-    "스탬프 5개 적립 완료! 첫 번째 혜택을 사용할 수 있습니다.",
-    "已集满 5 枚印章，可兑换第一份奖励。",
-    "已集滿 5 枚印章，可兌換第一份獎勵。"
-  ],
-  "カードを見る": [
-    "View card",
-    "카드 보기",
-    "查看卡片",
-    "檢視卡片"
-  ],
-  "カードをはじめる（ログイン不要）": [
-    "Start a card without signing in",
-    "로그인 없이 카드 시작하기",
-    "无需登录即可开卡",
-    "無需登入即可開卡"
-  ],
-  "店内の押印QRをカメラで1日1回スキャン": [
-    "Scan the stamp QR code in store once a day",
-    "매장에서 하루 한 번 적립 QR 코드 스캔",
-    "每天可在店内扫码集章一次",
-    "每天可在店內掃描 QR Code 集章一次"
-  ],
-  "特典はスタッフの前で確認して利用": [
-    "Redeem rewards in front of staff",
-    "직원 앞에서 혜택 사용",
-    "请在工作人员面前兑换奖励",
-    "請在工作人員面前兌換獎勵"
-  ],
-  "カードを始められませんでした": [
-    "Couldn’t start the card",
-    "카드를 시작하지 못했습니다",
-    "无法开卡",
-    "無法開卡"
-  ],
   "準備中です": [
     "Coming soon",
     "준비 중입니다",
     "即将开放",
     "即將開放"
-  ],
-  "このスタンプカードはまだ公開されていません。": [
-    "This stamp card hasn’t been published yet.",
-    "아직 공개되지 않은 스탬프 카드입니다.",
-    "此集章卡尚未发布。",
-    "此集章卡尚未發佈。"
-  ],
-  "確認中…": [
-    "Checking…",
-    "확인 중…",
-    "正在确认…",
-    "正在確認…"
-  ],
-  "会計時にスタンプを貯めて、特典と交換できます。": [
-    "Collect stamps at checkout and redeem them for rewards.",
-    "결제할 때 스탬프를 모아 혜택으로 교환하세요.",
-    "结账时集章，兑换奖励。",
-    "結賬時集章，兌換獎勵。"
-  ],
-  "以前保存したカードがありますか？": [
-    "Already saved a card?",
-    "이전에 저장한 카드가 있나요?",
-    "之前保存过卡片吗？",
-    "之前儲存過卡片嗎？"
-  ],
-  "Googleで復元": [
-    "Restore with Google",
-    "Google로 복원",
-    "通过 Google 恢复",
-    "通過 Google 恢復"
-  ],
-  "Appleで復元": [
-    "Restore with Apple",
-    "Apple로 복원",
-    "通过 Apple 恢复",
-    "通過 Apple 恢復"
-  ],
-  "認証は任意です。カード画面からいつでも保存できます。": [
-    "Signing in is optional. You can save your card at any time from the card screen.",
-    "로그인은 선택 사항입니다. 카드 화면에서 언제든지 저장할 수 있습니다.",
-    "登录为可选项，您随时可以在卡片页面保存。",
-    "登入為可選項，您隨時可以在卡片頁面儲存。"
-  ],
-  "プライベートブラウズなどでは、タブを閉じるとカードが消えることがあります。ホーム画面追加かアカウント保存をおすすめします。": [
-    "Private browsing may erase your card when you close the tab. Add it to your home screen or save it to your account.",
-    "비공개 모드에서는 탭을 닫으면 카드가 사라질 수 있습니다. 홈 화면에 추가하거나 계정에 저장하세요.",
-    "隐私浏览模式下关闭标签页可能导致卡片丢失。请添加到主屏幕或保存到账户。",
-    "隱私瀏覽模式下關閉標籤頁可能導致卡片丟失。請新增到主螢幕或儲存到帳戶。"
-  ],
-  "このブラウザではカードが端末に保存されにくい状態です。ホーム画面追加か Google / Apple 保存をおすすめします。": [
-    "This browser may not keep your card. Add it to your home screen or save it with Google or Apple.",
-    "이 브라우저에서는 카드가 유지되지 않을 수 있습니다. 홈 화면에 추가하거나 Google 또는 Apple 계정에 저장하세요.",
-    "此浏览器可能无法保留卡片。请添加到主屏幕或保存到 Google 或 Apple 账户。",
-    "此瀏覽器可能無法保留卡片。請新增到主螢幕或儲存到 Google 或 Apple 帳戶。"
-  ],
-  "押印コードが無効です": [
-    "Invalid stamp code",
-    "유효하지 않은 적립 코드입니다",
-    "集章码无效",
-    "集章碼無效"
-  ],
-  "通信エラーが発生しました": [
-    "Network error",
-    "네트워크 오류",
-    "网络错误",
-    "網路錯誤"
-  ],
-  "押印中": [
-    "Adding stamp",
-    "적립 중",
-    "正在集章",
-    "正在集章"
-  ],
-  "スタンプを付けています…": [
-    "Adding your stamp…",
-    "스탬프 적립 중…",
-    "正在集章…",
-    "正在集章…"
-  ],
-  "そのままお待ちください。カード画面に戻ります。": [
-    "Please wait. You’ll return to your card automatically.",
-    "잠시 기다리세요. 자동으로 카드 화면으로 돌아갑니다.",
-    "请稍候，系统将自动返回卡片页面。",
-    "請稍候，系統將自動返回卡片頁面。"
-  ],
-  "先にカードを開いてください": [
-    "Open your card first",
-    "먼저 카드를 열어 주세요",
-    "请先打开卡片",
-    "請先開啟卡片"
-  ],
-  "スタンプはマイカードを開いてから、端末のカメラでこの押印QRを読み取ってください。カードをなくした場合は、入口QRを同じ端末で読み直すと再開できます。": [
-    "Open your card and scan this QR code. To recover a lost card, scan the entry QR code on the same device.",
-    "카드를 열고 이 QR 코드를 스캔하세요. 카드를 잃어버렸다면 같은 기기로 입구 QR 코드를 다시 스캔하세요.",
-    "请先打开卡片再扫描此二维码。卡片丢失时，请用同一设备重新扫描入口二维码。",
-    "請先開啟卡片再掃描此QR Code。卡片丟失時，請用同一裝置重新掃描入口QR Code。"
-  ],
-  "まずは入口QRからカードをはじめてください。": [
-    "Scan the entry QR code to start a card.",
-    "입구 QR 코드를 스캔해 카드를 시작하세요.",
-    "请先扫描入口二维码开卡。",
-    "請先掃描入口QR Code 開卡。"
-  ],
-  "付与できませんでした": [
-    "Couldn’t add the stamp",
-    "적립하지 못했습니다",
-    "集章失败",
-    "集章失敗"
-  ],
-  "マイカードに戻る": [
-    "Back to my card",
-    "내 카드로 돌아가기",
-    "返回我的卡片",
-    "返回我的卡片"
-  ],
-  "押印QR（回転式）": [
-    "Stamp QR code (rotating)",
-    "적립 QR 코드(자동 갱신)",
-    "集章二维码（动态）",
-    "集章QR Code（動態）"
-  ],
-  "回転式QRの運用（スタッフ向け）": [
-    "Using rotating QR codes (staff guide)",
-    "자동 갱신 QR 코드 사용법(직원용)",
-    "动态二维码使用指南（员工用）",
-    "動態QR Code 使用指南（員工用）"
-  ],
-  "会計時に、この編集画面の「押印QR（回転式）」をスタッフ端末で開いたまま提示します（印刷はできません）。": [
-    "At checkout, show the rotating stamp QR code from this editor on a staff device. It cannot be printed.",
-    "결제 시 직원 기기에서 이 편집기의 자동 갱신 적립 QR 코드를 보여 주세요. 인쇄할 수 없습니다.",
-    "结账时，在员工设备上打开此编辑器中的动态集章二维码并展示。不可打印。",
-    "結賬時，在員工裝置上開啟此編輯器中的動態集章QR Code 並展示。不可列印。"
-  ],
-  "QRは約90秒ごとに自動更新されます。読み取り中は画面を閉じないでください。": [
-    "The code refreshes about every 90 seconds. Keep this screen open during scanning.",
-    "약 90초마다 코드가 갱신됩니다. 스캔하는 동안 화면을 닫지 마세요.",
-    "二维码约每 90 秒更新一次。扫码时请勿关闭此页面。",
-    "QR Code 約每 90 秒更新一次。掃描 QR Code 時請勿關閉此頁面。"
-  ],
-  "お客様はマイカードの「カメラでスキャンして獲得」から読み取ります。端末のカメラアプリから開く必要はありません。": [
-    "Guests scan from their card. They don’t need to open the camera app.",
-    "고객은 카드 화면에서 스캔합니다. 카메라 앱을 따로 열 필요가 없습니다.",
-    "顾客直接在卡片页面扫码，无需另开相机应用。",
-    "顧客直接在卡片頁面掃描 QR Code，無需另開相機應用。"
-  ],
-  "カメラが使えない場合のみ、画面に表示されている短いコードを口頭で伝え、「コードで付与する」への入力を案内できます（約90秒以内）。": [
-    "If the camera is unavailable, read out the short code and ask the guest to enter it within about 90 seconds.",
-    "카메라를 사용할 수 없을 때만 짧은 코드를 알려 주고 약 90초 안에 입력하도록 안내하세요.",
-    "仅在相机无法使用时，告知顾客屏幕上的短码，请其在约 90 秒内输入。",
-    "僅在相機無法使用時，告知顧客螢幕上的短碼，請其在約 90 秒內輸入。"
-  ],
-  "写真やスクショの使い回しは、更新間隔内に限り有効期限があります。": [
-    "Photos and screenshots only work until the next refresh.",
-    "사진이나 스크린샷은 다음 갱신 전까지만 유효합니다.",
-    "照片或截图仅在下次刷新前有效。",
-    "照片或截圖僅在下次重新整理前有效。"
-  ],
-  "入口QR（カード発行用）とは別です。会計カウンター用端末をブックマークしておくとスムーズです。": [
-    "This differs from the entry QR code for issuing cards. Bookmark this page on the checkout device.",
-    "카드 발급용 입구 QR 코드와 다릅니다. 계산대 기기에 이 페이지를 북마크하세요.",
-    "此码与开卡用的入口二维码不同。建议在收银设备上收藏本页。",
-    "此碼與開卡用的入口QR Code 不同。建議在收銀裝置上收藏本頁。"
-  ],
-  "カード情報が見つかりません": [
-    "Card information not found",
-    "카드 정보를 찾을 수 없습니다",
-    "找不到卡片信息",
-    "找不到卡片資訊"
-  ],
-  "カメラを開けませんでした。ブラウザのカメラ許可を確認するか、カード画面からコード入力をお試しください。": [
-    "Can’t open the camera. Check browser permissions or enter a code on the card screen.",
-    "카메라를 열 수 없습니다. 브라우저 권한을 확인하거나 카드 화면에서 코드를 입력하세요.",
-    "无法打开相机。请检查浏览器权限或在卡片页面输入代码。",
-    "無法開啟相機。請檢查瀏覽器許可權或在卡片頁面輸入程式碼。"
-  ],
-  "枠内に押印QRを合わせてください": [
-    "Fit the stamp QR code inside the frame",
-    "적립 QR 코드를 프레임에 맞춰 주세요",
-    "请将集章二维码对准框内",
-    "請將集章QR Code 對準框內"
-  ],
-  "カメラを起動しています…": [
-    "Starting camera…",
-    "카메라 시작 중…",
-    "正在启动相机…",
-    "正在啟動相機…"
-  ],
-  "読み取ると自動でカードに戻ります": [
-    "You’ll return to your card after scanning",
-    "스캔하면 카드로 자동 복귀합니다",
-    "扫码后自动返回卡片",
-    "掃描 QR Code 後自動返回卡片"
-  ],
-  "読み取りに失敗しました": [
-    "Scan failed",
-    "스캔 실패",
-    "扫码失败",
-    "掃描 QR Code 失敗"
-  ],
-  "もう一度カメラを開く": [
-    "Try the camera again",
-    "카메라 다시 열기",
-    "重新打开相机",
-    "重新開啟相機"
-  ],
-  "カードに戻ってコード入力する": [
-    "Go back and enter a code",
-    "카드로 돌아가 코드 입력",
-    "返回卡片输入代码",
-    "返回卡片輸入程式碼"
-  ],
-  "特典を使う": [
-    "Redeem reward",
-    "혜택 사용",
-    "兑换奖励",
-    "兌換獎勵"
-  ],
-  "スタッフに確認してもらいました": [
-    "Staff have confirmed this",
-    "직원 확인을 받았습니다",
-    "已请工作人员确认",
-    "已請工作人員確認"
-  ],
-  "交換しています…": [
-    "Redeeming…",
-    "교환 중…",
-    "正在兑换…",
-    "正在兌換…"
-  ],
-  "特典を受け取る": [
-    "Claim reward",
-    "혜택 받기",
-    "领取奖励",
-    "領取獎勵"
-  ],
-  "今は使わない": [
-    "Not now",
-    "나중에 사용",
-    "暂不使用",
-    "暫不使用"
   ],
   "1F rear · 24h／清掃3:30 — 5:00": [
     "Rear of 1F · 24 hours except cleaning from 3:30 to 5:00",
@@ -24016,5 +23182,275 @@
     "kurekake-info.com의 운영 방식을 반영한 18페이지 구성입니다.",
     "参照 kurekake-info.com 的实际运营方式，共 18 页。",
     "參照 kurekake-info.com 的實際運營方式，共 18 頁。"
+  ],
+  "推定利用者数 {n}（テストアカウント {m} 件を除外）": [
+    "Estimated users: {n} (excluding {m} test accounts)",
+    "예상 사용자 {n}명 (테스트 계정 {m}개 제외)",
+    "预计用户数 {n}（已排除 {m} 个测试账号）",
+    "預估使用者人數 {n}（已排除 {m} 個測試帳號）"
+  ],
+  "デモを含む施設総数 {n}": [
+    "Total properties including demos: {n}",
+    "데모 포함 전체 숙소 {n}곳",
+    "住宿设施总数（含演示数据）：{n}",
+    "住宿場所總數（含示範資料）：{n}"
+  ],
+  "過去28日の更新 {n} 件 · 下書きを含む案内 {m} 件": [
+    "Updated in the last 28 days: {n} · Guides including drafts: {m}",
+    "최근 28일간 업데이트 {n}건 · 초안 포함 안내 {m}건",
+    "过去28天更新 {n} 条 · 指南共 {m} 条（含草稿）",
+    "近 28 天更新 {n} 筆 · 指南共 {m} 筆（含草稿）"
+  ],
+  "hotels 件数はシード/デモ含むため、実運用は hotelsWithMembership または realCustomersEstimate を優先。": [
+    "The hotels count includes seed and demo data. Use hotelsWithMembership or realCustomersEstimate to estimate actual usage.",
+    "hotels에는 초기 데이터와 데모가 포함됩니다. 실제 이용 규모는 hotelsWithMembership 또는 realCustomersEstimate로 확인하세요.",
+    "hotels 包含初始和演示数据。评估实际使用情况时，请优先参考 hotelsWithMembership 或 realCustomersEstimate。",
+    "hotels 包含初始資料與示範資料。評估實際使用情形時，請優先參考 hotelsWithMembership 或 realCustomersEstimate。"
+  ],
+  "GA4 で signup_complete をコンバージョンに登録すると訪問→登録率が追える。": [
+    "Mark signup_complete as a key event in GA4 to track the share of visitors who sign up.",
+    "GA4에서 signup_complete를 주요 이벤트로 지정하면 방문자의 가입 전환율을 추적할 수 있습니다.",
+    "在 GA4 中将 signup_complete 标记为关键事件，即可跟踪访客注册转化率。",
+    "在 GA4 中將 signup_complete 設為重要事件，即可追蹤訪客的註冊轉換率。"
+  ],
+  "【事例】ビジネスホテル案内": [
+    "Business hotel example",
+    "비즈니스호텔 예시",
+    "商务酒店示例",
+    "商務飯店範例"
+  ],
+  "Wi-Fi・朝食・チェックアウトを表形式で即確認。出張客の口頭説明を減らす定番の導入例です。": [
+    "Show Wi-Fi, breakfast and checkout details in a table so guests can find answers at a glance.",
+    "Wi-Fi와 조식, 체크아웃 정보를 표로 정리해 출장객에게 일일이 안내하는 수고를 덜어 보세요.",
+    "用表格列出 Wi-Fi、早餐和退房信息，减少向商务旅客重复说明的次数。",
+    "用表格整理 Wi-Fi、早餐和退房資訊，省去向商務旅客重複說明的時間。"
+  ],
+  "1枚完結・ゲスト案内": [
+    "One-page guest guide",
+    "한 페이지 투숙 안내",
+    "单页住客指南",
+    "單頁住客指南"
+  ],
+  "歓迎文とカード型館内情報で、Wi-Fi・朝食・チェックアウト・FAQを1ページにまとめた定番型です。": [
+    "Welcome guests and group Wi-Fi, breakfast, checkout and FAQs into cards on one page.",
+    "환영 인사와 Wi-Fi, 조식, 체크아웃, 자주 묻는 질문을 한 페이지에 카드로 정리하세요.",
+    "用欢迎语和信息卡片在一页内介绍 Wi-Fi、早餐、退房和常见问题。",
+    "用歡迎詞和資訊卡片，在一頁內介紹 Wi-Fi、早餐、退房和常見問題。"
+  ],
+  "滞在の流れ・ステップ": [
+    "Stay guide by step",
+    "단계별 숙박 안내",
+    "分步住宿指南",
+    "住宿流程指南"
+  ],
+  "区切り見出しと進捗ステップで、チェックインから退室までを迷わず進めるページ型です。": [
+    "Guide guests from check-in to checkout with section headings and a progress tracker.",
+    "섹션 제목과 진행 표시로 체크인부터 체크아웃까지 안내하세요.",
+    "用分段标题和进度条引导住客完成入住到退房的各个步骤。",
+    "透過分段標題和進度條，引導住客從入住到退房。"
+  ],
+  "料金・プラン比較": [
+    "Rates and packages",
+    "요금 및 패키지 비교",
+    "房价与套餐比较",
+    "房價與住宿方案比較"
+  ],
+  "スタックヒーローとKPIで、宿泊プランを比較しやすい訴求ページです。": [
+    "Compare packages using a photo above the headline and key figures for each option.",
+    "상단 사진과 제목 아래에 주요 수치를 표시해 숙박 상품을 비교해 보세요.",
+    "在主图和标题下列出关键数据，方便比较住宿套餐。",
+    "在主圖和標題下列出重點數據，方便比較住宿方案。"
+  ],
+  "長期滞在・生活案内": [
+    "Extended stays",
+    "장기 숙박 생활 안내",
+    "长住指南",
+    "長住指南"
+  ],
+  "引用風の歓迎とインライン情報で、連泊・長期宿泊者向けの生活情報をまとめたページです。": [
+    "Pair a personal welcome with everyday information for guests staying several nights or longer.",
+    "인용문 형식의 환영 인사와 함께 연박 및 장기 투숙객을 위한 생활 정보를 안내하세요.",
+    "用引言式欢迎语和简明信息介绍连续入住或长住的生活须知。",
+    "以引言形式歡迎連住或長住的旅客，並整理日常生活須知。"
+  ],
+  "【事例】温泉旅館・温浴案内": [
+    "Hot spring inn example",
+    "온천 료칸 예시",
+    "日式温泉旅馆示例",
+    "日式溫泉旅館範例"
+  ],
+  "温泉の利用時間、入浴時のお願い、食事の案内をまとめた旅館向けページです。": [
+    "List bath hours, bathing etiquette and meal information for inn guests.",
+    "온천 이용 시간과 입욕 예절, 식사 정보를 한곳에 안내하세요.",
+    "汇总温泉开放时间、泡汤礼仪和用餐信息。",
+    "整理溫泉開放時間、泡湯禮儀與用餐資訊。"
+  ],
+  "旅館・おもてなし案内": [
+    "A day at a Japanese inn",
+    "료칸에서의 하루",
+    "日式旅馆的一天",
+    "日式旅館的一天"
+  ],
+  "写真ストーリーと一日の流れで、食事・温泉をおもてなしとして伝えるページ型です。": [
+    "Use photos and a daily schedule to introduce meals and hot springs.",
+    "사진과 하루 일정을 통해 식사와 온천을 소개하세요.",
+    "用照片和一日行程介绍餐饮与温泉。",
+    "用照片與一日行程介紹餐飲和溫泉。"
+  ],
+  "旅館・温泉マナー": [
+    "Hot spring etiquette",
+    "온천 이용 예절",
+    "温泉礼仪",
+    "泡湯禮儀"
+  ],
+  "アイコンを押すと作法が開く案内で、温泉の手順とお願いをまとめた作法型ページです。": [
+    "Guests can tap icons to see bathing instructions and etiquette.",
+    "아이콘을 누르면 입욕 순서와 이용 예절을 확인할 수 있습니다.",
+    "点击图标即可查看泡汤步骤和注意事项。",
+    "點選圖示即可查看泡湯步驟與注意事項。"
+  ],
+  "【事例】リゾート滞在案内": [
+    "Resort example",
+    "리조트 안내 예시",
+    "度假村示例",
+    "度假村範例"
+  ],
+  "屋外プールの写真を表紙に、施設の使い方と当日の予定を案内します。": [
+    "Use an outdoor pool cover photo to introduce the facilities and the day’s schedule.",
+    "야외 수영장 사진을 표지로 사용해 시설 이용 방법과 당일 일정을 소개하세요.",
+    "以室外泳池照片为封面，介绍设施使用方法和当天的活动安排。",
+    "以戶外泳池照片為封面，介紹設施使用方式與當日活動。"
+  ],
+  "ライブ混雑・いま状況ボード": [
+    "Live occupancy board",
+    "실시간 혼잡도 현황판",
+    "实时拥挤程度看板",
+    "即時人潮看板"
+  ],
+  "区切り見出しと混雑ライブ表示で、当日の動きをすぐ判断できる運用向け1枚です。": [
+    "Group live occupancy updates by area to help guests decide when to visit.",
+    "구역별 실시간 혼잡도를 한눈에 보고 이용 시간을 정할 수 있습니다.",
+    "分区展示实时拥挤程度，方便住客安排时间。",
+    "分區顯示即時人潮，方便住客安排時間。"
+  ],
+  "レストラン・メニュー特化": [
+    "Restaurant and menu",
+    "레스토랑 및 메뉴",
+    "餐厅与菜单",
+    "餐廳與菜單"
+  ],
+  "オーバーレイヒーローと丸アイコン導線で、飲食案内だけを見せるページ型です。": [
+    "Highlight dining options with text over a large photo and round navigation icons.",
+    "사진 위에 제목을 겹쳐 놓고 원형 아이콘으로 식사 정보를 안내하세요.",
+    "在大图上叠加文字，用圆形导航图标介绍餐饮选择。",
+    "在大圖上疊加文字，用圓形導覽圖示介紹餐飲選擇。"
+  ],
+  "リゾート・体験ギャラリー": [
+    "Resort experiences",
+    "리조트 체험 갤러리",
+    "度假体验相册",
+    "度假體驗相簿"
+  ],
+  "写真ストーリー帯とラベル付き画像タイルで、非日常感を伝える訴求型ページです。": [
+    "Showcase unique experiences with a photo strip and captioned images.",
+    "연속 사진과 설명이 붙은 이미지로 특별한 경험을 소개하세요.",
+    "通过照片带和带说明的图片展示特色体验。",
+    "透過系列照片和附說明的圖片介紹特色體驗。"
+  ],
+  "スパ・ウェルネス案内": [
+    "Spa and wellness",
+    "스파 및 웰니스",
+    "水疗与康养",
+    "SPA 與休閒"
+  ],
+  "写真ストーリーとプレーン歓迎で、温泉・施術・営業時間を中心にした癒し訴求ページです。": [
+    "Pair a simple welcome with photos, treatment options, hot springs and opening hours.",
+    "간단한 환영 인사와 사진으로 온천, 관리 프로그램, 운영 시간을 안내하세요.",
+    "用简短的欢迎语和照片介绍温泉、护理项目及营业时间。",
+    "以簡短的歡迎詞和照片介紹溫泉、療程與營業時間。"
+  ],
+  "ファミリー滞在": [
+    "Family stays",
+    "가족 여행 안내",
+    "亲子住宿指南",
+    "親子住宿指南"
+  ],
+  "タイル導線とチェックリストで、子連れ向けの注意・周辺をまとめた家族滞在ページです。": [
+    "Use image links and a checklist to share local tips and precautions for families with children.",
+    "이미지 링크와 체크리스트로 아이와 함께하는 가족에게 주의 사항과 주변 정보를 안내하세요.",
+    "用图片链接和清单介绍带孩子入住的注意事项和周边信息。",
+    "透過圖片連結與清單，介紹親子入住須知及周邊資訊。"
+  ],
+  "館内ハブ・サークル導線": [
+    "Hotel directory",
+    "호텔 안내 홈",
+    "酒店导航首页",
+    "飯店導覽首頁"
+  ],
+  "ヒーロースライド＋丸アイコン＋画像タイルで、子ページへ分岐する入口ページの型です。": [
+    "Link to other pages using a slideshow, round icons and image tiles.",
+    "슬라이드 쇼와 원형 아이콘, 이미지 타일로 하위 페이지에 연결하세요.",
+    "用幻灯片、圆形图标和图片入口链接到各子页面。",
+    "以輪播圖片、圓形圖示與圖片連結，引導旅客前往各子頁面。"
+  ],
+  "周辺観光・回遊ガイド": [
+    "Explore the area",
+    "주변 관광 안내",
+    "周边游览指南",
+    "周邊旅遊指南"
+  ],
+  "一日のタイムラインと写真ストーリーで、周辺探索を促すページ型です。": [
+    "Suggest a day of local sightseeing with a timeline and photos.",
+    "시간대별 일정과 사진으로 주변 관광 코스를 추천하세요.",
+    "通过时间表和照片推荐周边一日游路线。",
+    "以時間表與照片推薦周邊一日遊行程。"
+  ],
+  "スタックヒーローとリスト導線で、鍵・Wi-Fi・ハウスルールをセルフ滞在向けに整理したページです。": [
+    "Use a cover image and a list of links for keys, Wi-Fi and house rules.",
+    "표지 사진과 링크 목록으로 열쇠, Wi-Fi, 숙소 이용 수칙을 안내하세요.",
+    "用封面图片和链接列表介绍钥匙、Wi-Fi 和入住规定。",
+    "透過封面圖片與連結清單，說明鑰匙、Wi-Fi 和住宿規範。"
+  ],
+  "民泊・ハウスガイド": [
+    "Vacation rental guide",
+    "숙소 이용 안내",
+    "民宿入住指南",
+    "民宿入住指南"
+  ],
+  "プレーン歓迎とインライン情報で、鍵・Wi-Fi・ご利用前チェックを1ページで確認できます。": [
+    "Welcome guests and list key access, Wi-Fi and a pre-stay checklist on one page.",
+    "한 페이지에 환영 인사, 열쇠 수령 방법, Wi-Fi, 입실 전 확인 사항을 담으세요.",
+    "在一页内列出欢迎语、取钥匙方式、Wi-Fi 和入住前检查清单。",
+    "在同一頁提供歡迎詞、取鑰匙方式、Wi-Fi 與入住前檢查清單。"
+  ],
+  "インバウンド・多言語案内": [
+    "Multilingual guest guide",
+    "다국어 숙박 안내",
+    "多语言住宿指南",
+    "多語住宿指南"
+  ],
+  "スタックヒーローとリスト導線で、英語中心の滞在情報をすぐ確認できるページ型です。": [
+    "Help international guests find stay information in English using a cover photo and quick links.",
+    "표지 사진과 바로가기 목록으로 해외 투숙객에게 영어로 숙박 정보를 제공하세요.",
+    "用封面照片和快捷链接，方便国际旅客快速查阅英文住宿信息。",
+    "透過封面照片與快速連結，方便國際旅客查閱英文住宿資訊。"
+  ],
+  "インバウンド・到着サポート": [
+    "Arrival guide for international guests",
+    "해외 투숙객 도착 안내",
+    "国际旅客抵达指南",
+    "國際旅客抵達指南"
+  ],
+  "アイコン案内とオーバーレイヒーローで、到着導線と緊急連絡先を英語でまとめたページです。": [
+    "Use icons and text over a photo to show directions and emergency contacts in English.",
+    "아이콘과 사진 위의 문구로 오시는 길과 비상 연락처를 영어로 안내하세요.",
+    "用图标和图片上的英文说明提供抵达路线和紧急联系方式。",
+    "透過圖示與照片上的英文說明，提供抵達路線和緊急聯絡方式。"
+  ],
+  "宿泊施設 — ページの型": [
+    "Guest guide templates",
+    "숙소 안내 템플릿",
+    "住宿指南模板",
+    "住宿指南範本"
   ]
 }

@@ -234,7 +234,7 @@ export function PageConnectionSetCard({
               <div className="ml-auto flex shrink-0 items-center gap-2">
                 {row.page.publishStatus === "published" && (
                   <a
-                    href={buildPagePublicUrl(row.page.slug, row.page.kind)}
+                    href={buildPagePublicUrl(row.page.slug)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="rounded-md px-2 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100"
@@ -323,7 +323,7 @@ export function PageConnectionSetCard({
       </ul>
       {sharePage && (
         <PublishModal
-          publicUrl={buildPagePublicUrl(sharePage.slug, sharePage.kind)}
+          publicUrl={buildPagePublicUrl(sharePage.slug)}
           pageTitle={sharePage.title || tr("無題のページ")}
           slug={sharePage.slug}
           variant="share"

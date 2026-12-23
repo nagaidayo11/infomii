@@ -222,11 +222,12 @@ function TemplateRail({
   onUse,
   onPreview,
 }: TemplateRailProps) {
+  const tr = useSiteText();
   return (
     <div
       className="app-template-rail -mx-4 overflow-x-auto px-4 pb-2 pt-3 [-ms-overflow-style:none] [scrollbar-width:thin] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300"
       role="region"
-      aria-label={`${groupLabel} テンプレート一覧（横スクロール）`}
+      aria-label={`${groupLabel} ${tr("テンプレート一覧（横スクロール）")}`}
       tabIndex={0}
     >
       <div className={(variant === "app" ? "grid w-max min-w-full grid-flow-col auto-cols-[min(72vw,236px)] gap-3" : "grid w-max min-w-full grid-flow-col auto-cols-[min(88vw,280px)] gap-3 sm:auto-cols-[300px] sm:gap-4 lg:auto-cols-[320px]") + " ui-stagger"}>
@@ -246,8 +247,8 @@ function TemplateRail({
               <TemplateCard
                 id={template.id}
                 slug={template.slug}
-                name={template.name}
-                description={template.description}
+                name={tr(template.name)}
+                description={tr(template.description ?? "")}
                 preview_image={template.preview_image}
                 category={template.category}
                 variant={variant}
@@ -636,7 +637,7 @@ export default function TemplatesPage() {
 
   const previewGuestView = previewTemplate ? (
     <TemplatePreviewGuestView
-      name={previewTemplate.name}
+      name={tr(previewTemplate.name)}
       cards={previewCards}
       navStyle={previewNavStyle}
       shellTabs={previewShellTabs}
@@ -658,7 +659,7 @@ export default function TemplatesPage() {
             }
             role="dialog"
             aria-modal="true"
-            aria-label={`${previewTemplate.name} テンプレートプレビュー`}
+            aria-label={`${tr(previewTemplate.name)} ${tr("テンプレートプレビュー")}`}
             onClick={closePreview}
           >
             {previewTemplate ? (
@@ -720,10 +721,10 @@ export default function TemplatesPage() {
                         </p>
                       ) : null}
                       <h3 className="mt-2 text-xl font-bold leading-snug tracking-tight text-slate-900 sm:text-2xl">
-                        {previewTemplate.name}
+                        {tr(previewTemplate.name)}
                       </h3>
                       <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                        {previewTemplate.description?.trim() ||
+                        {tr(previewTemplate.description?.trim() ?? "") ||
                           tr("この型からすぐ編集を始められます。写真も文言もあとから自由に変更できます。")}
                       </p>
 
@@ -909,7 +910,7 @@ export default function TemplatesPage() {
                       <div id={`template-category-${group.category}`} className="app-template-category-anchor" />
                       {showSectionHeading ? (
                         <h2 className="app-template-section-heading">
-                          {group.sectionLabel}
+                          {tr(group.sectionLabel)}
                         </h2>
                       ) : null}
                       <h3 className="app-template-category-heading">{tr(group.label)}</h3>
@@ -1028,7 +1029,7 @@ export default function TemplatesPage() {
                 >
                   {showSectionHeading ? (
                     <h2 className="text-base font-bold tracking-tight text-slate-800">
-                      {group.sectionLabel}
+                      {tr(group.sectionLabel)}
                     </h2>
                   ) : null}
                   <h3 className="text-sm font-semibold text-slate-700">{tr(group.label)}</h3>

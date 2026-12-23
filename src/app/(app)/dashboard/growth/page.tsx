@@ -1,6 +1,6 @@
 "use client";
 
-import { useSiteText } from "@/components/SiteLanguage";
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 
 import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
 import { useCallback, useEffect, useState } from "react";
@@ -40,6 +40,7 @@ function StatCard({ label, value, hint }: { label: string; value: string | numbe
 }
 
 export default function DashboardGrowthPage() {
+  const lang = useSiteLanguage();
   const tr = useSiteText();
   const { user, loading: authLoading } = useAuth();
   const [data, setData] = useState<GrowthSnapshot | null>(null);
@@ -128,37 +129,37 @@ export default function DashboardGrowthPage() {
       {data ? (
         <>
           <p className="text-xs text-slate-500">
-            {tr("更新:")} {new Date(data.generatedAt).toLocaleString("ja-JP")}
+            {tr("更新:")} {new Date(data.generatedAt).toLocaleString(lang)}
           </p>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <StatCard
               label={tr("登録ユーザー（Auth）")}
               value={data.authUsers}
-              hint={`テストらしき除外見積: ${data.realCustomersEstimate}（除外${data.likelyTestUsers}）`}
+              hint={tr("推定利用者数 {n}（テストアカウント {m} 件を除外）").replace("{n}", String(data.realCustomersEstimate)).replace("{m}", String(data.likelyTestUsers))}
             />
             <StatCard label={tr("新規登録 7日 / 28日")} value={`${data.authUsers7d} / ${data.authUsers28d}`} />
             <StatCard
               label={tr("所属付き施設")}
               value={data.hotelsWithMembership}
-              hint={`hotels 全体 ${data.hotels}（デモ含む）`}
+              hint={tr("デモを含む施設総数 {n}").replace("{n}", String(data.hotels))}
             />
             <StatCard
               label={tr("公開ページ")}
               value={data.publishedPages}
-              hint={`28日更新 ${data.publishedUpdated28d} · 下書き含め情報 ${data.informations}`}
+              hint={tr("過去28日の更新 {n} 件 · 下書きを含む案内 {m} 件").replace("{n}", String(data.publishedUpdated28d)).replace("{m}", String(data.informations))}
             />
             <StatCard label={tr("エディタ pages")} value={data.editorPages} />
             <StatCard
               label={tr("有料サブスク")}
               value={data.paidSubscriptions}
-              hint={`Free ${data.planCounts.free} / Pro ${data.planCounts.pro} / Biz ${data.planCounts.business}`}
+              hint={`Free ${data.planCounts.free} / Pro ${data.planCounts.pro} / Business ${data.planCounts.business}`}
             />
             <StatCard label={tr("施設 新規28日")} value={data.hotels28d} />
             <StatCard label={tr("subscriptions 行")} value={data.subscriptions} />
           </div>
           <ul className="list-disc space-y-1 pl-5 text-sm text-slate-600">
             {data.notes.map((note) => (
-              <li key={note}>{note}</li>
+              <li key={note}>{tr(note)}</li>
             ))}
           </ul>
         </>

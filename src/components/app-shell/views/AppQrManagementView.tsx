@@ -1,6 +1,6 @@
 "use client";
 
-import { useSiteText } from "@/components/SiteLanguage";
+import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 
 import type { HotelViewMetrics, QrScanDayBucket, SubscriptionPlan } from "@/lib/storage";
 import type { Information } from "@/types/information";
@@ -32,6 +32,7 @@ export function AppQrManagementView({
   error,
 }: AppQrManagementViewProps) {
   const tr = useSiteText();
+  const lang = useSiteLanguage();
   const pageStatsMap = new Map((metrics?.pageStats ?? []).map((p) => [p.informationId, p]));
   const topQrPage = (metrics?.pageStats ?? [])
     .filter((p) => p.qrViews > 0)
@@ -64,7 +65,7 @@ export function AppQrManagementView({
             <AppMetricTile
               icon={<AppFeatureIconQr size={28} />}
               label={tr("QRスキャン")}
-              value={(metrics?.qrViews7d ?? 0).toLocaleString("ja-JP")}
+              value={(metrics?.qrViews7d ?? 0).toLocaleString(lang)}
               sub={tr("直近7日")}
             />
             <AppMetricTile

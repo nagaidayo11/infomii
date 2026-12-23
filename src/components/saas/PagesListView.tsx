@@ -13,7 +13,6 @@ import {
   type PageConnectionSet,
   type PageRow,
   deletePage,
-  publishStampProgram,
   setInformationStatusBySlug,
   updatePageTitle,
 } from "@/lib/storage";
@@ -161,11 +160,7 @@ function PagesListViewWeb() {
       nextStatus === "published" ? count + 1 : Math.max(0, count - 1),
     );
     try {
-      if (page.kind === "stamp") {
-        await publishStampProgram(page.id, nextStatus === "published");
-      } else {
-        await setInformationStatusBySlug(page.slug, nextStatus);
-      }
+      await setInformationStatusBySlug(page.slug, nextStatus);
     } catch (e) {
       replacePublishStatus(page.id, prevStatus);
       setPublishedCount((count) =>
@@ -359,7 +354,7 @@ function PagesListViewWeb() {
                 deletingPageId={deletingPageId}
                 togglingPageId={togglingPageId}
                 onEdit={(page) =>
-                  router.push(page.kind === "stamp" ? `/editor/stamp/${page.id}` : `/editor/${page.id}`)
+                  router.push(`/editor/${page.id}`)
                 }
                 onRename={(page) => void handleRenamePage(page)}
                 onDelete={(page) => void handleDeleteCardPage(page)}

@@ -154,16 +154,10 @@ function AuthCallbackInner() {
           return;
         }
 
-        const isStampGuestReturn =
-          Boolean(nextPath) &&
-          (nextPath!.startsWith("/s/") || nextPath!.startsWith("/s?"));
-
-        if (!isStampGuestReturn) {
-          try {
-            await ensureUserHotelScope();
-          } catch {
-            /* AuthGate / login will retry; still send user toward their destination. */
-          }
+        try {
+          await ensureUserHotelScope();
+        } catch {
+          /* AuthGate / login will retry. */
         }
 
         const oauthProvider =

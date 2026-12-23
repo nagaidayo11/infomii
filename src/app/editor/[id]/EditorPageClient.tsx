@@ -68,10 +68,6 @@ export function EditorPageClient({ pageId, fromTemplate }: EditorPageClientProps
     queueMicrotask(() => { if (!cancelled) setLoaded(false); });
     void Promise.all([getPage(pageId), getPageCards(pageId)]).then(async ([page, rows]) => {
       if (cancelled) return;
-      if (page?.kind === "stamp") {
-        router.replace(`/editor/stamp/${pageId}`);
-        return;
-      }
       if (!page) {
         const legacy = await getInformation(pageId).catch(() => null);
         if (legacy) {
