@@ -139,15 +139,6 @@ function LoginForm() {
   const [agreedToTerms, setAgreedToTerms] = useState(false);
 
   useNotifyNativeAppShellWhenReady(isAppShell && !loading && !user);
-  const waitingToEnter =
-    Boolean(user) &&
-    searchParams.get("access") !== "revoked" &&
-    searchParams.get("mobile") !== "1" &&
-    !(typeof window !== "undefined" && readPendingInviteCode());
-  const showBootRecovery = useBootAutoReload(
-    waitingToEnter || (!isAppShell && loading),
-    isAppShell,
-  );
 
   useEffect(() => {
     const stored = readPendingInviteCode();
@@ -418,26 +409,7 @@ function LoginForm() {
       user &&
       (Boolean(readPendingInviteCode()) ||
         sessionStorage.getItem(INVITE_REDEEM_LOCK_KEY) === "1");
-    return (
-      <div
-        className={
-          isAppShell
-            ? "flex min-h-[100dvh] flex-col items-center justify-center bg-[var(--app-bg)]"
-            : "flex min-h-screen flex-col items-center justify-center bg-slate-50"
-        }
-      >
-        {showInvite ? <p>{tr("招待コードを適用しています…")}</p> : <InfomiiLoader label={tr("読み込み中")} />}
-        {showBootRecovery ? (
-          <button
-            type="button"
-            className="mt-4 text-sm font-medium text-emerald-700 underline underline-offset-2"
-            onClick={() => window.location.reload()}
-          >
-            {tr("進まないときは再読み込み")}
-          </button>
-        ) : null}
-      </div>
-    );
+    return <LoginBootScreen isAppShell={isAppShell} invite={showInvite} />;
   }
 
   return (
@@ -797,16 +769,35 @@ function LoginForm() {
   );
 }
 
-export default function LoginPage() {
+function LoginBootScreen({ isAppShell, invite = false }: { isAppShell: boolean; invite?: boolean }) {
   const tr = useSiteText();
+  const showBootRecovery = useBootAutoReload(!invite, isAppShell);
   return (
-    <Suspense
-      fallback={
-        <div className="flex min-h-screen items-center justify-center bg-slate-50">
-          <InfomiiLoader label={tr("読み込み中")} />
-        </div>
+    <div
+      className={
+        isAppShell
+          ? "flex min-h-[100dvh] flex-col items-center justify-center bg-[var(--app-bg)]"
+          : "flex min-h-screen flex-col items-center justify-center bg-slate-50"
       }
     >
+      {invite ? <p>{tr("招待コードを適用しています…")}</p> : <InfomiiLoader label={tr("読み込み中")} />}
+      {showBootRecovery ? (
+        <button
+          type="button"
+          className="mt-4 text-sm font-medium text-emerald-700 underline underline-offset-2"
+          onClick={() => window.location.reload()}
+        >
+          {tr("進まないときは再読み込み")}
+        </button>
+      ) : null}
+    </div>
+  );
+}
+
+export default function LoginPage() {
+  const { isAppShell } = useClientShell();
+  return (
+    <Suspense fallback={<LoginBootScreen isAppShell={isAppShell} />}>
       <LoginForm />
     </Suspense>
   );

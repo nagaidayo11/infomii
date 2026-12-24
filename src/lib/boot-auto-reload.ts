@@ -32,24 +32,28 @@ export function reloadCurrentBootRoute(pathname: string | null): boolean {
   }
 }
 
-/** Retry once per route during the cooldown. Only the native shell shows manual recovery. */
+/** Keep reloading while the boot loader stays up, including after the cooldown. */
 export function useBootAutoReload(active: boolean, isAppShell: boolean): boolean {
   const pathname = usePathname();
   const [showRecovery, setShowRecovery] = useState(false);
 
   if (!active && showRecovery) setShowRecovery(false);
   useEffect(() => {
-    if (!active) {
-      return;
-    }
-    if (!isAppShell) {
-      const timer = window.setTimeout(() => reloadCurrentBootRoute(pathname), WEB_BOOT_AUTO_RELOAD_MS);
-      return () => window.clearTimeout(timer);
-    }
-    const reloadTimer = window.setTimeout(() => {
-      if (reloadCurrentBootRoute(pathname)) return;
-      setShowRecovery(true);
-    }, APP_BOOT_AUTO_RELOAD_MS);
+    if (!active) return;
+
+    let reloadTimer = 0;
+    const armReload = (delay: number) => {
+      window.clearTimeout(reloadTimer);
+      reloadTimer = window.setTimeout(() => {
+        if (reloadCurrentBootRoute(pathname)) return;
+        setShowRecovery(true);
+        const lastReloadedAt = Number(window.sessionStorage.getItem(bootAutoReloadKey(pathname)) ?? "0");
+        const elapsed = Number.isFinite(lastReloadedAt) ? Date.now() - lastReloadedAt : BOOT_AUTO_RELOAD_COOLDOWN_MS;
+        armReload(Math.max(250, BOOT_AUTO_RELOAD_COOLDOWN_MS - elapsed));
+      }, delay);
+    };
+
+    armReload(isAppShell ? APP_BOOT_AUTO_RELOAD_MS : WEB_BOOT_AUTO_RELOAD_MS);
     const recoveryTimer = window.setTimeout(() => setShowRecovery(true), BOOT_RECOVERY_MS);
     return () => {
       window.clearTimeout(reloadTimer);
@@ -57,5 +61,5 @@ export function useBootAutoReload(active: boolean, isAppShell: boolean): boolean
     };
   }, [active, isAppShell, pathname]);
 
-  return isAppShell && showRecovery;
+  return showRecovery;
 }
