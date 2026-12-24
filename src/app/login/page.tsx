@@ -409,7 +409,7 @@ function LoginForm() {
       user &&
       (Boolean(readPendingInviteCode()) ||
         sessionStorage.getItem(INVITE_REDEEM_LOCK_KEY) === "1");
-    return <LoginBootScreen isAppShell={isAppShell} invite={showInvite} />;
+    return <LoginBootScreen isAppShell={isAppShell} invite={Boolean(showInvite)} />;
   }
 
   return (
