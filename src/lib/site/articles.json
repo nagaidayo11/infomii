@@ -5,11 +5,11 @@
     "0 日元",
     "0 日元"
   ],
-  "1,280円/月": [
-    "JPY 1,280/month",
-    "월 1,280엔",
-    "每月 1,280 日元",
-    "每月 1,280 日元"
+  "580円/月": [
+    "JPY 580/month",
+    "월 580엔",
+    "每月 580 日元",
+    "每月 580 日元"
   ],
   "1. まずFreeで1ページ公開する": [
     "1. Publish one page with Free",
@@ -71,11 +71,11 @@
     "119+ 撤离",
     "119+ 撤離"
   ],
-  "12,800円/年": [
-    "JPY 12,800/year",
-    "연 12,800엔",
-    "每年 12,800 日元",
-    "每年 12,800 日元"
+  "5,800円/年": [
+    "JPY 5,800/year",
+    "연 5,800엔",
+    "每年 5,800 日元",
+    "每年 5,800 日元"
   ],
   "1つのURLで完結させる": [
     "Complete with one URL",
@@ -203,11 +203,11 @@
     "24小时信号",
     "24小時訊號"
   ],
-  "3,480円/月": [
-    "JPY 3,480/month",
-    "월 3,480엔",
-    "每月 3,480 日元",
-    "每月 3,480 日元"
+  "1,980円/月": [
+    "JPY 1,980/month",
+    "월 1,980엔",
+    "每月 1,980 日元",
+    "每月 1,980 日元"
   ],
   "3. ゲストの行動順で並べる": [
     "3. Order items by the guest journey",
@@ -269,11 +269,11 @@
     "3. 需要多语言服务和团队协作时选择 Business",
     "3. 需要多語言服務和團隊協作時選擇 Business"
   ],
-  "34,800円/年": [
-    "JPY 34,800/year",
-    "연 34,800엔",
-    "每年 34,800 日元",
-    "每年 34,800 日元"
+  "19,800円/年": [
+    "JPY 19,800/year",
+    "연 19,800엔",
+    "每年 19,800 日元",
+    "每年 19,800 日元"
   ],
   "3分上限ルール": [
     "3 minutes limit rule",
@@ -899,11 +899,11 @@
     "用 Free 发布指南后，如果需要增加页面，或想知道住客常看哪些内容，可以考虑 Pro。",
     "用 Free 發佈指南後，如果需要增加頁面，或想知道住客常看哪些內容，可以考慮 Pro。"
   ],
-  "Proは年12,800円、Businessは年34,800円で、月払い12か月分と比べて2か月分安くなります。": [
-    "Pro costs JPY 12,800 a year and Business costs JPY 34,800 a year. Both save you two months’ fees compared with paying monthly for a year.",
-    "연간 요금은 Pro가 12,800엔, Business가 34,800엔입니다. 두 요금제 모두 월간 결제 12회보다 두 달치 요금을 절약할 수 있습니다.",
-    "Pro 年费为 12,800 日元，Business 年费为 34,800 日元。两者均比连续按月支付 12 个月节省两个月的费用。",
-    "Pro 年費為 12,800 日元，Business 年費為 34,800 日元。兩者均比連續按月支付 12 個月節省兩個月的費用。"
+  "Proは年5,800円、Businessは年19,800円で、月払い12か月分と比べて2か月分安くなります。": [
+    "Pro costs JPY 5,800 a year and Business costs JPY 19,800 a year. Both save you two months’ fees compared with paying monthly for a year.",
+    "연간 요금은 Pro가 5,800엔, Business가 19,800엔입니다. 두 요금제 모두 월간 결제 12회보다 두 달치 요금을 절약할 수 있습니다.",
+    "Pro 年费为 5,800 日元，Business 年费为 19,800 日元。两者均比连续按月支付 12 个月节省两个月的费用。",
+    "Pro 年費為 5,800 日元，Business 年費為 19,800 日元。兩者均比連續按月支付 12 個月節省兩個月的費用。"
   ],
   "Proプラン": [
     "Pro plan",
@@ -2153,7 +2153,7 @@
     "适合希望制作指南并通过二维码分享的住宿经营者或个人。无需信用卡即可开始。",
     "適合希望製作指南並通過QR Code 分享的住宿經營者或個人。無需信用卡即可開始。"
   ],
-  "まず案内ページを作って公開する": [
+  "1ページを作って公開する": [
     "Creating and publishing your first guest guide",
     "첫 안내 페이지 제작 및 게시",
     "制作并发布第一份住客指南",
@@ -4205,11 +4205,11 @@
     "Pro：增加页面并分析住客访问情况",
     "Pro：增加頁面並分析住客訪問情況"
   ],
-  "ページ数を増やし、閲覧データを改善に使う": [
-    "Adding pages and improving your guide with visitor data",
-    "페이지 확장 및 방문 통계를 활용한 개선",
-    "增加页面并根据访问数据改进指南",
-    "增加頁面並根據訪問資料改進指南"
+  "最大5ページを作成し、閲覧データを改善に使う": [
+    "Create up to five pages and improve them with visitor data",
+    "최대 5페이지를 만들고 방문 통계로 개선",
+    "创建最多5个页面并根据访问数据改进指南",
+    "建立最多5個頁面並根據訪問資料改進指南"
   ],
   "ページ複製になりやすい": [
     "Easy to copy pages",
@@ -6503,11 +6503,11 @@
     "动线编号",
     "動線編號"
   ],
-  "単にページ数が多いだけならProで足りる場合があります。Businessを選ぶ主な判断軸は、": [
-    "Pro may be enough if all you need is more pages. Consider Business if you need ",
-    "페이지 수만 늘리려면 Pro로 충분할 수 있습니다. Business 선택의 핵심 기준은 ",
-    "如果只是需要更多页面，Pro 可能就够了。选择 Business 的关键在于是否需要",
-    "如果只是需要更多頁面，Pro 可能就夠了。選擇 Business 的關鍵在於是否需要"
+  "5ページを超えて作成する場合はBusinessが必要です。Businessを選ぶ主な判断軸は、": [
+    "Business is required to create more than five pages. Consider Business if you need ",
+    "5페이지를 초과해 만들려면 Business가 필요합니다. Business 선택의 핵심 기준은 ",
+    "创建超过5个页面需要 Business。选择 Business 的关键在于是否需要",
+    "建立超過5個頁面需要 Business。選擇 Business 的關鍵在於是否需要"
   ],
   "単独の限界": [
     "Single limit",
@@ -9401,11 +9401,11 @@
     "文字量",
     "文字量"
   ],
-  "料金と機能は2026年7月時点です。契約前に": [
-    "Prices and features are current as of July 2026. Check the ",
-    "아래 요금과 기능은 2026년 7월 기준입니다. 구독 전 ",
-    "以下价格和功能截至 2026 年 7 月。订阅前请查看",
-    "以下價格和功能截至 2026 年 7 月。訂閱前請檢視"
+  "料金と機能は2026年12月時点です。契約前に": [
+    "Prices and features are current as of December 2026. Check the ",
+    "아래 요금과 기능은 2026년 12월 기준입니다. 구독 전 ",
+    "以下价格和功能截至 2026 年 12 月。订阅前请查看",
+    "以下價格和功能截至 2026 年 12 月。訂閱前請檢視"
   ],
   "料金と誤字で確認の手間を変えられる": [
     "Change the accuracy of confirmation by price and erroneous character",
@@ -14789,10 +14789,10 @@
     "如何用二维码分享酒店 Wi-Fi 连接信息",
     "如何用QR Code 分享飯店 Wi-Fi 連線資訊"
   ],
-  "単にページ数が多いだけならProで足りる場合があります。Businessを選ぶ主な判断軸は、**多言語と複数人運用が必要か**です。": [
-    "Pro may be enough if all you need is more pages. Consider Business if you need **multilingual guides and team collaboration**.",
-    "페이지 수만 늘리려면 Pro로 충분할 수 있습니다. Business 선택의 핵심 기준은 **다국어 안내와 팀 협업의 필요성**입니다.",
-    "如果只是需要更多页面，Pro 可能就够了。选择 Business 的关键在于是否需要**多语言指南和团队协作**。",
-    "如果只是需要更多頁面，Pro 可能就夠了。選擇 Business 的關鍵在於是否需要**多語言指南和團隊協作**。"
+  "5ページを超えて作成する場合はBusinessが必要です。Businessを選ぶ主な判断軸は、**多言語と複数人運用が必要か**です。": [
+    "Business is required to create more than five pages. Consider Business if you need **multilingual guides and team collaboration**.",
+    "5페이지를 초과해 만들려면 Business가 필요합니다. Business 선택의 핵심 기준은 **다국어 안내와 팀 협업의 필요성**입니다.",
+    "创建超过5个页面需要 Business。选择 Business 的关键在于是否需要**多语言指南和团队协作**。",
+    "建立超過5個頁面需要 Business。選擇 Business 的關鍵在於是否需要**多語言指南和團隊協作**。"
   ]
 }

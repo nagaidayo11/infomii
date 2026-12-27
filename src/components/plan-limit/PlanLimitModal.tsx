@@ -47,7 +47,7 @@ export function PlanLimitModal({ open, onClose, message, currentPlan = "free" }:
           {tr("ページ数の上限に達しました")}
         </h2>
         <p className="mt-2 text-sm text-slate-600">
-          {message ?? defaultMessage}
+          {tr(message ?? defaultMessage)}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           {!isPro && (
@@ -55,7 +55,7 @@ export function PlanLimitModal({ open, onClose, message, currentPlan = "free" }:
               href={upgradeHref}
               className="app-button-native inline-flex rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold !text-white shadow-sm transition hover:bg-slate-800"
             >
-              {isAppShell ? tr("Proプランを申し込む") : tr("Proプラン（¥1,280/月）")}
+              {isAppShell ? tr("Proプランを申し込む") : tr("Proプラン（¥580/月）")}
             </Link>
           )}
           <Link
@@ -66,7 +66,7 @@ export function PlanLimitModal({ open, onClose, message, currentPlan = "free" }:
                 : "app-button-native inline-flex rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-100"
             }
           >
-            {isAppShell ? tr("Businessプランを申し込む") : tr("Businessプラン（¥3,480/月）")}
+            {isAppShell ? tr("Businessプランを申し込む") : tr("Businessプラン（¥1,980/月）")}
           </Link>
           <button
             type="button"

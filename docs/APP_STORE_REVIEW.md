@@ -66,11 +66,13 @@ Legal: Settings → Terms / Privacy / Commerce disclosure (also linked on Plan t
 
 ## Apple In-App Purchase（StoreKit）
 
+価格は新料金の目標値です。本番 App Store Connect での反映状況を [料金改定手順](PLAN_PRICING_ROLLOUT.md) に従って確認してください。
+
 1. **App Store Connect** → アプリ → **サブスクリプション** でグループを作成し、次の Product ID を登録（審査用スクリーンショット付き）:
-   - `com.infomii.app.pro.monthly`（Pro 月額 ¥1,280 税込）
-   - `com.infomii.app.pro.annual`（Pro 年額 ¥12,800）
-   - `com.infomii.app.business.monthly`（Business 月額 ¥3,480）
-   - `com.infomii.app.business.annual`（Business 年額 ¥34,800）
+   - `com.infomii.app.pro.monthly`（Pro 月額 ¥580 税込）
+   - `com.infomii.app.pro.annual`（Pro 年額 ¥5,800）
+   - `com.infomii.app.business.monthly`（Business 月額 ¥1,980）
+   - `com.infomii.app.business.annual`（Business 年額 ¥19,800）
 2. **In-App Purchase 用 API キー**（.p8）を発行し、Vercel に `APPLE_IAP_*` を設定（`.env.example` 参照）
 3. **App Store Server Notifications** の Production / Sandbox URL を `https://www.infomii.com/api/apple/webhook` に設定
 4. Supabase マイグレーション `20260609120000_apple_iap_subscriptions.sql` を適用

@@ -2,6 +2,7 @@ type AuthLikeUser = {
   email?: string | null;
   app_metadata?: unknown;
   user_metadata?: unknown;
+  email_confirmed_at?: string | null;
 };
 
 const DEV_ROLES = new Set(["developer", "dev", "admin"]);
@@ -33,11 +34,8 @@ function resolveUserRole(user: AuthLikeUser): string {
     user.app_metadata && typeof user.app_metadata === "object"
       ? (user.app_metadata as Record<string, unknown>)
       : null;
-  const userMetadata =
-    user.user_metadata && typeof user.user_metadata === "object"
-      ? (user.user_metadata as Record<string, unknown>)
-      : null;
-  const role = appMetadata?.role ?? userMetadata?.role ?? "";
+  // user_metadata is editable by the user; never authorize from it.
+  const role = appMetadata?.role ?? "";
   return typeof role === "string" ? role.trim().toLowerCase() : "";
 }
 
@@ -68,8 +66,8 @@ export function isEmailOnDevBusinessOverrideAllowlist(
  * 1. Explicit email allowlist always wins (works in prod when listed).
  * 2. Otherwise feature flag must be on, and production must opt in via
  *    ALLOW_DEV_BUSINESS_OVERRIDE_IN_PROD=true.
- * 3. Then either a known developer role, or (non-production only) any
- *    signed-in user when no allowlist is configured.
+ * 3. Then a trusted, administrator-managed app_metadata developer role.
+ *    Never elevate arbitrary signed-in users (local/preview can share a live DB).
  *
  * Allowlisted accounts also persist `subscriptions.plan=business` so public
  * guest pages (nav caps, locale, etc.) match the editor override.
@@ -79,7 +77,7 @@ export function canUseDevBusinessOverride(user: AuthLikeUser | null | undefined)
 
   const email = user.email?.trim().toLowerCase() ?? "";
   const allowEmails = resolveAllowEmails();
-  if (email.length > 0 && allowEmails.includes(email)) {
+  if (user.email_confirmed_at && email.length > 0 && allowEmails.includes(email)) {
     return true;
   }
 
@@ -88,14 +86,6 @@ export function canUseDevBusinessOverride(user: AuthLikeUser | null | undefined)
 
   const role = resolveUserRole(user);
   if (DEV_ROLES.has(role)) {
-    return true;
-  }
-
-  // Local / preview only: empty allowlist + flag ⇒ current signed-in user.
-  // Never widen to "everyone" in production — that made Plan UI show Business
-  // while APIs still enforced Free page caps.
-  const vercelEnv = (process.env.VERCEL_ENV ?? "").toLowerCase();
-  if (allowEmails.length === 0 && vercelEnv !== "production") {
     return true;
   }
 

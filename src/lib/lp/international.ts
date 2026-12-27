@@ -12,7 +12,7 @@ export const copy = {
     sample: "Sample guest guide", demo: "Try the editor", more: "View sample page",
     compare: "What changes for your team?",
     rows: [["Replace printed notices","Update one page and keep the same QR code."],["Repeat directions at reception","Share maps and directions before guests ask."],["Maintain separate translations","Business translates your guide when you publish."]],
-    month: "/month", year: "/year", plans: [[`Up to ${pages.free} pages`,"Templates and QR sharing","Draft and publish controls"],[`Up to ${pages.pro} published pages`,"Page analytics","Coupons and announcements"],["Unlimited published pages","Automatic translation","Team roles and CSV reports"]],
+    month: "/month", year: "/year", plans: [[`${pages.free} page`,"Templates and QR sharing","Draft and publish controls"],[`Up to ${pages.pro} published pages`,"Page analytics","Coupons and announcements"],["Unlimited published pages","Automatic translation","Team roles and CSV reports"]],
     faq: [["Do guests need an app?","No. Scanning the QR code opens the guide in a browser."],["Can I start for free?","Yes. Sign up without a credit card and publish your first guide."],["Which languages are available?","Business supports Japanese, English, Korean, Simplified Chinese and Traditional Chinese for guest guides."]],
     end: "Start with one guide today", links:["Blog","Contact","Terms","Privacy"], note:"Contact, terms, and privacy are available in this language."
   },

@@ -1,4 +1,7 @@
 {
+  "Proプランでは5ページまでです。Businessプランにアップグレードすると無制限で作成できます。": ["Pro supports up to 5 pages. Upgrade to Business to create unlimited pages.", "Pro는 최대 5페이지까지 만들 수 있습니다. Business로 업그레이드하면 무제한으로 만들 수 있습니다.", "Pro 最多创建5个页面。升级 Business 后可无限创建。", "Pro 最多建立5個頁面。升級 Business 後可無限建立。"],
+  "無料プランでは1ページまで作成できます。Proプランで5ページ、Businessプランで無制限まで拡張できます。": ["Free supports one page. Upgrade to Pro for 5 pages or Business for unlimited pages.", "Free는 1페이지까지 만들 수 있습니다. Pro는 5페이지, Business는 무제한으로 확장할 수 있습니다.", "Free 可创建1个页面。Pro 可扩展至5个页面，Business 不限数量。", "Free 可建立1個頁面。Pro 可擴充至5個頁面，Business 不限數量。"],
+  "作成済み": ["Created", "생성됨", "已创建", "已建立"],
   "{plan}プランで利用できます": [
     "Available on the {plan} plan",
     "{plan} 요금제에서 이용할 수 있습니다",
@@ -1481,11 +1484,11 @@
     "Business 方案",
     "Business 方案"
   ],
-  "Businessプラン（¥3,480/月）": [
-    "Business (¥3,480/month)",
-    "Business(월 3,480엔)",
-    "Business（每月 3,480 日元）",
-    "Business（每月 3,480 日元）"
+  "Businessプラン（¥1,980/月）": [
+    "Business (¥1,980/month)",
+    "Business(월 1,980엔)",
+    "Business（每月 1,980 日元）",
+    "Business（每月 1,980 日元）"
   ],
   "BusinessプランではCSVダウンロードで運用報告にも使えます。": [
     "Download CSV files for reports with Business.",
@@ -1523,11 +1526,11 @@
     "订阅 Business",
     "訂閱 Business"
   ],
-  "Businessプランを申し込む（¥3,480/月）": [
-    "Subscribe to Business (¥3,480/month)",
-    "Business 구독하기(월 3,480엔)",
-    "订阅 Business（每月 3,480 日元）",
-    "訂閱 Business（每月 3,480 日元）"
+  "Businessプランを申し込む（¥1,980/月）": [
+    "Subscribe to Business (¥1,980/month)",
+    "Business 구독하기(월 1,980엔)",
+    "订阅 Business（每月 1,980 日元）",
+    "訂閱 Business（每月 1,980 日元）"
   ],
   "Businessプラン限定": [
     "Business only",
@@ -1637,11 +1640,11 @@
     "Free 的住客导航最多可显示",
     "Free 的住客導航最多可顯示"
   ],
-  "Freeプラン: 0円 / Proプラン: 月額1,280円（年払い12,800円・2ヶ月分お得） / Businessプラン: 月額3,480円（年払い34,800円・2ヶ月分お得）": [
-    "Free plan: ¥0 / Pro plan: ¥1,280 per month (¥12,800 billed annually, 2 months free) / Business plan: ¥3,480 per month (¥34,800 billed annually, 2 months free)",
-    "Free 플랜: 0엔 / Pro 플랜: 월 1,280엔(연간 결제 12,800엔, 2개월분 할인) / Business 플랜: 월 3,480엔(연간 결제 34,800엔, 2개월분 할인)",
-    "Free方案：0日元 / Pro方案：每月1,280日元（年付12,800日元，相当于优惠2个月） / Business方案：每月3,480日元（年付34,800日元，相当于优惠2个月）",
-    "Free方案：0日元 / Pro方案：每月1,280日元（年付12,800日元，相當於優惠2個月） / Business方案：每月3,480日元（年付34,800日元，相當於優惠2個月）"
+  "Freeプラン: 0円 / Proプラン: 月額580円（年払い5,800円・2ヶ月分お得） / Businessプラン: 月額1,980円（年払い19,800円・2ヶ月分お得）": [
+    "Free plan: ¥0 / Pro plan: ¥580 per month (¥5,800 billed annually, 2 months free) / Business plan: ¥1,980 per month (¥19,800 billed annually, 2 months free)",
+    "Free 플랜: 0엔 / Pro 플랜: 월 580엔(연간 결제 5,800엔, 2개월분 할인) / Business 플랜: 월 1,980엔(연간 결제 19,800엔, 2개월분 할인)",
+    "Free方案：0日元 / Pro方案：每月580日元（年付5,800日元，相当于优惠2个月） / Business方案：每月1,980日元（年付19,800日元，相当于优惠2个月）",
+    "Free方案：0日元 / Pro方案：每月580日元（年付5,800日元，相當於優惠2個月） / Business方案：每月1,980日元（年付19,800日元，相當於優惠2個月）"
   ],
   "Google Maps 埋め込みURL": [
     "Google Maps embed URL",
@@ -2057,11 +2060,11 @@
     "改为 Pro 年付（",
     "改為 Pro 年付（"
   ],
-  "Proプラン（¥1,280/月）": [
-    "Pro (¥1,280/month)",
-    "Pro(월 1,280엔)",
-    "Pro（每月 1,280 日元）",
-    "Pro（每月 1,280 日元）"
+  "Proプラン（¥580/月）": [
+    "Pro (¥580/month)",
+    "Pro(월 580엔)",
+    "Pro（每月 580 日元）",
+    "Pro（每月 580 日元）"
   ],
   "Proプランで": [
     "With Pro, ",
@@ -2111,11 +2114,11 @@
     "申请Pro",
     "申請Pro"
   ],
-  "Proを申し込む（¥1,280/月）": [
-    "Subscribe to Pro (¥1,280/month)",
-    "Pro 구독하기(월 1,280엔)",
-    "订阅 Pro（每月 1,280 日元）",
-    "訂閱 Pro（每月 1,280 日元）"
+  "Proを申し込む（¥580/月）": [
+    "Subscribe to Pro (¥580/month)",
+    "Pro 구독하기(월 580엔)",
+    "订阅 Pro（每月 580 日元）",
+    "訂閱 Pro（每月 580 日元）"
   ],
   "Proを申し込む（App Store）": [
     "Apply Pro (App Store)",
@@ -21599,17 +21602,17 @@
     "/月",
     "/月"
   ],
-  "2ページ公開": [
-    "Publish 2 pages",
-    "2페이지 공개",
-    "发布2个页面",
-    "發佈2個頁面"
+  "1ページ公開": [
+    "Publish 1 page",
+    "1페이지 공개",
+    "发布1个页面",
+    "發佈1個頁面"
   ],
-  "最大20ページ公開": [
-    "Publish up to 20 pages",
-    "최대 20페이지 공개",
-    "最多发布20个页面",
-    "最多發佈20個頁面"
+  "最大5ページ公開": [
+    "Publish up to 5 pages",
+    "최대 5페이지 공개",
+    "最多发布5个页面",
+    "最多發佈5個頁面"
   ],
   "2ヶ月分お得": [
     "2 months free",

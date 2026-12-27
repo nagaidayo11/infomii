@@ -45,7 +45,6 @@ import {
 import { inferSubscriptionBillingInterval } from "@/lib/billing-interval";
 import {
   formatCreatePageLimitError,
-  formatPublishLimitError,
   normalizeMaxPublishedPages,
   resolveEffectivePageLimit,
   resolveMaxPublishedPagesByPlan,
@@ -669,6 +668,7 @@ export type DashboardBootstrapData = {
   informations: Information[];
   /** Published count aligned to existing pages (ignores orphan informations). */
   publishedPageCount: number;
+  createdPageCount: number;
 };
 
 export type HotelInvite = {
@@ -900,34 +900,6 @@ function resolveLimitByPlan(plan: SubscriptionPlan): number {
   return resolveMaxPublishedPagesByPlan(plan);
 }
 
-function applyDevBusinessOverrideToSubscription(
-  subscription: HotelSubscription,
-): HotelSubscription {
-  return {
-    ...subscription,
-    plan: "business",
-    status: subscription.status === "canceled" ? "active" : subscription.status,
-    maxPublishedPages: Math.max(subscription.maxPublishedPages, resolveLimitByPlan("business")),
-  };
-}
-
-function createDevBusinessOverrideSubscriptionFallback(): HotelSubscription {
-  return {
-    id: "dev-business-override",
-    plan: "business",
-    status: "active",
-    maxPublishedPages: resolveLimitByPlan("business"),
-    cancelAtPeriodEnd: false,
-    cancelAt: null,
-    currentPeriodEnd: null,
-    hasStripeCustomer: false,
-    billingProvider: null,
-    hasAppleSubscription: false,
-    billingInterval: null,
-    updatedAt: new Date().toISOString(),
-  };
-}
-
 /** Avoid rewriting subscriptions on every plan poll while the editor is open. */
 const recentDevBusinessPersistByHotel = new Map<string, number>();
 const DEV_BUSINESS_PERSIST_TTL_MS = 60_000;
@@ -960,36 +932,21 @@ async function persistDevBusinessOverrideToStoredSubscription(
   }
   recentDevBusinessPersistByHotel.set(hotelId, Date.now());
 
-  const supabase = getBrowserSupabaseClient();
-  if (!supabase) return existing;
-
   const businessLimit = resolveLimitByPlan("business");
   const nowIso = new Date().toISOString();
-  const patch = {
-    plan: "business" as const,
-    status: "active" as const,
-    max_published_pages: businessLimit,
-    updated_at: nowIso,
-  };
-
-  if (existing) {
-    const { error } = await supabase
-      .from("subscriptions")
-      .update(patch)
-      .eq("hotel_id", hotelId);
-    if (error) {
+  // The server checks the authenticated, verified account and workspace ownership.
+  // Browser clients have no write privileges on subscriptions.
+  try {
+    const result = await postAuthenticatedWorkspaceApi<{ applied: boolean }>(
+      "/api/workspace/dev-business-override", { hotel_id: hotelId },
+    );
+    if (!result.applied) {
       recentDevBusinessPersistByHotel.delete(hotelId);
       return existing;
     }
-  } else {
-    const { error } = await supabase.from("subscriptions").insert({
-      hotel_id: hotelId,
-      ...patch,
-    });
-    if (error) {
-      recentDevBusinessPersistByHotel.delete(hotelId);
-      return existing;
-    }
+  } catch {
+    recentDevBusinessPersistByHotel.delete(hotelId);
+    return existing;
   }
 
   void appendAuditLog({
@@ -1329,22 +1286,13 @@ export async function getCurrentHotelSubscription(options?: {
   if (!data) {
     if (overrideActive) {
       const persisted = await persistDevBusinessOverrideToStoredSubscription(hotelId, null);
-      return persisted
-        ? applyDevBusinessOverrideToSubscription(persisted)
-        : createDevBusinessOverrideSubscriptionFallback();
+      return persisted;
     }
     return null;
   }
 
   const normalizedPlan = resolvePlanTierFromSubscription(data.plan);
   const normalizedLimit = normalizeMaxPublishedPages(normalizedPlan, data.max_published_pages);
-
-  if (data.max_published_pages !== normalizedLimit) {
-    void supabase
-      .from("subscriptions")
-      .update({ max_published_pages: normalizedLimit })
-      .eq("id", data.id);
-  }
 
   const billingProvider =
     (data as { billing_provider?: BillingProvider | null }).billing_provider ?? null;
@@ -1373,7 +1321,7 @@ export async function getCurrentHotelSubscription(options?: {
     subscription =
       (await persistDevBusinessOverrideToStoredSubscription(hotelId, subscription)) ??
       subscription;
-    return applyDevBusinessOverrideToSubscription(subscription);
+    return subscription;
   }
 
   return subscription;
@@ -1440,43 +1388,6 @@ export async function trackCurrentHotelTranslationRun(metadata?: {
       translatedItems: metadata?.translatedItems ?? 0,
       source: metadata?.source,
     },
-  });
-}
-
-export async function updateCurrentHotelSubscription(
-  plan: SubscriptionPlan,
-  status: SubscriptionStatus,
-): Promise<void> {
-  const supabase = getBrowserSupabaseClient();
-  if (!supabase) {
-    throw new Error("Supabase設定が未完了です");
-  }
-
-  const hotelId = await ensureUserHotelScope();
-  if (!hotelId) {
-    throw new Error("施設情報が見つかりません");
-  }
-
-  const { error } = await supabase
-    .from("subscriptions")
-    .update({
-      plan,
-      status,
-      max_published_pages: resolveLimitByPlan(plan),
-      updated_at: new Date().toISOString(),
-    })
-    .eq("hotel_id", hotelId);
-
-  if (error) {
-    throw toError(error, "プラン更新に失敗しました");
-  }
-
-  await appendAuditLog({
-    hotelId,
-    action: "subscription.updated",
-    message: `契約プランを更新しました（plan=${plan}, status=${status}）`,
-    targetType: "subscription",
-    metadata: { plan, status, maxPublishedPages: resolveLimitByPlan(plan) },
   });
 }
 
@@ -1782,6 +1693,7 @@ export async function getDashboardBootstrapData(): Promise<DashboardBootstrapDat
       subscription: null,
       informations: [],
       publishedPageCount: 0,
+      createdPageCount: 0,
     };
   }
 
@@ -1792,6 +1704,7 @@ export async function getDashboardBootstrapData(): Promise<DashboardBootstrapDat
       subscription: null,
       informations: [],
       publishedPageCount: 0,
+      createdPageCount: 0,
     };
   }
 
@@ -1881,9 +1794,9 @@ export async function getDashboardBootstrapData(): Promise<DashboardBootstrapDat
     : null;
 
   const overrideEnabled = await isDevBusinessOverrideActiveForCurrentUser();
-  const normalizedSubscription = subscription && overrideEnabled
-    ? applyDevBusinessOverrideToSubscription(subscription)
-    : subscription ?? (overrideEnabled ? createDevBusinessOverrideSubscriptionFallback() : null);
+  const normalizedSubscription = overrideEnabled
+    ? await persistDevBusinessOverrideToStoredSubscription(hotelId, subscription)
+    : subscription;
 
   const existingPageSlugs = new Set((pagesRes.data ?? []).map((row) => (row as { slug: string }).slug));
 
@@ -1899,6 +1812,7 @@ export async function getDashboardBootstrapData(): Promise<DashboardBootstrapDat
     subscription: normalizedSubscription,
     informations,
     publishedPageCount,
+    createdPageCount: existingPageSlugs.size,
   };
 }
 
@@ -2351,27 +2265,8 @@ export async function updateInformation(
           throw new Error("現在の契約ステータスでは公開できません");
         }
 
-        const { count, error: countError } = await supabase
-          .from("informations")
-          .select("id", { count: "exact", head: true })
-          .eq("hotel_id", current.hotel_id)
-          .eq("status", "published");
-
-        if (countError) {
-          throw toError(countError, "公開件数の確認に失敗しました");
-        }
-
-        const publishedCount = count ?? 0;
-        const publishLimit = sub
-          ? resolveEffectivePageLimit({
-              plan: sub.plan as SubscriptionPlan,
-              storedMax: sub.max_published_pages,
-              existingCount: publishedCount,
-            })
-          : 0;
-        if (!overrideEnabled && sub && publishedCount >= publishLimit) {
-          throw new Error(formatPublishLimitError(sub.plan as SubscriptionPlan, publishLimit));
-        }
+        // Quotas apply only when creating pages. Existing drafts may be published
+        // again even when their workspace exceeds the new plan ceiling.
       }
     }
 
@@ -4595,6 +4490,24 @@ export async function recheckTemplateConsistency(
 /** Error code when page limit is reached (for UI to show upgrade modal). */
 export const PAGE_LIMIT_REACHED = "PAGE_LIMIT_REACHED";
 
+/** Shared client guard for blank and template creation; DB trigger protects concurrent inserts. */
+async function assertCanCreatePage(hotelId: string): Promise<void> {
+  const supabase = getBrowserSupabaseClient();
+  if (!supabase) throw new Error("Supabase設定が未完了です");
+  const sub = await getCurrentHotelSubscription();
+  const { count, error } = await supabase.from("pages")
+    .select("id", { count: "exact", head: true }).eq("hotel_id", hotelId);
+  if (error || count === null) throw toError(error ?? new Error("Count unavailable"), "ページ数の確認に失敗しました");
+  const plan = resolvePlanTierFromSubscription(sub?.plan);
+  const limit = resolveEffectivePageLimit({ plan });
+  if (count >= limit) {
+    const error = new Error(formatCreatePageLimitError(plan, limit)) as Error & { code?: string };
+    error.code = PAGE_LIMIT_REACHED;
+    throw error;
+  }
+}
+
+
 let createPageInFlight: Promise<string> | null = null;
 let createPageSnapshot: { title: string; id: string; at: number } | null = null;
 const CREATE_PAGE_DEDUPE_MS = 2500;
@@ -4635,28 +4548,7 @@ export async function createBlankPage(title = ""): Promise<string> {
     throw new Error("同名のページが既に存在します。別のタイトルを入力してください。");
   }
 
-  const sub = await getCurrentHotelSubscription();
-  if (sub) {
-    const { count, error } = await supabase
-      .from("pages")
-      .select("id", { count: "exact", head: true })
-      .eq("hotel_id", hotelId);
-    const pageCount = count ?? 0;
-    const createLimit = resolveEffectivePageLimit({
-      plan: resolvePlanTierFromSubscription(sub.plan),
-      storedMax: sub.maxPublishedPages,
-      existingCount: pageCount,
-    });
-    if (!error && pageCount >= createLimit) {
-      const e = new Error(
-        formatCreatePageLimitError(resolvePlanTierFromSubscription(sub.plan), createLimit),
-      ) as Error & {
-        code?: string;
-      };
-      e.code = PAGE_LIMIT_REACHED;
-      throw e;
-    }
-  }
+  await assertCanCreatePage(hotelId);
 
   const nextTitle = normalizedTitle;
   const baseSlug = createSlug(nextTitle);
@@ -4686,6 +4578,8 @@ export async function createPageFromTemplate(templateId: string): Promise<{ page
   if (!supabase) throw new Error("Supabase設定が未完了です");
   const hotelId = await ensureUserHotelScope();
   if (!hotelId) throw new Error("施設が選択されていません");
+
+  await assertCanCreatePage(hotelId);
 
   const { data: template, error: tError } = await supabase
     .from("templates")

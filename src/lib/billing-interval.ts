@@ -15,12 +15,16 @@ export function inferSubscriptionBillingInterval(params: {
   const annualIds = [
     process.env.NEXT_PUBLIC_STRIPE_PRO_ANNUAL_PRICE_ID,
     process.env.NEXT_PUBLIC_STRIPE_BUSINESS_ANNUAL_PRICE_ID,
+    process.env.NEXT_PUBLIC_STRIPE_LEGACY_PRO_ANNUAL_PRICE_ID,
+    process.env.NEXT_PUBLIC_STRIPE_LEGACY_BUSINESS_ANNUAL_PRICE_ID,
   ].filter((value): value is string => Boolean(value));
   if (annualIds.includes(stripePriceId)) return "yearly";
 
   const monthlyIds = [
     process.env.NEXT_PUBLIC_STRIPE_PRO_PRICE_ID,
     process.env.NEXT_PUBLIC_STRIPE_BUSINESS_PRICE_ID,
+    process.env.NEXT_PUBLIC_STRIPE_LEGACY_PRO_PRICE_ID,
+    process.env.NEXT_PUBLIC_STRIPE_LEGACY_BUSINESS_PRICE_ID,
   ].filter((value): value is string => Boolean(value));
   if (monthlyIds.includes(stripePriceId)) return "monthly";
 

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { ensureHotelSubscriptionRpc } from "@/lib/server/private-supabase-rpc";
 import { readBearerToken, requireSessionUser } from "@/lib/server/session-auth";
-import { isSupabaseServiceRoleConfigured } from "@/lib/server/supabase-server";
+import { getSupabaseAdminServerClient, isSupabaseServiceRoleConfigured } from "@/lib/server/supabase-server";
 
 export async function POST(request: Request) {
   if (!isSupabaseServiceRoleConfigured()) {
@@ -26,6 +26,10 @@ export async function POST(request: Request) {
   }
 
   try {
+    const { data: membership, error } = await getSupabaseAdminServerClient()
+      .from("hotel_memberships").select("hotel_id").eq("hotel_id", hotelId).eq("user_id", auth.user.id).maybeSingle();
+    if (error) throw error;
+    if (!membership) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     await ensureHotelSubscriptionRpc(hotelId);
     return NextResponse.json({ ok: true });
   } catch (err) {

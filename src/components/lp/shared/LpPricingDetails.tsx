@@ -54,8 +54,8 @@ export function LpPricingDetails({ lang = "ja", freeSignupHref, hasProAnnual }: 
                 <th scope="row" className="px-4 py-2.5 text-left font-medium text-slate-700">
                   {tr("公開ページ数")}
                 </th>
-                <td className="px-3 py-2.5 text-center tabular-nums">{tr("2本")}</td>
-                <td className="border-x border-slate-100 bg-emerald-50/40 px-3 py-2.5 text-center tabular-nums">{tr("最大20本")}</td>
+                <td className="px-3 py-2.5 text-center tabular-nums">{tr("1本")}</td>
+                <td className="border-x border-slate-100 bg-emerald-50/40 px-3 py-2.5 text-center tabular-nums">{tr("最大5本")}</td>
                 <td className="px-3 py-2.5 text-center font-semibold text-emerald-700">{tr("無制限")}</td>
               </tr>
               <tr>

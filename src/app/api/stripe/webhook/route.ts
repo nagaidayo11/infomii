@@ -3,10 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   getStripeServerClient,
   getStripeWebhookSecret,
-  getStripeProPriceId,
-  getStripeBusinessPriceId,
-  getStripeProAnnualPriceId,
-  getStripeBusinessAnnualPriceId,
+  mapStripePlanByPriceId,
 } from "@/lib/server/stripe-server";
 import { getSupabaseAdminServerClient } from "@/lib/server/supabase-server";
 import { ensureHotelSubscriptionRpc } from "@/lib/server/private-supabase-rpc";
@@ -29,21 +26,6 @@ function mapStripeStatus(status: Stripe.Subscription.Status): "trialing" | "acti
 }
 
 type PlanType = "free" | "pro" | "business";
-
-function mapPlanByPriceId(priceId: string | null): PlanType {
-  if (!priceId) return "pro";
-  try {
-    if (priceId === getStripeBusinessPriceId()) return "business";
-    const bizAnnual = getStripeBusinessAnnualPriceId();
-    if (bizAnnual && priceId === bizAnnual) return "business";
-    if (priceId === getStripeProPriceId()) return "pro";
-    const proAnnual = getStripeProAnnualPriceId();
-    if (proAnnual && priceId === proAnnual) return "pro";
-  } catch {
-    /* env not set, fallback to pro */
-  }
-  return "pro";
-}
 
 function toIsoOrNull(unixSeconds: number | null | undefined): string | null {
   if (!unixSeconds || Number.isNaN(unixSeconds)) {
@@ -244,7 +226,7 @@ export async function POST(request: NextRequest) {
             mappedStatus = mapStripeStatus(stripeSubscription.status);
             stripePriceId = stripeSubscription.items.data[0]?.price?.id ?? null;
             mappedPlan =
-              mappedStatus === "canceled" ? "free" : mapPlanByPriceId(stripePriceId);
+              mappedStatus === "canceled" ? "free" : mapStripePlanByPriceId(stripePriceId);
             cancelAtPeriodEnd = Boolean(stripeSubscription.cancel_at_period_end);
             cancelAtIso = toIsoOrNull(stripeSubscription.cancel_at ?? null);
             currentPeriodEndIso = await resolveCurrentPeriodEndIso(stripe, stripeSubscription);
@@ -285,7 +267,7 @@ export async function POST(request: NextRequest) {
         const firstItem = subscription.items.data[0];
         const stripePriceId = firstItem?.price?.id ?? null;
         const mappedPlan =
-          mappedStatus === "canceled" ? "free" : mapPlanByPriceId(stripePriceId);
+          mappedStatus === "canceled" ? "free" : mapStripePlanByPriceId(stripePriceId);
         const cancelAtPeriodEnd = Boolean(subscription.cancel_at_period_end);
         const cancelAtIso = toIsoOrNull(subscription.cancel_at ?? null);
         const currentPeriodEndIso = await resolveCurrentPeriodEndIso(stripe, subscription);

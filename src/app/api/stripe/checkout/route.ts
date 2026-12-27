@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   getStripeServerClient,
   getAppBaseUrl,
-  getStripePriceIdByPlan,
+  getVerifiedStripePriceId,
   getStripeProAnnualPriceId,
   getStripeBusinessAnnualPriceId,
 } from "@/lib/server/stripe-server";
@@ -208,7 +208,7 @@ export async function POST(request: NextRequest) {
 
     const session = await stripe.checkout.sessions.create({
       mode: "subscription",
-      line_items: [{ price: getStripePriceIdByPlan(plan, interval), quantity: 1 }],
+      line_items: [{ price: await getVerifiedStripePriceId(plan, interval), quantity: 1 }],
       success_url: `${baseUrl}${successPath}`,
       cancel_url: `${baseUrl}${cancelPath}`,
       customer_email: user.email ?? undefined,

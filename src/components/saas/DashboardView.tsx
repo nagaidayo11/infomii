@@ -436,7 +436,7 @@ function DashboardViewWeb() {
       {!loading && bootstrap?.subscription ? (
         <PlanUsageStrip
           plan={bootstrap.subscription.plan}
-          publishedCount={published.length}
+          createdCount={bootstrap.createdPageCount ?? items.length}
           maxPublishedPages={bootstrap.subscription.maxPublishedPages}
         />
       ) : null}
@@ -444,7 +444,7 @@ function DashboardViewWeb() {
       {!loading && bootstrap?.subscription ? (
         <UpgradeCtaBanner
           currentPlan={bootstrap.subscription.plan as "free" | "pro" | "business"}
-          publishedCount={published.length}
+          createdCount={bootstrap.createdPageCount ?? items.length}
           maxPublishedPages={bootstrap.subscription.maxPublishedPages}
         />
       ) : null}

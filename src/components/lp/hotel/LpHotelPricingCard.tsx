@@ -84,7 +84,7 @@ export function LpHotelPricingCard({ plan, freeSignupHref, hasProAnnual }: LpHot
             </CheckoutButton>
             {hasProAnnual ? (
               <CheckoutButton plan="pro" interval="yearly" variant="secondary" className="min-h-[44px] w-full">
-                年払い ¥12,800（2ヶ月分お得）
+                年払い ¥5,800（2ヶ月分お得）
               </CheckoutButton>
             ) : null}
           </>

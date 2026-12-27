@@ -3,14 +3,14 @@
  * Stripe の Price は環境変数で別管理。金額変更時は Stripe Dashboard で新 Price を作成し ID を差し替える。
  */
 export const PLAN_MONTHLY_YEN = {
-  pro: 1280,
-  business: 3480,
+  pro: 580,
+  business: 1980,
 } as const;
 
 /** 年額 = 月額 × 10（12ヶ月のうち2ヶ月分お得） */
 export const PLAN_ANNUAL_YEN = {
-  pro: 12_800,
-  business: 34_800,
+  pro: PLAN_MONTHLY_YEN.pro * 10,
+  business: PLAN_MONTHLY_YEN.business * 10,
 } as const;
 
 export const PLAN_ANNUAL_SAVINGS_LABEL = "2ヶ月分お得";

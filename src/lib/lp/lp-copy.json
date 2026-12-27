@@ -5,17 +5,17 @@
     "/月",
     "/月"
   ],
-  "2本": [
-    "2",
-    "2개",
-    "2个",
-    "2個"
+  "1本": [
+    "1",
+    "1개",
+    "1个",
+    "1個"
   ],
-  "最大20本": [
-    "Up to 20",
-    "최대 20개",
-    "最多20个",
-    "最多20個"
+  "最大5本": [
+    "Up to 5",
+    "최대 5개",
+    "最多5个",
+    "最多5個"
   ],
   "無制限": [
     "Unlimited",
@@ -29,47 +29,47 @@
     "优惠2个月",
     "優惠2個月"
   ],
-  "年払い ¥12,800（2ヶ月分お得）": [
-    "Annual ¥12,800 (2 months free)",
-    "연간 결제 ¥12,800(2개월분 할인)",
-    "年付 ¥12,800（优惠2个月）",
-    "年付 ¥12,800（優惠2個月）"
+  "年払い ¥5,800（2ヶ月分お得）": [
+    "Annual ¥5,800 (2 months free)",
+    "연간 결제 ¥5,800(2개월분 할인)",
+    "年付 ¥5,800（优惠2个月）",
+    "年付 ¥5,800（優惠2個月）"
   ],
-  "年払い ¥34,800（2ヶ月分お得）": [
-    "Annual ¥34,800 (2 months free)",
-    "연간 결제 ¥34,800(2개월분 할인)",
-    "年付 ¥34,800（优惠2个月）",
-    "年付 ¥34,800（優惠2個月）"
+  "年払い ¥19,800（2ヶ月分お得）": [
+    "Annual ¥19,800 (2 months free)",
+    "연간 결제 ¥19,800(2개월분 할인)",
+    "年付 ¥19,800（优惠2个月）",
+    "年付 ¥19,800（優惠2個月）"
   ],
-  "基本ページ（最大2本）": [
-    "Basic pages (up to 2)",
-    "기본 페이지(최대 2개)",
-    "基础页面（最多2个）",
-    "基礎頁面（最多2個）"
+  "基本ページ（最大1本）": [
+    "One basic page",
+    "기본 페이지(최대 1개)",
+    "基础页面（最多1个）",
+    "基礎頁面（最多1個）"
   ],
-  "公開ページ最大20本": [
-    "Up to 20 published pages",
-    "공개 페이지 최대 20개",
-    "最多发布20个页面",
-    "最多發佈20個頁面"
+  "公開ページ最大5本": [
+    "Up to 5 published pages",
+    "공개 페이지 최대 5개",
+    "最多发布5个页面",
+    "最多發佈5個頁面"
   ],
-  "はい。2ページまでQR公開できます。ページ数や分析が必要になったらPro、チーム・多言語が必要ならBusinessが目安です。": [
-    "Yes. You can publish up to 2 pages with a QR code. Move to Pro when you need more pages or analytics, and to Business when you need a team or multilingual guides.",
-    "네. QR로 최대 2페이지까지 공개할 수 있습니다. 페이지 수나 분석이 필요하면 Pro, 팀이나 다국어가 필요하면 Business가 기준입니다.",
-    "可以。最多可用二维码发布2个页面。需要更多页面或分析时用Pro，需要团队或多语言时用Business。",
-    "可以。最多可用QR Code 發佈2個頁面。需要更多頁面或分析時用Pro，需要團隊或多語言時用Business。"
+  "はい。1ページまでQR公開できます。ページ数や分析が必要になったらPro、チーム・多言語が必要ならBusinessが目安です。": [
+    "Yes. You can publish one page with a QR code. Move to Pro when you need more pages or analytics, and to Business when you need a team or multilingual guides.",
+    "네. QR로 최대 1페이지까지 공개할 수 있습니다. 페이지 수나 분석이 필요하면 Pro, 팀이나 다국어가 필요하면 Business가 기준입니다.",
+    "可以。最多可用二维码发布1个页面。需要更多页面或分析时用Pro，需要团队或多语言时用Business。",
+    "可以。最多可用QR Code 發佈1個頁面。需要更多頁面或分析時用Pro，需要團隊或多語言時用Business。"
   ],
-  "はい。2ページまでQR公開できます。分析やページ分割が必要ならPro、チーム・多言語ならBusinessが目安です。": [
-    "Yes. You can publish up to 2 pages with a QR code. Use Pro if you need analytics or separate pages, and Business for a team or multilingual guides.",
-    "네. QR로 최대 2페이지까지 공개할 수 있습니다. 분석이나 페이지 분할이 필요하면 Pro, 팀이나 다국어면 Business가 기준입니다.",
-    "可以。最多可用二维码发布2个页面。需要分析或拆分页面时用Pro，需要团队或多语言时用Business。",
-    "可以。最多可用QR Code 發佈2個頁面。需要分析或拆分頁面時用Pro，需要團隊或多語言時用Business。"
+  "はい。1ページまでQR公開できます。分析やページ分割が必要ならPro、チーム・多言語ならBusinessが目安です。": [
+    "Yes. You can publish one page with a QR code. Use Pro if you need analytics or separate pages, and Business for a team or multilingual guides.",
+    "네. QR로 최대 1페이지까지 공개할 수 있습니다. 분석이나 페이지 분할이 필요하면 Pro, 팀이나 다국어면 Business가 기준입니다.",
+    "可以。最多可用二维码发布1个页面。需要分析或拆分页面时用Pro，需要团队或多语言时用Business。",
+    "可以。最多可用QR Code 發佈1個頁面。需要分析或拆分頁面時用Pro，需要團隊或多語言時用Business。"
   ],
-  "はい。2ページまでQR公開できます。用途別にページを分けるならPro、チーム・多言語ならBusinessが目安です。": [
-    "Yes. You can publish up to 2 pages with a QR code. Use Pro to split pages by purpose, and Business for a team or multilingual guides.",
-    "네. QR로 최대 2페이지까지 공개할 수 있습니다. 용도별로 페이지를 나누려면 Pro, 팀이나 다국어면 Business가 기준입니다.",
-    "可以。最多可用二维码发布2个页面。按用途拆分页面时用Pro，需要团队或多语言时用Business。",
-    "可以。最多可用QR Code 發佈2個頁面。按用途拆分頁面時用Pro，需要團隊或多語言時用Business。"
+  "はい。1ページまでQR公開できます。用途別にページを分けるならPro、チーム・多言語ならBusinessが目安です。": [
+    "Yes. You can publish one page with a QR code. Use Pro to split pages by purpose, and Business for a team or multilingual guides.",
+    "네. QR로 최대 1페이지까지 공개할 수 있습니다. 용도별로 페이지를 나누려면 Pro, 팀이나 다국어면 Business가 기준입니다.",
+    "可以。最多可用二维码发布1个页面。按用途拆分页面时用Pro，需要团队或多语言时用Business。",
+    "可以。最多可用QR Code 發佈1個頁面。按用途拆分頁面時用Pro，需要團隊或多語言時用Business。"
   ],
   "30秒デモか、サンプル案内を開いて、作り心地を先に体感できます。": [
     "Open the 30-second demo or the sample guide and try how it feels to build.",
@@ -1445,11 +1445,11 @@
     "查看30秒演示",
     "查看30秒示範"
   ],
-  "クレジットカード不要 · 登録だけで2ページまで公開": [
-    "No credit card required · Publish up to 2 pages after signup",
-    "신용카드 불필요 · 가입만으로 최대 2페이지 공개",
-    "无需信用卡 · 注册后最多发布2页",
-    "無需信用卡 · 註冊後最多發佈2頁"
+  "クレジットカード不要 · 登録だけで1ページ公開": [
+    "No credit card required · Publish one page after signup",
+    "신용카드 불필요 · 가입만으로 최대 1페이지 공개",
+    "无需信用卡 · 注册后可发布1页",
+    "無需信用卡 · 註冊後可發佈1頁"
   ],
   "ゲストが案内を開く": [
     "A guest opens the guide",

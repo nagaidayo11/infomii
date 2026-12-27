@@ -13,18 +13,18 @@ const PLAN_LABELS: Record<PlanLimitTier, string> = {
 
 type PlanUsageStripProps = {
   plan: string | null | undefined;
-  publishedCount: number;
+  createdCount: number;
   maxPublishedPages: number;
 };
 
 /** Compact plan + publish quota for dashboard header area. */
-export function PlanUsageStrip({ plan, publishedCount, maxPublishedPages }: PlanUsageStripProps) {
+export function PlanUsageStrip({ plan, createdCount, maxPublishedPages }: PlanUsageStripProps) {
   const tr = useSiteText();
   const tier = resolvePlanTierFromSubscription(plan);
   const label = PLAN_LABELS[tier];
   const unlimited = tier === "business";
   const cap = unlimited ? null : Math.max(1, maxPublishedPages);
-  const used = Math.max(0, publishedCount);
+  const used = Math.max(0, createdCount);
   const ratio = cap ? Math.min(1, used / cap) : 0;
   const nearLimit = cap !== null && used >= Math.max(1, cap - 1);
 
@@ -35,7 +35,7 @@ export function PlanUsageStrip({ plan, publishedCount, maxPublishedPages }: Plan
           {label} {tr("プラン")}
         </span>
         <span className="text-sm text-slate-600">
-          {tr("公開中")} <span className="font-semibold tabular-nums text-slate-900">{used}</span>
+          {tr("作成済み")} <span className="font-semibold tabular-nums text-slate-900">{used}</span>
           {unlimited ? (
             <span className="text-slate-500"> {tr("/ 無制限")}</span>
           ) : (

@@ -10,18 +10,12 @@ export function resolvePlanTierFromSubscription(
   return "free";
 }
 
-/** Published + created page ceiling by tier (new accounts). */
+/** Creation ceiling by tier; existing pages are preserved. */
 export const PLAN_PAGE_LIMITS = {
-  free: 2,
-  pro: 20,
+  free: 1,
+  pro: 5,
   business: 999,
 } as const satisfies Record<PlanLimitTier, number>;
-
-/**
- * Previous Free ceiling. Hotels already over the new Free cap keep this
- * effective limit so existing 3-page Free tenants are not blocked mid-flight.
- */
-export const LEGACY_FREE_PAGE_LIMIT = 3;
 
 /**
  * Max enabled guest-nav items (tabs or hamburger rows) when chrome is on.
@@ -37,45 +31,22 @@ export function resolveMaxPublishedPagesByPlan(plan: PlanLimitTier): number {
   return PLAN_PAGE_LIMITS[plan];
 }
 
-/**
- * Soft-normalize stored max_published_pages.
- * - New Free → 2
- * - Free still stored as legacy 3 → keep 3 (do not shrink on read)
- * - Paid tiers → canonical
- */
+/** Stored legacy ceilings must never allow creating more pages than the new plan. */
 export function normalizeMaxPublishedPages(
   plan: PlanLimitTier,
   storedMax?: number | null,
 ): number {
-  const canonical = resolveMaxPublishedPagesByPlan(plan);
-  if (plan === "free") {
-    if (typeof storedMax === "number" && storedMax >= LEGACY_FREE_PAGE_LIMIT) {
-      return LEGACY_FREE_PAGE_LIMIT;
-    }
-    return canonical;
-  }
-  return canonical;
+  void storedMax; // Kept for compatibility with persisted subscription rows.
+  return resolveMaxPublishedPagesByPlan(plan);
 }
 
-/**
- * Effective create/publish ceiling.
- * If a Free hotel already has more pages/published items than the new Free
- * cap (e.g. 3), keep LEGACY_FREE_PAGE_LIMIT so they aren't suddenly stuck.
- */
+/** Creation only: existing pages remain editable and publishable. */
 export function resolveEffectivePageLimit(args: {
   plan: PlanLimitTier;
   storedMax?: number | null;
-  /** pages rows or published informations currently held by the hotel */
   existingCount?: number;
 }): number {
-  const normalized = normalizeMaxPublishedPages(args.plan, args.storedMax);
-  if (args.plan !== "free") return normalized;
-
-  const existing = Math.max(0, args.existingCount ?? 0);
-  if (existing > PLAN_PAGE_LIMITS.free) {
-    return Math.min(LEGACY_FREE_PAGE_LIMIT, Math.max(normalized, existing));
-  }
-  return normalized;
+  return resolveMaxPublishedPagesByPlan(args.plan);
 }
 
 export function resolveGuestNavLinkLimit(plan: PlanLimitTier): number {
@@ -157,7 +128,7 @@ export const PLAN_FEATURE_BULLETS: Record<PlanLimitTier, string[]> = {
 
 /**
  * SQL to run in the Infomii Supabase SQL Editor (not the NAGI project).
- * Lists Free hotels that already have 3+ published pages.
+ * Lists Free hotels that already exceed the new cap.
  */
 export const FREE_LEGACY_OVER_CAP_AUDIT_SQL = `
 select
@@ -181,6 +152,6 @@ left join lateral (
   where p.hotel_id = s.hotel_id
 ) pg on true
 where s.plan = 'free'
-  and coalesce(pub.published_count, 0) >= 3
+  and coalesce(pub.published_count, 0) > 1
 order by published_count desc, s.hotel_id;
 `;

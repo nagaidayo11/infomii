@@ -27,7 +27,7 @@ export async function hotelOwnerHasDevBusinessOverride(
       hotel.owner_user_id as string,
     );
     if (userError || !data?.user) return false;
-    return isEmailOnDevBusinessOverrideAllowlist(data.user.email);
+    return Boolean(data.user.email_confirmed_at) && isEmailOnDevBusinessOverrideAllowlist(data.user.email);
   } catch {
     return false;
   }

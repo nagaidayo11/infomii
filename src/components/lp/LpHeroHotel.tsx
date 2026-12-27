@@ -377,7 +377,7 @@ export function LpHeroHotel({
                 {tr("30秒デモを見る")}
               </Link>
             </div>
-            <p className={styles.ctaNote}>{tr("クレジットカード不要 · 登録だけで2ページまで公開")}</p>
+            <p className={styles.ctaNote}>{tr("クレジットカード不要 · 登録だけで1ページ公開")}</p>
           </div>
 
           {tour ? (

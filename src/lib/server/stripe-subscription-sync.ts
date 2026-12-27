@@ -2,9 +2,8 @@ import Stripe from "stripe";
 import { resolveMaxPublishedPagesByPlan } from "@/lib/plan-limits";
 import {
   getStripeBusinessAnnualPriceId,
-  getStripeBusinessPriceId,
   getStripeProAnnualPriceId,
-  getStripeProPriceId,
+  mapStripePlanByPriceId,
   getStripeServerClient,
 } from "@/lib/server/stripe-server";
 import { getSupabaseAdminServerClient } from "@/lib/server/supabase-server";
@@ -27,25 +26,10 @@ function mapStripeStatus(status: Stripe.Subscription.Status): SubscriptionStatus
   return "canceled";
 }
 
-function mapPlanByPriceId(priceId: string | null): PlanType {
-  if (!priceId) return "pro";
-  try {
-    if (priceId === getStripeBusinessPriceId()) return "business";
-    const bizAnnual = getStripeBusinessAnnualPriceId();
-    if (bizAnnual && priceId === bizAnnual) return "business";
-    if (priceId === getStripeProPriceId()) return "pro";
-    const proAnnual = getStripeProAnnualPriceId();
-    if (proAnnual && priceId === proAnnual) return "pro";
-  } catch {
-    /* env not set */
-  }
-  return "pro";
-}
-
 function inferBillingInterval(priceId: string | null): "monthly" | "yearly" | null {
   if (!priceId) return null;
   try {
-    const annualIds = [getStripeProAnnualPriceId(), getStripeBusinessAnnualPriceId()].filter(Boolean);
+    const annualIds = [getStripeProAnnualPriceId(), getStripeBusinessAnnualPriceId(), process.env.STRIPE_LEGACY_PRO_ANNUAL_PRICE_ID, process.env.STRIPE_LEGACY_BUSINESS_ANNUAL_PRICE_ID].filter(Boolean);
     return annualIds.includes(priceId) ? "yearly" : "monthly";
   } catch {
     return null;
@@ -215,7 +199,7 @@ export async function syncStripeSubscriptionForHotel(
   const stripeSubscription = await stripe.subscriptions.retrieve(subscriptionId);
   const mappedStatus = mapStripeStatus(stripeSubscription.status);
   const stripePriceId = stripeSubscription.items.data[0]?.price?.id ?? null;
-  const mappedPlan = mappedStatus === "canceled" ? "free" : mapPlanByPriceId(stripePriceId);
+  const mappedPlan = mappedStatus === "canceled" ? "free" : mapStripePlanByPriceId(stripePriceId);
   const currentPeriodEndIso = await resolveCurrentPeriodEndIso(stripe, stripeSubscription);
 
   const written = await upsertStripeSubscription({

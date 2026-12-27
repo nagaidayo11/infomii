@@ -70,8 +70,9 @@ npm run dev
 
 - `subscriptions` テーブルで `plan/status/max_published_pages` を管理します。
 - ダッシュボードの「契約プラン」から `free/pro` とステータスを更新できます（MVP運用用）。
-- `free` プランは公開上限3件、`pro` は公開上限1000件です。
-- 上限に達した状態で下書きを公開しようとするとエラーになります。
+- 新規作成上限は Free 1件、Pro 5件、Business 999件（実質無制限）です。
+- 上限超過の既存ページは保持し、編集・再公開できます。新規作成のみ上限を適用します。
+- 料金改定の本番反映手順は [docs/PLAN_PRICING_ROLLOUT.md](docs/PLAN_PRICING_ROLLOUT.md) を参照してください。
 
 ### Stripe連携（Checkout + Webhook）
 

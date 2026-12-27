@@ -23,9 +23,9 @@ export function SidebarPlanHint() {
         const tier = resolvePlanTierFromSubscription(data.subscription.plan);
         setLabel(`${PLAN_LABELS[tier]} ${tr("プラン")}`);
         if (tier === "business") {
-          setUsage(`${tr("公開中")} ${data.publishedPageCount} / ${tr("無制限")}`);
+          setUsage(`${tr("作成済み")} ${data.createdPageCount} / ${tr("無制限")}`);
         } else {
-          setUsage(`${tr("公開中")} ${data.publishedPageCount} / ${data.subscription.maxPublishedPages}`);
+          setUsage(`${tr("作成済み")} ${data.createdPageCount} / ${data.subscription.maxPublishedPages}`);
         }
       })
       .catch(() => {

@@ -29,7 +29,7 @@ export function mergeAppleIapResultIntoSubscription(
     ...base,
     plan,
     status: activeLike ? result.status : base.status,
-    maxPublishedPages: Math.max(base.maxPublishedPages, resolveMaxPublishedPagesByPlan(plan)),
+    maxPublishedPages: resolveMaxPublishedPagesByPlan(plan),
     currentPeriodEnd: result.currentPeriodEnd ?? base.currentPeriodEnd,
     billingProvider: activeLike && plan !== "free" ? "apple" : base.billingProvider,
     hasAppleSubscription: true,

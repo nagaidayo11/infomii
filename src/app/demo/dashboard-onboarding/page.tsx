@@ -69,7 +69,7 @@ export default function DemoDashboardOnboardingPage() {
           </div>
         </header>
 
-        <PlanUsageStrip plan="free" publishedCount={publishedCount} maxPublishedPages={2} />
+        <PlanUsageStrip plan="free" createdCount={pageCount} maxPublishedPages={1} />
 
         <DashboardSetupChecklist
           hotelName={hotelName}

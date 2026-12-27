@@ -34,7 +34,7 @@ create table if not exists public.subscriptions (
   hotel_id uuid not null unique references public.hotels(id) on delete cascade,
   plan text not null default 'free' check (plan in ('free', 'pro', 'business')),
   status text not null default 'active' check (status in ('trialing', 'active', 'past_due', 'canceled')),
-  max_published_pages integer not null default 3 check (max_published_pages >= 0),
+  max_published_pages integer not null default 1 check (max_published_pages >= 0),
   stripe_customer_id text,
   stripe_subscription_id text,
   stripe_price_id text,
@@ -93,7 +93,7 @@ add column if not exists plan text not null default 'free';
 alter table public.subscriptions
 add column if not exists status text not null default 'active';
 alter table public.subscriptions
-add column if not exists max_published_pages integer not null default 3;
+add column if not exists max_published_pages integer not null default 1;
 alter table public.subscriptions
 add column if not exists updated_at timestamptz not null default now();
 alter table public.subscriptions
@@ -344,12 +344,8 @@ with check (
   )
 );
 
-create policy "authenticated update own memberships"
-on public.hotel_memberships
-for update
-to authenticated
-using (user_id = auth.uid())
-with check (user_id = auth.uid());
+-- Membership reassignment and role changes are server-only.
+revoke update on table public.hotel_memberships from public, anon, authenticated;
 
 create policy "authenticated delete own memberships"
 on public.hotel_memberships
@@ -370,52 +366,8 @@ using (
   )
 );
 
-create policy "authenticated create own subscriptions"
-on public.subscriptions
-for insert
-to authenticated
-with check (
-  exists (
-    select 1
-    from public.hotel_memberships m
-    where m.hotel_id = subscriptions.hotel_id
-      and m.user_id = auth.uid()
-  )
-);
-
-create policy "authenticated update own subscriptions"
-on public.subscriptions
-for update
-to authenticated
-using (
-  exists (
-    select 1
-    from public.hotel_memberships m
-    where m.hotel_id = subscriptions.hotel_id
-      and m.user_id = auth.uid()
-  )
-)
-with check (
-  exists (
-    select 1
-    from public.hotel_memberships m
-    where m.hotel_id = subscriptions.hotel_id
-      and m.user_id = auth.uid()
-  )
-);
-
-create policy "authenticated delete own subscriptions"
-on public.subscriptions
-for delete
-to authenticated
-using (
-  exists (
-    select 1
-    from public.hotel_memberships m
-    where m.hotel_id = subscriptions.hotel_id
-      and m.user_id = auth.uid()
-  )
-);
+-- Billing changes must run via a trusted server or SECURITY DEFINER bootstrap.
+revoke insert, update, delete, truncate on table public.subscriptions from public, anon, authenticated;
 
 create policy "public insert published information views"
 on public.information_views
@@ -832,3 +784,24 @@ alter table public.pages
 alter table public.pages drop constraint if exists pages_kind_check;
 alter table public.pages
   add constraint pages_kind_check check (kind = 'guide') not valid;
+
+-- Protect existing ownership from direct client changes.
+create schema if not exists private;
+create or replace function private.protect_workspace_owner()
+returns trigger language plpgsql security invoker set search_path = '' as $$
+begin
+  if new.owner_user_id is not distinct from old.owner_user_id then return new; end if;
+  if current_user in ('authenticated', 'anon') then
+    if old.owner_user_id is null and new.owner_user_id = auth.uid() and exists (
+      select 1 from public.hotel_memberships m
+      where m.hotel_id = old.id and m.user_id = auth.uid() and m.role = 'admin'
+    ) then return new; end if;
+    raise exception using errcode = '42501', message = 'WORKSPACE_OWNER_CHANGE_FORBIDDEN';
+  end if;
+  return new;
+end;
+$$;
+revoke all on function private.protect_workspace_owner() from public;
+drop trigger if exists protect_workspace_owner on public.hotels;
+create trigger protect_workspace_owner before update of owner_user_id on public.hotels
+for each row execute function private.protect_workspace_owner();

@@ -1,4 +1,5 @@
 import Stripe from "stripe";
+import { PLAN_MONTHLY_YEN, PLAN_ANNUAL_YEN } from "@/lib/plan-pricing";
 
 const STRIPE_SECRET_KEY = process.env.STRIPE_SECRET_KEY;
 
@@ -75,4 +76,26 @@ export function getAppBaseUrl(fallbackOrigin?: string | null): string {
     return fallbackOrigin;
   }
   return "http://localhost:3000";
+}
+
+/** Preserve entitlements for subscriptions using pre-revision Price IDs. */
+export function mapStripePlanByPriceId(id: string | null): "pro" | "business" {
+  const businessIds = [
+    process.env.STRIPE_BUSINESS_PRICE_ID, process.env.STRIPE_BUSINESS_ANNUAL_PRICE_ID,
+    process.env.STRIPE_LEGACY_BUSINESS_PRICE_ID, process.env.STRIPE_LEGACY_BUSINESS_ANNUAL_PRICE_ID,
+  ];
+  return id && businessIds.includes(id) ? "business" : "pro";
+}
+
+/** Never create a Checkout session if configured Stripe pricing differs from the advertised amount. */
+export async function getVerifiedStripePriceId(plan: "pro" | "business", interval: "monthly" | "yearly"): Promise<string> {
+  const id = getStripePriceIdByPlan(plan, interval);
+  const price = await getStripeServerClient().prices.retrieve(id);
+  const annual = interval === "yearly";
+  const expected = (annual ? PLAN_ANNUAL_YEN : PLAN_MONTHLY_YEN)[plan];
+  if (!price.active || price.currency !== "jpy" || price.unit_amount !== expected ||
+      price.recurring?.interval !== (annual ? "year" : "month") || price.recurring.interval_count !== 1) {
+    throw new Error("決済料金の更新準備中です。時間をおいて再度お試しください。");
+  }
+  return id;
 }

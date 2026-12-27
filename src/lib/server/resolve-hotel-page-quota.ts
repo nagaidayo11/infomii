@@ -36,7 +36,7 @@ export async function resolveHotelPageQuota(params: {
 }): Promise<HotelPageQuota> {
   const { admin, hotelId, user } = params;
 
-  const [{ data: sub }, { count }] = await Promise.all([
+  const [{ data: sub, error: subError }, { count, error: countError }] = await Promise.all([
     admin
       .from("subscriptions")
       .select("plan,max_published_pages,status")
@@ -45,7 +45,8 @@ export async function resolveHotelPageQuota(params: {
     admin.from("pages").select("id", { count: "exact", head: true }).eq("hotel_id", hotelId),
   ]);
 
-  const pageCount = count ?? 0;
+  if (subError || countError || count === null) throw new Error("ページ上限の確認に失敗しました");
+  const pageCount = count;
   const storedPlan = typeof sub?.plan === "string" ? sub.plan : null;
   let plan = resolvePlanTierFromSubscription(storedPlan);
   const overrideApplied = canUseDevBusinessOverride(user);

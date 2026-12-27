@@ -17,7 +17,7 @@ type Plan = "free" | "pro" | "business";
 
 type UpgradeCtaBannerProps = {
   currentPlan: Plan;
-  publishedCount: number;
+  createdCount: number;
   maxPublishedPages: number;
 };
 
@@ -27,7 +27,7 @@ type UpgradeCtaBannerProps = {
  */
 export function UpgradeCtaBanner({
   currentPlan,
-  publishedCount,
+  createdCount,
   maxPublishedPages,
 }: UpgradeCtaBannerProps) {
   const tr = useSiteText();
@@ -40,7 +40,7 @@ export function UpgradeCtaBanner({
   const isProNearLimit =
     currentPlan === "pro" &&
     maxPublishedPages <= PLAN_PAGE_LIMITS.pro &&
-    publishedCount >= Math.max(1, maxPublishedPages - 1);
+    createdCount >= Math.max(1, maxPublishedPages - 1);
 
   const pricingHref = useAppStore ? APP_BILLING_PATH : "/lp/business#pricing";
   const pricingLabel = useAppStore ? "プランを見る" : "料金を見る";
@@ -70,7 +70,7 @@ export function UpgradeCtaBanner({
               variant="secondary"
               className="w-full justify-center !rounded-md !border-slate-900 !bg-slate-900 !px-3 !py-2 !text-sm !font-medium !text-white hover:!border-slate-800 hover:!bg-slate-800 sm:w-auto"
             >
-              {tr("Proを申し込む（¥1,280/月）")}
+              {tr("Proを申し込む（¥580/月）")}
             </DashboardCheckoutButton>
           </div>
         </div>
@@ -87,7 +87,7 @@ export function UpgradeCtaBanner({
               {tr("ページ数の上限に近づいています")}
             </h3>
             <p className="mt-1 text-xs text-amber-800">
-              {tr("公開中")} {publishedCount}/{maxPublishedPages} {tr("件。Businessプランで無制限まで拡張できます。")}
+              {tr("作成済み")} {createdCount}/{maxPublishedPages} {tr("件。Businessプランで無制限まで拡張できます。")}
             </p>
           </div>
           <div className="flex w-full shrink-0 flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
@@ -98,7 +98,7 @@ export function UpgradeCtaBanner({
               {pricingLabel}
             </Link>
             <DashboardCheckoutButton plan="business" useAppStore={useAppStore} variant="secondary" className="w-full justify-center !rounded-md sm:w-auto">
-              {tr("Businessプランを申し込む（¥3,480/月）")}
+              {tr("Businessプランを申し込む（¥1,980/月）")}
             </DashboardCheckoutButton>
           </div>
         </div>

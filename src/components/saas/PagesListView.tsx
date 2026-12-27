@@ -48,7 +48,7 @@ function PagesListViewWeb() {
     plan: "free" | "pro" | "business";
     maxPublishedPages: number;
   } | null>(null);
-  const [publishedCount, setPublishedCount] = useState(0);
+  const [createdCount, setCreatedCount] = useState(0);
   const [deletingPageId, setDeletingPageId] = useState<string | null>(null);
   const [togglingPageId, setTogglingPageId] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
@@ -72,11 +72,7 @@ function PagesListViewWeb() {
           }
         : null
     );
-    setPublishedCount(
-      typeof bootstrap.publishedPageCount === "number"
-        ? bootstrap.publishedPageCount
-        : (bootstrap.informations ?? []).filter((i) => i.status === "published").length
-    );
+    setCreatedCount(bootstrap.createdPageCount ?? connectionSets.reduce((n, set) => n + set.pageCount, 0));
     setSets(connectionSets);
     setLoading(false);
   }, []);
@@ -156,16 +152,10 @@ function PagesListViewWeb() {
     toggleBusyRef.current = true;
     setTogglingPageId(page.id);
     replacePublishStatus(page.id, nextStatus);
-    setPublishedCount((count) =>
-      nextStatus === "published" ? count + 1 : Math.max(0, count - 1),
-    );
     try {
       await setInformationStatusBySlug(page.slug, nextStatus);
     } catch (e) {
       replacePublishStatus(page.id, prevStatus);
-      setPublishedCount((count) =>
-        nextStatus === "published" ? Math.max(0, count - 1) : count + 1,
-      );
       alert(tr(e instanceof Error ? e.message : "公開状態の変更に失敗しました"));
     } finally {
       toggleBusyRef.current = false;
@@ -206,9 +196,9 @@ function PagesListViewWeb() {
           </p>
           {subscription ? (
             <p className="mt-2 text-sm text-slate-500 tabular-nums">
-              {tr("公開中")}{" "}
+              {tr("作成済み")}{" "}
               <span className="font-semibold text-slate-800">
-                {publishedCount}/{subscription.plan === "business" ? "∞" : subscription.maxPublishedPages}
+                {createdCount}/{subscription.plan === "business" ? "∞" : subscription.maxPublishedPages}
               </span>
             </p>
           ) : null}
@@ -267,7 +257,7 @@ function PagesListViewWeb() {
       {!loading && subscription ? (
         <UpgradeCtaBanner
           currentPlan={subscription.plan}
-          publishedCount={publishedCount}
+          createdCount={createdCount}
           maxPublishedPages={subscription.maxPublishedPages}
         />
       ) : null}
