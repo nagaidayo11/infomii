@@ -493,6 +493,10 @@ export type Database = {
         Args: { target_hotel_id: string };
         Returns: string;
       };
+      count_workspace_pages: {
+        Args: { target_hotel_id: string };
+        Returns: number;
+      };
       redeem_hotel_invite: {
         Args: { input_code: string };
         Returns: string;

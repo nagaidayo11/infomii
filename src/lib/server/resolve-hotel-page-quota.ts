@@ -36,16 +36,18 @@ export async function resolveHotelPageQuota(params: {
 }): Promise<HotelPageQuota> {
   const { admin, hotelId, user } = params;
 
-  const [{ data: sub, error: subError }, { count, error: countError }] = await Promise.all([
+  const [{ data: sub, error: subError }, { data: count, error: countError }] = await Promise.all([
     admin
       .from("subscriptions")
       .select("plan,max_published_pages,status")
       .eq("hotel_id", hotelId)
       .maybeSingle(),
-    admin.from("pages").select("id", { count: "exact", head: true }).eq("hotel_id", hotelId),
+    admin.rpc("count_workspace_pages", { target_hotel_id: hotelId }),
   ]);
 
-  if (subError || countError || count === null) throw new Error("ページ上限の確認に失敗しました");
+  if (subError || countError || typeof count !== "number" || !Number.isSafeInteger(count) || count < 0) {
+    throw new Error("ページ上限の確認に失敗しました");
+  }
   const pageCount = count;
   const storedPlan = typeof sub?.plan === "string" ? sub.plan : null;
   let plan = resolvePlanTierFromSubscription(storedPlan);

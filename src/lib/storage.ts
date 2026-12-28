@@ -1708,7 +1708,7 @@ export async function getDashboardBootstrapData(): Promise<DashboardBootstrapDat
     };
   }
 
-  const [hotelRes, subResInitial, infoRes, pagesRes] = await Promise.all([
+  const [hotelRes, subResInitial, infoRes, pagesRes, pageCountRes] = await Promise.all([
     supabase.from("hotels").select("name").eq("id", hotelId).maybeSingle(),
     supabase
       .from("subscriptions")
@@ -1724,6 +1724,7 @@ export async function getDashboardBootstrapData(): Promise<DashboardBootstrapDat
       .eq("hotel_id", hotelId)
       .order("updated_at", { ascending: false }),
     supabase.from("pages").select("slug").eq("hotel_id", hotelId),
+    supabase.rpc("count_workspace_pages", { target_hotel_id: hotelId }),
   ]);
   let subRows = subResInitial.data;
   let subError = subResInitial.error;
@@ -1764,6 +1765,9 @@ export async function getDashboardBootstrapData(): Promise<DashboardBootstrapDat
   }
   if (pagesRes.error) {
     throw toError(pagesRes.error, "ページ一覧の取得に失敗しました");
+  }
+  if (pageCountRes.error || typeof pageCountRes.data !== "number" || !Number.isSafeInteger(pageCountRes.data) || pageCountRes.data < 0) {
+    throw toError(pageCountRes.error ?? new Error("Count unavailable"), "ページ数の確認に失敗しました");
   }
 
   const latestSub = subRows?.[0] ?? null;
@@ -1812,7 +1816,7 @@ export async function getDashboardBootstrapData(): Promise<DashboardBootstrapDat
     subscription: normalizedSubscription,
     informations,
     publishedPageCount,
-    createdPageCount: existingPageSlugs.size,
+    createdPageCount: pageCountRes.data,
   };
 }
 
@@ -2027,6 +2031,7 @@ export async function createInformationFromTemplate(
       throw new Error("ログインユーザーの所属施設を取得できませんでした");
     }
 
+    await assertCanCreatePage(hotelId);
     const { data, error } = await supabase
       .from("informations")
       .insert({
@@ -2102,6 +2107,7 @@ export async function createBlankInformation(
       throw new Error("ログインユーザーの所属施設を取得できませんでした");
     }
 
+    await assertCanCreatePage(hotelId);
     const { data, error } = await supabase
       .from("informations")
       .insert({
@@ -4495,9 +4501,10 @@ async function assertCanCreatePage(hotelId: string): Promise<void> {
   const supabase = getBrowserSupabaseClient();
   if (!supabase) throw new Error("Supabase設定が未完了です");
   const sub = await getCurrentHotelSubscription();
-  const { count, error } = await supabase.from("pages")
-    .select("id", { count: "exact", head: true }).eq("hotel_id", hotelId);
-  if (error || count === null) throw toError(error ?? new Error("Count unavailable"), "ページ数の確認に失敗しました");
+  const { data: count, error } = await supabase.rpc("count_workspace_pages", { target_hotel_id: hotelId });
+  if (error || typeof count !== "number" || !Number.isSafeInteger(count) || count < 0) {
+    throw toError(error ?? new Error("Count unavailable"), "ページ数の確認に失敗しました");
+  }
   const plan = resolvePlanTierFromSubscription(sub?.plan);
   const limit = resolveEffectivePageLimit({ plan });
   if (count >= limit) {
