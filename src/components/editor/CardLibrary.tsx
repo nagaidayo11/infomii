@@ -1180,7 +1180,7 @@ function LibraryItemButton({
       aria-expanded={onActivate ? pickerOpen : undefined}
       aria-haspopup={onActivate ? "menu" : undefined}
       aria-disabled={disabled || undefined}
-      title={disabled ? tr("Businessプラン限定ブロックです") : undefined}
+      title={disabled ? tr("{plan}プランで利用できます").replace("{plan}", planGate === "business" ? "Business" : "Pro") : undefined}
     >
       <span
         className={
