@@ -201,7 +201,7 @@ export function HotelTour({ lang, reduced, typingResult }: {
   return (
     <div className={s.tour} ref={root} role="group" aria-label={tr("ゲスト向け案内の操作デモ")}>
       <div className={s.device}>
-        <PageHeader title={tr("ホテル青葉")} />
+        <PageHeader embedded title={tr("ホテル青葉")} />
         <div key={index} ref={page} className={`${s.details} guest-page guest-content-gutter guest-page-main`} data-layout={index} data-leaving={pending !== null} tabIndex={0} aria-label={tr("ホテル青葉の館内案内")}
           onPointerDown={stop} onWheel={stop} onFocus={stop}>
           <div className={GUEST_CARD_STACK_CLASS}>

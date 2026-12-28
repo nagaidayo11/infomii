@@ -1,4 +1,10 @@
 {
+  "QRコードで開ける館内案内を無料で作成。朝食時間やWi-Fi情報も、現場のスタッフが更新できます。": ["Create a free guide guests can open with a QR code. Your team can update breakfast hours and Wi-Fi details on site.", "QR 코드로 열 수 있는 호텔 안내를 무료로 만드세요. 현장 직원이 조식 시간과 Wi-Fi 정보를 직접 수정할 수 있습니다.", "免费制作扫码即可查看的酒店指南。酒店员工可随时更新早餐时间和 Wi-Fi 信息。", "免費製作掃描 QR Code 就能查看的飯店指南。現場人員可隨時更新早餐時間和 Wi-Fi 資訊。"],
+  "ホテルの館内案内を、スマホで。": ["Your hotel guide, on every phone.", "호텔 이용 안내를 스마트폰으로.", "酒店指南，手机随时看。", "飯店指南，手機隨時看。"],
+  "スマホで。": ["on every phone.", "스마트폰으로.", "手机随时看。", "手機隨時看。"],
+  "ホテルの館内案内を、": ["Your hotel guide,", "호텔 이용 안내를", "酒店指南，", "飯店指南，"],
+  "ホテル・旅館の館内案内をQRコードでスマホに。専用アプリや専用端末は不要。Wi-Fiや朝食、館内施設の情報を現場で更新できるInfomii。無料で始められます。": ["Guests scan a QR code to view your hotel guide on their phones. No app or special device needed. Staff can update Wi-Fi, breakfast and facility details on site. Start free with Infomii.", "QR 코드를 스캔하면 전용 앱이나 별도 기기 없이 스마트폰으로 호텔과 료칸의 이용 안내를 볼 수 있습니다. Infomii에서 현장 직원이 Wi-Fi, 조식, 부대시설 정보를 직접 업데이트하세요. 무료로 시작할 수 있습니다.", "住客用手机扫码即可查看酒店或日式旅馆的服务指南，无需专用应用或设备。员工可通过 Infomii 随时更新 Wi-Fi、早餐和设施信息。免费开始使用。", "旅客用手機掃描 QR Code 即可查看飯店或日式旅館的服務指南，無須專用 App 或設備。現場人員可透過 Infomii 隨時更新 Wi-Fi、早餐和設施資訊。免費開始使用。"],
+  "ホテルの館内案内・インフォメーションをスマホ化｜Infomii": ["Digital Hotel Guest Guides for Smartphones | Infomii", "스마트폰으로 보는 호텔 이용 안내 | Infomii", "手机扫码查看酒店服务指南｜Infomii", "用手機掃碼查看飯店服務指南｜Infomii"],
   "/月": [
     "/month",
     "/월",

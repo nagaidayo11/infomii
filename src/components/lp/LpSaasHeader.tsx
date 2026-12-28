@@ -1,5 +1,6 @@
 "use client";
 
+import { languagePath } from "@/lib/seo/locales";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { InfomiiWordmark } from "@/components/brand/InfomiiWordmark";
@@ -24,7 +25,7 @@ type LpSaasHeaderProps = {
 
 export function LpSaasHeader({ lang, loginHref, ctaHref }: LpSaasHeaderProps) {
   const tr = lpText(lang);
-  const homeHref = "/lp/business";
+  const homeHref = languagePath("/lp/business", lang);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const firstMenuLinkRef = useRef<HTMLAnchorElement | null>(null);
   useEffect(() => {
@@ -65,7 +66,7 @@ export function LpSaasHeader({ lang, loginHref, ctaHref }: LpSaasHeaderProps) {
           <a href="#pricing" className={LP_HEADER_NAV_LINK_CLASS}>
             {tr("料金")}
           </a>
-          <Link href="/blog" className={LP_HEADER_NAV_LINK_CLASS}>
+          <Link href={languagePath("/blog", lang)} className={LP_HEADER_NAV_LINK_CLASS}>
             {tr("ブログ")}
           </Link>
           <Link href="/contact" className={LP_HEADER_NAV_LINK_CLASS}>
@@ -137,7 +138,7 @@ export function LpSaasHeader({ lang, loginHref, ctaHref }: LpSaasHeaderProps) {
             <a href="#pricing" className={LP_HEADER_NAV_LINK_CLASS} onClick={() => setMobileMenuOpen(false)}>
               {tr("料金")}
             </a>
-            <Link href="/blog" className={LP_HEADER_NAV_LINK_CLASS} onClick={() => setMobileMenuOpen(false)}>
+            <Link href={languagePath("/blog", lang)} className={LP_HEADER_NAV_LINK_CLASS} onClick={() => setMobileMenuOpen(false)}>
               {tr("ブログ")}
             </Link>
             <Link href="/contact" className={LP_HEADER_NAV_LINK_CLASS} onClick={() => setMobileMenuOpen(false)}>

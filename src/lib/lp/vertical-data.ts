@@ -69,10 +69,10 @@ export const BUSINESS_LP_CONTENT: HotelLpContent = {
   trustPoints: HOTEL_LP_TRUST_POINTS,
   hero: {
     eyebrow: "ホテル向け 案内運用OS",
-    headlineLine1: "ホテル案内を、",
-    headlineLine2: "現場が自分で回す。",
-    h1: "ホテル案内を、現場が自分で回す。",
-    subline: "テンプレで数分公開。QR・多言語・チーム更新まで。",
+    headlineLine1: "ホテルの館内案内を、",
+    headlineLine2: "スマホで。",
+    h1: "ホテルの館内案内を、スマホで。",
+    subline: "QRコードで開ける館内案内を無料で作成。朝食時間やWi-Fi情報も、現場のスタッフが更新できます。",
     previewSrc: `/demo/guest-live?embed=1&fit=device&variant=infomii-hotel&lpv=${LP_ASSET_VERSION}`,
   },
   sections: {

@@ -15,40 +15,16 @@ import {
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://infomii.com";
 
-const japaneseMetadata: Metadata = {
-  title: {
-    absolute: "Infomii｜ホテル館内案内をスマホ化",
-  },
-  description:
-    "ホテルの館内案内をQRとスマホで運用。現場が更新でき、無料ではじめられます。",
-  alternates: { canonical: `${appUrl}/lp/business` },
-  openGraph: {
-    url: `${appUrl}/lp/business`,
-    title: "Infomii｜ホテル館内案内をスマホ化",
-    description:
-      "ホテルの館内案内をQRとスマホで運用。現場が更新でき、無料ではじめられます。",
-    images: [{ url: "/opengraph-image?lang=ja", width: 1200, height: 630, alt: "Infomii" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Infomii｜ホテル館内案内をスマホ化",
-    description: "ホテルの館内案内をQRとスマホで運用。現場が更新でき、無料ではじめられます。",
-  },
-};
-
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await landingLanguage();
   const alternates = alternatesFor(`${appUrl}/lp/business`, lang);
-  if (lang === "ja") return { ...japaneseMetadata, alternates, openGraph: {
-    ...japaneseMetadata.openGraph, locale: ogLocale.ja, url: alternates.canonical,
-  }, twitter: { ...japaneseMetadata.twitter, images: ["/twitter-image?lang=ja"] } };
   const tr = lpText(lang);
-  const title = tr("Infomii｜ホテル館内案内をスマホ化");
-  const description = tr("ホテルの館内案内をQRとスマホで運用。現場が更新でき、無料ではじめられます。");
+  const title = tr("ホテルの館内案内・インフォメーションをスマホ化｜Infomii");
+  const description = tr("ホテル・旅館の館内案内をQRコードでスマホに。専用アプリや専用端末は不要。Wi-Fiや朝食、館内施設の情報を現場で更新できるInfomii。無料で始められます。");
   return {
     title: { absolute: title }, description, alternates,
     openGraph: {
-      ...japaneseMetadata.openGraph, locale: ogLocale[lang], url: alternates.canonical,
+      locale: ogLocale[lang], url: alternates.canonical,
       title,
       description,
       images: [{ url: languagePath("/opengraph-image", lang), width: 1200, height: 630, alt: title }],

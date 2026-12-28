@@ -1,4 +1,10 @@
 {
+  "Infomiiの最新料金とプラン別の機能を比較する": ["Compare current Infomii prices and plan features", "Infomii 최신 요금과 플랜별 기능 비교하기", "比较 Infomii 最新价格和各套餐功能", "比較 Infomii 最新價格和各方案功能"],
+  "Infomiiで館内情報を更新する流れを見る": ["See how staff update guest information with Infomii", "Infomii로 호텔 정보를 업데이트하는 과정 보기", "了解员工如何使用 Infomii 更新酒店信息", "瞭解人員如何使用 Infomii 更新飯店資訊"],
+  "スマホで読めるホテルの館内案内システム「Infomii」を見る": ["Explore Infomii’s mobile guest guide system", "스마트폰용 호텔 안내 시스템 Infomii 살펴보기", "了解 Infomii 手机酒店指南系统", "認識 Infomii 手機版飯店指南系統"],
+  "館内案内の作成をデモで試す": ["Try building a guest guide in the demo", "데모에서 호텔 안내 만들기 체험하기", "通过演示体验制作酒店指南", "透過示範體驗製作飯店指南"],
+  "客室のQRコードから開ける館内案内をInfomiiで作る": ["Create a guest guide with in-room QR codes using Infomii", "Infomii로 객실 QR 코드용 호텔 안내 만들기", "用 Infomii 制作客房扫码指南", "用 Infomii 製作客房掃碼指南"],
+  "Infomiiの館内案内サービスを見る": ["Explore Infomii guest guides", "Infomii 호텔 안내 서비스 살펴보기", "了解 Infomii 酒店指南服务", "認識 Infomii 飯店指南服務"],
   "このテンプレートはフッターメニューなしです": ["This template has no footer menu.", "이 템플릿에는 하단 메뉴가 없습니다.", "此模板没有底部菜单。", "此範本沒有頁尾選單。"],
   "架空のホテルの案内例です。時間や料金は自施設に合わせて変更してください。": ["This sample guide is for a fictional hotel. Adapt the hours and prices to your property.", "가상의 호텔 안내 예시입니다. 시간과 요금은 숙소에 맞게 변경해 주세요.", "这是虚构酒店的指南示例。请按您酒店的实际情况调整时间和价格。", "這是虛構飯店的指南範例。請依您的住宿設施調整時間和價格。"],
   "Proプランでは5ページまでです。Businessプランにアップグレードすると無制限で作成できます。": ["Pro supports up to 5 pages. Upgrade to Business to create unlimited pages.", "Pro는 최대 5페이지까지 만들 수 있습니다. Business로 업그레이드하면 무제한으로 만들 수 있습니다.", "Pro 最多创建5个页面。升级 Business 后可无限创建。", "Pro 最多建立5個頁面。升級 Business 後可無限建立。"],

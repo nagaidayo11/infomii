@@ -4,7 +4,7 @@ import { useReducedMotion } from "@/components/motion/useReducedMotion";
 import { typing } from "./typing";
 import { HotelTour } from "./HotelTour";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui";
 import { LP_HOTEL_CTA_LG_CLASS } from "@/lib/lp/hotel-accent";
 import { LP_ASSET_VERSION } from "@/lib/lp/data";
@@ -59,7 +59,7 @@ function animateScroll(el: HTMLElement, top: number, isCancelled: () => boolean)
 }
 
 function GuestPhoneMock({ src, reduceMotion, lang }: { src: string; reduceMotion: boolean; lang: SupportedLocale }) {
-  const tr = lpText(lang);
+  const tr = useMemo(() => lpText(lang), [lang]);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [caption, setCaption] = useState(tr("ゲストが案内を開く"));
   const [tap, setTap] = useState<TapPoint | null>(null);
@@ -147,7 +147,7 @@ function GuestPhoneMock({ src, reduceMotion, lang }: { src: string; reduceMotion
       cancelled = true;
       iframe.removeEventListener("load", onLoad);
     };
-  }, [lang, reduceMotion, src]);
+  }, [tr, reduceMotion, src]);
 
   return (
     <div className={styles.mock}>
@@ -182,13 +182,12 @@ function GuestPhoneMock({ src, reduceMotion, lang }: { src: string; reduceMotion
 // Each sequence shows the pending consonant, kana, then the selected IME candidate.
 const phrases = [
   ["h ほ ほt ほて ほてr ほてる", "ホテル"],
+  ["n の", "の"],
+  ["k か かn かん かんな かんない", "館内"],
   ["あ あn あん あんな あんない", "案内"],
   ["w を", "を、"],
-  ["g げ げn げん げんb げんば", "現場"],
-  ["g が", "が"],
-  ["j じ じb じぶ じぶn じぶん", "自分"],
+  ["s す すm すま すまh すまほ", "スマホ"],
   ["d で", "で"],
-  ["m ま まw まわ まわs まわす", "回す"],
   ["。", "。"],
 ] as const;
 
@@ -227,7 +226,7 @@ function TypewriterHeadline({
   line2: string;
   onFinish: (result: "typed" | "skipped") => void;
 }) {
-  const glyphs = Array.from(`${line1}\n${line2}`);
+  const glyphs = useMemo(() => Array.from(`${line1}\n${line2}`), [line1, line2]);
   const [shown, setShown] = useState(0);
   useEffect(() => {
     let timer = 0;
@@ -248,7 +247,7 @@ function TypewriterHeadline({
       window.clearTimeout(start);
       window.clearTimeout(timer);
     };
-  }, [glyphs.length, line1, line2, onFinish]);
+  }, [glyphs, onFinish]);
 
   const visible = glyphs.slice(0, shown);
   const breakAt = visible.indexOf("\n");
@@ -308,7 +307,7 @@ function TypingHeadline({ onFinish }: { onFinish: (result: "typed" | "skipped") 
   const frame = typingFrames[step];
   return (
     <span ref={root} className={styles.typing} data-done={step === typingFrames.length}>
-      {["ホテル案内を、", "現場が自分で回す。"].map((text, line) => (
+      {["ホテルの館内案内を、", "スマホで。"].map((text, line) => (
         <span key={text} className={line ? styles.headlineAccent : undefined}>
           <span className={styles.lineBox}>
             <span className={styles.finished}>{text}</span>
@@ -334,17 +333,17 @@ export function LpHeroHotel({
   ctaHref,
   demoEditorHref = "/demo/editor",
   eyebrow = "ホテル向け 案内運用OS",
-  headlineLine1 = "ホテル案内を、",
-  headlineLine2 = "現場が自分で回す。",
-  h1 = "ホテル案内を、現場が自分で回す。",
-  subline = "テンプレで数分公開。QR・多言語・チーム更新まで。",
+  headlineLine1 = "ホテルの館内案内を、",
+  headlineLine2 = "スマホで。",
+  h1 = "ホテルの館内案内を、スマホで。",
+  subline = "QRコードで開ける館内案内を無料で作成。朝食時間やWi-Fi情報も、現場のスタッフが更新できます。",
   previewSrc = GUEST_PREVIEW_SRC,
 }: LpHeroHotelProps) {
   const tr = lpText(lang);
   const reduceMotion = useReducedMotion();
 
   const [typingResult, setTypingResult] = useState<"typed" | "skipped" | null>(null);
-  const ime = tour && headlineLine1 === "ホテル案内を、" && headlineLine2 === "現場が自分で回す。";
+  const ime = tour && headlineLine1 === "ホテルの館内案内を、" && headlineLine2 === "スマホで。";
   const animateHeadline = tour && !reduceMotion;
 
   return (

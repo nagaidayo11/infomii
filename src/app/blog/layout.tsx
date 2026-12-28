@@ -39,12 +39,15 @@ export default async function BlogLayout({
   return (
     <SiteLanguage lang={lang}>
       <header className={`${LP_HEADER_BAR_CLASS} ${s.bar}`}>
-        <div className={`${LP_HEADER_ROW_CLASS} max-[360px]:h-auto max-[360px]:flex-wrap max-[360px]:py-1 max-[460px]:gap-1 max-[460px]:px-2`}>
+        <div className={`${LP_HEADER_ROW_CLASS} max-sm:h-auto max-sm:flex-wrap max-sm:py-1 max-[460px]:gap-1 max-[460px]:px-2`}>
           <Link href={languagePath("/blog", lang)} className={LP_HEADER_BRAND_CLASS}>
             <InfomiiWordmark />
-            <span className="ml-1.5 max-[460px]:sr-only text-[0.82em] font-medium text-ds-accent">Blog</span>
+            <span className="ml-1.5 max-sm:sr-only text-[0.82em] font-medium text-ds-accent">Blog</span>
           </Link>
-          <nav className="ml-auto flex shrink-0 items-center justify-end gap-0.5 sm:gap-1">
+          <nav className="ml-auto flex items-center justify-end gap-0.5 max-sm:order-last max-sm:w-full max-sm:flex-wrap max-sm:justify-between sm:gap-1">
+            <Link href={languagePath("/lp/business", lang)} className={`${LP_HEADER_NAV_LINK_CLASS} max-[460px]:px-1! max-[460px]:text-xs!`}>
+              {tr("サービス紹介")}
+            </Link>
             <Link href={languagePath("/blog#articles", lang)} className={`${LP_HEADER_NAV_LINK_CLASS} max-[460px]:px-1! max-[460px]:text-xs!`}>
               {tr("記事一覧")}
             </Link>
@@ -52,7 +55,7 @@ export default async function BlogLayout({
               {tr("無料ではじめる")}
             </Button>
           </nav>
-          <SiteLanguageSwitcher lang={lang} />
+          <div className="max-sm:ml-auto"><SiteLanguageSwitcher lang={lang} /></div>
         </div>
       </header>
       <div className={s.journal}>

@@ -75,10 +75,19 @@ function displayDate(iso: string, lang: string) {
   return lang === "ja" ? iso : new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(iso));
 }
 
+const serviceLinks: Record<string, { label: string; hash: string } | undefined> = {
+  "hotel-qr-guide": { label: "客室のQRコードから開ける館内案内をInfomiiで作る", hash: "" },
+  "how-to-create-hotel-guide": { label: "館内案内の作成をデモで試す", hash: "#live-demo" },
+  "hotel-information-smartphone": { label: "スマホで読めるホテルの館内案内システム「Infomii」を見る", hash: "" },
+  "infomii-features-overview": { label: "Infomiiで館内情報を更新する流れを見る", hash: "#operations" },
+  "infomii-pricing-plans": { label: "Infomiiの最新料金とプラン別の機能を比較する", hash: "#pricing" },
+};
+
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const lang = await landingLanguage();
   const tr = siteText(lang);
   const { slug } = await params;
+  const service = serviceLinks[slug];
   const post = getPostBySlug(slug, lang);
   if (!post) notFound();
 
@@ -133,6 +142,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       );
   const before = sections.slice(0, position).join("");
   const body = sections.slice(position).join("");
+  const serviceHref = service && languagePath("/lp/business" + service.hash, lang);
+  // Don't repeat an inline link already present in the article introduction.
+  const showServiceLink = serviceHref && !(intro + before).includes(`href="${serviceHref}"`);
   const headings = [...tocHeadings];
   if (example)
     headings.splice(
@@ -210,6 +222,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 dangerouslySetInnerHTML={{ __html: before }}
               />
             )}
+            {service && showServiceLink && (
+              <p className="my-6">
+                <Link className="font-semibold text-emerald-800 underline underline-offset-4" href={serviceHref}>
+                  {tr(service.label)} →
+                </Link>
+              </p>
+            )}
             {example && <Example slug={slug} />}
             <div
               className={s.prose}
@@ -227,6 +246,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           href={languagePath("/blog#articles", lang)}
         >
           {tr("← 記事一覧へ")}
+        </Link>
+        <Link className="font-semibold text-emerald-800 underline underline-offset-4" href={serviceHref ?? languagePath("/lp/business", lang)}>
+          {service && !showServiceLink ? tr(service.label) : tr("Infomiiの館内案内サービスを見る")}
         </Link>
         <Link className={s.button} href="/login?ref=blog&next=%2Fdashboard%3Ftab%3Dcreate">
           {tr("無料ではじめる →")}

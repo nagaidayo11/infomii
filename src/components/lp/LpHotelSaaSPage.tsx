@@ -1,3 +1,4 @@
+import { languagePath } from "@/lib/seo/locales";
 import type { SupportedLocale } from "@/lib/localized-content";
 import { LandingDocumentLanguage } from "./LandingDocumentLanguage";
 import { SectionTyping } from "./SectionTyping";
@@ -117,7 +118,7 @@ export default function LpHotelSaaSPage({ lang, content = BUSINESS_LP_CONTENT }:
         <Container>
           {tr("置き換えの手順や想定導入事例は")}
           <Link
-            href={content.hubBlogHref}
+            href={languagePath(content.hubBlogHref, lang)}
             className="mx-1 font-semibold text-emerald-800 underline decoration-emerald-300/80 underline-offset-2 hover:text-emerald-950"
           >
             {shown.hubBlogAnchorLabel}
@@ -159,19 +160,19 @@ export default function LpHotelSaaSPage({ lang, content = BUSINESS_LP_CONTENT }:
           </p>
           <div className="flex flex-wrap justify-center gap-6 text-sm sm:justify-end">
             <Link
-              href="/blog"
+              href={languagePath("/blog", lang)}
               className="text-slate-600 underline decoration-transparent underline-offset-4 transition hover:text-emerald-700 hover:decoration-emerald-400/80"
             >
               {tr("ブログ")}
             </Link>
             <Link
-              href="/blog/how-to-create-hotel-guide"
+              href={languagePath("/blog/how-to-create-hotel-guide", lang)}
               className="text-slate-600 underline decoration-transparent underline-offset-4 transition hover:text-emerald-700 hover:decoration-emerald-400/80"
             >
               {tr("館内案内の作り方")}
             </Link>
             <Link
-              href="/blog/hotel-dx-getting-started"
+              href={languagePath("/blog/hotel-dx-getting-started", lang)}
               className="text-slate-600 underline decoration-transparent underline-offset-4 transition hover:text-emerald-700 hover:decoration-emerald-400/80"
             >
               {tr("ホテルDX")}
