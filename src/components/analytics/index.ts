@@ -1,1 +1,0 @@
-export { SimpleAnalyticsDashboard } from "./SimpleAnalyticsDashboard";
