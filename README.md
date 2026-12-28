@@ -101,6 +101,22 @@ npm run dev
   - Checkoutを1回実行済み（`subscriptions.stripe_customer_id` が保存されていること）
 - 未契約状態で押した場合は「先にアップグレードを実行してください。」のエラーを返します。
 
+### 新規ユーザーの Slack 通知
+
+本登録ユーザーが `auth.users` に増えたときだけ Slack に知らせます。匿名の招待ログインは通知しません。通知文にメール・名前・ユーザーIDは含めません。
+
+本番で有効にする手順（この変更のデプロイ後）:
+
+1. Slack Incoming Webhook を作り、Vercel の `SLACK_WEBHOOK_URL` に設定する。
+2. 長いランダム文字列を `SUPABASE_AUTH_USERS_WEBHOOK_SECRET` として Vercel に設定する。
+3. アプリを再デプロイし、`https://www.infomii.com/api/webhooks/supabase-auth-users` が応答できる状態にする。
+4. Supabase Dashboard で Database Webhooks を有効にする。
+5. webhook を作成する: schema `auth`、table `users`、event `INSERT`。
+6. HTTP POST 先を `https://www.infomii.com/api/webhooks/supabase-auth-users` にする。
+7. HTTP header に `x-webhook-secret: <SUPABASE_AUTH_USERS_WEBHOOK_SECRET>`（または `Authorization: Bearer <同じ値>`）を付ける。
+
+ローカル確認: `npm run test:auth-users-webhook`
+
 ### 補足
 
 - Supabase未設定時は認証画面で設定案内を表示します。
