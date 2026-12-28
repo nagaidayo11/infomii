@@ -120,10 +120,58 @@ function section(type: EditorCard["type"], name: string, label: Localized, icon:
   return { name, label, icon, card: { type, id: "example-" + type, order: 0, content } };
 }
 
+// Use guest-facing photos inside the guide, keeping editorial artwork on the article.
+const guidePhotos: Record<string, string> = {
+  "ancillary-revenue-guide-placements": "room-service",
+  "boutique-hotel-tone-guide": "cafe",
+  "breakfast-guide-block-design": "breakfast",
+  "business-hotel-guide-minimum": "guest-room",
+  "checkin-congestion-guide-fix": "check-in",
+  "checkin-guide-page-build": "lobby",
+  "checkin-qr-placement-hotel": "lobby",
+  "checkout-guide-reduce-calls": "check-in",
+  "city-hotel-inbound-guide": "station",
+  "digital-hotel-floor-map": "inn",
+  "fireworks-event-stay-guide": "inn",
+  "guest-info-clear-writing": "lobby",
+  "guest-info-content-items": "inn",
+  "guest-info-emergency-notice-kit": "facilities",
+  "guest-info-inquiry-driven-improvement": "facilities",
+  "guest-info-mobile-ux": "guest-room",
+  "guest-info-multilingual-basics": "restaurant",
+  "guest-info-proactive-complaint-guardrails": "guest-room",
+  "guest-info-seasonal-content-swap": "garden",
+  "guest-satisfaction-guide-touchpoints": "public-bath",
+  "happy-hour-digital-notice": "restaurant-beer",
+  "hotel-guide-pdf-vs-web": "station",
+  "hotel-information-smartphone": "guest-room",
+  "hotel-qr-guide": "guest-room",
+  "hotel-restaurant-inroom-guide": "room-service",
+  "how-to-create-hotel-guide": "inn",
+  "inbound-complaint-guide-fix": "check-in",
+  "inbound-efficiency-guide-flow": "station",
+  "infomii-block-editor": "lounge",
+  "infomii-features-overview": "support",
+  "inquiry-reduction-playbook": "support",
+  "large-bath-house-rules-guide": "public-bath",
+  "minpaku-qr-guest-guide": "inn",
+  "multilingual-qr-placement": "lobby",
+  "obon-hotel-guide-checklist": "breakfast",
+  "overnight-trouble-contact-guide": "lobby",
+  "qr-content-landing-design": "inn",
+  "repeat-guest-loyalty-messaging": "lounge",
+  "resort-hotel-activity-guide": "sightseeing",
+  "ryokan-onsen-guide-blocks": "private-bath",
+  "self-checkin-hotel-guide": "check-in",
+  "summer-family-hotel-guide": "garden",
+  "typhoon-hotel-guest-notice": "inn",
+  "unmanned-hotel-self-guide": "check-in",
+  "wifi-qr-guide-setup": "guest-room",
+};
+
 const photoPairs: Record<string, [string, string]> = {
   "how-to-create-hotel-guide": ["check-in", "breakfast"],
   "infomii-block-editor": ["lounge", "coffee"],
-  "breakfast-guide-block-design": ["restaurant", "breakfast"],
   "boutique-hotel-tone-guide": ["cafe", "garden"],
   "digital-hotel-floor-map": ["public-bath", "check-in"],
 };
@@ -163,6 +211,21 @@ function sectionsFor(slug: string, layout: ReturnType<typeof topicFor>["layout"]
       notice(d),
     ];
   }
+  if (slug === "breakfast-guide-block-design") {
+    const prices = { ja: "朝食料金（税込）", en: "Prices (tax included)", ko: "조식 요금 (세금 포함)", zh: "早餐价格（含税）", "zh-TW": "早餐價格（含稅）" };
+    return [
+      info([b, a, c], true),
+      info([
+        { label: { ja: "中学生以上", en: "Secondary school students and adults", ko: "중학생 이상", zh: "初中及以上", "zh-TW": "國中以上" },
+          value: { ja: "2,200円", en: "¥2,200", ko: "2,200엔", zh: "2,200日元", "zh-TW": "2,200 日圓" } },
+        { label: { ja: "小学生", en: "Primary school children", ko: "초등학생", zh: "小学生", "zh-TW": "國小學童" },
+          value: { ja: "1,100円", en: "¥1,100", ko: "1,100엔", zh: "1,100日元", "zh-TW": "1,100 日圓" } },
+        { label: { ja: "未就学児", en: "Preschool children", ko: "미취학 아동", zh: "学龄前儿童", "zh-TW": "學齡前兒童" },
+          value: { ja: "無料", en: "Free", ko: "무료", zh: "免费", "zh-TW": "免費" } },
+      ], true, prices),
+      notice(d),
+    ].map((item, index) => ({ ...item, card: { ...item.card, id: "example-breakfast-" + index } }));
+  }
   if (photos) {
     return [
       section("photoSplit", "写真と説明", details, "camera", {
@@ -187,11 +250,12 @@ function sectionsFor(slug: string, layout: ReturnType<typeof topicFor>["layout"]
       info([a, b, d]),
     ];
   }
-  if (slug === "hotel-guide-pdf-vs-web") return [info([a], true), notice(b)];
-  if (slug === "guest-info-multilingual-basics") return [info([a, b], true), notice(c)];
+  if (slug === "hotel-guide-pdf-vs-web") return [notice(b), info([a, c, d], true)];
+  if (slug === "guest-info-multilingual-basics") return [info([a, c, b], true), notice(d)];
   if (slug === "inquiry-reduction-playbook") return [info([a, c, b], true), notice(d)];
   if (slug === "multilingual-qr-placement") return [info([c, b]), notice(d)];
-  if (slug === "hotel-information-smartphone" || slug === "repeat-guest-loyalty-messaging") {
+  if (slug === "hotel-information-smartphone") return [info([a, c], true), notice(b)];
+  if (slug === "repeat-guest-loyalty-messaging") {
     return [info([a, b]), notice(d)];
   }
   if (slug === "typhoon-hotel-guest-notice") return [notice(a, true), info([c, b])];
@@ -199,7 +263,7 @@ function sectionsFor(slug: string, layout: ReturnType<typeof topicFor>["layout"]
   if (/emergency|overnight|complaint/.test(slug)) {
     return [notice(a, true), info([b, c, d])];
   }
-  if (slug === "wifi-qr-guide-setup") return [flow([a, c]), info([b, d], false, more)];
+  if (slug === "wifi-qr-guide-setup") return [flow([a, c]), info([b, d], false, { ja: "接続サポート", en: "Connection help", ko: "연결 도움말", zh: "连接帮助", "zh-TW": "連線協助" })];
   if (layout === "steps") return [flow([a, b]), info([c], false, more), notice(d)];
   if (layout === "compare") return [info([a, b, c], true), notice(d)];
   if (layout === "story") return [info([a, b, c]), notice(d)];
@@ -223,7 +287,7 @@ export async function Example({ slug }: { slug: string }) {
   const rows = example.rows;
   const quick = slug === "qr-content-landing-design";
   const hero = section("hero", "トップ写真", home, "home", {
-    title: example.title, image: thumbnail(slug),
+    title: example.title, image: `/block-defaults/${guidePhotos[slug] ?? "inn"}.webp`,
     layout: layout === "story" && !quick ? "stack" : "overlay", widthMode: "full",
   });
   const sections = sectionsFor(slug, layout, rows);
@@ -254,6 +318,7 @@ export async function Example({ slug }: { slug: string }) {
         <div className={s.kicker}>{tr("Infomii のブロック構成例")}</div>
         <h2>{title}</h2>
         <p>{tr(tip)}</p>
+        <p>{tr("架空のホテルの案内例です。時間や料金は自施設に合わせて変更してください。")}</p>
         <p>{cards.length}{tr("ブロック")}　{blocks.map(block => tr(block.name)).join(" ＋ ")}</p>
         <p>{hamburger ? tr("右上のメニュー") : tr("フッターメニュー")}{tr("から各項目に移動できます。")}</p>
         <Link href="/demo/editor">{tr("登録なしでデモを見る →")}</Link>

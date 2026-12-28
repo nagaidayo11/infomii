@@ -11,12 +11,12 @@ export const exampleExtras: Record<string, [Row, Row]> = {
     r(t("アレルギー", "Allergies", "알레르기", "过敏", "過敏"), t("注文時に内線6へお伝えください", "Tell extension 6 when you order", "주문 시 내선 6번으로 알려 주세요", "点单时请拨分机6告知", "點單時請撥分機6告知")),
   ],
   "boutique-hotel-tone-guide": [
-    r(t("ご予約", "Reservation", "예약", "预约", "預約"), t("満席の日は前日までに内線4", "Call extension 4 by the day before when full", "만석일은 전날까지 내선 4번", "客满请于前一天拨分机4", "客滿請於前一天撥分機4")),
+    r(t("ご予約", "Reservation", "예약", "预约", "預約"), t("前日までに客室電話から内線4へ。ご希望の時間と人数をお知らせください。", "Dial 4 by the day before with your preferred time and party size.", "전날까지 내선 4번으로 원하는 시간과 인원수를 알려 주세요.", "请提前一天拨内线4告知时间和人数。", "請提前一天撥分機 4 告知時間和人數。")),
     r(t("服装", "Dress", "복장", "着装", "著裝"), t("水着や部屋着のままはご遠慮ください", "Swimwear and sleepwear are not suitable", "수영복·잠옷 차림은 삼가 주세요", "请勿穿着泳衣或睡衣入座", "請勿穿著泳衣或睡衣入座")),
   ],
   "breakfast-guide-block-design": [
-    r(t("最終入場", "Last entry", "입장 마감", "最晚入场", "最晚入場"), t("9:30。閉店は10:00です", "9:30. The room closes at 10:00", "9:30. 마감은 10:00입니다", "9:30。10:00结束", "9:30。10:00結束")),
-    r(t("アレルギー", "Allergies", "알레르기", "过敏", "過敏"), t("会場入口のカードをご確認ください", "Check the card at the entrance", "입구 안내 카드를 확인해 주세요", "请查看入口处的说明卡", "請檢視入口處的說明卡")),
+    r(t("空いている時間帯", "Quieter hours", "여유로운 시간대", "客流较少的时段", "人潮較少的時段"), t("7:00〜7:45がおすすめです。8時台はお待ちいただく場合があります。", "Try 7:00–7:45. There may be a wait between 8:00 and 9:00.", "7:00~7:45를 추천합니다. 8시대에는 대기하실 수 있습니다.", "建议7:00至7:45用餐，8点至9点可能需要等位。", "建議 7:00 至 7:45 用餐，8 點至 9 點可能需要候位。")),
+    r(t("アレルギー", "Allergies", "알레르기", "过敏", "過敏"), t("お食事前に入口のスタッフにお申し出ください。事前のご相談は内線9へ。", "Speak to the host before dining or dial 9 in advance.", "식사 전 입구 직원에게 알려 주세요. 사전 문의는 내선 9번입니다.", "请在用餐前告知入口处的工作人员，也可提前拨内线9咨询。", "請在用餐前告知入口處的服務人員，也可事先撥分機 9 詢問。")),
   ],
   "business-hotel-guide-minimum": [
     r(t("パスワード", "Password", "비밀번호", "密码", "密碼"), t("客室カードの裏面に記載", "Printed on the back of your room card", "객실 카드 뒷면에 기재", "印在房卡背面", "印在房卡背面")),
@@ -95,8 +95,8 @@ export const exampleExtras: Record<string, [Row, Row]> = {
     r(t("連絡先", "Contact", "연락처", "联系方式", "聯絡方式"), t("この館のフロントは内線21", "This building’s desk is extension 21", "이 관의 프런트는 내선 21", "本馆前台是分机21", "本館櫃檯是分機21")),
   ],
   "guest-info-multilingual-basics": [
-    r(t("Language", "Language", "Language", "Language", "Language"), t("右上の Language から切り替え", "Switch from Language at the top right", "오른쪽 위 Language에서 전환", "从右上角 Language 切换", "從右上角 Language 切換")),
-    r(t("同じ順番", "Same order", "같은 순서", "相同顺序", "相同順序"), t("会場、時刻、最終入場の順は言語が違っても同じ", "Venue, time, then last entry — in every language", "장소, 시간, 입장 마감 순서는 언어가 달라도 같음", "场地、时间、最晚入场的顺序各语言相同", "場地、時間、最晚入場的順序各語言相同")),
+    r(t("営業時間", "Hours", "운영 시간", "营业时间", "營業時間"), t("7:00〜9:30", "7:00–9:30", "7:00~9:30", "7:00至9:30", "7:00 至 9:30")),
+    r(t("ご入場の際に", "At the entrance", "입장 시", "入场时", "入場時"), t("入口で朝食券をお渡しください。", "Hand your breakfast voucher to the host.", "입구에서 조식권을 제출해 주세요.", "请在入口处出示早餐券。", "請在入口處出示早餐券。")),
   ],
   "guest-info-proactive-complaint-guardrails": [
     r(t("音の目安", "Noise", "소음", "噪音", "噪音"), t("会話ができる程度。ドリル音はありません", "Conversation-level. No drilling", "대화가 가능한 정도. 드릴 소리는 없음", "大约是交谈的音量。没有钻孔声", "大約是交談的音量。沒有鑽孔聲")),
@@ -151,8 +151,8 @@ export const exampleExtras: Record<string, [Row, Row]> = {
     r(t("外注のまま", "Leave with the studio", "외주에 맡길 것", "仍交给制作方", "仍交給製作方"), t("季節の写真と館内図の描き直し", "Seasonal photos and redrawn floor plans", "계절 사진과 관내도 다시 그리기", "季节照片和馆内图重绘", "季節照片和館內圖重繪")),
   ],
   "hotel-guide-pdf-vs-web": [
-    r(t("PDFに残す行", "Keep in the PDF", "PDF에 남길 행", "留在PDF里的行", "留在PDF裡的行"), t("通常ダイヤの毎時30分発", "The regular :30 departures", "정규 매시 30분 출발", "常规每小时30分发车", "常規每小時30分發車")),
-    r(t("Webだけに書く行", "Web only", "웹에만 적을 행", "只写在网页上的行", "只寫在網頁上的行"), t("本日の増便と欠便", "Today’s extra and cancelled runs", "오늘의 증편과 결행", "今天的加班车和停开", "今天的加班車和停開")),
+    r(t("乗り場", "Pickup point", "타는 곳", "上车地点", "上車地點"), t("1階正面玄関前。出発5分前までにお越しください。", "Meet outside the main entrance on 1F five minutes before departure.", "출발 5분 전까지 1층 정문 앞으로 와 주세요.", "请提前5分钟到一楼正门外候车。", "請提前 5 分鐘到一樓正門外候車。")),
+    r(t("所要時間", "Travel time", "소요 시간", "车程", "車程"), t("駅東口まで約15分", "About 15 minutes to the east exit", "역 동쪽 출구까지 약 15분", "到车站东口约15分钟", "到車站東口約 15 分鐘")),
   ],
   "hotel-guide-scenarios-by-property": [
     r(t("ビジネス", "Business hotel", "비즈니스", "商务酒店", "商務飯店"), t("先頭は精算と領収書", "Lead with payment and receipts", "맨 앞은 정산과 영수증", "开头放结账和收据", "開頭放結賬和收據")),
@@ -163,7 +163,7 @@ export const exampleExtras: Record<string, [Row, Row]> = {
     r(t("旅館で足すブロック", "Add for a ryokan", "료칸에 더할 블록", "旅馆要加的区块", "旅館要加的區塊"), t("夕食の席と湯の男女入替", "Dinner seating and the bath rotation", "저녁 좌석과 욕장 남녀 교대", "晚餐座位和浴场男女轮换", "晚餐座位和浴場男女輪換")),
   ],
   "hotel-information-smartphone": [
-    r(t("紙から外したもの", "Removed from paper", "종이에서 뺀 것", "从纸上拿掉的内容", "從紙上拿掉的內容"), t("毎週変わる宴会プラン", "Banquet plans that change every week", "매주 바뀌는 연회 플랜", "每周都变的宴会方案", "每週都變的宴會方案")),
+    r(t("チェックアウト", "Check-out", "체크아웃", "退房", "退房"), t("11時までに1階フロントへ鍵をお返しください。", "Return your key to reception on 1F by 11:00.", "11시까지 1층 프런트에 키를 반납해 주세요.", "请于11点前将房卡交还一楼前台。", "請於 11 點前將房卡交還一樓櫃檯。")),
     r(t("客室の案内カード", "Room guide card", "객실 안내 카드", "客房指南卡", "客房指南卡"), t("内線番号は電話横のカードでも確認できます", "Find extension numbers on the card beside the phone", "전화기 옆 카드에서도 내선 번호를 확인할 수 있습니다", "也可在电话旁的卡片上查看分机号码", "也可在電話旁的卡片上檢視分機號碼")),
   ],
   "hotel-paper-qr-hybrid-guide": [
@@ -179,7 +179,7 @@ export const exampleExtras: Record<string, [Row, Row]> = {
     r(t("チェックアウト", "Check-out", "체크아웃", "退房", "退房"), t("11時。延長は1時間1,000円", "11:00. Late checkout is 1,000 yen per hour", "11시. 연장은 1시간 1,000엔", "11点。延迟每小时1000日元", "11點。延遲每小時1000日元")),
   ],
   "hotel-restaurant-inroom-guide": [
-    r(t("届けられない時間", "Not delivered", "배달 불가 시간", "不配送的时间", "不配送的時間"), t("21時以降の注文は翌朝の朝食会場へ", "Orders after 21:00 are for the breakfast room next morning", "21시 이후 주문은 다음날 조식 장소로", "21点后的订单请改到明早早餐餐厅", "21點後的訂單請改到明早早餐餐廳")),
+    r(t("ご注文方法", "How to order", "주문 방법", "订餐方式", "訂餐方式"), t("お部屋番号、料理名、数量をお伝えください。", "Tell us your room number, dish and quantity.", "객실 번호와 메뉴, 수량을 알려 주세요.", "请告知房号、菜名和数量。", "請告知房號、餐點和數量。")),
     r(t("料金の目安", "Price guide", "요금 안내", "价格参考", "價格參考"), t("麺類900円から。部屋付け可", "Noodles from 900 yen. Charge to the room", "면류 900엔부터. 객실 후불 가능", "面食900日元起。可挂房账", "麵食900日元起。可掛房賬")),
   ],
   "housekeeping-digital-handoff": [
@@ -203,8 +203,8 @@ export const exampleExtras: Record<string, [Row, Row]> = {
     r(t("所要", "Time", "소요", "时间", "時間"), t("徒歩5分。雨の日は正面のタクシー乗り場", "Five minutes on foot. In rain, use the taxi stand out front", "도보 5분. 비 오는 날은 정면 택시 승강장", "步行5分钟。下雨请用正门出租车候车点", "步行5分鐘。下雨請用正門計程車候車點")),
   ],
   "infomii-block-editor": [
-    r(t("ご利用条件", "Access", "이용 조건", "使用条件", "使用條件"), t("宿泊者専用。外来の方はご利用いただけません", "Guests only. Not open to visitors", "투숙객 전용. 외부 손님은 이용할 수 없습니다", "仅限住客。外来客人不能使用", "僅限住客。外來客人不能使用")),
-    r(t("時刻", "Hours", "시간", "时间", "時間"), t("コーヒーは8:00〜11:00。カップは返却棚へ", "Coffee 8:00–11:00. Return cups to the shelf", "커피는 8:00–11:00. 컵은 반납 선반으로", "咖啡8:00–11:00。杯子请放回架上", "咖啡8:00–11:00。杯子請放回架上")),
+    r(t("入室方法", "Access", "입장 방법", "进入方式", "入場方式"), t("入口のセンサーにルームキーをかざしてください。", "Hold your room key up to the reader at the door.", "입구 센서에 객실 키를 대 주세요.", "请在入口处刷房卡。", "請在入口處感應房卡。")),
+    r(t("お帰りの際に", "Before you leave", "나가실 때", "离开时", "離開時"), t("カップは出口横の返却棚にお戻しください。", "Return cups to the shelf by the exit.", "컵은 출구 옆 반납대에 놓아 주세요.", "请将杯子放回出口旁的回收架。", "請將杯子放回出口旁的回收架。")),
   ],
   "infomii-features-overview": [
     r(t("在庫", "Stock", "재고", "库存", "庫存"), t("アイロンは2台。使用中はお待ちいただくことがあります", "Two irons. You may need to wait", "다리미 2대. 사용 중이면 기다리실 수 있습니다", "熨斗两台。使用中可能需要等候", "熨斗兩臺。使用中可能需要等候")),
@@ -304,7 +304,7 @@ export const exampleExtras: Record<string, [Row, Row]> = {
   ],
   "wifi-qr-guide-setup": [
     r(t("パスワード", "Password", "비밀번호", "密码", "密碼"), t("guest-wifi-2026。大文字小文字を区別します", "guest-wifi-2026. Case sensitive", "guest-wifi-2026. 대소문자를 구분합니다", "guest-wifi-2026。区分大小写", "guest-wifi-2026。區分大小寫")),
-    r(t("それでも無理なとき", "If it still fails", "그래도 안 되면", "还是不行时", "還是不行時"), t("機内モードを切り、内線9。部屋番号を伝えてください", "Toggle airplane mode, then dial 9 and give your room number", "비행기 모드를 끄고 내선 9. 방 번호를 알려 주세요", "关闭飞行模式后拨分机9，并告知房号", "關閉飛航模式後撥分機9，並告知房號")),
+    r(t("フロントへのお問い合わせ", "Contact reception", "프런트 문의", "联系前台", "聯絡櫃檯"), t("客室電話から内線9へ。お部屋番号をお知らせください。", "Dial 9 from your room phone and give your room number.", "객실 전화로 내선 9번을 누르고 객실 번호를 알려 주세요.", "请用客房电话拨内线9并告知房号。", "請用客房電話撥分機 9 並告知房號。")),
   ],
 };
 

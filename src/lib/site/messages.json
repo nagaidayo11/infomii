@@ -1,4 +1,6 @@
 {
+  "このテンプレートはフッターメニューなしです": ["This template has no footer menu.", "이 템플릿에는 하단 메뉴가 없습니다.", "此模板没有底部菜单。", "此範本沒有頁尾選單。"],
+  "架空のホテルの案内例です。時間や料金は自施設に合わせて変更してください。": ["This sample guide is for a fictional hotel. Adapt the hours and prices to your property.", "가상의 호텔 안내 예시입니다. 시간과 요금은 숙소에 맞게 변경해 주세요.", "这是虚构酒店的指南示例。请按您酒店的实际情况调整时间和价格。", "這是虛構飯店的指南範例。請依您的住宿設施調整時間和價格。"],
   "Proプランでは5ページまでです。Businessプランにアップグレードすると無制限で作成できます。": ["Pro supports up to 5 pages. Upgrade to Business to create unlimited pages.", "Pro는 최대 5페이지까지 만들 수 있습니다. Business로 업그레이드하면 무제한으로 만들 수 있습니다.", "Pro 最多创建5个页面。升级 Business 后可无限创建。", "Pro 最多建立5個頁面。升級 Business 後可無限建立。"],
   "無料プランでは1ページまで作成できます。Proプランで5ページ、Businessプランで無制限まで拡張できます。": ["Free supports one page. Upgrade to Pro for 5 pages or Business for unlimited pages.", "Free는 1페이지까지 만들 수 있습니다. Pro는 5페이지, Business는 무제한으로 확장할 수 있습니다.", "Free 可创建1个页面。Pro 可扩展至5个页面，Business 不限数量。", "Free 可建立1個頁面。Pro 可擴充至5個頁面，Business 不限數量。"],
   "作成済み": ["Created", "생성됨", "已创建", "已建立"],

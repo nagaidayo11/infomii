@@ -39,16 +39,16 @@ export default async function BlogLayout({
   return (
     <SiteLanguage lang={lang}>
       <header className={`${LP_HEADER_BAR_CLASS} ${s.bar}`}>
-        <div className={LP_HEADER_ROW_CLASS}>
+        <div className={`${LP_HEADER_ROW_CLASS} max-[360px]:h-auto max-[360px]:flex-wrap max-[360px]:py-1 max-[460px]:gap-1 max-[460px]:px-2`}>
           <Link href={languagePath("/blog", lang)} className={LP_HEADER_BRAND_CLASS}>
             <InfomiiWordmark />
-            <span className="ml-1.5 max-[390px]:sr-only text-[0.82em] font-medium text-ds-accent">Blog</span>
+            <span className="ml-1.5 max-[460px]:sr-only text-[0.82em] font-medium text-ds-accent">Blog</span>
           </Link>
           <nav className="ml-auto flex shrink-0 items-center justify-end gap-0.5 sm:gap-1">
-            <Link href={languagePath("/blog#articles", lang)} className={`${LP_HEADER_NAV_LINK_CLASS} max-[390px]:px-1! max-[390px]:text-xs!`}>
+            <Link href={languagePath("/blog#articles", lang)} className={`${LP_HEADER_NAV_LINK_CLASS} max-[460px]:px-1! max-[460px]:text-xs!`}>
               {tr("記事一覧")}
             </Link>
-            <Button href="/login?ref=blog&next=%2Fdashboard%3Ftab%3Dcreate" size="md" className={`${LP_HEADER_CTA_DESKTOP_CLASS} max-[390px]:px-2! max-[390px]:text-xs!`}>
+            <Button href="/login?ref=blog&next=%2Fdashboard%3Ftab%3Dcreate" size="md" className={`${LP_HEADER_CTA_DESKTOP_CLASS} max-[460px]:px-2! max-[460px]:text-xs!`}>
               {tr("無料ではじめる")}
             </Button>
           </nav>

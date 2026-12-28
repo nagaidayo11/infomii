@@ -307,21 +307,11 @@ const examples: Record<
     "zh-TW": ["入住須知", "早餐", "二樓 7:00–9:30", "退房", "11點前到櫃檯辦理"], zh: ["入住须知", "早餐", "二楼 7:00–9:30", "退房", "11点前到前台办理"],
   },
   "guest-info-emergency-notice-kit": {
-    en: [
-      "Service notice",
-      "Affected facility",
-      "West wing elevator",
-      "Service resumes",
-      "We will post an update here once confirmed",
-    ],
-    ko: [
-      "임시 공지",
-      "대상 시설",
-      "서관 엘리베이터",
-      "운행 재개",
-      "확인 후 여기에 안내합니다",
-    ],
-    "zh-TW": ["臨時通知", "涉及設施", "西樓電梯", "恢復執行", "確認後將在此通知"], zh: ["临时通知", "涉及设施", "西楼电梯", "恢复运行", "确认后将在此通知"],
+    ja: ["臨時のお知らせ","運転休止中","西館エレベーターは点検のためご利用いただけません。","運転再開","確認後にこちらでお知らせします"],
+    en: ["Service notice","Out of service","The west wing lift is closed for maintenance.","Service resumes","We will post an update here once confirmed"],
+    ko: ["임시 공지","운행 중지","점검으로 서관 엘리베이터를 이용하실 수 없습니다.","운행 재개","확인 후 여기에 안내합니다"],
+    zh: ["临时通知","暂停运行","西楼电梯正在检修，暂停使用。","恢复运行","确认后将在此通知"],
+    "zh-TW": ["臨時通知","暫停運轉","西館電梯檢修中，暫停使用。","恢復執行","確認後將在此通知"],
   },
   "guest-info-inquiry-driven-improvement": {
     en: [
@@ -420,62 +410,18 @@ const examples: Record<
     "zh-TW": ["黃昏歡樂時光", "時間", "17:00–18:30", "特惠", "今日雞尾酒 600日元"], zh: ["黄昏欢乐时光", "时间", "17:00–18:30", "特惠", "今日鸡尾酒 600日元"],
   },
   "hotel-guide-pdf-vs-web": {
-    en: [
-      "Shuttle schedule",
-      "PDF timetable",
-      "Regular departures at half past every hour",
-      "Today’s update",
-      "Extra bus at 16:00",
-    ],
-    ko: [
-      "셔틀 시간표",
-      "PDF 시간표",
-      "매시 30분 출발",
-      "오늘의 운행",
-      "16시 추가 운행",
-    ],
-    "zh-TW": [
-      "接駁車時刻表",
-      "PDF時刻表",
-      "常規班次每小時半點發車",
-      "今日更新",
-      "16點加開一班",
-    ], zh: [
-      "接驳车时刻表",
-      "PDF时刻表",
-      "常规班次每小时半点发车",
-      "今日更新",
-      "16点加开一班",
-    ],
+    ja: ["駅行き送迎バス","通常便","8:30〜18:30の毎時30分発","本日の臨時便（6月16日）","16:00発を追加します。16:30発も通常どおり運行します。"],
+    en: ["Shuttle to the station","Regular departures","Hourly at half past, 8:30–18:30","Extra shuttle today (June 16)","An extra bus leaves at 16:00. The 16:30 bus runs as usual."],
+    ko: ["역행 셔틀버스","정기 운행","8:30~18:30 매시 30분 출발","오늘 추가 운행 (6월 16일)","16:00에 한 대 더 출발합니다. 16:30 버스도 정상 운행합니다."],
+    zh: ["前往车站的接驳车","常规班次","8:30至18:30，每小时一班","今日加班车（6月16日）","增开16:00班次，16:30照常发车。"],
+    "zh-TW": ["前往車站的接駁車","固定班次","8:30 至 18:30，每小時一班","今日加開班次（6 月 16 日）","加開 16:00 班次，16:30 正常發車。"],
   },
   "hotel-information-smartphone": {
-    en: [
-      "Mobile room guide",
-      "Find facilities",
-      "Check hours by facility name",
-      "Need help?",
-      "Dial 9 from your room",
-    ],
-    ko: [
-      "모바일 객실 안내",
-      "시설 찾기",
-      "시설명으로 운영 시간 확인",
-      "도움이 필요하면",
-      "객실 전화로 내선 9번",
-    ],
-    "zh-TW": [
-      "手機客房指南",
-      "查詢設施",
-      "按設施名稱檢視營業時間",
-      "需要幫助",
-      "用客房電話撥分機9",
-    ], zh: [
-      "手机客房指南",
-      "查找设施",
-      "按设施名称查看营业时间",
-      "需要帮助",
-      "用客房电话拨分机9",
-    ],
+    ja: ["客室からのご案内","朝食","2階ダイニング 7:00〜10:00（最終入場9:30）","困ったとき","客室電話から内線9へ"],
+    en: ["In-room guide","Breakfast","2F dining room, 7:00–10:00 (last entry 9:30)","Need help?","Dial 9 from your room"],
+    ko: ["객실 이용 안내","조식","2층 식당 7:00~10:00 (입장 마감 9:30)","도움이 필요하면","객실 전화로 내선 9번"],
+    zh: ["客房指南","早餐","二楼餐厅 7:00至10:00（最晚9:30入场）","需要帮助","用客房电话拨分机9"],
+    "zh-TW": ["客房指南","早餐","二樓餐廳 7:00 至 10:00（最晚 9:30 入場）","需要幫助","用客房電話撥分機9"],
   },
   "hotel-qr-guide": {
     en: [
@@ -607,21 +553,11 @@ const examples: Record<
     "zh-TW": ["前往車站", "出口", "請走東門", "步行", "沿藍色標誌步行5分鐘"], zh: ["前往车站", "出口", "请走东门", "步行", "沿蓝色标志步行5分钟"],
   },
   "infomii-block-editor": {
-    en: [
-      "Facilities at a glance",
-      "Lounge",
-      "1F, hotel guests only",
-      "Coffee",
-      "Complimentary from 8:00",
-    ],
-    ko: [
-      "시설 소개",
-      "라운지",
-      "1층 투숙객 전용",
-      "커피",
-      "오전 8시부터 무료 제공",
-    ],
-    "zh-TW": ["設施介紹", "休息廳", "一樓，限住客使用", "咖啡", "早上8點起免費供應"], zh: ["设施介绍", "休息厅", "一楼，限住客使用", "咖啡", "早上8点起免费供应"],
+    ja: ["ご宿泊者専用ラウンジ","ラウンジ","1階フロント奥・7:00〜22:00","コーヒー","8:00〜11:00は無料です"],
+    en: ["Guest lounge","Lounge","Behind reception on 1F, 7:00–22:00","Coffee","Free from 8:00 to 11:00"],
+    ko: ["투숙객 전용 라운지","라운지","1층 프런트 뒤편 · 7:00~22:00","커피","8:00~11:00 무료 제공"],
+    zh: ["住客专属休息室","休息厅","一楼前台后方，7:00至22:00","咖啡","8:00至11:00免费供应"],
+    "zh-TW": ["房客專屬交誼廳","休息廳","一樓櫃檯後方，7:00 至 22:00","咖啡","8:00 至 11:00 免費供應"],
   },
   "infomii-features-overview": {
     en: [
@@ -822,21 +758,11 @@ const examples: Record<
     ],
   },
   "qr-content-landing-design": {
-    en: [
-      "QR quick guide",
-      "Dining",
-      "Breakfast on 2F facing the garden",
-      "Baths",
-      "Public bath on B1",
-    ],
-    ko: [
-      "QR 빠른 안내",
-      "식사",
-      "조식은 정원 쪽 2층에서",
-      "목욕",
-      "대욕장은 지하 1층",
-    ],
-    "zh-TW": ["掃描 QR Code速覽", "用餐", "早餐在二樓庭院一側", "沐浴", "大浴場在地下一層"], zh: ["扫码速览", "用餐", "早餐在二楼庭院一侧", "沐浴", "大浴场在地下一层"],
+    ja: ["ご滞在のご案内","お食事","2階庭園側 7:00〜10:00（最終入場9:30）","お風呂","地下1階 15:00〜23:00。タオルは客室からお持ちください。"],
+    en: ["Your stay","Dining","Garden side, 2F, 7:00–10:00 (last entry 9:30)","Baths","B1, 15:00–23:00. Bring your room towel."],
+    ko: ["투숙 안내","식사","2층 정원 쪽 7:00~10:00 (입장 마감 9:30)","목욕","지하 1층 15:00~23:00. 객실 수건을 가져오세요."],
+    zh: ["入住指南","用餐","二楼花园侧 7:00至10:00（最晚9:30入场）","沐浴","地下一层 15:00至23:00。请自带客房毛巾。"],
+    "zh-TW": ["住宿指南","用餐","二樓花園側 7:00 至 10:00（最晚 9:30 入場）","沐浴","地下一樓 15:00 至 23:00。請攜帶客房毛巾。"],
   },
   "repeat-guest-loyalty-messaging": {
     en: [
@@ -1024,33 +950,11 @@ const examples: Record<
     ],
   },
   "wifi-qr-guide-setup": {
-    en: [
-      "Room Wi-Fi setup",
-      "Choose network",
-      "Select Guest-WiFi",
-      "Can’t connect?",
-      "Dial 9 from your room",
-    ],
-    ko: [
-      "객실 Wi-Fi 연결",
-      "네트워크 선택",
-      "Guest-WiFi를 선택하세요",
-      "연결되지 않으면",
-      "객실 전화로 내선 9번",
-    ],
-    "zh-TW": [
-      "客房Wi-Fi連線",
-      "選擇網路",
-      "請選擇 Guest-WiFi",
-      "無法連線",
-      "請用客房電話撥分機9",
-    ], zh: [
-      "客房Wi-Fi连接",
-      "选择网络",
-      "请选择 Guest-WiFi",
-      "无法连接",
-      "请用客房电话拨分机9",
-    ],
+    ja: ["客室Wi-Fiのつなぎ方","ネットワークを選択","Guest-WiFi を選びます","つながらないとき","機内モードを解除し、Wi-Fiをオンにしてから再接続してください。"],
+    en: ["Room Wi-Fi setup","Choose network","Select Guest-WiFi","Troubleshooting","Turn off airplane mode, enable Wi-Fi and reconnect."],
+    ko: ["객실 Wi-Fi 연결","네트워크 선택","Guest-WiFi를 선택하세요","연결이 안 될 때","비행기 모드를 끄고 Wi-Fi를 켠 후 다시 연결해 주세요."],
+    zh: ["客房Wi-Fi连接","选择网络","请选择 Guest-WiFi","无法连接时","请关闭飞行模式，开启Wi-Fi后重新连接。"],
+    "zh-TW": ["客房Wi-Fi連線","選擇網路","請選擇 Guest-WiFi","無法連線時","請關閉飛航模式，開啟 Wi-Fi 後重新連線。"],
   },
 };
 export function exampleFor(
