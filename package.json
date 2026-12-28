@@ -11,6 +11,7 @@
     "start": "next start",
     "audit:i18n": "node scripts/audit-i18n.mjs",
     "lint": "eslint",
+    "test:auth-users-webhook": "node --experimental-strip-types --test scripts/test-auth-users-webhook.mjs",
     "templates:previews:from-pool": "node scripts/generate-template-preview-files.mjs",
     "templates:previews:prompts": "node scripts/rewrite-template-preview-prompts.mjs",
     "templates:previews:openai": "node scripts/generate-template-previews-openai.mjs",
