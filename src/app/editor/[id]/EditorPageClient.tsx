@@ -26,6 +26,7 @@ import {
   type LiveOpsStatus,
   liveOpsKeyForCardType,
 } from "@/lib/editor/live-ops";
+import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
 
 type EditorPageClientProps = {
   pageId: string | null;
@@ -188,7 +189,11 @@ export function EditorPageClient({ pageId, fromTemplate }: EditorPageClientProps
   }
 
   if (!loaded) {
-    return null;
+    return (
+      <div className="flex h-full min-h-[50dvh] items-center justify-center">
+        <InfomiiLoader label={tr("読み込み中")} />
+      </div>
+    );
   }
 
   if (pageFound === false) {

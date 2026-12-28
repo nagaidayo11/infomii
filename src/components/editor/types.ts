@@ -1088,7 +1088,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
     case "contact_hub":
       return {
         title: "お問い合わせ",
-        phone: "03-1234-5678",
+        phone: "00000000000",
         email: "front@example.com",
         lineUrl: "",
         mapUrl: "",

@@ -32,6 +32,7 @@ import {
   getPagesListViewCache,
   setPagesListViewCache,
 } from "@/lib/session-resume-cache";
+import { AppPageLoading } from "../AppPageLoading";
 
 const APP_PAGES_LOAD_TIMEOUT_MS = 10_000;
 
@@ -240,11 +241,7 @@ export function AppPagesListView() {
       }
     >
       {loading ? (
-        <div className="space-y-3">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="app-shell-skeleton h-[5.5rem] rounded-2xl" />
-          ))}
-        </div>
+        <AppPageLoading />
       ) : pageCount === 0 ? (
         <AppEmptyState
           icon={<AppIconEmptyPages />}

@@ -58,6 +58,7 @@ import { AppIconEmptyTemplates } from "@/components/app-shell/icons/AppIconSet";
 import { AppSegmentedControl } from "@/components/app-shell/primitives/AppSegmentedControl";
 import { useClientShell } from "@/components/app-shell/useClientShell";
 import { ClientShellContext } from "@/components/app-shell/ClientShellProvider";
+import { AppPageLoading } from "@/components/app-shell/AppPageLoading";
 
 const TEMPLATE_CATEGORIES = [
   { id: "all", label: TEMPLATE_CATEGORY_LABELS.all },
@@ -682,24 +683,40 @@ export default function TemplatesPage() {
                 {isAppShell ? (
                   <div className="flex min-h-0 flex-1 flex-col">
                     <div className="flex shrink-0 items-center justify-between gap-3 px-4 py-3">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                        {tr("テンプレートプレビュー")}
-                      </p>
+                      <div className="min-w-0">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--app-text-muted)]">
+                          {tr("テンプレートプレビュー")}
+                        </p>
+                        <p className="mt-0.5 truncate text-sm font-bold text-[var(--app-text)]">
+                          {tr(previewTemplate.name)}
+                        </p>
+                      </div>
                       <button
                         type="button"
                         onClick={closePreview}
-                        className="app-button-native shrink-0 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
+                        className="app-pressable shrink-0 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-2 text-xs font-semibold text-[var(--app-text)]"
                       >
                         {tr("閉じる")}
                       </button>
                     </div>
                     <div className="min-h-0 flex-1 overflow-hidden">{previewGuestView}</div>
-                    <div className="shrink-0 border-t border-slate-100 px-4 py-3">
+                    <div className="shrink-0 border-t border-[var(--app-border)] px-4 py-3">
+                      {previewNavStyle !== "off" ? (
+                        <p className="mb-2 text-center text-[11px] text-[var(--app-text-muted)]">
+                          {tr(getTemplateGuestNavLabel(previewNavStyle))}
+                          {" · "}
+                          {tr(getTemplateGuestNavHint(previewNavStyle))}
+                        </p>
+                      ) : (
+                        <p className="mb-2 text-center text-[11px] text-[var(--app-text-muted)]">
+                          {tr("このテンプレートはフッターメニューなしです")}
+                        </p>
+                      )}
                       <button
                         type="button"
                         disabled={usingId === previewTemplate.id}
                         onClick={() => void handleUseTemplate(previewTemplate.id)}
-                        className="app-button-native inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-slate-900 px-4 text-sm font-semibold !text-white hover:bg-slate-800 disabled:opacity-60"
+                        className="app-touch-btn app-touch-btn-primary app-pressable inline-flex min-h-[48px] w-full items-center justify-center bg-[var(--app-accent)] text-sm font-semibold !text-white disabled:opacity-60"
                       >
                         {usingId === previewTemplate.id ? tr("作成中…") : tr("このテンプレートを使う")}
                       </button>
@@ -870,14 +887,7 @@ export default function TemplatesPage() {
 
           <div>
             {loading ? (
-              <div className="space-y-4">
-                {[1, 2].map((i) => (
-                  <div key={i} className="space-y-2 app-reveal">
-                    <div className="app-shell-skeleton h-4 w-24 rounded-md" />
-                    <div className="app-shell-skeleton h-52 rounded-lg" />
-                  </div>
-                ))}
-              </div>
+              <AppPageLoading />
             ) : !hasTemplates ? (
               <AppEmptyState
                 icon={<AppIconEmptyTemplates />}

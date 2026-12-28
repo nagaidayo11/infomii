@@ -569,7 +569,7 @@ export function ContactHubNativeSettings({
         <AppFieldInput
           value={display("phone")}
           onChange={(e) => onUpdate("phone", e.target.value)}
-          placeholder="03-1234-5678"
+          placeholder="00000000000"
         />
       </NativeField>
       <NativeField label={tr("メール")}>

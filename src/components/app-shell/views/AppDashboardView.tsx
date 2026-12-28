@@ -17,7 +17,7 @@ import {
 import { formatDisplayNameWithSan } from "@/lib/user-label";
 import { formatRelativeTime } from "@/lib/format-relative-time";
 import { useProfileDisplayName } from "@/lib/use-profile-display-name";
-import { isNativeAppWebView, useNotifyNativeAppShellWhenReady } from "@/lib/native-app-bridge";
+import { useNotifyNativeAppShellWhenReady } from "@/lib/native-app-bridge";
 import {
   getDashboardViewCache,
   setDashboardViewCache,
@@ -31,6 +31,7 @@ import { AppListRow } from "../primitives/AppListRow";
 import { AppSection } from "../primitives/AppSection";
 import { AppTabPage } from "../primitives/AppTabPage";
 import { usePendingPublishApprovalCount } from "@/components/app/usePendingPublishApprovalCount";
+import { AppPageLoading } from "../AppPageLoading";
 
 const APP_DASHBOARD_LOAD_TIMEOUT_MS = 10_000;
 
@@ -192,13 +193,7 @@ export function AppDashboardView() {
       contentClassName="space-y-4"
     >
       {loading ? (
-        isNativeAppWebView() ? null : (
-          <div className="space-y-3">
-            <div className="app-shell-skeleton app-home-skeleton h-32 rounded-2xl" />
-            <div className="app-shell-skeleton app-home-skeleton h-24 rounded-2xl" />
-            <div className="app-shell-skeleton app-home-skeleton h-11 rounded-full" />
-          </div>
-        )
+        <AppPageLoading />
       ) : (
         <>
           {teamPendingApprovals > 0 ? (

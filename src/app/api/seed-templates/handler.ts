@@ -340,7 +340,7 @@ function buildCardContentByType(type: string): Record<string, unknown> {
         ],
       };
     case "taxi":
-      return { title: "タクシー", phone: "03-1234-5678", companyName: "○○タクシー", note: "" };
+      return { title: "タクシー", phone: "00000000000", companyName: "○○タクシー", note: "" };
     case "notice":
       return { title: "お知らせ", body: "最新情報はこのページでご確認ください。", variant: "info" };
     case "hero_slider":

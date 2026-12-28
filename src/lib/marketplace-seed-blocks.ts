@@ -412,7 +412,7 @@ export const laundry = (hours: string, priceNote: string, contact: string, title
   contact,
 });
 
-export const contactHub = (title: string, note: string, phone = "03-1234-5678") => ({
+export const contactHub = (title: string, note: string, phone = "00000000000") => ({
   title,
   phone,
   email: "front@example.com",

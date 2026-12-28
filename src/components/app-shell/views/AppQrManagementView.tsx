@@ -13,6 +13,7 @@ import { AppScreenSection } from "../primitives/AppScreenSection";
 import { AppTabPage } from "../primitives/AppTabPage";
 import { AppEmptyState } from "../AppEmptyState";
 import { AppIconEmptyPages } from "../icons/AppIconSet";
+import { AppPageLoading } from "../AppPageLoading";
 
 export type AppQrManagementViewProps = {
   informations: Information[];
@@ -59,7 +60,9 @@ export function AppQrManagementView({
         </div>
       ) : null}
 
-      {!loading ? (
+      {loading ? (
+        <AppPageLoading />
+      ) : (
         <AppScreenSection title={tr("概要")} icon={<AppFeatureIconQr size={22} />} card={false}>
           <div className="app-metric-grid">
             <AppMetricTile
@@ -76,14 +79,9 @@ export function AppQrManagementView({
             />
           </div>
         </AppScreenSection>
-      ) : null}
+      )}
 
-      {loading ? (
-        <div className="space-y-3">
-          <div className="app-shell-skeleton h-40 rounded-2xl" aria-hidden />
-          <div className="app-shell-skeleton h-32 rounded-2xl" aria-hidden />
-        </div>
-      ) : (
+      {!loading ? (
         <>
           <AppScreenSection title={tr("スキャン推移")} icon={<AppFeatureIconQr size={22} />} subtitle={tr("直近7日")}>
             <div className="app-analytics-section-inner">
@@ -131,7 +129,7 @@ export function AppQrManagementView({
             )}
           </AppScreenSection>
         </>
-      )}
+      ) : null}
     </AppTabPage>
   );
 }

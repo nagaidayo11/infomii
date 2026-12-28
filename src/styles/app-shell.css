@@ -5508,3 +5508,21 @@
   border-color: var(--app-border);
   background: var(--app-surface);
 }
+
+[data-client-shell="app"] .app-guest-shell-nav-option.is-selected {
+  border-color: var(--app-accent);
+  background: var(--app-accent);
+  color: #fff;
+}
+
+[data-client-shell="app"] .app-guest-shell-panel-head {
+  border-bottom: 1px solid var(--app-border);
+  background: var(--app-surface);
+  padding: 0.85rem 1rem 0.7rem;
+}
+
+[data-client-shell="app"] .app-guest-shell-panel-head h2 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--app-text);
+}

@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   createDefaultGuestShellConfig,
-  DEFAULT_GUEST_SHELL_PHONE,
+  resolveGuestShellPhone,
   getGuestShellLabelForEditor,
   getGuestShellNavStyle,
   GUEST_SHELL_MIGRATION_SQL,
@@ -76,8 +76,8 @@ function ensureDefaultTabs(config: GuestShellConfig): GuestShellConfig {
   const navStyle = getGuestShellNavStyle(config);
   const tabs = config.tabs.filter((tab) => tab.type !== "locale");
   const defaultedTabs = tabs.map((tab) =>
-    tab.type === "phone" && !tab.phone?.trim()
-      ? { ...tab, phone: DEFAULT_GUEST_SHELL_PHONE }
+    tab.type === "phone"
+      ? { ...tab, phone: resolveGuestShellPhone(tab.phone) }
       : tab,
   );
   const normalized: GuestShellConfig = {
@@ -239,15 +239,16 @@ export function GuestShellEditorForm({
               <label
                 key={option.value}
                 className={
-                  compact
+                  "app-guest-shell-nav-option " +
+                  (compact
                     ? "flex cursor-pointer flex-col items-center gap-0.5 rounded-lg border px-1.5 py-2 text-center transition " +
                       (selected
-                        ? "border-slate-900 bg-slate-900 text-white"
+                        ? "is-selected border-slate-900 bg-slate-900 text-white"
                         : "border-slate-200 bg-white text-slate-700 hover:border-slate-300")
                     : "flex cursor-pointer items-start gap-2.5 rounded-lg border px-3 py-2.5 transition " +
                       (selected
-                        ? "border-emerald-600 bg-emerald-50 ring-1 ring-emerald-600"
-                        : "border-slate-200 bg-white hover:bg-slate-50")
+                        ? "is-selected border-emerald-600 bg-emerald-50 ring-1 ring-emerald-600"
+                        : "border-slate-200 bg-white hover:bg-slate-50"))
                 }
               >
                 <input
@@ -385,7 +386,7 @@ export function GuestShellEditorForm({
                             pageSlug: nextType === "phone" ? null : tab.pageSlug ?? null,
                             phone:
                               nextType === "phone"
-                                ? tab.phone?.trim() || DEFAULT_GUEST_SHELL_PHONE
+                                ? resolveGuestShellPhone(tab.phone)
                                 : null,
                           });
                         }}
@@ -495,7 +496,7 @@ export function GuestShellEditorForm({
                       type="tel"
                       value={tab.phone ?? ""}
                       onChange={(e) => updateTab(tab.id, { phone: e.target.value || null })}
-                      placeholder={tr("例: 03-1234-5678")}
+                      placeholder="00000000000"
                       className="mt-1 w-full rounded-md border border-slate-200 px-2.5 py-2 text-sm text-slate-800"
                     />
                   </label>

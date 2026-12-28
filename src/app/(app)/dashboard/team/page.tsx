@@ -33,6 +33,7 @@ import {
 } from "@/components/app-shell/icons/AppFeatureIcons";
 import { AppScreenSection } from "@/components/app-shell/primitives/AppScreenSection";
 import { AppBottomSheet } from "@/components/app-shell/primitives/AppBottomSheet";
+import { AppPageLoading } from "@/components/app-shell/AppPageLoading";
 import {
   AppTeamDetailsSummary,
   AppTeamPageShell,
@@ -547,7 +548,11 @@ export default function TeamPage() {
     <>
         {!planResolved ? (
           <FadeIn>
-            <div className={isAppShell ? "app-shell-skeleton h-40 rounded-xl" : "h-40 animate-pulse rounded-lg bg-slate-100"} aria-label={tr("プラン情報を読み込み中")} />
+            {isAppShell ? (
+              <AppPageLoading />
+            ) : (
+              <div className="h-40 animate-pulse rounded-lg bg-slate-100" aria-label={tr("プラン情報を読み込み中")} />
+            )}
           </FadeIn>
         ) : null}
 
@@ -802,7 +807,7 @@ export default function TeamPage() {
                 >
                   {loading ? (
                     <div className="app-team-section-inner">
-                      <div className="app-shell-skeleton h-32 rounded-xl" aria-hidden />
+                      <AppPageLoading fill={false} />
                     </div>
                   ) : (
                     <div className="app-team-section-inner space-y-2">
@@ -963,7 +968,7 @@ export default function TeamPage() {
                     <div className="mt-5 border-t border-[var(--app-border)] pt-4">
                       <h3 className="text-sm font-bold text-[var(--app-text)]">{tr("有効な招待コード")}</h3>
                       {loading ? (
-                        <div className="app-shell-skeleton mt-3 h-24 rounded-xl" aria-hidden />
+                        <AppPageLoading fill={false} />
                       ) : activePendingInvites.length === 0 ? (
                         <EmptyState
                           className="mt-3"

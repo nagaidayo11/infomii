@@ -19,6 +19,7 @@ import { AppShellLink } from "../AppShellLink";
 import { AppMetricTile } from "../primitives/AppMetricTile";
 import { AppScreenSection } from "../primitives/AppScreenSection";
 import { AppTabPage } from "../primitives/AppTabPage";
+import { AppPageLoading } from "../AppPageLoading";
 
 export type AppPageViewAnalyticsViewProps = {
   plan: "free" | "pro" | "business";
@@ -84,12 +85,16 @@ export function AppPageViewAnalyticsView({ plan, data, loading, error }: AppPage
           </div>
         ) : null}
 
+        {loading ? (
+          <AppPageLoading />
+        ) : (
+        <>
         <AppScreenSection title={tr("概要")} icon={<AppFeatureIconAnalytics size={22} />} card={false}>
           <div className="app-metric-grid">
             <AppMetricTile
               icon={<AppFeatureIconViewsTotal size={28} />}
               label={tr("総ビュー")}
-              value={loading ? "—" : (data?.totalViews ?? 0).toLocaleString(lang)}
+              value={(data?.totalViews ?? 0).toLocaleString(lang)}
               sub={tr("直近30日")}
             />
           </div>
@@ -97,9 +102,7 @@ export function AppPageViewAnalyticsView({ plan, data, loading, error }: AppPage
 
         <AppScreenSection title={tr("日別")} icon={<AppFeatureIconDailyChart size={22} />} subtitle={tr("直近30日")}>
           <div className="app-analytics-section-inner">
-            {loading ? (
-              <div className="app-shell-skeleton h-36 rounded-xl" aria-hidden />
-            ) : byDay.some((d) => d.count > 0) ? (
+            {byDay.some((d) => d.count > 0) ? (
               <div className="app-analytics-day-chart">
                 {byDay.map(({ date, count }) => {
                   const h = maxDay > 0 ? Math.round((count / maxDay) * 100) : 0;
@@ -125,9 +128,7 @@ export function AppPageViewAnalyticsView({ plan, data, loading, error }: AppPage
 
         <AppScreenSection title={tr("国別")} icon={<AppFeatureIconCountry size={22} />}>
           <div className="app-analytics-section-inner">
-            {loading ? (
-              <div className="app-shell-skeleton h-32 rounded-xl" aria-hidden />
-            ) : byCountry.length > 0 ? (
+            {byCountry.length > 0 ? (
               byCountry.slice(0, 15).map(({ country, count }) => (
                 <AppAnalyticsBarRow key={country} label={country || tr("不明")} count={count} maxCount={maxCountry} />
               ))
@@ -139,9 +140,7 @@ export function AppPageViewAnalyticsView({ plan, data, loading, error }: AppPage
 
         <AppScreenSection title={tr("言語別")} icon={<AppFeatureIconLanguage size={22} />}>
           <div className="app-analytics-section-inner">
-            {loading ? (
-              <div className="app-shell-skeleton h-32 rounded-xl" aria-hidden />
-            ) : byLanguage.length > 0 ? (
+            {byLanguage.length > 0 ? (
               byLanguage.slice(0, 15).map(({ language, count }) => (
                 <AppAnalyticsBarRow
                   key={language}
@@ -155,6 +154,8 @@ export function AppPageViewAnalyticsView({ plan, data, loading, error }: AppPage
             )}
           </div>
         </AppScreenSection>
+        </>
+        )}
       </AppTabPage>
     </AnalyticsProGate>
   );

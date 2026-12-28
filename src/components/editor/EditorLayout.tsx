@@ -70,7 +70,7 @@ export function EditorLayout({
   const isAppFooter = footerVariant === "app";
   const mobileSheetTopMap = isAppFooter ? MOBILE_SHEET_TOP_MAP_APP : MOBILE_SHEET_TOP_MAP_WEB;
   const libraryTabLabel = isAppFooter ? "追加" : "ブロック追加";
-  const canvasTabLabel = isAppFooter ? "キャンパス" : "キャンバス";
+  const canvasTabLabel = isAppFooter ? "画面" : "キャンバス";
   const settingsTabLabel = isAppFooter ? "編集" : "ブロック設定";
   const [sheet, setSheet] = useState<MobileSheet>("none");
   const [mobileSheetSize, setMobileSheetSize] = useState<MobileSheetSize>("comfortable");

@@ -403,7 +403,7 @@ function LoginForm() {
   }
 
   if (loading || user) {
-    if (isAppShell && isNativeAppWebView()) return null;
+    if (isAppShell && isNativeAppWebView() && !loading && user) return null;
     const showInvite =
       typeof window !== "undefined" &&
       user &&

@@ -1,7 +1,7 @@
 import { BRAND_ACCENT } from "./brand-accent";
 
 /** Bump when marketplace `SEED_TEMPLATES` cards change (forces client refresh). */
-export const MARKETPLACE_SEED_VERSION = 30;
+export const MARKETPLACE_SEED_VERSION = 31;
 
 /** Default grid columns for pageLinks blocks in marketplace templates. */
 export const PAGE_LINKS_DEFAULT_COLUMNS = 2;

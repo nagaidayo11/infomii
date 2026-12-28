@@ -892,7 +892,7 @@ export const HOTEL_MARKETPLACE_SEED_TEMPLATES: MarketplaceSeedTemplate[] = [
           { columns: 1, styleVariant: "list" },
         ),
       ),
-      block("contact_hub", contactHub("困ったときは", "鍵・設備の不具合や迷ったときはご連絡ください。", "03-1234-5678")),
+      block("contact_hub", contactHub("困ったときは", "鍵・設備の不具合や迷ったときはご連絡ください。", "00000000000")),
     ]),
   ),
 

@@ -19,6 +19,8 @@ import {
   ensureDefaultTabs,
   GuestShellEditorForm,
 } from "./GuestShellEditorForm";
+import { useClientShell } from "@/components/app-shell/useClientShell";
+import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
 
 function PageShellCue({
   mode,
@@ -115,6 +117,7 @@ export function GuestShellPagePanel({
   onShellMeta,
 }: GuestShellPagePanelProps) {
   const tr = useSiteText();
+  const { isAppShell } = useClientShell();
   const resolvedPlan: PlanLimitTier =
     planTier ?? (isBusinessPlan ? "business" : "free");
   const [state, setState] = useState<PageGuestShellEditorState | null>(null);
@@ -232,9 +235,15 @@ export function GuestShellPagePanel({
   if (loading) {
     return (
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
-        <div className="border-b border-slate-200 bg-white px-4 py-3">
-          <h2 className="text-sm font-semibold text-slate-800">{tr("ページ設定")}</h2>
-          <div className="mt-3 h-24 animate-pulse rounded-lg bg-slate-100" aria-label={tr("読み込み中")} />
+        <div className={isAppShell ? "app-guest-shell-panel-head" : "border-b border-slate-200 bg-white px-4 py-3"}>
+          <h2 className={isAppShell ? undefined : "text-sm font-semibold text-slate-800"}>{tr("ページ設定")}</h2>
+          {isAppShell ? (
+            <div className="flex justify-center py-8">
+              <InfomiiLoader label={tr("読み込み中")} />
+            </div>
+          ) : (
+            <div className="mt-3 h-24 animate-pulse rounded-lg bg-slate-100" aria-label={tr("読み込み中")} />
+          )}
         </div>
       </div>
     );
@@ -242,8 +251,8 @@ export function GuestShellPagePanel({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
-      <div className="border-b border-slate-200 bg-white px-4 pt-3 pb-2">
-        <h2 className="text-sm font-semibold text-slate-800">{tr("ページ設定")}</h2>
+      <div className={isAppShell ? "app-guest-shell-panel-head" : "border-b border-slate-200 bg-white px-4 pt-3 pb-2"}>
+        <h2 className={isAppShell ? undefined : "text-sm font-semibold text-slate-800"}>{tr("ページ設定")}</h2>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
         <GuestShellEditorForm

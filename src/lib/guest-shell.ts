@@ -118,9 +118,28 @@ const CANNED_GUEST_SHELL_LABELS: LocalizedContent[] = [
   DEFAULT_LABELS.page,
   DEFAULT_LABELS.locale,
   NEW_LINK_LABEL,
+  { ja: "連絡", en: "Contact", "zh-TW": "聯絡", zh: "联系", ko: "연락" },
+  { ja: "電話", en: "Call", "zh-TW": "電話", zh: "电话", ko: "전화" },
+  { ja: "ホスト", en: "Host", "zh-TW": "房東", zh: "房东", ko: "호스트" },
+  { ja: "日程", en: "Schedule", "zh-TW": "日程", zh: "日程", ko: "일정" },
+  { ja: "案内", en: "Guide", "zh-TW": "指南", zh: "指南", ko: "안내" },
+  { ja: "リンク", en: "Links", "zh-TW": "連結", zh: "链接", ko: "링크" },
+  { ja: "メニュー", en: "Menu", "zh-TW": "菜單", zh: "菜单", ko: "메뉴" },
+  { ja: "アクセス", en: "Access", "zh-TW": "交通", zh: "交通", ko: "오시는 길" },
 ];
 
-export const DEFAULT_GUEST_SHELL_PHONE = "01234567890";
+export const DEFAULT_GUEST_SHELL_PHONE = "00000000000";
+
+const LEGACY_DEFAULT_GUEST_SHELL_PHONES = new Set(["01234567890"]);
+
+/** Empty or legacy dummy numbers resolve to the current default. */
+export function resolveGuestShellPhone(phone: string | null | undefined): string {
+  const trimmed = typeof phone === "string" ? phone.trim() : "";
+  if (!trimmed || LEGACY_DEFAULT_GUEST_SHELL_PHONES.has(trimmed)) {
+    return DEFAULT_GUEST_SHELL_PHONE;
+  }
+  return trimmed.slice(0, 40);
+}
 
 export const DEFAULT_GUEST_SHELL_TABS: GuestShellTab[] = [
   { id: "home", type: "home", label: { ...DEFAULT_LABELS.home }, enabled: true, pageSlug: null },
@@ -488,10 +507,10 @@ function normalizeTab(raw: unknown, index: number): GuestShellTab | null {
       ? obj.pageSlug.trim()
       : null;
   const phone =
-    typeof obj.phone === "string" && obj.phone.trim()
-      ? obj.phone.trim().slice(0, 40)
-      : type === "phone"
-        ? DEFAULT_GUEST_SHELL_PHONE
+    type === "phone"
+      ? resolveGuestShellPhone(typeof obj.phone === "string" ? obj.phone : null)
+      : typeof obj.phone === "string" && obj.phone.trim()
+        ? obj.phone.trim().slice(0, 40)
         : null;
   const icon = normalizeTabIcon(obj.icon);
   const labelTranslatedFrom =

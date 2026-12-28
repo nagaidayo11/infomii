@@ -851,7 +851,7 @@ function applyTemplateInitialDefaults(blocks: InformationBlock[]): InformationBl
       id: crypto.randomUUID(),
       type: "section",
       sectionTitle: "お問い合わせ",
-      sectionBody: "フロント: 03-1234-5678\nメール: front@example.com",
+      sectionBody: "フロント: 00000000000\nメール: front@example.com",
       sectionBackgroundColor: "#f8fafc",
       spacing: "md",
     });

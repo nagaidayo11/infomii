@@ -28,6 +28,7 @@ import { AppMetricTile } from "../primitives/AppMetricTile";
 import { AppScreenSection } from "../primitives/AppScreenSection";
 import { AppSegmentedControl } from "../primitives/AppSegmentedControl";
 import { AppTabPage } from "../primitives/AppTabPage";
+import { AppPageLoading } from "../AppPageLoading";
 
 export type AppAnalyticsViewProps = ReturnType<typeof useAnalyticsDashboard>;
 
@@ -104,6 +105,10 @@ export function AppAnalyticsView({
           </div>
         ) : null}
 
+        {loading ? (
+          <AppPageLoading />
+        ) : (
+        <>
         <AppScreenSection
           title={tr("概要")}
           icon={<AppFeatureIconAnalytics size={22} />}
@@ -115,25 +120,25 @@ export function AppAnalyticsView({
             <AppMetricTile
               icon={<AppFeatureIconViewsTotal size={28} />}
               label={tr("総ビュー")}
-              value={loading ? "—" : totalViews.toLocaleString(lang)}
+              value={totalViews.toLocaleString(lang)}
               sub={tr("直近30日")}
             />
             <AppMetricTile
               icon={<AppFeatureIconViewsToday size={28} />}
               label={tr("本日")}
-              value={loading ? "—" : todayViews.toLocaleString(lang)}
+              value={todayViews.toLocaleString(lang)}
               sub={tr("今日")}
             />
             <AppMetricTile
               icon={<AppFeatureIconViewsWeek size={28} />}
               label={tr("7日間")}
-              value={loading ? "—" : (metrics?.totalViews7d ?? 0).toLocaleString(lang)}
+              value={(metrics?.totalViews7d ?? 0).toLocaleString(lang)}
               sub={tr("直近7日")}
             />
             <AppMetricTile
               icon={<AppFeatureIconQr size={28} />}
               label={tr("QR経由")}
-              value={loading ? "—" : (metrics?.qrViews7d ?? 0).toLocaleString(lang)}
+              value={(metrics?.qrViews7d ?? 0).toLocaleString(lang)}
               sub={tr("7日間")}
             />
           </div>
@@ -156,9 +161,7 @@ export function AppAnalyticsView({
               ariaLabel={tr("表示期間")}
               className="mb-3"
             />
-            {loading ? (
-              <div className="app-shell-skeleton h-36 rounded-xl" aria-hidden />
-            ) : hasDayData ? (
+            {hasDayData ? (
               <div className="app-analytics-day-chart">
                 {byDay.map(({ date, count }) => {
                   const h = maxDay > 0 ? Math.round((count / maxDay) * 100) : 0;
@@ -192,9 +195,7 @@ export function AppAnalyticsView({
           revealDelay={80}
         >
           <div className="app-analytics-section-inner">
-            {loading ? (
-              <div className="app-shell-skeleton h-32 rounded-xl" aria-hidden />
-            ) : byCountry.length > 0 ? (
+            {byCountry.length > 0 ? (
               byCountry.slice(0, 10).map(({ country, count }) => (
                 <AppAnalyticsBarRow key={country} label={country || tr("不明")} count={count} maxCount={maxCountry} />
               ))
@@ -211,9 +212,7 @@ export function AppAnalyticsView({
           revealDelay={120}
         >
           <div className="app-analytics-section-inner">
-            {loading ? (
-              <div className="app-shell-skeleton h-32 rounded-xl" aria-hidden />
-            ) : byLanguage.length > 0 ? (
+            {byLanguage.length > 0 ? (
               byLanguage.slice(0, 10).map(({ language, count }) => (
                 <AppAnalyticsBarRow
                   key={language}
@@ -234,11 +233,7 @@ export function AppAnalyticsView({
           subtitle={tr("閲覧数が多いページ（直近7日）")}
           revealDelay={160}
         >
-          {loading ? (
-            <div className="app-analytics-section-inner">
-              <div className="app-shell-skeleton h-14 rounded-xl" aria-hidden />
-            </div>
-          ) : topPages.length > 0 ? (
+          {topPages.length > 0 ? (
             <div>
               {topPages.map((page, index) => (
                 <AppListRow
@@ -264,6 +259,8 @@ export function AppAnalyticsView({
             </div>
           )}
         </AppScreenSection>
+        </>
+        )}
       </AppTabPage>
     </AnalyticsProGate>
   );
