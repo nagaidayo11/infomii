@@ -86,7 +86,11 @@ assert.equal(getVisitorLocaleFromHeader("ja;q=0.1,ko-KR;q=0.9"),"ko");
 assert.equal(getVisitorLocaleFromHeader("fr,ja;q=0.1"),"en");
 assert.equal(getVisitorLocaleFromHeader("zh-CN"),"zh");
 assert.equal(languagePath("/lp/business#pricing","en"),"/lp/business?lang=en#pricing");
+assert.equal(languagePath("/lp/business#pricing","ja"),"/lp/business#pricing");
 assert.equal(alternatesFor("/blog","zh").languages["zh-Hans"],"/blog?lang=zh");
+assert.equal(alternatesFor("/blog","ja").canonical,"/blog");
+assert.equal(alternatesFor("/blog","ja").languages.ja,"/blog");
+assert.equal(alternatesFor("/blog","ja").languages["x-default"],"/blog");
 assert.equal(preservesContent("Infomii Pro {count}件","{count} items on Infomii Pro"),true);
 for (const invalid of ["Infomii Pro","Infomii {count}","Pro {count}",""]) {
   assert.equal(preservesContent("Infomii Pro {count}件",invalid),false);
@@ -98,3 +102,4 @@ assert.equal(getVisitorLocaleFromHeader("zh-Hant-TW"),"zh-TW");
 assert.equal(getVisitorLocaleFromHeader("zh-HK"),"zh-TW");
 assert.equal(getVisitorLocaleFromHeader("zh-Hans"),"zh");
 assert.equal(alternatesFor("/blog","zh-TW").canonical,"/blog?lang=zh-TW");
+assert.equal(alternatesFor("/lp/business","en").canonical,"/lp/business?lang=en");

@@ -2,6 +2,8 @@ import { isLocalizedPath } from "@/lib/seo/locales";
 import { NextResponse, type NextRequest } from "next/server";
 import { AUTH_PRESENCE_COOKIE, AUTH_PRESENCE_VALUE } from "@/lib/auth-presence-constants";
 import { isInfomiiAppUserAgent } from "@/lib/client-shell";
+import { SITE_LANGUAGE_COOKIE } from "@/lib/lp/language-cookie";
+import { normalizeLocale } from "@/lib/localized-content";
 
 function isAppClient(request: NextRequest): boolean {
   if (request.nextUrl.searchParams.get("client") === "app") return true;
@@ -34,8 +36,13 @@ export function proxy(request: NextRequest) {
     isLocalizedPath(languagePathname) ||
     pathname === "/opengraph-image" ||
     pathname === "/twitter-image";
-  if (requested && languageAware && /^(ja|en|ko|zh|zh-TW)$/.test(requested)) {
-    forwarded.set("x-infomii-language", requested);
+  if (languageAware) {
+    if (requested && /^(ja|en|ko|zh|zh-TW)$/.test(requested)) {
+      forwarded.set("x-infomii-language", requested);
+    } else if (!normalizeLocale(request.cookies.get(SITE_LANGUAGE_COOKIE)?.value ?? "")) {
+      // Googlebot and first-time visitors get Japanese on the default URL.
+      forwarded.set("x-infomii-language", "ja");
+    }
   }
 
   // `/` must resolve with an HTTP redirect for crawlers (not client JS only).
@@ -71,5 +78,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/blog/:path*", "/", "/lp", "/lp/:path*", "/opengraph-image", "/twitter-image"],
+  matcher: ["/blog", "/blog/:path*", "/", "/lp", "/lp/:path*", "/opengraph-image", "/twitter-image"],
 };

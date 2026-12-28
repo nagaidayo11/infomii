@@ -113,7 +113,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return entries.flatMap(entry => {
     if (!isLocalizedPath(new URL(entry.url).pathname)) return [entry];
     const { languages } = alternatesFor(entry.url, "ja");
-    return [entry.url, ...SUPPORTED_LOCALES.map(lang => alternatesFor(entry.url, lang).canonical)]
+    return [...new Set([entry.url, ...SUPPORTED_LOCALES.map(lang => alternatesFor(entry.url, lang).canonical)])]
       .map(url => ({ ...entry, url, alternates: { languages } }));
   });
 }

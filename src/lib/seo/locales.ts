@@ -5,9 +5,10 @@ export const htmlLocale = (lang: SupportedLocale) => lang === "zh" ? "zh-Hans" :
 export const isLocalizedPath = (path: string) =>
   /^\/(?:lp\/(?:business|spa|resort)|blog(?:\/(?:category\/)?[a-z0-9-]+)?)\/?$/.test(path);
 
-// The original URL remains the browser-negotiated entry point.
+// Japanese is the default crawlable URL. Other languages stay on ?lang=.
 export function languagePath(path: string, lang: SupportedLocale) {
   const [base, hash] = path.split("#", 2);
+  if (lang === "ja") return base + (hash ? "#" + hash : "");
   return base + (base.includes("?") ? "&" : "?") + "lang=" + lang + (hash ? "#" + hash : "");
 }
 
