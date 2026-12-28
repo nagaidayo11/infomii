@@ -1,3 +1,4 @@
+import { DEFAULT_PHONE } from "./default-phone";
 import type {
   Information,
   InformationBlock,
@@ -13,7 +14,7 @@ import { getMultiPageTemplate } from "@/lib/multi-page-templates/data";
 import { templatePageToInformationBlocks } from "@/lib/multi-page-templates/convert";
 import { canUseDevBusinessOverride } from "@/lib/dev-business-override";
 import { AccessRevokedError } from "@/lib/access-revoked";
-import { applyMarketplaceTemplateMenuImages } from "@/lib/template-preview";
+import { applyMarketplaceTemplateImages } from "@/lib/template-preview";
 import { PRESET_HERO_SAMPLE_IMAGE } from "@/components/editor/types";
 import { normalizeCardWidthModeContent } from "@/lib/editor/card-width-mode";
 import {
@@ -851,7 +852,7 @@ function applyTemplateInitialDefaults(blocks: InformationBlock[]): InformationBl
       id: crypto.randomUUID(),
       type: "section",
       sectionTitle: "お問い合わせ",
-      sectionBody: "フロント: 00000000000\nメール: front@example.com",
+      sectionBody: `フロント: ${DEFAULT_PHONE}\nメール: front@example.com`,
       sectionBackgroundColor: "#f8fafc",
       spacing: "md",
     });
@@ -4653,7 +4654,7 @@ export async function createPageFromTemplate(templateId: string): Promise<{ page
       type: string,
       content: Record<string, unknown> | undefined,
     ): Record<string, unknown> => {
-      const base = applyMarketplaceTemplateMenuImages(templateSlug, type, { ...(content ?? {}) });
+      const base = applyMarketplaceTemplateImages(templateSlug, type, { ...(content ?? {}) });
       if (type === "hero" && (typeof base.image !== "string" || !base.image.trim())) {
         base.image = PRESET_HERO_SAMPLE_IMAGE;
       }

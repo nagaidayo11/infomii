@@ -1,3 +1,4 @@
+import { DEFAULT_PHONE, DEFAULT_TEL_HREF } from "../default-phone";
 import type {
   MultiPageTemplate,
   MultiPageTemplateId,
@@ -154,7 +155,7 @@ function businessHotelPages(): TemplatePage[] {
           "チェックアウト前日の依頼で待ち時間を短縮できます",
         ],
       },
-      { type: "button", label: "フロントへ連絡", href: "tel:+81-00-0000-0000" },
+      { type: "button", label: "フロントへ連絡", href: DEFAULT_TEL_HREF },
     ]),
     page("深夜到着・門限", [
       { type: "title", content: "深夜到着・門限" },
@@ -247,7 +248,7 @@ function ryokanPages(): TemplatePage[] {
           { label: "キャンセル", value: "1時間前まで無料" },
         ],
       },
-      { type: "button", label: "予約問い合わせ", href: "tel:+81-00-0000-0000" },
+      { type: "button", label: "予約問い合わせ", href: DEFAULT_TEL_HREF },
     ]),
     page("館内作法・夜間マナー", [
       { type: "title", content: "館内作法・夜間マナー" },
@@ -369,12 +370,12 @@ function minpakuPages(): TemplatePage[] {
       {
         type: "hours",
         items: [
-          { label: "宿サポート", value: "+81-00-0000-0000（24時間）" },
+          { label: "宿サポート", value: `${DEFAULT_PHONE}（24時間）` },
           { label: "救急・警察", value: "119 / 110" },
           { label: "最寄り救急病院", value: "○○総合病院" },
         ],
       },
-      { type: "button", label: "緊急連絡先に発信", href: "tel:+81-00-0000-0000" },
+      { type: "button", label: "緊急連絡先に発信", href: DEFAULT_TEL_HREF },
     ]),
   ];
 }
@@ -453,7 +454,7 @@ function kurekakePages(): TemplatePage[] {
     page("マッサージ", [
       { type: "title", content: "マッサージ" },
       { type: "pricing", items: [{ label: "30分", value: "4,500円" }, { label: "60分", value: "8,000円" }] },
-      { type: "button", label: "フロントへ予約依頼", href: "tel:+81-00-0000-0000" },
+      { type: "button", label: "フロントへ予約依頼", href: DEFAULT_TEL_HREF },
     ]),
     page("タクシー", [
       { type: "title", content: "タクシー" },

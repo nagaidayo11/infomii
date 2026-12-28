@@ -1,3 +1,4 @@
+import { DEFAULT_PHONE } from "../../lib/default-phone";
 import { personalDefaultContent } from "@/lib/editor/card-defaults-personal";
 import { defaultFacilityContent } from "@/lib/editor/facility-info-presets";
 import { localizeCardDefaults } from "@/lib/editor/localize-card-defaults";
@@ -1088,7 +1089,7 @@ function defaultContent(type: CardType): Record<string, unknown> {
     case "contact_hub":
       return {
         title: "お問い合わせ",
-        phone: "00000000000",
+        phone: DEFAULT_PHONE,
         email: "front@example.com",
         lineUrl: "",
         mapUrl: "",

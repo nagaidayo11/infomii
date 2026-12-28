@@ -1,3 +1,4 @@
+import { DEFAULT_PHONE } from "./default-phone";
 /** Shared block content builders for marketplace seed templates (hotel + legacy). */
 
 import { BRAND_ACCENT } from "./brand-accent";
@@ -412,7 +413,7 @@ export const laundry = (hours: string, priceNote: string, contact: string, title
   contact,
 });
 
-export const contactHub = (title: string, note: string, phone = "00000000000") => ({
+export const contactHub = (title: string, note: string, phone = DEFAULT_PHONE) => ({
   title,
   phone,
   email: "front@example.com",

@@ -87,12 +87,39 @@ function withRestaurantMenuItemImages(items: unknown): unknown {
   });
 }
 
-/** Refresh the built-in restaurant menu imagery for both stored and new template rows. */
-export function applyMarketplaceTemplateMenuImages(
+export const POPUP_PRODUCTS = [
+  { alt: "限定Tシャツ", src: "/templates/previews/lightbiz/products/tee.webp" },
+  { alt: "トートバッグ", src: "/templates/previews/lightbiz/products/tote.webp" },
+  { alt: "ステッカーセット", src: "/templates/previews/lightbiz/products/stickers.webp" },
+] as const;
+
+// Old personal template rows may contain a hotel sample or the category cover.
+function usesSamplePhoto(value: unknown) {
+  if (typeof value !== "string" || isSeedPlaceholderImagePath(value)) return true;
+  return value.startsWith("/templates/previews/") || /^\/template-[a-z]+-(hero|detail)-\d+\.jpg$/.test(value);
+}
+
+/** Keep built-in photos identical in the preview and the newly created page. */
+export function applyMarketplaceTemplateImages(
   slug: string | null | undefined,
   type: string,
   content: Record<string, unknown>,
 ): Record<string, unknown> {
+  const category = slug?.split("-")[0];
+  if (slug && isBtocMarketplaceCategory(category)) {
+    if (type === "hero" && usesSamplePhoto(content.image)) {
+      return { ...content, image: btocTemplatePreviewPath(category, slug) };
+    }
+    if (slug === "lightbiz-popup-shop" && type === "gallery" && Array.isArray(content.items)) {
+      const items = content.items.map((item, index) => {
+        if (!item || !usesSamplePhoto(item.src)) return item;
+        const product = POPUP_PRODUCTS.find(({ alt }) => alt === item.alt) ?? POPUP_PRODUCTS[index];
+        return product ? { ...item, src: product.src } : item;
+      });
+      return { ...content, items };
+    }
+    return content;
+  }
   if (slug !== "hotel-restaurant-menu" || (type !== "menu_categories" && type !== "drink_menu")) {
     return content;
   }
@@ -131,7 +158,7 @@ export function normalizeMarketplaceTemplateCardContent(
 ): Record<string, unknown> {
   const base = normalizeMarketplaceSeedCardContent(
     type,
-    applyMarketplaceTemplateMenuImages(ctx.slug, type, content ?? {}),
+    applyMarketplaceTemplateImages(ctx.slug, type, content ?? {}),
   );
   const resolve = (src?: string) =>
     resolveTemplateMediaSrc(
@@ -287,6 +314,9 @@ export function resolveTemplateCardImageSrc(
   categoryFallback: string,
   slug?: string | null,
 ): string | null {
+  if (slug && isBtocMarketplaceCategory(category) && usesSamplePhoto(previewImage)) {
+    return btocTemplatePreviewPath(category, slug);
+  }
   if (templateListingUsesPlaceholder(category, previewImage)) {
     return null;
   }

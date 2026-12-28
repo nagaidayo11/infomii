@@ -1,3 +1,4 @@
+import { DEFAULT_PHONE } from "./default-phone";
 /**
  * Facility-wide / page-level guest shell (bottom tabs or hamburger).
  * Stored on hotels.guest_shell or pages.guest_shell jsonb.
@@ -128,7 +129,7 @@ const CANNED_GUEST_SHELL_LABELS: LocalizedContent[] = [
   { ja: "アクセス", en: "Access", "zh-TW": "交通", zh: "交通", ko: "오시는 길" },
 ];
 
-export const DEFAULT_GUEST_SHELL_PHONE = "00000000000";
+export const DEFAULT_GUEST_SHELL_PHONE = DEFAULT_PHONE;
 
 const LEGACY_DEFAULT_GUEST_SHELL_PHONES = new Set(["01234567890"]);
 

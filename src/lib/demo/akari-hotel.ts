@@ -1,3 +1,4 @@
+import { DEFAULT_PHONE } from "../default-phone";
 import type { CardType, EditorCard } from "@/components/editor/types";
 import type { PageBackgroundStyle } from "@/lib/storage";
 
@@ -306,7 +307,7 @@ function checkoutCards(): EditorCard[] {
     card("taxi", 3, {
       title: "タクシー",
       companyName: "日本交通",
-      phone: "03-5755-1515",
+      phone: DEFAULT_PHONE,
       note: "清澄通り側。フロントでも呼べます。",
     }),
   ];

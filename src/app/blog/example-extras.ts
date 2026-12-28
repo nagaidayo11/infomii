@@ -1,3 +1,4 @@
+import { DEFAULT_PHONE } from "../../lib/default-phone";
 type L = { ja: string; en: string; ko: string; zh: string; "zh-TW": string };
 type Row = { label: L; value: L };
 
@@ -252,7 +253,7 @@ export const exampleExtras: Record<string, [Row, Row]> = {
   ],
   "overnight-trouble-contact-guide": [
     r(t("客室から", "From the room", "객실에서", "从客房", "從客房"), t("内線9。外線は0のあと番号", "Extension 9. For an outside line, press 0 then the number", "내선 9. 외선은 0 다음에 번호", "分机9。外线先按0再拨号码", "分機9。外線先按0再撥號碼")),
-    r(t("建物の外から", "From outside", "건물 밖에서", "从楼外", "從樓外"), t("正面の呼び出し。22時以降もつながります", "The bell at the front door. It rings after 22:00 too", "정면 호출. 22시 이후에도 연결됩니다", "正门呼叫铃。22点后也能接通", "正門呼叫鈴。22點後也能接通")),
+    r(t("建物の外から", "From outside", "건물 밖에서", "从楼外", "從樓外"), t(`フロント直通：${DEFAULT_PHONE}（22時以降も対応）`, `Front desk: ${DEFAULT_PHONE} (also available after 22:00)`, `프런트 직통: ${DEFAULT_PHONE} (22시 이후에도 연결 가능)`, `前台直线：${DEFAULT_PHONE}（22点后也可拨打）`, `櫃檯專線：${DEFAULT_PHONE}（22 點後也可撥打）`)),
   ],
   "phone-inquiry-mismatch-audit": [
     r(t("抜けていた条件", "The missing condition", "빠졌던 조건", "漏掉的条件", "漏掉的條件"), t("10時は閉店。席に着けるのは9時半まで", "10:00 is closing. You can be seated until 9:30", "10시는 마감. 착석은 9시 30분까지", "10点是结束。9点半前才能入座", "10點是結束。9點半前才能入座")),

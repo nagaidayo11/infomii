@@ -1,3 +1,4 @@
+import { DEFAULT_PHONE } from "../../../lib/default-phone";
 import { NextResponse } from "next/server";
 import fs from "node:fs";
 import path from "node:path";
@@ -340,7 +341,7 @@ function buildCardContentByType(type: string): Record<string, unknown> {
         ],
       };
     case "taxi":
-      return { title: "タクシー", phone: "00000000000", companyName: "○○タクシー", note: "" };
+      return { title: "タクシー", phone: DEFAULT_PHONE, companyName: "○○タクシー", note: "" };
     case "notice":
       return { title: "お知らせ", body: "最新情報はこのページでご確認ください。", variant: "info" };
     case "hero_slider":

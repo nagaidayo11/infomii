@@ -1,5 +1,6 @@
 "use client";
 
+import { DEFAULT_PHONE } from "../../lib/default-phone";
 import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 
 import { useEffect, useState } from "react";
@@ -496,7 +497,7 @@ export function GuestShellEditorForm({
                       type="tel"
                       value={tab.phone ?? ""}
                       onChange={(e) => updateTab(tab.id, { phone: e.target.value || null })}
-                      placeholder="00000000000"
+                      placeholder={DEFAULT_PHONE}
                       className="mt-1 w-full rounded-md border border-slate-200 px-2.5 py-2 text-sm text-slate-800"
                     />
                   </label>

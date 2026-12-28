@@ -892,7 +892,7 @@ export const HOTEL_MARKETPLACE_SEED_TEMPLATES: MarketplaceSeedTemplate[] = [
           { columns: 1, styleVariant: "list" },
         ),
       ),
-      block("contact_hub", contactHub("困ったときは", "鍵・設備の不具合や迷ったときはご連絡ください。", "00000000000")),
+      block("contact_hub", contactHub("困ったときは", "鍵・設備の不具合や迷ったときはご連絡ください。")),
     ]),
   ),
 
@@ -947,7 +947,7 @@ export const HOTEL_MARKETPLACE_SEED_TEMPLATES: MarketplaceSeedTemplate[] = [
           { columns: 1, styleVariant: "list" },
         ),
       ),
-      block("contact_hub", contactHub("Need help?", "Call front desk for check-in, directions, or emergencies.", "+81-3-1111-2222")),
+      block("contact_hub", contactHub("Need help?", "Call front desk for check-in, directions, or emergencies.")),
     ]),
   ),
   hotelTemplate(
@@ -1013,7 +1013,7 @@ export const HOTEL_MARKETPLACE_SEED_TEMPLATES: MarketplaceSeedTemplate[] = [
           { columns: 1, styleVariant: "list" },
         ),
       ),
-      block("contact_hub", contactHub("Need help?", "Call front desk for check-in, directions, or emergencies.", "+81-3-1111-2222")),
+      block("contact_hub", contactHub("Need help?", "Call front desk for check-in, directions, or emergencies.")),
       block("checkout", checkout("11:00", "Please return your room key to the front desk.", "Check-out")),
     ]),
   ),

@@ -1,3 +1,4 @@
+import { DEFAULT_PHONE } from "../default-phone";
 import type { CardType } from "@/components/editor/types";
 import { HERO_SLIDER_MAX_ITEMS } from "@/components/editor/types";
 
@@ -153,7 +154,7 @@ export function personalDefaultContent(type: CardType): Record<string, unknown> 
     case "contact_hub":
       return {
         title: "連絡先",
-        phone: "",
+        phone: DEFAULT_PHONE,
         email: "",
         lineUrl: "",
         mapUrl: "",

@@ -1,3 +1,4 @@
+import { DEFAULT_PHONE } from "../default-phone";
 import type { CardType } from "@/components/editor/types";
 import type { DeskTone } from "@/components/cards/desk-tone";
 import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
@@ -52,7 +53,7 @@ export const FACILITY_INFO_PRESETS: FacilityInfoPreset[] = [
     titlePlaceholder: L("タクシー", "Taxi", "出租车", "택시", "計程車"),
     fields: [
       { key: "companyName", label: L("会社名", "Company", "公司", "회사명", "公司"), placeholder: "駅前タクシー" },
-      { key: "phone", label: L("電話", "Phone", "电话", "전화", "電話"), placeholder: "00000000000", tel: true },
+      { key: "phone", label: L("電話", "Phone", "电话", "전화", "電話"), placeholder: DEFAULT_PHONE, tel: true },
       {
         key: "note",
         label: L("備考", "Note", "备注", "비고", "備註"),
@@ -279,7 +280,7 @@ export function defaultFacilityContent(type: CardType): Record<string, unknown> 
         {
           title: "タクシー",
           companyName: "駅前タクシー",
-          phone: "00000000000",
+          phone: DEFAULT_PHONE,
           note: "フロントで手配できます。早朝・深夜は混み合うことがあります。",
           show_note: true,
         },

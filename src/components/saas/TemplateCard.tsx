@@ -112,7 +112,7 @@ export function TemplateCard({
               }
               onLoad={() => setImageReady(true)}
               onError={() => {
-                if (displaySrc !== categoryFallback) {
+                if (!isApp && displaySrc !== categoryFallback) {
                   setDisplaySrc(categoryFallback);
                   setImageReady(false);
                   return;

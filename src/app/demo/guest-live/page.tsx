@@ -1,5 +1,6 @@
 "use client";
 
+import { DEFAULT_PHONE } from "../../../lib/default-phone";
 import type { CSSProperties } from "react";
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -132,7 +133,7 @@ const LP_HOTEL_SHELL: GuestShellConfig = {
       type: "phone",
       label: { ja: "フロント", en: "Front", "zh-TW": "櫃檯", zh: "前台", ko: "프론트" },
       enabled: true,
-      phone: "0334125678",
+      phone: DEFAULT_PHONE,
       icon: "phone",
     },
     {
@@ -261,7 +262,7 @@ function variantCardsAndBg(variant: TemplateVariant, page?: string | null): Vari
           }),
           createCard("contact_hub", 4, {
             title: "ご予約・お問い合わせ",
-            phone: "03-2000-1200",
+            phone: DEFAULT_PHONE,
             email: "resort@infomii.example",
             note: "アクティビティ変更は開始2時間前までにご連絡ください。",
           }),
@@ -354,7 +355,7 @@ function variantCardsAndBg(variant: TemplateVariant, page?: string | null): Vari
             title: "緊急連絡先",
             fire: "119",
             police: "110",
-            hospital: "○○病院 03-1111-2222",
+            hospital: `○○病院 ${DEFAULT_PHONE}`,
             note: "体調不良時はフロント内線9へご連絡ください。",
           }),
         ],
@@ -427,7 +428,7 @@ function variantCardsAndBg(variant: TemplateVariant, page?: string | null): Vari
           }),
           createCard("contact_hub", 4, {
             title: "予約窓口",
-            phone: "03-3100-5500",
+            phone: DEFAULT_PHONE,
             lineUrl: "",
             note: "当日枠の確認は電話が最短です。",
           }),
@@ -530,7 +531,7 @@ function variantCardsAndBg(variant: TemplateVariant, page?: string | null): Vari
           }),
           createCard("contact_hub", 3, {
             title: "予約・お問い合わせ",
-            phone: "03-0000-1111",
+            phone: DEFAULT_PHONE,
             lineUrl: "",
             note: "当日予約は電話がスムーズです。",
           }),
@@ -568,7 +569,7 @@ function variantCardsAndBg(variant: TemplateVariant, page?: string | null): Vari
           }),
           createCard("contact_hub", 3, {
             title: "お問い合わせ",
-            phone: "03-2222-3333",
+            phone: DEFAULT_PHONE,
             email: "front@clinic.example.com",
             note: "平日 9:00-18:00 対応",
           }),
@@ -694,7 +695,7 @@ function variantCardsAndBg(variant: TemplateVariant, page?: string | null): Vari
           }),
           createCard("contact_hub", 4, {
             title: "主催への連絡",
-            phone: "",
+            phone: DEFAULT_PHONE,
             email: "hello@meetup.example",
             note: "当日の変更はXでもお知らせします。",
           }),
@@ -735,7 +736,7 @@ function variantCardsAndBg(variant: TemplateVariant, page?: string | null): Vari
           }),
           createCard("contact_hub", 4, {
             title: "お問い合わせ",
-            phone: "03-1111-2222",
+            phone: DEFAULT_PHONE,
             email: "front@infomii.example.com",
             note: "滞在中のご要望はチャット・電話で24時間受付",
           }),

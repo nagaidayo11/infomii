@@ -1,3 +1,4 @@
+import { DEFAULT_PHONE } from "./default-phone";
 import {
   block,
   ordered,
@@ -54,7 +55,7 @@ const nearby = (title: string, items: { name: string; description: string }[]) =
 });
 const contactHub = (title: string, note: string, email = "") => ({
   title,
-  phone: "",
+  phone: DEFAULT_PHONE,
   email,
   lineUrl: "",
   mapUrl: "",

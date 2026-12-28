@@ -1,3 +1,4 @@
+import { DEFAULT_PHONE, DEFAULT_TEL_HREF } from "./default-phone";
 import type { InformationBlock } from "@/types/information";
 
 export type IndustryPreset =
@@ -267,13 +268,13 @@ export const starterTemplates: StarterTemplate[] = [
         },
       ],
       ctaLabel: "フロントへ連絡",
-      ctaUrl: "tel:+81-00-0000-0000",
+      ctaUrl: DEFAULT_TEL_HREF,
     }),
   },
   {
     industry: "hotel_business",
     title: "【ビジネスホテル】深夜到着・セルフチェックイン案内",
-    body: "深夜にご到着のお客様向け案内です。\n\n【チェックイン方法】\n1. 入口横タブレットで予約名を入力\n2. 本人確認書類を読み取り\n3. ルームキーを受け取り客室へ\n\n【フロント対応時間】\n有人対応: 7:00〜24:00\n緊急連絡: 内線 [番号] / 外線 [電話番号]\n\n【注意事項】\n24:00以降は正面自動ドアが施錠されます\n予約番号が不明な場合は確認メールをご提示ください\n\n【周辺情報】\nコンビニ: 徒歩2分\nコインパーキング: 徒歩1分",
+    body: `深夜にご到着のお客様向け案内です。\n\n【チェックイン方法】\n1. 入口横タブレットで予約名を入力\n2. 本人確認書類を読み取り\n3. ルームキーを受け取り客室へ\n\n【フロント対応時間】\n有人対応: 7:00〜24:00\n緊急連絡: 内線 [番号] / 外線 ${DEFAULT_PHONE}\n\n【注意事項】\n24:00以降は正面自動ドアが施錠されます\n予約番号が不明な場合は確認メールをご提示ください\n\n【周辺情報】\nコンビニ: 徒歩2分\nコインパーキング: 徒歩1分`,
     blocks: buildTemplateBlocks({
       title: "深夜到着・セルフチェックイン案内",
       badgeText: "深夜到着向け",
@@ -287,11 +288,11 @@ export const starterTemplates: StarterTemplate[] = [
       ],
       sections: [
         { title: "チェックイン手順", body: "1. タブレットで予約名入力\n2. 本人確認書類を読み取り\n3. ルームキーを受け取り客室へ" },
-        { title: "フロント対応", body: "有人対応: 7:00〜24:00\n緊急連絡: 内線 [番号] / 外線 [電話番号]" },
+        { title: "フロント対応", body: `有人対応: 7:00〜24:00\n緊急連絡: 内線 [番号] / 外線 ${DEFAULT_PHONE}` },
         { title: "周辺情報", body: "コンビニ: 徒歩2分\nコインパーキング: 徒歩1分" },
       ],
       ctaLabel: "緊急連絡先へ発信",
-      ctaUrl: "tel:+81-00-0000-0000",
+      ctaUrl: DEFAULT_TEL_HREF,
     }),
   },
   {
@@ -318,7 +319,7 @@ export const starterTemplates: StarterTemplate[] = [
         { title: "連絡先 / Contact", body: "フロント内線 [番号] / Front desk ext. [number]" },
       ],
       ctaLabel: "Contact Front Desk",
-      ctaUrl: "tel:+81-00-0000-0000",
+      ctaUrl: DEFAULT_TEL_HREF,
     }),
   },
   {
@@ -568,7 +569,7 @@ export const starterTemplates: StarterTemplate[] = [
       quickLinks: [
         { icon: "svg:utensils", label: "夕食会場" },
         { icon: "svg:utensils", label: "朝食会場" },
-        { icon: "svg:phone", label: "アレルギー連絡", link: "tel:+81-00-0000-0000" },
+        { icon: "svg:phone", label: "アレルギー連絡", link: DEFAULT_TEL_HREF },
       ],
       hours: [
         ["ご夕食", "18:00 / 18:30 / 19:00"],
@@ -622,7 +623,7 @@ export const starterTemplates: StarterTemplate[] = [
       quickLinks: [
         { icon: "svg:utensils", label: "朝食時間" },
         { icon: "svg:map-pin", label: "会場案内" },
-        { icon: "svg:phone", label: "会場へ連絡", link: "tel:+81-00-0000-0000" },
+        { icon: "svg:phone", label: "会場へ連絡", link: DEFAULT_TEL_HREF },
       ],
       hours: [["営業時間", "6:30〜9:30（最終 9:00）"]],
       sections: [
@@ -655,7 +656,7 @@ export const starterTemplates: StarterTemplate[] = [
         { title: "有料サービス", body: "クリーニング / マッサージ手配" },
       ],
       ctaLabel: "フロントに申込",
-      ctaUrl: "tel:+81-00-0000-0000",
+      ctaUrl: DEFAULT_TEL_HREF,
     }),
   },
   {
@@ -671,7 +672,7 @@ export const starterTemplates: StarterTemplate[] = [
       quickLinks: [
         { icon: "svg:info", label: "変更対象" },
         { icon: "svg:bed", label: "屋内プログラム" },
-        { icon: "svg:phone", label: "問い合わせ", link: "tel:+81-00-0000-0000" },
+        { icon: "svg:phone", label: "問い合わせ", link: DEFAULT_TEL_HREF },
       ],
       sections: [
         { title: "変更対象", body: "屋外ヨガ / クルーズ / ガーデンイベント" },
@@ -695,7 +696,7 @@ export const starterTemplates: StarterTemplate[] = [
       quickLinks: [
         { icon: "svg:bus", label: "送迎時刻" },
         { icon: "svg:map-pin", label: "乗り場" },
-        { icon: "svg:phone", label: "予約連絡", link: "tel:+81-00-0000-0000" },
+        { icon: "svg:phone", label: "予約連絡", link: DEFAULT_TEL_HREF },
       ],
       hours: [
         ["駅発", "14:30 / 15:30 / 16:30"],
@@ -723,7 +724,7 @@ export const starterTemplates: StarterTemplate[] = [
       quickLinks: [
         { icon: "svg:package", label: "預かり時間" },
         { icon: "svg:map-pin", label: "観光案内" },
-        { icon: "svg:phone", label: "フロント連絡", link: "tel:+81-00-0000-0000" },
+        { icon: "svg:phone", label: "フロント連絡", link: DEFAULT_TEL_HREF },
       ],
       hours: [
         ["チェックイン前", "当日朝から可能"],
@@ -734,7 +735,7 @@ export const starterTemplates: StarterTemplate[] = [
         { title: "お預かり不可", body: "貴重品 / 割れ物 / 生もの" },
       ],
       ctaLabel: "荷物預かりを相談",
-      ctaUrl: "tel:+81-00-0000-0000",
+      ctaUrl: DEFAULT_TEL_HREF,
     }),
   },
   {
@@ -750,7 +751,7 @@ export const starterTemplates: StarterTemplate[] = [
       quickLinks: [
         { icon: "svg:clock", label: "静粛時間" },
         { icon: "svg:bath", label: "大浴場" },
-        { icon: "svg:phone", label: "連絡先", link: "tel:+81-00-0000-0000" },
+        { icon: "svg:phone", label: "連絡先", link: DEFAULT_TEL_HREF },
       ],
       hours: [
         ["静粛時間", "22:00〜7:00"],
@@ -777,7 +778,7 @@ export const starterTemplates: StarterTemplate[] = [
       quickLinks: [
         { icon: "svg:ticket", label: "メニュー一覧", link: "/p/menu" },
         { icon: "svg:map-pin", label: "アクセス", link: "/p/access" },
-        { icon: "svg:phone", label: "予約電話", link: "tel:+81-00-0000-0000" },
+        { icon: "svg:phone", label: "予約電話", link: DEFAULT_TEL_HREF },
       ],
       hours: [["ラストオーダー", "フード 22:00 / ドリンク 22:30"]],
       pricing: [
@@ -799,7 +800,7 @@ export const starterTemplates: StarterTemplate[] = [
   {
     industry: "restaurant",
     title: "【飲食店】営業時間・予約・席利用案内",
-    body: "ご来店前にご確認ください。\n\n【営業時間】\nランチ 11:30〜14:30\nディナー 17:30〜23:00\n定休日: [曜日]\n\n【ご予約】\n電話: [電話番号]\nネット予約: [URL]\n\n【席利用について】\n混雑時は90分制となる場合があります\nピーク帯: 19:00〜21:00\n\n【お支払い】\nクレジット: 可 / 不可\n電子マネー: 可 / 不可",
+    body: `ご来店前にご確認ください。\n\n【営業時間】\nランチ 11:30〜14:30\nディナー 17:30〜23:00\n定休日: [曜日]\n\n【ご予約】\n電話: ${DEFAULT_PHONE}\nネット予約: [URL]\n\n【席利用について】\n混雑時は90分制となる場合があります\nピーク帯: 19:00〜21:00\n\n【お支払い】\nクレジット: 可 / 不可\n電子マネー: 可 / 不可`,
     blocks: buildTemplateBlocks({
       title: "営業時間・予約・席利用案内",
       badgeText: "ご来店前に確認",
@@ -818,7 +819,7 @@ export const starterTemplates: StarterTemplate[] = [
       ],
       sections: [
         { title: "席利用ルール", body: "混雑時は90分制\nピーク帯: 19:00〜21:00" },
-        { title: "予約方法", body: "電話: [電話番号]\nネット予約: [URL]" },
+        { title: "予約方法", body: `電話: ${DEFAULT_PHONE}\nネット予約: [URL]` },
       ],
       ctaLabel: "空席を確認する",
       ctaUrl: "https://example.com/restaurant-reserve",
@@ -922,7 +923,7 @@ export const starterTemplates: StarterTemplate[] = [
       quickLinks: [
         { icon: "svg:info", label: "施術前準備" },
         { icon: "svg:ticket", label: "予約変更", link: "https://example.com/salon-reserve" },
-        { icon: "svg:phone", label: "遅刻連絡", link: "tel:+81-00-0000-0000" },
+        { icon: "svg:phone", label: "遅刻連絡", link: DEFAULT_TEL_HREF },
       ],
       hours: [
         ["ご来店目安", "予約時間の5分前"],
@@ -968,7 +969,7 @@ export const starterTemplates: StarterTemplate[] = [
   {
     industry: "clinic",
     title: "【クリニック】受診前のご案内",
-    body: "スムーズなご案内のため、受診前にご確認ください。\n\n【受付時間】\n午前 9:00〜12:00 / 午後 15:00〜18:00\n休診日: [曜日]\n\n【ご持参いただくもの】\n健康保険証 / 診察券 / お薬手帳\n紹介状（お持ちの方）\n\n【発熱・感染症状がある方】\n来院前に [電話番号] へご連絡ください\n\n【お支払い】\n現金 / クレジット / 電子決済 対応",
+    body: `スムーズなご案内のため、受診前にご確認ください。\n\n【受付時間】\n午前 9:00〜12:00 / 午後 15:00〜18:00\n休診日: [曜日]\n\n【ご持参いただくもの】\n健康保険証 / 診察券 / お薬手帳\n紹介状（お持ちの方）\n\n【発熱・感染症状がある方】\n来院前に ${DEFAULT_PHONE} へご連絡ください\n\n【お支払い】\n現金 / クレジット / 電子決済 対応`,
     blocks: buildTemplateBlocks({
       title: "受診前のご案内",
       badgeText: "来院前に確認",
@@ -977,7 +978,7 @@ export const starterTemplates: StarterTemplate[] = [
       heroImageUrl: "/templates/clinic.svg",
       quickLinks: [
         { icon: "svg:ticket", label: "持ち物確認" },
-        { icon: "svg:phone", label: "発熱時連絡", link: "tel:+81-00-0000-0000" },
+        { icon: "svg:phone", label: "発熱時連絡", link: DEFAULT_TEL_HREF },
         { icon: "svg:ticket", label: "Web予約", link: "https://example.com/clinic-reserve" },
       ],
       hours: [
@@ -987,7 +988,7 @@ export const starterTemplates: StarterTemplate[] = [
       ],
       sections: [
         { title: "持ち物", body: "健康保険証 / 診察券 / お薬手帳\n紹介状（お持ちの方）" },
-        { title: "発熱・感染症状がある方", body: "来院前に [電話番号] へご連絡ください" },
+        { title: "発熱・感染症状がある方", body: `来院前に ${DEFAULT_PHONE} へご連絡ください` },
         { title: "お支払い", body: "現金 / クレジット / 電子決済 対応" },
       ],
       ctaLabel: "Web予約へ進む",
@@ -997,7 +998,7 @@ export const starterTemplates: StarterTemplate[] = [
   {
     industry: "clinic",
     title: "【クリニック】予防接種・健診の予約案内",
-    body: "予防接種・健診の予約手順をご案内します。\n\n【予約方法】\n電話: [電話番号]\nWeb: [予約URL]\n\n【当日の流れ】\n1. 受付\n2. 問診票記入\n3. 診察 / 接種\n\n【持ち物】\n母子手帳（対象者）\n自治体クーポン（対象者）\n\n【注意事項】\n接種後15分は院内で様子観察をお願いします",
+    body: `予防接種・健診の予約手順をご案内します。\n\n【予約方法】\n電話: ${DEFAULT_PHONE}\nWeb: [予約URL]\n\n【当日の流れ】\n1. 受付\n2. 問診票記入\n3. 診察 / 接種\n\n【持ち物】\n母子手帳（対象者）\n自治体クーポン（対象者）\n\n【注意事項】\n接種後15分は院内で様子観察をお願いします`,
     blocks: buildTemplateBlocks({
       title: "予防接種・健診の予約案内",
       badgeText: "予約必須メニュー",
@@ -1010,7 +1011,7 @@ export const starterTemplates: StarterTemplate[] = [
         { icon: "svg:ticket", label: "予約ページ", link: "https://example.com/clinic-reserve" },
       ],
       sections: [
-        { title: "予約方法", body: "電話: [電話番号]\nWeb: [予約URL]" },
+        { title: "予約方法", body: `電話: ${DEFAULT_PHONE}\nWeb: [予約URL]` },
         { title: "当日の流れ", body: "1. 受付\n2. 問診票記入\n3. 診察 / 接種" },
         { title: "持ち物", body: "母子手帳（対象者）\n自治体クーポン（対象者）" },
       ],
@@ -1046,7 +1047,7 @@ export const starterTemplates: StarterTemplate[] = [
   {
     industry: "retail",
     title: "【小売店】返品・交換ポリシー案内",
-    body: "返品・交換ルールをご案内します。\n\n【返品可能期間】\n購入日より [日数] 日以内\n\n【必要なもの】\nレシート / 購入履歴\n未使用・タグ付き商品\n\n【返品不可】\n食品 / 衛生商品 / セール最終価格商品\n\n【お問い合わせ】\n店頭スタッフ または [電話番号]",
+    body: `返品・交換ルールをご案内します。\n\n【返品可能期間】\n購入日より [日数] 日以内\n\n【必要なもの】\nレシート / 購入履歴\n未使用・タグ付き商品\n\n【返品不可】\n食品 / 衛生商品 / セール最終価格商品\n\n【お問い合わせ】\n店頭スタッフ または ${DEFAULT_PHONE}`,
     blocks: buildTemplateBlocks({
       title: "返品・交換ポリシー案内",
       badgeText: "購入前に確認",
@@ -1056,7 +1057,7 @@ export const starterTemplates: StarterTemplate[] = [
       quickLinks: [
         { icon: "svg:info", label: "返品条件" },
         { icon: "svg:ticket", label: "必要書類" },
-        { icon: "svg:phone", label: "問い合わせ", link: "tel:+81-00-0000-0000" },
+        { icon: "svg:phone", label: "問い合わせ", link: DEFAULT_TEL_HREF },
       ],
       sections: [
         { title: "返品可能期間", body: "購入日より [日数] 日以内" },

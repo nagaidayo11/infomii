@@ -1,5 +1,6 @@
 "use client";
 
+import { DEFAULT_PHONE } from "../../lib/default-phone";
 import { useSiteText } from "@/components/SiteLanguage";
 
 import { readEditorText, writeEditorSource } from "@/lib/localized-content";
@@ -6481,7 +6482,7 @@ export function CardSettings({
             <SettingsSection title={tr("コンテンツ")}>
               <Input label={tr("タイトル")} value={display("title")} onChange={(e) => updateLocalized("title", e.target.value)} placeholder={tr("お問い合わせ")} />
               <div className={compactGridClass}>
-                <Input label={tr("電話番号")} value={display("phone")} onChange={(e) => update("phone", e.target.value)} placeholder="00000000000" />
+                <Input label={tr("電話番号")} value={display("phone")} onChange={(e) => update("phone", e.target.value)} placeholder={DEFAULT_PHONE} />
                 <Input label={tr("メール")} value={display("email")} onChange={(e) => update("email", e.target.value)} placeholder="front@example.com" />
                 <Input label="LINE URL" value={display("lineUrl")} onChange={(e) => update("lineUrl", e.target.value)} placeholder="https://..." />
                 <Input label={tr("地図URL")} value={display("mapUrl")} onChange={(e) => update("mapUrl", e.target.value)} placeholder="https://..." />

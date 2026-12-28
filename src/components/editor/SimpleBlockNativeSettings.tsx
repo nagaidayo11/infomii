@@ -1,5 +1,6 @@
 "use client";
 
+import { DEFAULT_PHONE } from "../../lib/default-phone";
 import { readEditorText } from "@/lib/localized-content";
 import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 
@@ -569,7 +570,7 @@ export function ContactHubNativeSettings({
         <AppFieldInput
           value={display("phone")}
           onChange={(e) => onUpdate("phone", e.target.value)}
-          placeholder="00000000000"
+          placeholder={DEFAULT_PHONE}
         />
       </NativeField>
       <NativeField label={tr("メール")}>

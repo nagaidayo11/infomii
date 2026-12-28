@@ -1,3 +1,4 @@
+import { DEFAULT_PHONE } from "./default-phone";
 import { ordered, type MarketplaceSeedTemplate } from "@/lib/marketplace-seed-types";
 import {
   btocBlock as b,
@@ -5,7 +6,7 @@ import {
   sectionDivider,
   sectionHeading,
 } from "@/lib/marketplace-seed-btoc-layout";
-import { btocTemplatePreviewPath } from "@/lib/template-preview";
+import { btocTemplatePreviewPath, POPUP_PRODUCTS } from "@/lib/template-preview";
 import type { BtocMarketplaceCategory } from "@/lib/template-marketplace-meta";
 
 function pv(category: BtocMarketplaceCategory, slug: string): string {
@@ -40,18 +41,13 @@ const nearby = (title: string, items: { name: string; description: string }[]) =
 });
 const contactHub = (title: string, note: string, email = "") => ({
   title,
-  phone: "",
+  phone: DEFAULT_PHONE,
   email,
   lineUrl: "",
   mapUrl: "",
   note,
 });
 const highlight = (title: string, body: string) => ({ title, body, accent: "amber" });
-const gallery = (title: string, alts: string[]) => ({
-  title,
-  columns: 2,
-  items: alts.map((alt) => ({ src: "/preset-hero-sample.png", alt })),
-});
 const socialLinks = (title: string, handle: string) => ({
   title,
   labelStyle: "icon",
@@ -444,7 +440,7 @@ export const BTOC_EXPANDED_MARKETPLACE_SEED_TEMPLATES: MarketplaceSeedTemplate[]
       ]),
       sectionHeading("営業・ピックアップ", ""),
       b("open_status", openStatus("営業時間", "11:00-20:00（最終日は18:00まで）")),
-      b("gallery", gallery("ピックアップ", ["限定Tシャツ", "トートバッグ", "ステッカーセット"])),
+      b("gallery", { title: "ピックアップ", columns: 2, items: POPUP_PRODUCTS.map(item => ({ ...item })) }),
       sectionDivider(),
       sectionHeading("来店のお願い", ""),
       b("map", map("店舗", "渋谷区○○ 1F（○○駅 A5出口 徒歩2分）")),
