@@ -2,13 +2,16 @@
 
 import { useSiteText } from "@/components/SiteLanguage";
 
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { PublishModal } from "@/components/editor/PublishModal";
 import { formatRelativeTime } from "@/lib/format-relative-time";
 import { buildPublicUrl } from "@/lib/storage";
 import { useAppToast } from "./AppToastProvider";
 import { AppShellLink } from "./AppShellLink";
 import { TabDrawing } from "./icons/TabDrawing";
+import { OverflowMarquee } from "@/components/guest/OverflowMarquee";
 import { AppSwitch } from "./primitives/AppSwitch";
 import type { LiveOpsKey } from "@/lib/editor/live-ops";
 import { LiveOpsPageRowActions } from "@/components/ops/LiveOpsPageRowActions";
@@ -127,8 +130,57 @@ export function AppWorksListItem({
   const tr = useSiteText();
   const { showToast } = useAppToast();
   const [shareOpen, setShareOpen] = useState(false);
-  const [actionsOpen, setActionsOpen] = useState(false);
-  const actionsId = useId();
+  const [anchor, setAnchor] = useState<{ left: number; top: number; width: number; above: boolean } | null>(null);
+  const actionButton = useRef<HTMLButtonElement>(null);
+  const actionPanel = useRef<HTMLDivElement>(null);
+  const actionId = useId();
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!anchor) return;
+    const button = actionButton.current;
+    const panel = actionPanel.current;
+    panel?.querySelector<HTMLElement>('button:not([disabled]), a[href]')?.focus({ preventScroll: true });
+    const close = () => setAnchor(null);
+    const onPointerDown = (event: PointerEvent) => {
+      if (!(event.target instanceof Node)) return;
+      if (button?.contains(event.target) || panel?.contains(event.target)) return;
+      close();
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      close();
+      button?.focus({ preventScroll: true });
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", close);
+    window.addEventListener("scroll", close, true);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", close);
+      window.removeEventListener("scroll", close, true);
+    };
+  }, [anchor]);
+
+  function toggleActions() {
+    if (anchor) {
+      setAnchor(null);
+      return;
+    }
+    const rect = actionButton.current?.getBoundingClientRect();
+    if (!rect) return;
+    const width = Math.min(208, window.innerWidth - 16);
+    const above = window.innerHeight - rect.bottom < 164 && rect.top > 164;
+    setAnchor({
+      left: Math.max(8, Math.min(rect.right - width, window.innerWidth - width - 8)),
+      top: above ? rect.top - 6 : rect.bottom + 6,
+      width,
+      above,
+    });
+  }
   const published = status === "published";
   const editHref = `/editor/${id}`;
   const publicUrl = slug ? buildPublicUrl(slug) : "";
@@ -146,6 +198,7 @@ export function AppWorksListItem({
       showToast("公開すると送れます", "info");
       return;
     }
+    setAnchor(null);
     setShareOpen(true);
   };
 
@@ -164,64 +217,100 @@ export function AppWorksListItem({
               ) : <TabDrawing tab="works" />}
             </span>
             <div className="min-w-0 flex-1">
-              <h3 className="line-clamp-2 text-sm font-semibold text-[var(--app-text)]">{title || tr("無題")}</h3>
-              <p className="mt-0.5 truncate text-xs text-[var(--app-text-muted)]">
-                {published ? tr("公開中") : tr("下書き")} · {formatRelativeTime(updatedAt)}
+              <h3 title={title || tr("無題")} className="text-sm font-semibold text-[var(--app-text)]">
+                <OverflowMarquee text={title || tr("無題")} />
+              </h3>
+              <p className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-[var(--app-text-muted)]">
+                <span
+                  aria-hidden="true"
+                  className="app-status-dot"
+                  style={{ backgroundColor: published ? "var(--app-accent)" : "#d97706" }}
+                />
+                <span className="truncate">{published ? tr("公開中") : tr("下書き")} · {formatRelativeTime(updatedAt)}</span>
               </p>
             </div>
           </AppShellLink>
           <button
             type="button"
             aria-label={`${tr("操作")} · ${title || tr("無題")}`}
-            aria-expanded={actionsOpen}
-            aria-controls={actionsId}
-            onClick={() => setActionsOpen((open) => !open)}
+            ref={actionButton}
+            aria-expanded={Boolean(anchor)}
+            aria-controls={anchor ? actionId : undefined}
+            onClick={toggleActions}
             className="app-pressable min-w-11 rounded-lg text-xl text-[var(--app-text-muted)]"
           >
             <span aria-hidden>•••</span>
           </button>
         </div>
-        <div id={actionsId} hidden={!actionsOpen} className="border-t border-[var(--app-border)]">
-          <div className="flex flex-wrap items-center gap-3 px-3 py-2">
-            {showPublishSwitch && onTogglePublish ? (
-              <AppSwitch
-                label={tr("公開")}
-                checked={published}
-                loading={publishToggling}
-                onCheckedChange={(next) => void onTogglePublish(id, next ? "published" : "draft")}
-              />
-            ) : null}
-            <button type="button" onClick={handleShareClick} className="app-pressable inline-flex min-h-11 items-center gap-1 px-2 text-sm font-semibold">
-              <QrLinkIcon className="size-4" />
-              {tr("送る")}
-            </button>
-            {onDelete ? (
-              <button
-                type="button"
-                onClick={() => onDelete(id)}
-                disabled={deleting}
-                className="app-works-delete-btn ui-pop-tap shrink-0"
-                aria-label={deleting ? tr("削除中") : tr("削除")}
-              >
-                {deleting ? (
-                  <span
-                    className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-[var(--app-text-muted)] border-t-transparent"
-                    aria-hidden
-                  />
-                ) : (
-                  <TrashIcon />
-                )}
-              </button>
-            ) : null}
-          </div>
-
-          {liveOpsKeys.length > 0 ? (
-            <div className="border-t border-[var(--app-border)] px-3 py-2">
-              <LiveOpsPageRowActions pageId={id} keys={liveOpsKeys} />
-            </div>
-          ) : null}
-        </div>
       </article>
+
+      {typeof document !== "undefined" && createPortal(
+        <AnimatePresence>
+          {anchor && (
+            <motion.div
+              key="work-actions"
+              id={actionId}
+              ref={actionPanel}
+              role="group"
+              aria-label={`${tr("操作")} · ${title || tr("無題")}`}
+              initial={{ opacity: 0, y: reduceMotion ? 0 : anchor.above ? 4 : -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: reduceMotion ? 0 : anchor.above ? 4 : -4 }}
+              transition={{ duration: reduceMotion ? 0 : 0.16, ease: "easeOut" }}
+              style={{
+                left: anchor.left,
+                width: anchor.width,
+                maxHeight: anchor.above ? anchor.top - 8 : window.innerHeight - anchor.top - 8,
+                ...(anchor.above ? { bottom: window.innerHeight - anchor.top } : { top: anchor.top }),
+              }}
+              className="fixed z-[120] overflow-y-auto rounded-xl border border-[var(--app-border,#dce7e3)] bg-white p-1.5 text-slate-800 shadow-lg"
+            >
+              <div className="grid gap-0.5">
+                {showPublishSwitch && onTogglePublish ? (
+                  <div className="px-2 py-1">
+                    <AppSwitch
+                      label={tr("公開")}
+                      checked={published}
+                      loading={publishToggling}
+                      onCheckedChange={(next) => void onTogglePublish(id, next ? "published" : "draft")}
+                    />
+                  </div>
+                ) : null}
+                <button type="button" onClick={handleShareClick} className="app-pressable flex min-h-11 w-full items-center gap-2 rounded-lg px-2 text-start text-sm font-semibold hover:bg-slate-50">
+                  <QrLinkIcon className="size-4" />
+                  {tr("送る")}
+                </button>
+                {onDelete ? (
+                  <button
+                    type="button"
+                    onClick={() => { setAnchor(null); onDelete(id); }}
+                    disabled={deleting}
+                    className="app-pressable flex min-h-11 w-full items-center gap-2 rounded-lg px-2 text-start text-sm font-semibold text-rose-700 hover:bg-rose-50"
+                    aria-label={deleting ? tr("削除中") : tr("削除")}
+                  >
+                    {deleting ? (
+                      <span
+                        className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-[var(--app-text-muted)] border-t-transparent"
+                        aria-hidden
+                      />
+                    ) : (
+                      <TrashIcon />
+                    )}
+                    {tr(deleting ? "削除中" : "削除")}
+                  </button>
+                ) : null}
+              </div>
+
+              {liveOpsKeys.length > 0 ? (
+                <div className="border-t border-[var(--app-border)] px-3 py-2">
+                  <LiveOpsPageRowActions pageId={id} keys={liveOpsKeys} />
+                </div>
+              ) : null}
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body,
+      )}
 
       {shareOpen && slug ? (
         <PublishModal

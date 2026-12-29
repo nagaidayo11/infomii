@@ -4511,8 +4511,9 @@ async function assertCanCreatePage(hotelId: string): Promise<void> {
   const plan = resolvePlanTierFromSubscription(sub?.plan);
   const limit = resolveEffectivePageLimit({ plan });
   if (count >= limit) {
-    const error = new Error(formatCreatePageLimitError(plan, limit)) as Error & { code?: string };
+    const error = new Error(formatCreatePageLimitError(plan, limit)) as Error & { code?: string; plan?: typeof plan };
     error.code = PAGE_LIMIT_REACHED;
+    error.plan = plan;
     throw error;
   }
 }

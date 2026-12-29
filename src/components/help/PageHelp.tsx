@@ -23,7 +23,7 @@ export type PageHelpProps = {
   /** Panel horizontal alignment relative to the button */
   align?: "left" | "right";
   /** Compact ? for form field labels */
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
 };
 
 type PanelCoords = {
@@ -182,6 +182,15 @@ export function PageHelp({
             ? "app-button-native inline-flex h-5 w-5 min-h-5 min-w-5 items-center justify-center rounded-full border border-[#e6e8eb] bg-white text-[11px] font-semibold leading-none text-slate-500 transition hover:bg-slate-50 hover:text-slate-700"
             : "app-button-native inline-flex h-9 w-9 min-h-9 min-w-9 items-center justify-center rounded-full border border-[#e6e8eb] bg-white text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
         }
+        style={size === "lg" ? {
+          inlineSize: 44,
+          blockSize: 44,
+          minInlineSize: 44,
+          minBlockSize: 44,
+          padding: 0,
+          borderRadius: "50%",
+          boxSizing: "border-box",
+        } : undefined}
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={a11yLabel}

@@ -3,6 +3,7 @@
 import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 
 import Link from "next/link";
+import { AppPageLoading } from "@/components/app-shell/AppPageLoading";
 import { triggerAnalyticsCsvDownload } from "@/lib/analytics-csv-export";
 import { AnalyticsProGate } from "@/components/dashboard/AnalyticsProGate";
 import { useRouteProgressLoading } from "@/components/app/RouteProgressContext";
@@ -65,12 +66,13 @@ export function AnalyticsView() {
 
   useRouteProgressLoading(dashboard.loading);
 
+  if (!dashboard.bootstrap && dashboard.loading) return <AppPageLoading />;
+
   if (isAppShell) {
     return <AppAnalyticsView {...dashboard} />;
   }
 
   const {
-    bootstrap,
     metrics,
     pageViews,
     dayRange,
@@ -108,26 +110,6 @@ export function AnalyticsView() {
     );
   }
 
-  if (!bootstrap && loading) {
-    return (
-      <div className="app-main-container space-y-6">
-        <header className="app-page-header">
-          <h1 className="app-page-title">{tr("分析ダッシュボード")}</h1>
-          <p className="app-page-subtitle">{tr("データを読み込んでいます")}</p>
-        </header>
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-24 animate-pulse rounded-lg bg-slate-100" />
-          ))}
-        </div>
-        <div className="h-44 animate-pulse rounded-lg bg-slate-100" />
-        <div className="grid gap-6 lg:grid-cols-2">
-          <div className="h-52 animate-pulse rounded-lg bg-slate-100" />
-          <div className="h-52 animate-pulse rounded-lg bg-slate-100" />
-        </div>
-      </div>
-    );
-  }
 
   return (
     <AnalyticsProGate plan={plan ?? "free"}>

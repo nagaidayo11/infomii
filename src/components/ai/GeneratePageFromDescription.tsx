@@ -1,5 +1,8 @@
 "use client";
 
+import { PlanLimitModal } from "@/components/plan-limit/PlanLimitModal";
+import type { PlanLimitTier } from "@/lib/plan-limits";
+import { getCurrentUserHotelRole } from "@/lib/storage";
 import { useSiteText } from "@/components/SiteLanguage";
 
 import { useEffect, useState, type ReactNode } from "react";
@@ -15,6 +18,8 @@ type ApiResponse = {
   cards?: number;
   error?: string;
   details?: string;
+  code?: string;
+  plan?: PlanLimitTier;
   quality?: {
     score?: number;
     missingCoreCards?: string[];
@@ -223,6 +228,7 @@ export function GeneratePageFromDescription({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
+  const [limitPlan, setLimitPlan] = useState<PlanLimitTier | null>(null);
   const isApp = variant === "app";
   const textareaId = isApp ? "ai-desc-app" : "ai-desc";
 
@@ -254,6 +260,15 @@ export function GeneratePageFromDescription({
         setError("ログインが必要です");
         return;
       }
+      if (isApp) {
+        const role = await getCurrentUserHotelRole();
+        if (!role || role === "viewer") {
+          setError(role === "viewer"
+            ? "閲覧権限のため、ページの作成・編集はできません。オーナーに編集権限の付与を依頼してください。"
+            : "ログインが必要です");
+          return;
+        }
+      }
       const res = await fetch("/api/ai/generate-page-from-description", {
         method: "POST",
         headers: {
@@ -264,9 +279,11 @@ export function GeneratePageFromDescription({
       });
       const data = (await res.json()) as ApiResponse;
       if (!res.ok) {
-        const msg = data.details ?? data.error ?? "生成に失敗しました";
-        const withStatus = `${msg} (HTTP ${res.status})`;
-        setError(res.status === 503 ? `${withStatus}（OPENAI_API_KEY を設定してください）` : withStatus);
+        if (data.code === "PAGE_LIMIT_REACHED") {
+          setLimitPlan(data.plan ?? "free");
+        } else {
+          setError(res.status >= 500 ? "しばらくしてからもう一度お試しください。" : data.error ?? "生成に失敗しました");
+        }
         return;
       }
       const pageId = data.page_id ?? data.pageId;
@@ -396,6 +413,7 @@ export function GeneratePageFromDescription({
           </button>
         </div>
       </form>
+      <PlanLimitModal open={limitPlan !== null} currentPlan={limitPlan ?? undefined} onClose={() => setLimitPlan(null)} />
       {mounted &&
         loading &&
         createPortal(

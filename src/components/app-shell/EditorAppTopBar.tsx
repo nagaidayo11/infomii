@@ -58,8 +58,8 @@ function ShareArrowIcon({ className }: { className?: string }) {
 
 function AppSheetSection({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="app-sheet-section">
-      <p className="app-sheet-section-label">{label}</p>
+    <div className="app-sheet-section" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 6, padding: "7px 9px" }}>
+      <p className="app-sheet-section-label" style={{ gridColumn: "1 / -1", padding: 3 }}>{label}</p>
       {children}
     </div>
   );
@@ -179,37 +179,18 @@ export function EditorAppTopBar({
               exit={{ opacity: 0 }}
               transition={{ duration: reduceMotion ? 0 : 0.15 }}
             >
-              {tr(saveHint)}
+              {publishNotice === "unpublished_changes" ? tr("未反映") : tr(saveHint)}
             </motion.span>
           </AnimatePresence>
         </div>
       </div>
 
       <div className="flex shrink-0 items-center justify-end gap-1">
-        <SiteLanguageSwitcher />
-        {publishNotice === "unpublished_changes" ? (
-          <span
-            className="rounded-full bg-amber-300 px-1.5 py-0.5 text-[10px] font-bold text-amber-950 shadow-sm"
-            title={tr("未反映の変更があります。プレビュー・QR・公開更新で反映できます")}
-            role="status"
-          >
-            {tr("未反映")}
-          </span>
-        ) : null}
-        {publishNotice === "draft_off" ? (
-          <span
-            className="rounded-full bg-amber-300/90 px-1.5 py-0.5 text-[10px] font-semibold text-amber-950"
-            title={tr("公開OFFです。ONにすると送れます")}
-            role="status"
-          >
-            OFF
-          </span>
-        ) : null}
+        <SiteLanguageSwitcher className="editor-app-language" onDark />
         {canTogglePublish ? (
           <AppSwitch
             variant="on-dark"
             compact
-            label={tr("公開")}
             checked={publishToggleChecked}
             loading={publishToggleLoading}
             disabled={publishing}
@@ -257,6 +238,11 @@ export function EditorAppTopBar({
         onClose={() => setMoreOpen(false)}
         title={tr("その他の操作")}
         panelClassName="app-bottom-sheet-panel--topbar-actions"
+        headerTrailing={
+          <button type="button" className="app-pressable min-h-11 px-2 text-sm font-semibold" onClick={() => setMoreOpen(false)}>
+            {tr("閉じる")}
+          </button>
+        }
       >
         {saveError ? (
           <div className="border-b border-[var(--app-border)] px-3 py-2 text-sm text-rose-600">
@@ -276,23 +262,19 @@ export function EditorAppTopBar({
           </div>
         ) : null}
 
-        {showPublishActionButton ? (
+        {showPublishActionButton && !publishUpToDate ? (
           <AppSheetSection label={tr("公開")}>
             <button
               type="button"
               role="menuitem"
-              disabled={publishing || qrPreparing || publishUpToDate}
-              title={publishUpToDate ? tr("反映する変更はありません") : undefined}
+              disabled={publishing || qrPreparing}
               className={
                 "app-sheet-action app-sheet-action--primary" +
                 (publishNotice === "unpublished_changes"
                   ? " !bg-emerald-600 !text-white"
-                  : publishUpToDate
-                    ? " !cursor-not-allowed !bg-slate-100 !text-slate-400"
-                    : "")
+                  : "")
               }
               onClick={() => {
-                if (publishUpToDate) return;
                 setMoreOpen(false);
                 onPublish();
               }}
@@ -334,7 +316,7 @@ export function EditorAppTopBar({
         </AppSheetSection>
 
         {onOpenPageSettings || onRenamePageTitle || onBulkFont || (liveOpsQuickLinks && liveOpsQuickLinks.length > 0) ? (
-          <AppSheetSection label={tr("ページ")}>
+          <AppSheetSection label={tr("ページ設定")}>
             {onOpenPageSettings ? (
               <button
                 type="button"

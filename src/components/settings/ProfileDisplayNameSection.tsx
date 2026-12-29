@@ -1,5 +1,6 @@
 "use client";
 
+import { AppPageLoading } from "@/components/app-shell/AppPageLoading";
 import { useSiteText } from "@/components/SiteLanguage";
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
@@ -11,13 +12,13 @@ import { getBrowserSupabaseClient } from "@/lib/supabase-browser";
 import { useAuth } from "@/components/auth-provider";
 import { dispatchProfileDisplayNameUpdated } from "@/lib/use-profile-display-name";
 
-export function ProfileDisplayNameSection() {
+export function ProfileDisplayNameSection({ initialValue }: { initialValue?: string } = {}) {
   const tr = useSiteText();
   const { isAppShell } = useClientShell();
   const { user } = useAuth();
   const userId = user?.id;
-  const [value, setValue] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [value, setValue] = useState(initialValue ?? "");
+  const [loading, setLoading] = useState(initialValue === undefined);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
   const [messageTone, setMessageTone] = useState<"success" | "error">("success");
@@ -41,9 +42,10 @@ export function ProfileDisplayNameSection() {
   }, [userId]);
 
   useEffect(() => {
+    if (initialValue !== undefined) return;
     const task = window.setTimeout(() => void load(), 0);
     return () => window.clearTimeout(task);
-  }, [load]);
+  }, [initialValue, load]);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -83,7 +85,7 @@ export function ProfileDisplayNameSection() {
     return (
       <AppSettingsCard className="app-settings-profile-card">
         {loading ? (
-          <div className="app-shell-skeleton h-11 rounded-xl" aria-label={tr("読み込み中")} />
+          <AppPageLoading fill={false} />
         ) : (
           <form onSubmit={(ev) => void handleSubmit(ev)} className="app-settings-profile-form">
             <span className="app-settings-row-icon">
@@ -131,7 +133,7 @@ export function ProfileDisplayNameSection() {
         {tr("ダッシュボードの挨拶と、右上アカウントメニューに表示されます。")}
       </p>
       {loading ? (
-        <div className="app-settings-loading mt-3 app-shell-skeleton h-12 rounded-xl" aria-label={tr("読み込み中")} />
+        <AppPageLoading fill={false} />
       ) : (
         <form onSubmit={(ev) => void handleSubmit(ev)} className="mt-4 space-y-3">
           <div>

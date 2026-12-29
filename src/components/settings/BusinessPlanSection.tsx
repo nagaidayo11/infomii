@@ -100,6 +100,20 @@ export function BusinessPlanSection({
     setNativeIapReady(isNativeIapAvailable());
   }, []);
 
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("interval") === "yearly") {
+      setBillingInterval("yearly");
+    }
+  }, []);
+
+  useEffect(() => {
+    if (subscription === undefined) return;
+    const target = window.location.hash.slice(1);
+    if (target !== "billing-plan-pro" && target !== "billing-plan-business") return;
+    const frame = requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView({ block: "center" }));
+    return () => cancelAnimationFrame(frame);
+  }, [subscription]);
+
   const plan = subscription?.plan ?? "free";
   const billingProvider = subscription?.billingProvider ?? null;
   const isAppleBilling = billingProvider === "apple" || Boolean(subscription?.hasAppleSubscription);
@@ -798,6 +812,7 @@ export function BusinessPlanSection({
             </ul>
           </div>
           <div
+            id="billing-plan-pro"
             {...tierSelectProps(selectProTier)}
             className={
               isAppLayout
@@ -832,6 +847,7 @@ export function BusinessPlanSection({
             </ul>
           </div>
           <div
+            id="billing-plan-business"
             {...tierSelectProps(selectBusinessTier)}
             className={
               isAppLayout

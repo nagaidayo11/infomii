@@ -11,8 +11,11 @@ import {
   listTemplates,
   getTemplateWithCards,
   createPageFromTemplate,
+  PAGE_LIMIT_REACHED,
   type TemplateRow,
 } from "@/lib/storage";
+import type { PlanLimitTier } from "@/lib/plan-limits";
+import { PlanLimitModal } from "@/components/plan-limit/PlanLimitModal";
 import { TemplateCard } from "@/components/saas/TemplateCard";
 import { PageHelp } from "@/components/help/PageHelp";
 import { PAGE_HELP } from "@/lib/page-help-content";
@@ -344,7 +347,10 @@ export default function TemplatesPage() {
   const [usingId, setUsingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [previewTemplate, setPreviewTemplate] = useState<TemplateRow | null>(null);
+  const [limitPlan, setLimitPlan] = useState<PlanLimitTier>();
+  const [limitOpen, setLimitOpen] = useState(false);
   const [previewLoading, setPreviewLoading] = useState(false);
+  const [showPreviewWait, setShowPreviewWait] = useState(false);
   const [mounted, setMounted] = useState(false);
   const pendingCategoryScrollRef = useRef<string | null>(null);
   const previewRequestIdRef = useRef(0);
@@ -550,7 +556,13 @@ export default function TemplatesPage() {
         router.push(`/editor/${pageId}?from=template${isAppShell ? "&client=app" : "&focus=hero"}`);
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : "ページの作成に失敗しました");
+      const failure = e as { code?: string; plan?: PlanLimitTier } | null;
+      if (failure?.code === PAGE_LIMIT_REACHED) {
+        setLimitPlan(failure.plan);
+        setLimitOpen(true);
+      } else {
+        setError("ページの作成に失敗しました");
+      }
     } finally {
       setUsingId(null);
     }
@@ -632,6 +644,26 @@ export default function TemplatesPage() {
       clientShell={clientShell}
       framed={!isAppShell}
     />
+  ) : null;
+
+  const previewWaiting = previewLoading || Boolean(previewTemplate && !previewRevealed);
+  useEffect(() => {
+    if (!previewWaiting) return;
+    const timer = window.setTimeout(() => setShowPreviewWait(true), 450);
+    return () => {
+      window.clearTimeout(timer);
+      setShowPreviewWait(false);
+    };
+  }, [previewWaiting]);
+
+  const previewWait = mounted && previewWaiting && showPreviewWait ? createPortal(
+    <div className="fixed inset-x-0 bottom-24 z-[99] flex justify-center px-4">
+      <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm shadow-lg">
+        <span role="status">{tr("読み込み中")}</span>
+        <button type="button" className="min-h-10 px-2 font-semibold" onClick={closePreview}>{tr("閉じる")}</button>
+      </div>
+    </div>,
+    document.body,
   ) : null;
 
   const previewDialog =
@@ -801,7 +833,7 @@ export default function TemplatesPage() {
         <AppTabPage
           title={tr("テンプレート")}
           description={tr("旅行・推し活・おでかけ。近い型からすぐ始められます。")}
-          className="pb-4"
+          className="app-content-together pb-4"
           contentClassName="space-y-4"
         >
           <AppSection revealDelay={0}>
@@ -887,7 +919,9 @@ export default function TemplatesPage() {
             )}
           </div>
         </AppTabPage>
-        {mounted && previewTemplate ? previewDialog : null}
+        {previewWait}
+        {previewDialog}
+        <PlanLimitModal currentPlan={limitPlan} open={limitOpen} onClose={() => setLimitOpen(false)} />
       </>
     );
   }
@@ -1012,8 +1046,9 @@ export default function TemplatesPage() {
         <Link href="/dashboard/pages" className="hover:text-slate-600">{tr("ページ一覧")}</Link>
       </p>
 
+      {previewWait}
       {previewDialog}
-
+      <PlanLimitModal currentPlan={limitPlan} open={limitOpen} onClose={() => setLimitOpen(false)} />
     </div>
   );
 }

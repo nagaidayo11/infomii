@@ -1,12 +1,14 @@
 "use client";
 
+import { PlanLimitModal } from "@/components/plan-limit/PlanLimitModal";
+import type { PlanLimitTier } from "@/lib/plan-limits";
 import { useSiteText } from "@/components/SiteLanguage";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { getBrowserSupabaseClient } from "@/lib/supabase-browser";
 
-type ApiResponse = { page_id?: string; pageId?: string; error?: string; details?: string; message?: string };
+type ApiResponse = { page_id?: string; pageId?: string; error?: string; code?: string; plan?: PlanLimitTier };
 type ImportSource = "pdf" | "website";
 
 export function GeneratePageFromUrl({ className = "" }: { className?: string }) {
@@ -15,6 +17,7 @@ export function GeneratePageFromUrl({ className = "" }: { className?: string }) 
   const [source, setSource] = useState<ImportSource>("pdf");
   const [url, setUrl] = useState("");
   const [file, setFile] = useState<File | null>(null);
+  const [limitPlan, setLimitPlan] = useState<PlanLimitTier | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -60,7 +63,11 @@ export function GeneratePageFromUrl({ className = "" }: { className?: string }) 
       });
       const data = await response.json() as ApiResponse;
       if (!response.ok) {
-        setError(data.details ?? data.error ?? data.message ?? tr("取り込みに失敗しました"));
+        if (data.code === "PAGE_LIMIT_REACHED") {
+          setLimitPlan(data.plan ?? "free");
+        } else {
+          setError(response.status >= 500 ? "しばらくしてからもう一度お試しください。" : data.error ?? "取り込みに失敗しました");
+        }
         return;
       }
       const pageId = data.page_id ?? data.pageId;
@@ -69,8 +76,8 @@ export function GeneratePageFromUrl({ className = "" }: { className?: string }) 
         return;
       }
       router.push(`/editor/${pageId}`);
-    } catch (caught) {
-      setError(caught instanceof Error ? caught.message : tr("エラーが発生しました"));
+    } catch {
+      setError("取り込みに失敗しました");
     } finally {
       setLoading(false);
     }
@@ -155,6 +162,7 @@ export function GeneratePageFromUrl({ className = "" }: { className?: string }) 
           </button>
         </div>
       </form>
+      <PlanLimitModal open={limitPlan !== null} currentPlan={limitPlan ?? undefined} onClose={() => setLimitPlan(null)} />
     </section>
   );
 }

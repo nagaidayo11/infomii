@@ -36,6 +36,7 @@ import {
   RecentFacilityActivity,
   type FacilityActivityItem,
 } from "./RecentFacilityActivity";
+import { AppPageLoading } from "@/components/app-shell/AppPageLoading";
 import { useProfileDisplayName } from "@/lib/use-profile-display-name";
 import { formatDisplayNameWithSan } from "@/lib/user-label";
 import { listLiveOpsKeysByPageIds, type LiveOpsKey } from "@/lib/editor/live-ops";
@@ -255,6 +256,10 @@ function DashboardViewWeb() {
   const topPages = viewMetrics?.pageStats?.filter((page) => page.views > 0).slice(0, 5) ?? [];
   const topPageMax = Math.max(1, ...topPages.map((page) => page.views));
 
+  if ((loading && !bootstrap) || (!bootstrap?.hotelName && !profileLoaded)) {
+    return <AppPageLoading />;
+  }
+
   return (
     <div className="app-main-container space-y-6">
       {inviteNotice ? (
@@ -272,7 +277,7 @@ function DashboardViewWeb() {
 
       <header className="app-page-header flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
-          {!loading && bootstrap?.hotelName ? (
+          {bootstrap?.hotelName ? (
             <p className="truncate text-sm font-medium text-slate-600" title={bootstrap.hotelName}>
               {bootstrap.hotelName}
             </p>
@@ -282,7 +287,7 @@ function DashboardViewWeb() {
           <div className="flex items-start gap-2">
             <h1
               className={
-                (!loading && bootstrap?.hotelName) || (profileLoaded && greetingName)
+                (bootstrap?.hotelName) || (profileLoaded && greetingName)
                   ? "mt-1 app-page-title"
                   : "app-page-title"
               }

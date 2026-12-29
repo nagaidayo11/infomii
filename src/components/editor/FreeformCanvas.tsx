@@ -17,12 +17,13 @@ import {
 } from "react";
 import { Rnd } from "react-rnd";
 import { CardRenderer } from "@/components/cards/CardRenderer";
+import { CanvasBlockActions } from "@/components/app-shell/CanvasBlockActions";
 import { CardEditProvider } from "@/components/cards/card-inline-edit";
 import { ClientShellContext } from "@/components/app-shell/ClientShellProvider";
 import { useClientShell } from "@/components/app-shell/useClientShell";
 import { guestCardColumnMaxWidthPx, GUEST_PAGE_MAIN_PADDING_X_PX } from "@/lib/guest-page-layout";
 import { isCardFullBleed } from "@/lib/editor/card-width-mode";
-import { reorderCardsAtTargetY } from "@/lib/freeform-stack";
+import { moveCardInStack, reorderCardsAtTargetY } from "@/lib/freeform-stack";
 import { cardHeightSignature, contentAwareDefaultHeight } from "@/lib/editor/card-list-height";
 import { GuestBottomTabBar } from "@/components/guest/GuestBottomTabBar";
 import { GuestHamburgerMenu } from "@/components/guest/GuestHamburgerMenu";
@@ -1178,6 +1179,11 @@ export function FreeformCanvas({
     800,
     Array.from(stackLayout.values()).reduce((max, box) => Math.max(max, box.y + box.h + 32), 0),
   );
+  const orderedCards = unframed && selectedCardId
+    ? [...cards].sort((a, b) => a.order - b.order)
+    : [];
+  const selectedIndex = orderedCards.findIndex((card) => card.id === selectedCardId);
+  const selected = orderedCards[selectedIndex];
   const frameWidth = unframed ? EDITOR_APP_FRAME_WIDTH : EDITOR_WEB_FRAME_WIDTH;
 
   return (
@@ -1189,7 +1195,7 @@ export function FreeformCanvas({
       tabIndex={-1}
       onClick={() => onSelectCard(null)}
     >
-      <div className="editor-canvas-outer flex h-full min-h-0 min-w-0 flex-1 justify-center overflow-hidden bg-slate-200/80">
+      <div className="editor-canvas-outer flex h-full min-h-0 min-w-0 flex-1 justify-center overflow-hidden bg-slate-200/80" style={unframed ? { position: "relative" } : undefined}>
         <PhoneDeviceFrame
           width={frameWidth}
           fillHeight
@@ -1379,6 +1385,7 @@ export function FreeformCanvas({
                   }
                   onPointerDown={(e) => {
                     e.stopPropagation();
+                    if (unframed && e.target instanceof Element && e.target.closest("input, textarea, [contenteditable=true]")) return;
                     if (unframed) {
                       window.getSelection()?.removeAllRanges();
                     }
@@ -1398,6 +1405,7 @@ export function FreeformCanvas({
                     if (!appReorderState && pending?.input !== "touch") clearLongPress();
                   }}
                   onTouchStart={(e) => {
+                    if (e.target instanceof Element && e.target.closest("input, textarea, [contenteditable=true]")) return;
                     startAppTouchLongPressReorder(card, idx, e);
                   }}
                   onTouchMove={(e) => {
@@ -1495,9 +1503,22 @@ export function FreeformCanvas({
           </div>
           </div>
         </PhoneDeviceFrame>
+        {unframed && clientShell.isAppShell && selected && onReorderCards && !appReorderState && !absorbingCardId ? (
+          <CanvasBlockActions
+            key={selected.id}
+            card={selected}
+            canUp={selectedIndex > 0}
+            canDown={selectedIndex < orderedCards.length - 1}
+            onMove={(direction) => {
+              const next = moveCardInStack(cards, selected.id, direction < 0 ? "up" : "down", contentWidth);
+              if (next) onReorderCards(next);
+            }}
+          />
+        ) : null}
         {unframed && appReorderState ? (
           <div
             ref={appTrashRef}
+            style={{ position: "absolute", right: "max(0.75rem, env(safe-area-inset-right, 0px))", bottom: "0.55rem" }}
             className={
               "app-editor-drag-trash " +
               (appTrashActive ? "app-editor-drag-trash--active" : "")

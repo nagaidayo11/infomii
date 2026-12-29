@@ -9,6 +9,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useAuth } from "@/components/auth-provider";
 import { APP_NAV_ITEMS } from "./app-nav-items";
+import { InfomiiLoader } from "@/components/brand/InfomiiLoader";
 import { useProfileDisplayName } from "@/lib/use-profile-display-name";
 import { getAvatarInitials } from "@/lib/user-label";
 
@@ -47,7 +48,7 @@ export function Topbar({ title: _title, subtitle: _subtitle, actions, onOpenMobi
   const lang = useSiteLanguage();
   const pathname = usePathname();
   const { user, signOut } = useAuth();
-  const { displayName } = useProfileDisplayName();
+  const { displayName, loaded: profileLoaded } = useProfileDisplayName();
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuPos, setMenuPos] = useState({ top: 0, right: 0 });
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -114,7 +115,7 @@ export function Topbar({ title: _title, subtitle: _subtitle, actions, onOpenMobi
         >
           <div className="border-b border-slate-100 px-3 py-2">
             <p className="truncate text-xs font-medium text-slate-500">{tr("ログイン中")}</p>
-            {displayName ? (
+            {!profileLoaded ? <div className="w-20"><InfomiiLoader /></div> : displayName ? (
               <>
                 <p className="truncate text-sm font-semibold text-slate-900">{displayName}</p>
                 {email ? <p className="truncate text-xs text-slate-500">{email}</p> : null}
@@ -202,7 +203,11 @@ export function Topbar({ title: _title, subtitle: _subtitle, actions, onOpenMobi
           aria-haspopup="true"
           aria-label={displayName ? (lang === "ja" ? `${displayName}${tr("のメニュー")}` : `${displayName} ${tr("のメニュー")}`) : tr("ユーザーメニュー")}
         >
-          {initials}
+          {profileLoaded ? initials : (
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <circle cx="12" cy="8" r="3" /><path d="M5 20a7 7 0 0 1 14 0" />
+            </svg>
+          )}
         </button>
       </div>
       {userMenu}

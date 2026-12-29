@@ -2152,5 +2152,83 @@
     "언어 선택",
     "选择语言",
     "選擇語言"
+  ],
+  "どの案内がよく読まれているか確認": [
+    "See which guides guests read most",
+    "투숙객이 가장 많이 보는 안내 확인",
+    "了解住客最常查看哪些指南",
+    "了解住客最常查看哪些指南"
+  ],
+  "お知らせを流したり、クーポンを載せたりできる": [
+    "Show scrolling announcements and add coupons",
+    "흐르는 공지와 쿠폰을 안내 페이지에 추가",
+    "添加滚动公告和优惠券",
+    "加入跑馬燈公告和優惠券"
+  ],
+  "朝食や夜の案内を時間帯に合わせて切り替え": [
+    "Show breakfast or evening information at the right time",
+    "시간대에 맞춰 조식 안내와 저녁 안내 전환",
+    "按时段切换早餐和夜间指南",
+    "按時段切換早餐與夜間指南"
+  ],
+  "閲覧データをCSVで共有し、公開前にチームで確認": [
+    "Share view data as a CSV and review pages with your team before publishing",
+    "조회 데이터를 CSV로 공유하고 게시 전에 팀에서 검토",
+    "以 CSV 分享浏览数据，并在发布前由团队审核",
+    "以 CSV 分享瀏覽資料，並在發布前由團隊審核"
+  ],
+  "朝食・館内施設などの案内を分けて、読まれ方を確認": [
+    "Create separate guides for breakfast and facilities, and see which ones guests read",
+    "조식과 시설 안내를 페이지별로 나누고 조회 현황을 확인",
+    "分别制作早餐和设施指南，了解住客的浏览情况",
+    "分別製作早餐與設施指南，瞭解住客的瀏覽情形"
+  ],
+  "海外のゲストに母語で案内し、スタッフと更新を分担": [
+    "Welcome international guests in their language and share updates across your team",
+    "해외 투숙객에게 모국어로 안내하고 직원과 업데이트 업무 분담",
+    "用住客的语言提供指南，并与员工分担更新工作",
+    "用住客的語言提供指南，並與員工分擔更新工作"
+  ],
+  "QR閲覧分析（QR経由・ページ別の閲覧数）": [
+    "QR analytics (views from QR codes and views by page)",
+    "QR 조회 분석(QR 유입 및 페이지별 조회수)",
+    "二维码访问分析（扫码访问量和各页面浏览量）",
+    "QR 碼瀏覽分析（掃碼瀏覽量及各頁瀏覽量）"
+  ],
+  "スクロール告知・クーポン掲載": [
+    "Scrolling announcements and coupons",
+    "스크롤 공지 및 쿠폰 게시",
+    "滚动公告和优惠券展示",
+    "跑馬燈公告與優惠券刊登"
+  ],
+  "ゲスト用メニュー（最大5項目）": [
+    "Guest navigation (up to 5 items)",
+    "투숙객 메뉴(최대 5개 항목)",
+    "住客导航（最多 5 项）",
+    "住客導覽（最多 5 項）"
+  ],
+  "案内の自動翻訳・ゲストの言語切り替え": [
+    "Automatic guide translation and a guest language switcher",
+    "안내 자동 번역 및 투숙객 언어 전환",
+    "指南自动翻译及住客语言切换",
+    "指南自動翻譯與住客語言切換"
+  ],
+  "チーム招待・編集と公開承認の役割分担": [
+    "Team invitations and separate editing and publishing approval roles",
+    "팀 초대 및 편집·게시 승인 역할 분리",
+    "邀请团队成员并区分编辑和发布审批角色",
+    "邀請團隊成員並區分編輯及發布審核角色"
+  ],
+  "時間指定表示（朝食・夜間の案内を自動切り替え）": [
+    "Scheduled content (automatically switch breakfast and evening information)",
+    "예약 표시(조식·야간 안내 자동 전환)",
+    "定时显示（自动切换早餐和夜间指南）",
+    "定時顯示（自動切換早餐與夜間指南）"
+  ],
+  "閲覧データのCSV出力": [
+    "Export viewing data as CSV",
+    "조회 데이터 CSV 내보내기",
+    "导出浏览数据为 CSV",
+    "將瀏覽資料匯出為 CSV"
   ]
 }

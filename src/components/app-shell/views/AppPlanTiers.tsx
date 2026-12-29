@@ -86,6 +86,7 @@ function PlanRow({
 
   return (
     <div
+      id={`billing-plan-${plan}`}
       {...(selectable ? tierSelectProps(onSelect) : {})}
       className={
         "app-plan-row" +

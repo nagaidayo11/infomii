@@ -1,5 +1,6 @@
 "use client";
 
+import { AppPageLoading } from "@/components/app-shell/AppPageLoading";
 import { useSiteText } from "@/components/SiteLanguage";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -90,15 +91,18 @@ export function AccountAuthLinkSection() {
       setChecking(false);
       return;
     }
-    const { data } = await client.auth.getUser();
-    setGoogleLinked(hasGoogleIdentity(data.user ?? null));
-    setChecking(false);
+    try {
+      const { data } = await client.auth.getUser();
+      setGoogleLinked(hasGoogleIdentity(data.user ?? null));
+    } finally {
+      setChecking(false);
+    }
   }, []);
 
   useEffect(() => {
     // Process a callback once, after the router has settled (including Strict Mode remounts).
     const task = window.setTimeout(() => {
-      void refreshLinkState();
+      void refreshLinkState().catch(() => {});
       const error = searchParams.get("error_description") ?? searchParams.get("error");
       if (!error && searchParams.get("link") !== "google") return;
       const linked = !error && window.localStorage.getItem(GOOGLE_LINK_INTENT_KEY) === "google_link";
@@ -232,8 +236,10 @@ export function AccountAuthLinkSection() {
     setUnlinkPassword("");
     setMessageTone("success");
     setMessage("Google連携を解除しました。");
-    void refreshLinkState();
+    void refreshLinkState().catch(() => {});
   }
+
+  if (checking) return <AppPageLoading fill={false} />;
 
   return (
     <>
@@ -259,7 +265,10 @@ export function AccountAuthLinkSection() {
               <span className="app-settings-row-icon">
                 <AppSettingsIconEmail size={22} />
               </span>
-              <p className="text-sm font-medium text-slate-700">{tr("メールログイン")}</p>
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-slate-700">{tr("メールログイン")}</p>
+                {user?.email ? <p className="mt-0.5 break-all text-xs text-slate-600" dir="ltr">{user.email}</p> : null}
+              </div>
             </div>
             <span
               className={
@@ -279,9 +288,7 @@ export function AccountAuthLinkSection() {
               </span>
               <p className="text-sm font-medium text-slate-700">{tr("Googleログイン")}</p>
             </div>
-            {checking ? (
-              <span className="text-xs text-slate-500">{tr("確認中...")}</span>
-            ) : googleLinked ? (
+            {googleLinked ? (
               <span
                 className={
                   isAppShell

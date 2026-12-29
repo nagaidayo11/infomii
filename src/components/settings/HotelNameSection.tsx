@@ -1,5 +1,6 @@
 "use client";
 
+import { AppPageLoading } from "@/components/app-shell/AppPageLoading";
 import { useSiteText } from "@/components/SiteLanguage";
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
@@ -11,12 +12,12 @@ import { getCurrentHotelName, updateCurrentHotelName } from "@/lib/storage";
 import { hasSupabaseEnv } from "@/lib/supabase-config";
 import { dispatchHotelNameUpdated } from "@/lib/use-hotel-name";
 
-export function HotelNameSection() {
+export function HotelNameSection({ initialValue }: { initialValue?: string } = {}) {
   const tr = useSiteText();
   const { isAppShell } = useClientShell();
   const { user } = useAuth();
-  const [value, setValue] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [value, setValue] = useState(initialValue ?? "");
+  const [loading, setLoading] = useState(initialValue === undefined);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
   const [messageTone, setMessageTone] = useState<"success" | "error">("success");
@@ -38,8 +39,9 @@ export function HotelNameSection() {
   }, [user?.id]);
 
   useEffect(() => {
+    if (initialValue !== undefined) return;
     void load();
-  }, [load]);
+  }, [initialValue, load]);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -68,7 +70,7 @@ export function HotelNameSection() {
     return (
       <AppSettingsCard className="app-settings-profile-card">
         {loading ? (
-          <div className="app-shell-skeleton h-11 rounded-xl" aria-label={tr("読み込み中")} />
+          <AppPageLoading fill={false} />
         ) : (
           <form onSubmit={(ev) => void handleSubmit(ev)} className="app-settings-profile-form">
             <span className="app-settings-row-icon">
@@ -116,7 +118,7 @@ export function HotelNameSection() {
         {tr("サイドバーやダッシュボードに表示され、チーム運用の単位になります。")}
       </p>
       {loading ? (
-        <div className="app-settings-loading mt-3 app-shell-skeleton h-12 rounded-xl" aria-label={tr("読み込み中")} />
+        <AppPageLoading fill={false} />
       ) : (
         <form onSubmit={(ev) => void handleSubmit(ev)} className="mt-4 space-y-3">
           <div>

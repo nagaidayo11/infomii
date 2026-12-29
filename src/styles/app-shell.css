@@ -1689,9 +1689,6 @@
 }
 
 [data-client-shell="app"] .app-editor-drag-trash {
-  position: fixed;
-  right: 1.65rem;
-  bottom: calc(3.85rem + var(--infomii-safe-bottom-fallback, env(safe-area-inset-bottom, 0px)));
   z-index: 260;
   display: inline-flex;
   width: 3.85rem;
@@ -2796,7 +2793,7 @@
 }
 
 [data-client-shell="app"] .app-status-dot--draft {
-  background-color: color-mix(in srgb, var(--app-text-muted) 70%, transparent);
+  background-color: #d97706;
 }
 
 [data-client-shell="app"] .app-switch {
@@ -5497,6 +5494,12 @@
 
 [data-client-shell="app"] .app-dialog-body {
   padding-top: 0.25rem;
+}
+
+[data-client-shell="app"] .app-dialog-actions--centered .app-sheet-action {
+  justify-content: center;
+  padding-inline: 0.5rem;
+  text-align: center;
 }
 
 [data-client-shell="app"] .app-dialog-message {

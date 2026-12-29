@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSiteText } from "@/components/SiteLanguage";
 import { SiteLanguageSwitcher } from "@/components/SiteLanguageSwitcher";
 
@@ -19,21 +19,56 @@ import { AppSettingsSignOutSection } from "../AppSettingsSignOutSection";
 import { AppShellLink } from "../AppShellLink";
 import { AppSettingsShell } from "./AppSettingsShell";
 import { PageHelp } from "@/components/help/PageHelp";
-import { AppFeatureIconLanguage } from "../icons/AppFeatureIcons";
 import { AppBottomSheet } from "../primitives/AppBottomSheet";
-import {
-  AppSettingsIconAccount,
-  AppSettingsIconDelete,
-  AppSettingsIconLegal,
-  AppSettingsIconNotifications,
-  AppSettingsIconProfile,
-  AppSettingsIconRestore,
-  AppSettingsIconSubscribe,
-  AppSettingsIconSupport,
-} from "../icons/AppSettingsIcons";
+import { MyPageIcon, type MyPageIconName } from "../icons/MyPageIcon";
 import { PAGE_HELP } from "@/lib/page-help-content";
 
-const menuCard = "app-pressable flex h-full min-h-24 w-full min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] px-2 py-3 text-center text-sm font-semibold text-[var(--app-text)] no-underline focus-visible:outline-2 focus-visible:outline-offset-2";
+import { AppPageLoading } from "../AppPageLoading";
+import { useProfileDisplayName } from "@/lib/use-profile-display-name";
+import { getCurrentHotelName } from "@/lib/storage";
+
+function AccountDisplaySettings() {
+  const tr = useSiteText();
+  const { loaded, displayName } = useProfileDisplayName();
+  const [hotelName, setHotelName] = useState<string | undefined>();
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    const timeout = window.setTimeout(() => {
+      active = false;
+      setFailed(true);
+    }, 8000);
+    void getCurrentHotelName().then((name) => {
+      if (active) setHotelName(name ?? "");
+    }).catch(() => {
+      if (active) setFailed(true);
+    }).finally(() => window.clearTimeout(timeout));
+    return () => {
+      active = false;
+      window.clearTimeout(timeout);
+    };
+  }, [attempt]);
+
+  if (failed) return (
+    <div className="space-y-2 p-4">
+      <p role="alert">{tr("読み込みに失敗しました")}</p>
+      <button type="button" className="min-h-11 font-semibold" onClick={() => { setFailed(false); setAttempt((n) => n + 1); }}>
+        {tr("再読み込み")}
+      </button>
+    </div>
+  );
+  if (!loaded || hotelName === undefined) return <AppPageLoading />;
+  return (
+    <>
+      <HotelNameSection initialValue={hotelName} />
+      <ProfileDisplayNameSection initialValue={displayName ?? ""} />
+    </>
+  );
+}
+
+const menuCard = "craft-settings-tile app-pressable flex h-full min-h-24 w-full min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] px-2 py-3 text-center text-sm font-semibold text-[var(--app-text)] no-underline focus-visible:outline-2 focus-visible:outline-offset-2";
 
 export function AppSettingsPage() {
   const tr = useSiteText();
@@ -42,8 +77,7 @@ export function AppSettingsPage() {
 
   const settingsSections = (
     <>
-      <HotelNameSection />
-      <ProfileDisplayNameSection />
+      <AccountDisplaySettings />
       {!isAppShell ? <BusinessPlanSection /> : null}
       <AccountAuthLinkSection />
       <BusinessAuditLogExport />
@@ -51,19 +85,18 @@ export function AppSettingsPage() {
   );
 
   if (isAppShell) {
-    const menu = [
-      { key: "profile", title: tr("アカウント表示"), icon: AppSettingsIconProfile, content: <><HotelNameSection /><ProfileDisplayNameSection /></> },
-      { key: "account", title: tr("アカウント"), icon: AppSettingsIconAccount, content: <AccountAuthLinkSection /> },
-      { key: "billing", title: tr("プラン"), icon: AppSettingsIconSubscribe, href: "/settings/billing" },
-      { key: "notifications", title: tr("プッシュ通知"), icon: AppSettingsIconNotifications, content: <AppSettingsPushSection /> },
-      { key: "language", title: tr("言語"), icon: AppFeatureIconLanguage, content: <SiteLanguageSwitcher /> },
-      { key: "contact", title: tr("ご意見・ご相談"), icon: AppSettingsIconSupport, href: "/contact" },
-      { key: "legal", title: tr("サポート"), icon: AppSettingsIconLegal, content: <AppSettingsLegalSection /> },
-      { key: "store", title: "App Store", icon: AppSettingsIconRestore, content: <AppSettingsRestorePurchasesSection /> },
+    const menu: { key: MyPageIconName; title: string; href?: string; content?: React.ReactNode; footer?: string }[] = [
+      { key: "profile", title: tr("アカウント表示"), content: <AccountDisplaySettings /> },
+      { key: "account", title: tr("アカウント"), content: <AccountAuthLinkSection /> },
+      { key: "billing", title: tr("プラン"), href: "/settings/billing" },
+      { key: "notifications", title: tr("プッシュ通知"), content: <AppSettingsPushSection /> },
+      { key: "language", title: tr("言語"), content: <SiteLanguageSwitcher /> },
+      { key: "contact", title: tr("ご意見・ご相談"), href: "/contact" },
+      { key: "legal", title: tr("サポート"), content: <AppSettingsLegalSection /> },
+      { key: "store", title: "App Store", content: <AppSettingsRestorePurchasesSection /> },
       {
         key: "delete",
         title: tr("危険な操作"),
-        icon: AppSettingsIconDelete,
         footer: tr("削除するとワークスペースのデータにアクセスできなくなります。有料プランは先に解約してください。"),
         content: <AppSettingsAccountDeleteSection />,
       },
@@ -73,10 +106,10 @@ export function AppSettingsPage() {
     return (
       <AppSettingsShell>
         <ul className="grid grid-cols-2 gap-3 min-[360px]:grid-cols-3">
-          {menu.map(({ key, title, icon: Icon, href }) => {
-            const label = <><Icon size={30} /><span className="break-words">{title}</span></>;
+          {menu.map(({ key, title, href }) => {
+            const label = <><span className="craft-settings-icon" aria-hidden><MyPageIcon name={key} /></span><span className="break-words">{title}</span></>;
             return (
-              <li key={key} className="min-w-0">
+              <li key={key} data-setting={key} className="min-w-0">
                 {href ? (
                   <AppShellLink href={href} className={menuCard}>{label}</AppShellLink>
                 ) : (

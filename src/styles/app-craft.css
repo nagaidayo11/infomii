@@ -30,6 +30,15 @@
     background: #fff;
     box-shadow: var(--paper-shadow);
   }
+  & .app-content-together :is(.app-tab-page-header-enter, .app-tab-page-body-enter) {
+    animation: none;
+  }
+  & .app-content-together .app-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
   & .app-works-card {
     border-radius: 14px;
     box-shadow: none;
@@ -82,15 +91,83 @@
     font: 700 28px/1 system-ui;
     transform: rotate(-4deg);
   }
-  & .craft-choices {display:grid;gap:12px;padding:10px 16px 22px}
-  & .craft-choices :is(a,button) {
-    display:flex; align-items:center; gap:15px; padding:14px;
-    background:#e4f4ff; border-radius:18px; font-weight:750;
-    color:var(--app-text); text-decoration:none;
+  & .craft-choices {
+    display: grid;
+    gap: 8px;
+    padding: 4px 16px 16px;
   }
-  & .craft-choices i {display:grid;place-items:center;background:white;width:40px;height:40px;border-radius:14px;font:24px system-ui}
-  & .craft-choices :nth-child(2) {background:#ffedd9}
-  & .craft-choices :nth-child(3) {background:#f2eaff}
+  & .craft-choices > :is(a, button) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 8px 12px;
+    border: 1px solid #cce3f1;
+    border-radius: 15px;
+    background: #edf7fd;
+    color: #24465a;
+    font-weight: 750;
+    text-align: start;
+    text-decoration: none;
+  }
+  & .craft-choices > :nth-child(2) {
+    border-color: #f0dec7;
+    background: #fdf4e8;
+    color: #714821;
+  }
+  & .craft-choices > :nth-child(3) {
+    border-color: #e1d6f3;
+    background: #f6f0fc;
+    color: #56387c;
+  }
+  & .craft-choice-icon,
+  & .craft-settings-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #ffffffd9;
+    border-radius: 12px;
+    background: #ffffffc9;
+    box-shadow: 0 1px 3px #213a4014;
+  }
+  & .craft-settings-tile {
+    box-shadow: 0 2px 4px #213a4008;
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+  & .craft-settings-icon {
+    width: 46px;
+    height: 46px;
+    color: #176253;
+    border: 1px solid #d3e9e2;
+    background: linear-gradient(145deg, #f5fcf9, #e5f3ee);
+    box-shadow: inset 0 1px 0 #fff, 0 2px 5px #213a4010;
+  }
+  & :is([data-setting="account"], [data-setting="language"], [data-setting="store"]) .craft-settings-icon {
+    color: #305a83;
+    border-color: #d8e5f4;
+    background: linear-gradient(145deg, #f8fbff, #eaf1fb);
+  }
+  & :is([data-setting="billing"], [data-setting="notifications"]) .craft-settings-icon {
+    color: #79521d;
+    border-color: #f1e2be;
+    background: linear-gradient(145deg, #fffdf5, #fcf0d7);
+  }
+  & [data-setting="delete"] .craft-settings-icon {
+    color: #a33f53;
+    border-color: #f2dce1;
+    background: linear-gradient(145deg, #fffafb, #fbeaf0);
+  }
+  & :is(.craft-settings-tile, .craft-choices > :is(a, button)):active {
+    border-color: var(--app-accent);
+  }
+  @media (hover: hover) {
+    & .craft-settings-tile:hover {
+      border-color: #96b9ae;
+      background: #f7fcfa;
+    }
+  }
   & .app-home-continue__inner:has(.craft-cover) {flex-wrap:wrap}
   & .app-home-continue__main:has(.craft-cover) {flex:1 0 100%;flex-wrap:wrap}
   & .craft-cover {width:100%;aspect-ratio:2.2;background:center/cover;border-radius:14px;position:relative}
@@ -118,6 +195,36 @@
   & .app-bottom-sheet-panel {border-radius:26px 26px 0 0}
   & .app-bottom-sheet-handle {background:#98bbb1}
   & .app-bottom-sheet-panel .app-sheet-action {border-radius:14px}
+  & .editor-app-language .language-trigger {
+    color: #fff;
+    background-color: #ffffff1c;
+  }
+  & .editor-app-language .language-trigger:hover,
+  & .editor-app-language .language-trigger[aria-expanded="true"] {
+    color: #fff;
+    background-color: #ffffff35;
+  }
+  & .editor-save-hint-line {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & .app-bottom-sheet-panel--topbar-actions .app-sheet-action {
+    padding: 0.5rem 0.65rem;
+    background-color: var(--app-surface-muted);
+    font-size: 0.85rem;
+  }
+  @media (max-width: 420px) {
+    & .editor-app-topbar .editor-topbar-btn--share {
+      width: 44px;
+      min-width: 44px;
+      padding: 0;
+    }
+    & .editor-app-topbar .editor-topbar-share-label {
+      display: none;
+    }
+  }
   & .editor-app-topbar {background:#126b61}
   & .app-editor-bottom-nav {background:#fffefa;border-radius:18px;box-shadow:var(--paper-shadow)}
   & .app-editor-bottom-nav button:first-child {background:#d6f4e9;color:#11594e}

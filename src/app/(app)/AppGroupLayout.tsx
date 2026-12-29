@@ -1,5 +1,6 @@
 "use client";
 
+import { ProfileDisplayNameProvider } from "@/lib/use-profile-display-name";
 import { usePathname } from "next/navigation";
 import { AuthGate } from "@/components/auth-gate";
 import { AppLayout } from "@/components/app";
@@ -27,7 +28,9 @@ export default function AppGroupLayout({
 
   return (
     <AuthGate>
-      {isAppShell ? <AppTabLayout>{children}</AppTabLayout> : <AppLayout>{children}</AppLayout>}
+      <ProfileDisplayNameProvider>
+        {isAppShell ? <AppTabLayout>{children}</AppTabLayout> : <AppLayout>{children}</AppLayout>}
+      </ProfileDisplayNameProvider>
     </AuthGate>
   );
 }

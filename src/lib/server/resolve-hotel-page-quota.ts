@@ -76,6 +76,6 @@ export async function resolveHotelPageQuota(params: {
   };
 }
 
-export function pageQuotaForbiddenPayload(quota: HotelPageQuota): { error: string } {
-  return { error: formatCreatePageLimitError(quota.plan, quota.limit) };
+export function pageQuotaForbiddenPayload(quota: HotelPageQuota) {
+  return { error: formatCreatePageLimitError(quota.plan, quota.limit), code: "PAGE_LIMIT_REACHED" as const, plan: quota.plan };
 }

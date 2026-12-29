@@ -101,6 +101,7 @@ export type Editor2State = {
   updateCard: (id: string, patch: { content?: Record<string, unknown>; style?: Record<string, unknown> }) => void;
   reorderCards: (cards: EditorCard[]) => void;
   moveCard: (id: string, direction: "up" | "down") => void;
+  moveCardItem: (id: string, field: string, from: number, to: number) => void;
   selectCard: (id: string | null) => void;
   removeCard: (id: string) => void;
   duplicateCard: (id: string) => void;
@@ -324,6 +325,25 @@ export const useEditor2Store = create<Editor2State>((set, get) => ({
     if (!next) return;
     set({ cards: next, historyPast: pushHistory(historyPast, cards), historyFuture: [] });
   },
+
+  moveCardItem: (id, field, from, to) => set((state) => {
+    const card = state.cards.find((entry) => entry.id === id);
+    const items = card?.content[field];
+    if (!card || !Array.isArray(items) || from === to ||
+        from < 0 || to < 0 || from >= items.length || to >= items.length) return state;
+    const next = [...items];
+    [next[from], next[to]] = [next[to], next[from]];
+    const content = { ...card.content, [field]: next };
+    if (field === "tabs" && typeof content.defaultIndex === "number") {
+      if (content.defaultIndex === from) content.defaultIndex = to;
+      else if (content.defaultIndex === to) content.defaultIndex = from;
+    }
+    return {
+      cards: state.cards.map((entry) => entry.id === id ? { ...entry, content } : entry),
+      historyPast: pushHistory(state.historyPast, state.cards),
+      historyFuture: [],
+    };
+  }),
 
   selectCard: (id) => set({ selectedCardId: id }),
 

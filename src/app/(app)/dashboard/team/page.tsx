@@ -544,18 +544,8 @@ export default function TeamPage() {
     ? `${hotelName} · ${tr("メンバー招待と公開申請の承認")}`
     : tr("メンバー招待と公開申請の承認");
 
-  const teamBody = (
+  const teamBody = !planResolved || (isBusiness && loading) ? <AppPageLoading /> : (
     <>
-        {!planResolved ? (
-          <FadeIn>
-            {isAppShell ? (
-              <AppPageLoading />
-            ) : (
-              <div className="h-40 animate-pulse rounded-lg bg-slate-100" aria-label={tr("プラン情報を読み込み中")} />
-            )}
-          </FadeIn>
-        ) : null}
-
         {planResolved && !isBusiness ? (
           <FadeIn>
             {isAppShell ? (

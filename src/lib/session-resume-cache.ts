@@ -55,6 +55,7 @@ export function setDashboardViewCache(cache: DashboardViewCache): void {
 }
 
 export type PagesListViewCache = {
+  totalViews7d: number | null;
   sets: PageConnectionSet[];
   infoBySlug: Map<string, { status?: string; updatedAt?: string }>;
   role: "owner" | "admin" | "editor" | "viewer" | null;

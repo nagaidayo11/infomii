@@ -1,5 +1,6 @@
 "use client";
 
+import { AppPageLoading } from "@/components/app-shell/AppPageLoading";
 import { useSiteText } from "@/components/SiteLanguage";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -42,6 +43,7 @@ function PagesListViewWeb() {
   const [pageFilter, setPageFilter] = useState<"all" | "linked" | "single">("all");
   const [creationMode, setCreationMode] = useState<"text" | "import">("text");
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [creating, setCreating] = useState(false);
   const [planLimitModalOpen, setPlanLimitModalOpen] = useState(false);
   const [subscription, setSubscription] = useState<{
@@ -60,21 +62,27 @@ function PagesListViewWeb() {
 
   const load = useCallback(async () => {
     setLoading(true);
-    const [bootstrap, connectionSets] = await Promise.all([
-      getDashboardBootstrapData(),
-      listPageConnectionSetsForHotel().catch(() => []),
-    ]);
-    setSubscription(
-      bootstrap.subscription
-        ? {
-            plan: bootstrap.subscription.plan,
-            maxPublishedPages: bootstrap.subscription.maxPublishedPages,
-          }
-        : null
-    );
-    setCreatedCount(bootstrap.createdPageCount ?? connectionSets.reduce((n, set) => n + set.pageCount, 0));
-    setSets(connectionSets);
-    setLoading(false);
+    setLoadError(false);
+    try {
+      const [bootstrap, connectionSets] = await Promise.all([
+        getDashboardBootstrapData(),
+        listPageConnectionSetsForHotel().catch(() => []),
+      ]);
+      setSubscription(
+        bootstrap.subscription
+          ? {
+              plan: bootstrap.subscription.plan,
+              maxPublishedPages: bootstrap.subscription.maxPublishedPages,
+            }
+          : null
+      );
+      setCreatedCount(bootstrap.createdPageCount ?? connectionSets.reduce((n, set) => n + set.pageCount, 0));
+      setSets(connectionSets);
+    } catch {
+      setLoadError(true);
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
   useEffect(() => {
@@ -186,6 +194,18 @@ function PagesListViewWeb() {
     return sets;
   }, [pageFilter, sets]);
 
+  if (loading) return <AppPageLoading />;
+  if (loadError) {
+    return (
+      <div className="app-main-container space-y-3">
+        <p role="alert">{tr("読み込みに失敗しました")}</p>
+        <button type="button" className="app-button-native min-h-11 rounded-lg border px-4" onClick={() => void load()}>
+          {tr("再読み込み")}
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="app-main-container space-y-6">
       <header className="app-page-header flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -282,13 +302,7 @@ function PagesListViewWeb() {
         {creationMode === "text" ? <GeneratePageFromDescription /> : <GeneratePageFromUrl />}
       </section>
 
-      {loading ? (
-        <div className="space-y-3">
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-32 animate-pulse rounded-lg bg-slate-100" />
-          ))}
-        </div>
-      ) : sets.length === 0 ? (
+      {sets.length === 0 ? (
         <EmptyState
           title={tr("まだページがありません")}
           description={tr("テンプレートから始めるか、空白ページを作成すると、ここに連携セットまたは単体ページとして並びます。")}

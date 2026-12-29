@@ -57,8 +57,9 @@ export function AppPagesListView() {
   const [infoBySlug, setInfoBySlug] = useState<
     Map<string, { status?: string; updatedAt?: string }>
   >(initialCache?.infoBySlug ?? new Map());
-  const [totalViews7d, setTotalViews7d] = useState<number | null>(null);
+  const [totalViews7d, setTotalViews7d] = useState<number | null>(initialCache?.totalViews7d ?? null);
   const [loading, setLoading] = useState(!initialCache);
+  const [refreshing, setRefreshing] = useState(false);
   const [togglingId, setTogglingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [role, setRole] = useState<"owner" | "admin" | "editor" | "viewer" | null>(
@@ -67,7 +68,7 @@ export function AppPagesListView() {
   const deleteBusyRef = useRef(false);
   const { showToast } = useAppToast();
   const { confirm } = useAppDialog();
-  const { creating, handleCreate, planLimitModalOpen, setPlanLimitModalOpen } = useBlankWork();
+  const { limitPlan, creating, handleCreate, planLimitModalOpen, setPlanLimitModalOpen } = useBlankWork();
 
   const canEdit = role === "owner" || role === "admin" || role === "editor";
   const pageCount = sets.reduce((acc, set) => acc + set.pageCount, 0);
@@ -78,11 +79,12 @@ export function AppPagesListView() {
       setLoading(true);
     }
     try {
-      const [bootstrap, connectionSets, r] = await withTimeout(
+      const [bootstrap, connectionSets, r, metrics] = await withTimeout(
         Promise.all([
           getDashboardBootstrapData(),
           listPageConnectionSetsForHotel().catch(() => []),
           getCurrentUserHotelRole().catch(() => null),
+          withTimeout(getCurrentHotelViewMetrics(), 2500).catch(() => null),
         ]),
         APP_PAGES_LOAD_TIMEOUT_MS,
       );
@@ -92,10 +94,13 @@ export function AppPagesListView() {
           { status: info.status, updatedAt: info.updatedAt },
         ]),
       );
+      const nextViews = metrics?.totalViews7d ?? null;
+      setTotalViews7d(nextViews);
       setRole(r);
       setSets(connectionSets);
       setInfoBySlug(nextInfoBySlug);
       setPagesListViewCache({
+        totalViews7d: nextViews,
         sets: connectionSets,
         infoBySlug: nextInfoBySlug,
         role: r,
@@ -113,11 +118,6 @@ export function AppPagesListView() {
 
   useEffect(() => {
     void load();
-    let active = true;
-    void getCurrentHotelViewMetrics().then((metrics) => {
-      if (active) setTotalViews7d(metrics?.totalViews7d ?? null);
-    }).catch(() => {});
-    return () => { active = false; };
   }, [load]);
 
   useEffect(() => {
@@ -171,7 +171,8 @@ export function AppPagesListView() {
     if (!canEdit || deleteBusyRef.current) return;
     const ok = await confirm({
       title: "作品を削除",
-      message: `${page.title || tr("無題")}\n${tr("ページを削除しますか？")}\n${tr("削除すると元に戻せません。")}`,
+      message: tr("「{title}」を削除しますか？ 元に戻せません。")
+        .replace("{title}", () => page.title?.replace(/\s+/g, " ").trim() || tr("無題")),
       confirmLabel: "削除",
       destructive: true,
     });
@@ -190,25 +191,46 @@ export function AppPagesListView() {
     }
   }
 
+  async function refreshList() {
+    if (refreshing) return;
+    setRefreshing(true);
+    try {
+      await load({ silent: true });
+    } finally {
+      setRefreshing(false);
+    }
+  }
+
   return (
     <AppTabPage
       title={tr(APP_PAGES_TAB_LABEL)}
       description={loading ? undefined : pageCount === 1 ? tr("1件") : `${pageCount}${tr("件")}`}
-      className="app-pages-tab"
+      className="app-pages-tab app-content-together"
       contentClassName="space-y-4"
       headerAction={
         <div className="flex items-center gap-2">
           {!loading && pageCount > 0 ? (
             <button
               type="button"
-              onClick={() => void load({ silent: true })}
-              className="app-pressable ui-pop-tap rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-2 text-sm font-medium text-[var(--app-text)]"
+              onClick={() => void refreshList()}
+              disabled={refreshing}
+              aria-busy={refreshing}
+              title={tr("一覧を更新")}
+              style={{ inlineSize: 44, blockSize: 44, minInlineSize: 44, minBlockSize: 44, padding: 0, borderRadius: "50%", boxSizing: "border-box" }}
+              className="app-pressable ui-pop-tap grid shrink-0 place-items-center border border-[var(--app-border)] bg-[var(--app-surface)] text-[var(--app-text)] focus-visible:outline-2 focus-visible:outline-offset-2"
               aria-label={tr("一覧を更新")}
             >
-              {tr("再取得")}
+              <svg
+                width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"
+                aria-hidden="true" className={refreshing ? "motion-safe:animate-spin" : undefined}
+              >
+                <path d="M20 8a8.5 8.5 0 1 0 .2 7.5M20 3v5h-5" />
+              </svg>
             </button>
           ) : null}
           <PageHelp
+            size="lg"
             fullWidth
             title={PAGE_HELP.pages.title}
             description={PAGE_HELP.pages.description}
@@ -265,7 +287,7 @@ export function AppPagesListView() {
       )}
 
 
-      <PlanLimitModal open={planLimitModalOpen} onClose={() => setPlanLimitModalOpen(false)} />
+      <PlanLimitModal currentPlan={limitPlan} open={planLimitModalOpen} onClose={() => setPlanLimitModalOpen(false)} />
     </AppTabPage>
   );
 }

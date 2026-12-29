@@ -223,6 +223,8 @@ function AppDialogSheet({
   const title =
     active.kind === "alert" ? active.title ?? "お知らせ" : active.title;
 
+  const destructive = active.kind === "confirm" && Boolean(active.destructive);
+
   return (
     <AppBottomSheet
       open={Boolean(active)}
@@ -259,7 +261,10 @@ function AppDialogSheet({
           </>
         ) : null}
 
-        <div className={`flex gap-2 ${active.message || active.kind === "prompt" ? "mt-4" : ""}`}>
+        <div className={destructive
+          ? "app-dialog-actions--centered mx-auto mt-3 grid w-full max-w-xs grid-cols-2 gap-2"
+          : `flex gap-2 ${active.message || active.kind === "prompt" ? "mt-4" : ""}`
+        }>
           {active.kind === "confirm" || active.kind === "prompt" ? (
             <button type="button" className="app-sheet-action flex-1" onClick={onDismiss}>
               {tr(active.cancelLabel ?? "キャンセル")}

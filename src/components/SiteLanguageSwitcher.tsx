@@ -36,9 +36,9 @@ function applyLanguage(next: SupportedLocale) {
   }
 }
 
-function GlobeIcon({ className }: { className?: string }) {
+function GlobeIcon({ className, onDark }: { className?: string; onDark?: boolean }) {
   return (
-    <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} aria-hidden>
+    <svg className={className} fill="none" stroke={onDark ? "#fff" : "currentColor"} viewBox="0 0 24 24" strokeWidth={1.7} aria-hidden>
       <path
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -51,9 +51,11 @@ function GlobeIcon({ className }: { className?: string }) {
 export function SiteLanguageSwitcher({
   lang,
   className = "",
+  onDark = false,
 }: {
   lang?: SupportedLocale;
   className?: string;
+  onDark?: boolean;
 }) {
   const contextLang = useSiteLanguage();
   const current = lang ?? contextLang;
@@ -138,13 +140,14 @@ export function SiteLanguageSwitcher({
         className={`language-trigger inline-flex h-10 w-10 items-center justify-center rounded-lg transition ${
           open ? "bg-slate-100 text-slate-900" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
         }`}
+        style={onDark ? { color: "#fff", backgroundColor: open ? "#ffffff35" : "#ffffff1c" } : undefined}
         aria-label={chooseLabel}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((value) => !value)}
       >
-        <GlobeIcon className="h-5 w-5" />
+        <GlobeIcon className="h-5 w-5" onDark={onDark} />
       </button>
       {typeof document !== "undefined" && createPortal(
         <AnimatePresence>
@@ -164,7 +167,8 @@ export function SiteLanguageSwitcher({
                 }
               }}
               role="menu"
-              aria-label={chooseLabel}
+              style={onDark ? { color: "#fff", backgroundColor: open ? "#ffffff35" : "#ffffff1c" } : undefined}
+        aria-label={chooseLabel}
               className="language-options fixed z-[300] grid w-[13.5rem] max-w-[calc(100vw-1rem)] overflow-y-auto overscroll-contain grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg"
               initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
