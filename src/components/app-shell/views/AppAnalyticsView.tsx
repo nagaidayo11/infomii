@@ -2,7 +2,6 @@
 
 import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 
-import { triggerAnalyticsCsvDownload } from "@/lib/analytics-csv-export";
 import { AnalyticsProGate } from "@/components/dashboard/AnalyticsProGate";
 import {
   formatAnalyticsDayLabel,
@@ -59,7 +58,6 @@ function AppAnalyticsBarRow({
 
 export function AppAnalyticsView({
   metrics,
-  pageViews,
   dayRange,
   setDayRange,
   loading,
@@ -79,17 +77,6 @@ export function AppAnalyticsView({
   const tr = useSiteText();
   const lang = useSiteLanguage();
 
-  const headerAction =
-    plan === "business" && !loading ? (
-      <button
-        type="button"
-        onClick={() => triggerAnalyticsCsvDownload(metrics, pageViews, lang)}
-        className="app-pressable rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] px-3 py-2 text-xs font-semibold text-[var(--app-text)]"
-      >
-        CSV
-      </button>
-    ) : null;
-
   return (
     <AnalyticsProGate plan={plan ?? "free"}>
       <AppTabPage
@@ -97,7 +84,6 @@ export function AppAnalyticsView({
         description={tr("ゲストの閲覧の様子を、ざっくり把握できます。")}
         className="pb-8"
         contentClassName="app-analytics-page-content space-y-4"
-        headerAction={headerAction}
       >
         {error ? (
           <div className="app-shell-card border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">

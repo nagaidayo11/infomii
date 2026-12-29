@@ -16,6 +16,7 @@ export type EditorLayoutProps = {
   library: ReactNode;
   canvas: ReactNode;
   settings: ReactNode;
+  editingBlock?: boolean;
   mobileActions?: ReactNode;
   /** モバイルシート開閉（キャンバス側のスクロール調整など） */
   onMobileSheetChange?: (sheet: MobileSheet) => void;
@@ -60,6 +61,7 @@ export function EditorLayout({
   library,
   canvas,
   settings,
+  editingBlock = false,
   mobileActions,
   onMobileSheetChange,
   footerVariant = "default",
@@ -430,6 +432,7 @@ export function EditorLayout({
           <AppBottomSheet
             open={sheet === "settings"}
             ariaLabel={tr("選択中ブロックを編集")}
+            defaultHeight={editingBlock ? "min(67dvh, calc(100dvh - 3.25rem - env(safe-area-inset-top, 0px)))" : undefined}
             onClose={() => applySheet("none")}
             size={mobileSheetSize}
             panelClassName="app-bottom-sheet-panel--editor"

@@ -31,6 +31,8 @@ type AppBottomSheetProps = {
   panelClassName?: string;
   /** Height snap: compact / comfortable (default) / full */
   size?: AppBottomSheetSize;
+  /** Initial panel height when it should be independent of its contents. */
+  defaultHeight?: string;
   /** Optional controls beside the title (e.g. size chips) */
   headerTrailing?: ReactNode;
 };
@@ -43,6 +45,7 @@ export function AppBottomSheet({
   ariaLabel = "操作メニュー",
   panelClassName = "",
   size = "comfortable",
+  defaultHeight,
   headerTrailing,
 }: AppBottomSheetProps) {
   const tr = useSiteText();
@@ -106,17 +109,13 @@ export function AppBottomSheet({
   if (!mounted) return null;
 
   const activeCustomHeight = customHeight?.size === size ? customHeight.height : null;
-  const panelStyle: CSSProperties | undefined =
-    activeCustomHeight == null
-      ? undefined
-      : {
-          height: `${Math.round(activeCustomHeight)}px`,
-          minHeight: `${Math.round(activeCustomHeight)}px`,
-          maxHeight: `${Math.round(activeCustomHeight)}px`,
-        };
+  const panelHeight = activeCustomHeight == null ? defaultHeight : `${Math.round(activeCustomHeight)}px`;
+  const panelStyle: CSSProperties | undefined = panelHeight
+    ? { height: panelHeight, minHeight: activeCustomHeight == null ? 0 : panelHeight, maxHeight: panelHeight }
+    : undefined;
 
   return createPortal(
-    <AnimatePresence>
+    <AnimatePresence onExitComplete={defaultHeight ? () => setCustomHeight(null) : undefined}>
       {open ? (
         <div className="app-bottom-sheet-root" role="presentation">
           <motion.button

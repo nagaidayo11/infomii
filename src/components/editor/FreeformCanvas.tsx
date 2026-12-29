@@ -428,7 +428,16 @@ export function FreeformCanvas({
   const appDragFrameRef = useRef<number | null>(null);
   const appAutoScrollFrameRef = useRef<number | null>(null);
   const [appTrashActive, setAppTrashActive] = useState(false);
-  const [appUndoVisible, setAppUndoVisible] = useState(false);
+  const [appUndoExpiresAt, setAppUndoExpiresAt] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (appUndoExpiresAt === null) return;
+    const timer = window.setTimeout(
+      () => setAppUndoExpiresAt(null),
+      Math.max(0, appUndoExpiresAt - Date.now()),
+    );
+    return () => window.clearTimeout(timer);
+  }, [appUndoExpiresAt]);
   const [absorbingCardId, setAbsorbingCardId] = useState<string | null>(null);
   const [appLongPressPendingId, setAppLongPressPendingId] = useState<string | null>(null);
   const [autoHeights, setAutoHeights] = useState<Record<string, number>>({});
@@ -860,7 +869,7 @@ export function FreeformCanvas({
           setAppReorderState(null);
           setAppTrashActive(false);
           setAbsorbingCardId(null);
-          setAppUndoVisible(Boolean(onUndo));
+          setAppUndoExpiresAt(onUndo ? Date.now() + 5000 : null);
         }, APP_TRASH_DELETE_DELAY_MS);
         return;
       }
@@ -940,7 +949,7 @@ export function FreeformCanvas({
           setAppReorderState(null);
           setAppTrashActive(false);
           setAbsorbingCardId(null);
-          setAppUndoVisible(Boolean(onUndo));
+          setAppUndoExpiresAt(onUndo ? Date.now() + 5000 : null);
           appDragPointRef.current = null;
         }, APP_TRASH_DELETE_DELAY_MS);
         return;
@@ -1039,7 +1048,7 @@ export function FreeformCanvas({
             document.activeElement.blur();
           }
           onSelectCard(card.id);
-          setAppUndoVisible(false);
+          setAppUndoExpiresAt(null);
           appDragPointRef.current = { clientX: pending.latestClientX, clientY: pending.latestClientY };
           setAppReorderState({
             ...pending,
@@ -1091,7 +1100,7 @@ export function FreeformCanvas({
             document.activeElement.blur();
           }
           onSelectCard(card.id);
-          setAppUndoVisible(false);
+          setAppUndoExpiresAt(null);
           appDragPointRef.current = { clientX: pending.latestClientX, clientY: pending.latestClientY };
           setAppReorderState({
             ...pending,
@@ -1204,7 +1213,7 @@ export function FreeformCanvas({
           className={unframed ? "app-editor-unframed-preview h-full w-full" : "h-full w-full"}
           screenStyle={{ background: pageBackgroundStyle }}
           onScreenWidthChange={setViewportWidth}
-          header={
+          header={!unframed || showChildBack || (navStyle === "hamburger" && shellTabs.length > 0) ? (
             <div className="flex items-center justify-between gap-2">
               {showChildBack ? <GuestHeaderBackButton /> : null}
               <GuestHeaderTitle
@@ -1216,7 +1225,7 @@ export function FreeformCanvas({
                 className="text-slate-900"
               />
               <div className="flex shrink-0 items-center gap-1.5">
-                {isBusinessPlan ? (
+                {isBusinessPlan && !unframed ? (
                   <GuestLanguageToggle locale={previewLocale} editorHint />
                 ) : null}
                 {navStyle === "hamburger" && shellTabs.length > 0 ? (
@@ -1230,7 +1239,7 @@ export function FreeformCanvas({
                 ) : null}
               </div>
             </div>
-          }
+          ) : undefined}
           footer={
             navStyle === "tabs" && shellTabs.length > 0 ? (
               <GuestBottomTabBar
@@ -1536,14 +1545,14 @@ export function FreeformCanvas({
             </span>
           </div>
         ) : null}
-        {unframed && appUndoVisible && onUndo ? (
+        {unframed && appUndoExpiresAt !== null && onUndo ? (
           <div className="app-editor-undo-toast" role="status">
             <span>{tr("ブロックを削除しました")}</span>
             <button
               type="button"
               onClick={() => {
                 onUndo();
-                setAppUndoVisible(false);
+                setAppUndoExpiresAt(null);
               }}
             >
               {tr("元に戻す")}

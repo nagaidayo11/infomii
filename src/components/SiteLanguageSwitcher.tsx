@@ -167,8 +167,8 @@ export function SiteLanguageSwitcher({
                 }
               }}
               role="menu"
-              style={onDark ? { color: "#fff", backgroundColor: open ? "#ffffff35" : "#ffffff1c" } : undefined}
-        aria-label={chooseLabel}
+              style={onDark ? { backgroundColor: "#fff", zIndex: 3000 } : undefined}
+              aria-label={chooseLabel}
               className="language-options fixed z-[300] grid w-[13.5rem] max-w-[calc(100vw-1rem)] overflow-y-auto overscroll-contain grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg"
               initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}

@@ -180,7 +180,7 @@ function SettingsSection({
 }) {
   const { isNativeUi } = useClientShell();
   const tr = useSiteText();
-  const hideTitle = !isNativeUi && (title === "コンテンツ" || title === "見た目の調整");
+  const hideTitle = !title || (!isNativeUi && (title === "コンテンツ" || title === "見た目の調整"));
   return (
     <div
       id={sectionId}
@@ -4324,7 +4324,9 @@ export function CardSettings({
                   d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"
                 />
               </svg>
-              {tr(getCardTypeLabel(card.type, libraryAudience))}
+              <span className="truncate" title={tr(getCardTypeLabel(card.type, libraryAudience))}>
+                {tr(getCardTypeLabel(card.type, libraryAudience))}
+              </span>
             </p>
             {canEditCard || canReorderCard ? (
               <div className="app-native-settings-toolbar">
@@ -4389,7 +4391,7 @@ export function CardSettings({
               </div>
             ) : null}
           </div>
-          {isBusinessPlan ? (
+          {isBusinessPlan && activePalette === "content" ? (
             <p className="app-native-settings-chrome__hint text-[var(--app-text-muted)]">
               {tr("プレビュー・公開・公開更新時に自動翻訳されます")}
             </p>
@@ -7042,7 +7044,7 @@ export function CardSettings({
 
         </div>
         <div hidden={activePalette === "content"} className={isNativeUi ? "space-y-6" : "space-y-4"}>
-          <SettingsSection title={tr("見た目の調整")} sectionId={appearanceSectionId}>
+          <SettingsSection title={isNativeUi ? "" : tr("見た目の調整")} sectionId={appearanceSectionId}>
             {activePalette === "appearance" ? (
             <>
             {card.type === "info" ? (
@@ -7309,6 +7311,7 @@ export function CardSettings({
                 </div>
                 {supportsTitleTypography ? (
                   <ColorField
+                    compact={isNativeUi}
                     label={card.type === "quote" ? tr("引用元の色") : tr("タイトルの色")}
                     value={(style.titleColor as string) ?? ""}
                     fallback={DEFAULT_TITLE_COLOR}
@@ -7317,6 +7320,7 @@ export function CardSettings({
                 ) : null}
                 {supportsBodyTypography ? (
                   <ColorField
+                    compact={isNativeUi}
                     label={tr("本文の色")}
                     value={(style.textColor as string) ?? ""}
                     fallback={DEFAULT_BODY_COLOR}
@@ -7325,6 +7329,7 @@ export function CardSettings({
                 ) : null}
                 {supportsBoxColor ? (
                   <ColorField
+                    compact={isNativeUi}
                     label={tr("ブロックの色")}
                     value={typeof style.backgroundColor === "string" ? style.backgroundColor : ""}
                     fallback={DEFAULT_BOX_COLOR}
@@ -7354,6 +7359,7 @@ export function CardSettings({
                     </label>
                     {typeof style.titleGradientTo === "string" && style.titleGradientTo.trim() ? (
                       <ColorField
+                        compact={isNativeUi}
                         label={tr("終わりの色")}
                         value={style.titleGradientTo}
                         onChange={(next) => updateStyle("titleGradientTo", next || "#059669")}
@@ -7390,12 +7396,12 @@ export function CardSettings({
                 </div>
                 ) : null}
                 {activePalette === "appearance-spacing" ? (
-                  <div id={appearanceSpacingId} className="space-y-4">
+                  <div id={appearanceSpacingId} className={isNativeUi ? "space-y-2" : "space-y-4"}>
                   {supportsTitleTypography || supportsBodyTypography ? (
-                    <div className="space-y-3">
+                    <div className={isNativeUi ? "grid grid-cols-2 gap-2" : "space-y-3"}>
                       {supportsTitleTypography ? (
                         <div className="w-full">
-                          <label className={labelClass}>{tr("タイトル")}</label>
+                          <label className={labelClass}>{tr(isNativeUi ? "タイトルサイズ" : "タイトル")}</label>
                           <StyleStepSlider
                             ariaLabel={tr("タイトルサイズ")}
                             options={FONT_SIZE_CHOICES}
@@ -7406,7 +7412,7 @@ export function CardSettings({
                       ) : null}
                       {supportsBodyTypography ? (
                         <div className="w-full">
-                          <label className={labelClass}>{tr("サブテキスト")}</label>
+                          <label className={labelClass}>{tr(isNativeUi ? "サブテキストサイズ" : "サブテキスト")}</label>
                           <StyleStepSlider
                             ariaLabel={tr("サブテキストサイズ")}
                             options={FONT_SIZE_BODY_CHOICES}
@@ -7418,10 +7424,10 @@ export function CardSettings({
                     </div>
                   ) : null}
                   {supportsTitleFontWeight || supportsBodyFontWeight ? (
-                    <div className="space-y-3">
+                    <div className={isNativeUi ? "grid grid-cols-2 gap-2" : "space-y-3"}>
                       {supportsTitleFontWeight ? (
                         <div className="w-full">
-                          <label className={labelClass}>{tr("タイトル")}</label>
+                          <label className={labelClass}>{tr(isNativeUi ? "タイトルウェイト" : "タイトル")}</label>
                           <StyleStepSlider
                             ariaLabel={tr("タイトルウェイト")}
                             options={FONT_WEIGHT_TITLE_CHOICES}
@@ -7433,7 +7439,7 @@ export function CardSettings({
                       ) : null}
                       {supportsBodyFontWeight ? (
                         <div className="w-full">
-                          <label className={labelClass}>{tr("サブテキスト")}</label>
+                          <label className={labelClass}>{tr(isNativeUi ? "サブテキストウェイト" : "サブテキスト")}</label>
                           <StyleStepSlider
                             ariaLabel={tr("サブテキストウェイト")}
                             options={FONT_WEIGHT_BODY_CHOICES}
@@ -7446,7 +7452,7 @@ export function CardSettings({
                     </div>
                   ) : null}
                   {supportsTextAlign || supportsLineHeight ? (
-                    <div className="space-y-3">
+                    <div className={isNativeUi ? "space-y-2" : "space-y-3"}>
                       {supportsTextAlign ? (
                         <div className="w-full">
                           <label className={labelClass}>{tr("寄せ")}</label>

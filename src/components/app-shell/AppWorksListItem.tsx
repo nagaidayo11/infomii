@@ -17,6 +17,7 @@ import type { LiveOpsKey } from "@/lib/editor/live-ops";
 import { LiveOpsPageRowActions } from "@/components/ops/LiveOpsPageRowActions";
 
 export type AppWorksListItemProps = {
+  compact?: boolean;
   id: string;
   title: string;
   slug?: string;
@@ -114,6 +115,7 @@ export function resolveWorkPreview(
 }
 
 export function AppWorksListItem({
+  compact = false,
   id,
   title,
   slug,
@@ -205,12 +207,13 @@ export function AppWorksListItem({
   return (
     <>
       <article className="app-works-card app-shell-card ui-pop-card overflow-hidden">
-        <div className="flex items-stretch gap-1 px-2 py-1">
+        <div className={"flex items-stretch py-1 " + (compact ? "px-1" : "gap-1 px-2")}>
           <AppShellLink
             href={editHref}
-            className="app-pressable flex min-w-0 flex-1 items-center gap-3 rounded-lg p-1.5 text-left no-underline"
+            className={"app-works-card-link app-pressable flex min-w-0 flex-1 items-center rounded-lg text-left no-underline " +
+              (compact ? "min-h-[60px] gap-1.5 px-1 py-1.5" : "gap-3 p-1.5")}
           >
-            <span aria-hidden className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[var(--app-surface-muted)]">
+            <span aria-hidden className={"relative flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[var(--app-surface-muted)] " + (compact ? "size-8" : "size-12")}>
               {preview.image ? (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img src={preview.image} alt="" loading="lazy" className="size-full object-cover" />
@@ -226,7 +229,8 @@ export function AppWorksListItem({
                   className="app-status-dot"
                   style={{ backgroundColor: published ? "var(--app-accent)" : "#d97706" }}
                 />
-                <span className="truncate">{published ? tr("公開中") : tr("下書き")} · {formatRelativeTime(updatedAt)}</span>
+                <span className="shrink-0 whitespace-nowrap">{published ? tr("公開中") : tr("下書き中")}</span>
+                {compact ? null : <span className="min-w-0 truncate">· {formatRelativeTime(updatedAt)}</span>}
               </p>
             </div>
           </AppShellLink>

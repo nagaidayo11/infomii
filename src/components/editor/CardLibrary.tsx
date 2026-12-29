@@ -118,7 +118,6 @@ function useLibraryPreviewExpandInner(): boolean {
 const TOOLTIP_PLACEHOLDER_WIDTH = LIVE_PREVIEW_NATURAL_WIDTH + 88;
 const TOOLTIP_GAP = 8;
 /** Motion rhythm aligned with onboarding UI timings. */
-const HOVER_OPEN_DELAY_MS = 150;
 const HOVER_CLOSE_DELAY_MS = 100;
 const MOBILE_LONG_PRESS_PREVIEW_MS = 420;
 const MOBILE_LONG_PRESS_MOVE_TOLERANCE = 14;
@@ -979,7 +978,6 @@ function LibraryItemButton({
   const tr = useSiteText();
   const rowRef = useRef<HTMLDivElement | null>(null);
   const closeTimerRef = useRef<number | null>(null);
-  const openTimerRef = useRef<number | null>(null);
   const longPressPreviewTimerRef = useRef<number | null>(null);
   const longPressPreviewStartRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
   const longPressPreviewTriggeredRef = useRef(false);
@@ -1030,10 +1028,6 @@ function LibraryItemButton({
   }, []);
 
   const clearTimers = () => {
-    if (openTimerRef.current) {
-      window.clearTimeout(openTimerRef.current);
-      openTimerRef.current = null;
-    }
     if (closeTimerRef.current) {
       window.clearTimeout(closeTimerRef.current);
       closeTimerRef.current = null;
@@ -1055,15 +1049,13 @@ function LibraryItemButton({
     if (usesPurposePicker) {
       clearTimers();
       if (rowRef.current && !disabled) {
-        openTimerRef.current = window.setTimeout(() => {
-          if (rowRef.current) onOpenPicker?.(rowRef.current);
-        }, HOVER_OPEN_DELAY_MS);
+        onOpenPicker?.(rowRef.current);
       }
       return;
     }
     if (!hoverPreviewEnabled || pickerOpen) return;
     clearTimers();
-    openTimerRef.current = window.setTimeout(() => setHoverOpen(true), HOVER_OPEN_DELAY_MS);
+    setHoverOpen(true);
   };
 
   const handlePointerLeave = () => {
@@ -1291,7 +1283,6 @@ function LabelRowPresetPopover({
   const tr = useSiteText();
   const popoverRef = useRef<HTMLDivElement | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
-  const openTimerRef = useRef<number | null>(null);
   const closeTimerRef = useRef<number | null>(null);
   const [position, setPosition] = useState<{
     left: number;
@@ -1311,10 +1302,6 @@ function LabelRowPresetPopover({
   const expandInner = useLibraryPreviewExpandInner();
 
   const clearHoverTimers = () => {
-    if (openTimerRef.current) {
-      window.clearTimeout(openTimerRef.current);
-      openTimerRef.current = null;
-    }
     if (closeTimerRef.current) {
       window.clearTimeout(closeTimerRef.current);
       closeTimerRef.current = null;
@@ -1327,7 +1314,7 @@ function LabelRowPresetPopover({
       closeTimerRef.current = window.setTimeout(() => setHoverKey(null), HOVER_CLOSE_DELAY_MS);
       return;
     }
-    openTimerRef.current = window.setTimeout(() => setHoverKey(key), HOVER_OPEN_DELAY_MS);
+    setHoverKey(key);
   };
 
   useEffect(() => {
@@ -1534,23 +1521,27 @@ function LabelRowPresetPopover({
  */
 function QuickPresetRow({
   preset,
+  appVariant,
   locked,
   planGate,
   libraryAudience,
   onAdd,
 }: {
   preset: QuickPreset;
+  appVariant: boolean;
   locked: boolean;
   planGate: EditorPlanTier;
   libraryAudience: LibraryAudience;
   onAdd: () => void;
 }) {
   const rowRef = useRef<HTMLButtonElement | null>(null);
-  const openTimerRef = useRef<number | null>(null);
   const closeTimerRef = useRef<number | null>(null);
+  const pressRef = useRef<{ x: number; y: number; timer: number; shown: boolean } | null>(null);
+  const suppressClickUntil = useRef(0);
+  const [pressOpen, setPressOpen] = useState(false);
   const tr = useSiteText();
   const [hoverOpen, setHoverOpen] = useState(false);
-  const hoverPreviewEnabled = useEditorHoverPreviewEnabled();
+  const hoverPreviewEnabled = useEditorHoverPreviewEnabled(appVariant);
   const expandInner = useLibraryPreviewExpandInner();
   const previewTooltipId = useId();
 
@@ -1570,17 +1561,27 @@ function QuickPresetRow({
   }, [preset, libraryAudience]);
 
   const clearTimers = () => {
-    if (openTimerRef.current) {
-      window.clearTimeout(openTimerRef.current);
-      openTimerRef.current = null;
-    }
     if (closeTimerRef.current) {
       window.clearTimeout(closeTimerRef.current);
       closeTimerRef.current = null;
     }
   };
 
-  useEffect(() => () => clearTimers(), []);
+  useEffect(() => () => {
+    clearTimers();
+    if (pressRef.current) window.clearTimeout(pressRef.current.timer);
+  }, []);
+
+  const finishPress = () => {
+    const press = pressRef.current;
+    if (!press) return;
+    window.clearTimeout(press.timer);
+    pressRef.current = null;
+    if (press.shown) {
+      suppressClickUntil.current = Date.now() + 400;
+      setPressOpen(false);
+    }
+  };
 
   const keepPreviewOpen = () => {
     if (!hoverPreviewEnabled || locked) return;
@@ -1594,10 +1595,10 @@ function QuickPresetRow({
     closeTimerRef.current = window.setTimeout(() => setHoverOpen(false), HOVER_CLOSE_DELAY_MS + 80);
   };
 
-  const handlePointerEnter = () => {
-    if (!hoverPreviewEnabled || locked) return;
+  const handlePointerEnter = (event: React.PointerEvent) => {
+    if (event.pointerType === "touch" || !hoverPreviewEnabled || locked) return;
     clearTimers();
-    openTimerRef.current = window.setTimeout(() => setHoverOpen(true), HOVER_OPEN_DELAY_MS);
+    setHoverOpen(true);
   };
 
   const handlePointerLeave = () => {
@@ -1609,11 +1610,35 @@ function QuickPresetRow({
       <button
         ref={rowRef}
         type="button"
-        onClick={onAdd}
+        onClick={(event) => {
+          if (event.detail > 0 && Date.now() < suppressClickUntil.current) return;
+          onAdd();
+        }}
+        onPointerDown={(event) => {
+          if (!appVariant || locked || event.pointerType === "mouse" || !event.isPrimary) return;
+          suppressClickUntil.current = 0;
+          const press = { x: event.clientX, y: event.clientY, timer: 0, shown: false };
+          press.timer = window.setTimeout(() => {
+            press.shown = true;
+            setPressOpen(true);
+          }, MOBILE_LONG_PRESS_PREVIEW_MS);
+          pressRef.current = press;
+        }}
+        onPointerMove={(event) => {
+          const press = pressRef.current;
+          if (press && !press.shown && Math.hypot(event.clientX - press.x, event.clientY - press.y) > MOBILE_LONG_PRESS_MOVE_TOLERANCE) {
+            finishPress();
+          }
+        }}
+        onPointerUp={finishPress}
+        onPointerCancel={finishPress}
+        onContextMenu={(event) => {
+          if (pressRef.current) event.preventDefault();
+        }}
         onPointerEnter={handlePointerEnter}
         onPointerLeave={handlePointerLeave}
-        onFocus={() => {
-          keepPreviewOpen();
+        onFocus={(event) => {
+          if (event.currentTarget.matches(":focus-visible")) keepPreviewOpen();
         }}
         onBlur={(event) => {
           const next = event.relatedTarget;
@@ -1652,6 +1677,21 @@ function QuickPresetRow({
         </span>
         <span className="line-clamp-2 text-[10px] leading-snug text-slate-500">{tr(preset.purpose)}</span>
       </button>
+      {pressOpen ? createPortal(
+        <div
+          className={"pointer-events-none " + MOBILE_BLOCK_PREVIEW_OVERLAY_CLASS.replace(" lg:hidden", "")}
+          role="tooltip"
+          aria-label={tr(preset.label)}
+        >
+          <div className={MOBILE_BLOCK_PREVIEW_CARD_CLASS}>
+            <p className="mb-2 text-sm font-semibold text-slate-900">{tr(preset.label)}</p>
+            <div className="max-h-[60dvh] space-y-2 overflow-hidden">
+              {previewCards.map((card) => <LiveCardPreview key={card.id} card={card} expandInner={expandInner} />)}
+            </div>
+          </div>
+        </div>,
+        document.body,
+      ) : null}
       <QuickPresetPreviewPortal
         open={hoverPreviewEnabled && hoverOpen && !locked}
         anchorRef={rowRef}
@@ -2269,6 +2309,7 @@ export function CardLibrary({
                         <QuickPresetRow
                           key={preset.id}
                           preset={preset}
+                          appVariant={appVariant}
                           locked={presetLocked}
                           planGate={presetPlan}
                           libraryAudience={libraryAudience}

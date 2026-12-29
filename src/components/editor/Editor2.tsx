@@ -1634,6 +1634,7 @@ export function Editor2({
     <LocaleProvider value={editorLocale}>
       <div ref={rootRef} className="editor-interactions h-[100dvh] w-full overflow-hidden">
         <EditorLayout
+          editingBlock={Boolean(selectedCard)}
           topBar={topBar}
           footerVariant={useAppEditorChrome ? "app" : "default"}
           closeLibraryNonce={useAppEditorChrome ? closeLibraryNonce : undefined}

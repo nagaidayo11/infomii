@@ -43,6 +43,7 @@ export function ColorField({
   placeholder = "#0f172a",
   emptyLabel = "なし",
   fallback,
+  compact = false,
 }: {
   label: string;
   value: string;
@@ -53,6 +54,7 @@ export function ColorField({
   /** Always-visible default hex. The field shows this code until a custom color is stored. */
   fallback?: string;
   hint?: string;
+  compact?: boolean;
 }) {
   const tr = useSiteText();
   const cards = useEditor2Store((s) => s.cards);
@@ -115,9 +117,10 @@ export function ColorField({
           aria-label={tr("{label}のパレット").replace("{label}", label)}
           aria-expanded={open}
           onClick={() => setOpen((prev) => !prev)}
-          className="h-7 w-7 shrink-0 rounded-full border border-slate-200 p-0.5"
+          className={compact ? "app-circle border border-slate-200 p-0.5" : "h-7 w-7 shrink-0 rounded-full border border-slate-200 p-0.5"}
+          style={compact ? { width: 36, height: 36, minWidth: 36, minHeight: 36, maxWidth: 36, maxHeight: 36 } : undefined}
         >
-          <span className="block h-full rounded-full" style={{ backgroundColor: pickerValue }} />
+          <span className="block size-full rounded-full" style={{ backgroundColor: pickerValue }} />
         </button>
         <input
           ref={picker}
@@ -158,6 +161,7 @@ export function ColorField({
           }}
           placeholder={fallback || tr(emptyLabel)}
           className="w-[6.75rem] rounded-md border border-slate-200 px-2 py-1 font-mono text-xs text-slate-700"
+          style={compact ? { width: "5.5rem", minHeight: 36 } : undefined}
         />
         {value ? (
           <button

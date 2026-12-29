@@ -31,6 +31,7 @@ function renderPageItem(
   return (
     <AppWorksListItemMotion key={page.id} index={index}>
       <AppWorksListItem
+        compact={!opts}
         id={page.id}
         title={`${titlePrefix}${page.title || "(無題)"}${titleSuffix}`}
         slug={page.slug}
@@ -62,7 +63,7 @@ export function AppPageSetsList({
     }, 0);
 
   return (
-    <div className="app-page-sets">
+    <div className="app-page-sets max-[345px]:grid-cols-1!">
       {sets.map((set, setIndex) => {
         const motionOffset = getMotionOffset(setIndex);
         if (set.mode === "linked") {
