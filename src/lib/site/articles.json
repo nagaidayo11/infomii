@@ -2099,11 +2099,11 @@
     "这是转移的时间。",
     "這是轉移的時間。"
   ],
-  "まず1施設・少数ページで試したい": [
-    "You want to try a few pages at one property.",
-    "한 곳에서 소수의 페이지로 시험 운영하려는 경우",
-    "想先在一家酒店试用少量页面",
-    "想先在一家飯店試用少量頁面"
+  "まず1施設で案内ページを1ページ公開して試したい": [
+    "You want to start by publishing one guest guide page for a single property.",
+    "한 시설에서 안내 페이지 1개를 먼저 공개해 보고 싶은 경우",
+    "想先在一家住宿设施发布一个住客指南页面",
+    "想先在一家住宿設施發布一個住客指南頁面"
   ],
   "まず1週間分の問い合わせをメモし、回数の多い順に並べます。上位3項目を1ページへ載せ、チェックイン直後に見える場所へQRを置いてください。": [
     "First, please note the inquiry for one week and arrange it in order of the number of times. Please put the top three items on your first page and place QR on the location you see immediately after check-in.",
