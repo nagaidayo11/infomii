@@ -3,11 +3,9 @@
 import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
-import { GeneratePageFromDescription } from "@/components/ai/GeneratePageFromDescription";
 import { PublishModal } from "@/components/editor/PublishModal";
 import {
   buildPagePublicUrl,
-  getCurrentHotelViewMetrics,
   getCurrentUserHotelRole,
   getDashboardBootstrapData,
   listPagesForHotel,
@@ -15,7 +13,6 @@ import {
   type PageRow,
 } from "@/lib/storage";
 import { formatDisplayNameWithSan } from "@/lib/user-label";
-import { formatRelativeTime } from "@/lib/format-relative-time";
 import { useProfileDisplayName } from "@/lib/use-profile-display-name";
 import { useNotifyNativeAppShellWhenReady } from "@/lib/native-app-bridge";
 import {
@@ -23,11 +20,9 @@ import {
   setDashboardViewCache,
 } from "@/lib/session-resume-cache";
 import { AppHomeContinueCard } from "../AppHomeContinueCard";
-import { AppHomeStatsStrip } from "../AppHomeStatsStrip";
 import { AppEmptyState } from "../AppEmptyState";
-import { AppIconEmptyPages, AppIconPages } from "../icons/AppIconSet";
+import { AppIconEmptyPages } from "../icons/AppIconSet";
 import { AppShellLink } from "../AppShellLink";
-import { AppListRow } from "../primitives/AppListRow";
 import { AppSection } from "../primitives/AppSection";
 import { AppTabPage } from "../primitives/AppTabPage";
 import { usePendingPublishApprovalCount } from "@/components/app/usePendingPublishApprovalCount";
@@ -35,27 +30,44 @@ import { AppPageLoading } from "../AppPageLoading";
 
 const APP_DASHBOARD_LOAD_TIMEOUT_MS = 10_000;
 
+const starterLabels: Record<string, Record<string, string>> = {
+  en: { キッチンカー:"Food truck", 出店予定:"Weekly stops", 仕事:"Work", サロン:"Salon" },
+  ko: { キッチンカー:"푸드트럭", 出店予定:"영업 일정", 仕事:"업무", サロン:"미용실" },
+  zh: { キッチンカー:"餐车", 出店予定:"出摊日程", 仕事:"工作", サロン:"美发店" },
+  "zh-TW": { キッチンカー:"餐車", 出店予定:"出攤日程", 仕事:"工作", サロン:"美髮店" },
+};
+
 const APP_HOME_STARTERS = [
   {
     href: "/templates?category=travel",
-    image: "/lp/use-cases/travel.jpg",
+    image: "/templates/previews/travel/travel-itinerary.jpg",
     kicker: "旅",
     title: "旅行しおり",
     body: "日程・持ち物・MAP",
   },
   {
     href: "/templates?category=oshi",
-    image: "/lp/use-cases/oshi.jpg",
+    image: "/templates/previews/oshi/oshi-live-set.jpg",
     kicker: "推し活",
     title: "ライブ遠征",
     body: "集合・グッズ・帰り",
   },
   {
     href: "/templates?category=personal",
-    image: "/lp/use-cases/date.jpg",
+    image: "/templates/previews/personal/personal-date-plan.jpg",
     kicker: "予定",
     title: "おでかけ",
     body: "リンク・予定・メモ",
+  },
+  {
+    href: "/templates?category=food",
+    image: "/templates/previews/food/food-truck-weekly.jpg",
+    kicker: "フード", title: "キッチンカー", body: "出店予定",
+  },
+  {
+    href: "/templates?category=lightbiz",
+    image: "/templates/previews/lightbiz/lightbiz-salon.jpg",
+    kicker: "仕事", title: "サロン", body: "営業時間",
   },
 ] as const;
 
@@ -89,6 +101,7 @@ function sortPagesByRecent(
 export function AppDashboardView() {
   const tr = useSiteText();
   const lang = useSiteLanguage();
+  const starterText = (value: string) => starterLabels[lang]?.[value] ?? tr(value);
   const initialCache = getDashboardViewCache();
   const [bootstrap, setBootstrap] = useState<DashboardBootstrapData | null>(
     initialCache?.bootstrap ?? null,
@@ -99,7 +112,6 @@ export function AppDashboardView() {
   const [role, setRole] = useState<"owner" | "admin" | "editor" | "viewer" | null>(
     initialCache?.role ?? null,
   );
-  const [totalViews7d, setTotalViews7d] = useState(initialCache?.totalViews7d ?? 0);
   const [sharePage, setSharePage] = useState<{
     title: string;
     slug: string;
@@ -117,37 +129,32 @@ export function AppDashboardView() {
       setLoading(true);
     }
     try {
-      const [b, r, pageResult, metrics] = await withTimeout(
+      const [b, r, pageResult] = await withTimeout(
         Promise.all([
           getDashboardBootstrapData(),
           getCurrentUserHotelRole().catch(() => null),
           listPagesForHotel()
             .then((p) => ({ ok: true as const, pages: p }))
             .catch(() => ({ ok: false as const, pages: [] as PageRow[] })),
-          getCurrentHotelViewMetrics().catch(() => null),
         ]),
         APP_DASHBOARD_LOAD_TIMEOUT_MS,
       );
       const nextPages = pageResult.ok ? pageResult.pages : [];
-      const nextViews = metrics?.totalViews7d ?? 0;
       setBootstrap(b);
       setRole(r);
       if (pageResult.ok) {
         setPages(nextPages);
       }
-      setTotalViews7d(nextViews);
       setDashboardViewCache({
         bootstrap: b,
         pages: nextPages,
         role: r,
-        totalViews7d: nextViews,
       });
     } catch {
       if (!getDashboardViewCache()) {
         setBootstrap(null);
         setRole(null);
         setPages([]);
-        setTotalViews7d(0);
       }
     } finally {
       setLoading(false);
@@ -181,8 +188,6 @@ export function AppDashboardView() {
     [pages, infoBySlug],
   );
   const continuePage = sortedPages[0] ?? null;
-  const otherRecent = sortedPages.slice(1, 3);
-  const publishedCount = (bootstrap?.informations ?? []).filter((i) => i.status === "published").length;
   const pageCount = pages.length;
 
   return (
@@ -208,51 +213,14 @@ export function AppDashboardView() {
             </AppSection>
           ) : null}
 
-          {canEdit ? (
-            <AppSection revealDelay={0}>
-              <div id="app-ai-create" className="app-home-compose">
-                <GeneratePageFromDescription variant="app" className="mb-0" />
-              </div>
-            </AppSection>
-          ) : null}
-
-          {canEdit ? (
-            <AppSection revealDelay={35}>
-              <div className="app-home-starter-panel">
-                <div className="app-home-starter-head">
-                  <div>
-                    <p className="app-home-starter-kicker">{tr("テンプレから始める")}</p>
-                    <h2 className="app-home-starter-title">{tr("近い用途を選ぶ")}</h2>
-                  </div>
-                  <AppShellLink href="/templates" className="app-home-starter-more app-pressable">
-                    {tr("すべて")}
-                  </AppShellLink>
-                </div>
-                <div className="app-home-starter-grid">
-                  {APP_HOME_STARTERS.map((item) => (
-                    <AppShellLink
-                      key={item.href}
-                      href={item.href}
-                      className="app-home-starter-card app-pressable ui-pop-tap no-underline"
-                      style={{ "--starter-image": `url(${item.image})` } as CSSProperties}
-                    >
-                      <span className="app-home-starter-badge">{tr(item.kicker)}</span>
-                      <span className="app-home-starter-card-title">{tr(item.title)}</span>
-                      <span className="app-home-starter-card-body">{tr(item.body)}</span>
-                    </AppShellLink>
-                  ))}
-                </div>
-              </div>
-            </AppSection>
-          ) : null}
-
           {continuePage ? (
             <AppSection revealDelay={75}>
               <AppHomeContinueCard
+                key={continuePage.id}
                 pageId={continuePage.id}
                 title={continuePage.title}
                 status={infoBySlug.get(continuePage.slug)?.status === "published" ? "published" : "draft"}
-                updatedAt={infoBySlug.get(continuePage.slug)?.updatedAt ?? new Date().toISOString()}
+                updatedAt={infoBySlug.get(continuePage.slug)?.updatedAt ?? ""}
                 onShare={
                   infoBySlug.get(continuePage.slug)?.status === "published"
                     ? () =>
@@ -283,54 +251,37 @@ export function AppDashboardView() {
             </AppSection>
           )}
 
-          {pageCount > 0 ? (
-            <AppSection revealDelay={100}>
-              <AppHomeStatsStrip
-                pageCount={pageCount}
-                publishedCount={publishedCount}
-                totalViews7d={totalViews7d}
-              />
-            </AppSection>
-          ) : null}
-
-          {otherRecent.length > 0 ? (
-            <AppSection revealDelay={130}>
-              <div className="app-shell-card overflow-hidden">
-                <div className="flex items-center justify-between gap-2 border-b border-[var(--app-border)] px-4 py-3">
-                  <h2 className="text-sm font-bold text-[var(--app-text)]">{tr("ほかのページ")}</h2>
-                  <AppShellLink
-                    href="/dashboard/pages"
-                    className="app-pressable min-h-0 rounded-lg px-2 py-1 text-xs font-semibold text-[var(--app-accent)]"
-                  >
+          {canEdit ? (
+            <AppSection revealDelay={35}>
+              <div className="app-home-starter-panel">
+                <div className="app-home-starter-head">
+                  <div>
+                    <p className="app-home-starter-kicker">{tr("テンプレから始める")}</p>
+                    <h2 className="app-home-starter-title">{tr("近い用途を選ぶ")}</h2>
+                  </div>
+                  <AppShellLink href="/templates" className="app-home-starter-more app-pressable">
                     {tr("すべて")}
                   </AppShellLink>
                 </div>
-                {otherRecent.map((item) => {
-                  const info = infoBySlug.get(item.slug);
-                  const published = info?.status === "published";
-                  return (
-                    <AppListRow
-                      key={item.id}
-                      href={`/editor/${item.id}`}
-                      title={item.title.trim() || tr("（無題）")}
-                      subtitle={`${published ? tr("公開中") : tr("下書き")} · ${formatRelativeTime(info?.updatedAt ?? new Date().toISOString())}`}
-                      leading={<AppIconPages size={22} />}
-                    />
-                  );
-                })}
+                <div className="app-home-starter-grid">
+                  {APP_HOME_STARTERS.map((item) => (
+                    <AppShellLink
+                      key={item.href}
+                      href={item.href}
+                      data-craft={item.href.split("=")[1]}
+                      className="app-home-starter-card app-pressable ui-pop-tap no-underline"
+                      style={{ "--starter-image": `url(${item.image})` } as CSSProperties}
+                    >
+                      <span className="app-home-starter-badge">{starterText(item.kicker)}</span>
+                      <span className="app-home-starter-card-title">{starterText(item.title)}</span>
+                      <span className="app-home-starter-card-body">{starterText(item.body)}</span>
+                    </AppShellLink>
+                  ))}
+                </div>
               </div>
             </AppSection>
           ) : null}
 
-          <AppSection revealDelay={160}>
-            <div className="app-shell-card overflow-hidden">
-              <AppListRow
-                href="/contact"
-                title={tr("ご意見・ご相談")}
-                subtitle={tr("使いづらさや、欲しいブロックなど")}
-              />
-            </div>
-          </AppSection>
         </>
       )}
       {sharePage ? (

@@ -416,7 +416,7 @@ function LoginForm() {
     <div
       className={
         isAppShell
-          ? "app-shell-page-enter flex min-h-[100dvh] flex-col justify-center bg-[var(--app-bg)] px-4 py-6"
+          ? "craft-login app-shell-page-enter flex min-h-[100dvh] flex-col justify-center bg-[var(--app-bg)] px-4 py-6"
           : "flex min-h-[100dvh] flex-col items-center justify-start bg-slate-50 px-4 py-6 sm:justify-center sm:py-10"
       }
       style={{

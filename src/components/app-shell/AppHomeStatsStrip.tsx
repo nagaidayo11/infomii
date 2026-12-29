@@ -7,10 +7,9 @@ import { AppShellLink } from "./AppShellLink";
 type AppHomeStatsStripProps = {
   pageCount: number;
   publishedCount: number;
-  totalViews7d: number;
+  totalViews7d: number | null;
 };
 
-/** One-line home stats — tap through to analytics. */
 export function AppHomeStatsStrip({ pageCount, publishedCount, totalViews7d }: AppHomeStatsStripProps) {
   const tr = useSiteText();
   return (
@@ -23,8 +22,9 @@ export function AppHomeStatsStrip({ pageCount, publishedCount, totalViews7d }: A
         <span className="font-semibold text-[var(--app-text)]">{tr("公開")} {publishedCount}</span>
         <span aria-hidden> · </span>
         {tr("作成")} {pageCount}
-        <span aria-hidden> · </span>
-        {tr("7日")} {totalViews7d.toLocaleString("ja-JP")} {tr("閲覧")}
+        {totalViews7d !== null ? (
+          <><span aria-hidden> · </span>{tr("7日")} {totalViews7d.toLocaleString()} {tr("閲覧")}</>
+        ) : null}
       </p>
       <span className="shrink-0 text-xs font-semibold text-[var(--app-accent)]">{tr("反応を見る")}</span>
     </AppShellLink>

@@ -1,0 +1,161 @@
+/* The native shell alone owns these tokens. Never style published web pages. */
+[data-client-shell="app"] {
+  --app-bg: #faf9f4;
+  --app-surface-muted: #f5f7f4;
+  --app-border: #dce7e3;
+  --app-text: #213a40;
+  --app-text-muted: #52696f;
+  --app-accent: #08786b;
+  --app-accent-soft: #dcf6ed;
+  --paper-shadow: 0 3px 0 #243d4210, 0 8px 20px #344b4c06;
+
+  & :is(.app-ambient-bg,.craft-login) {
+    background: radial-gradient(ellipse at 0 0,#d6f3e9,transparent 50%),
+      radial-gradient(ellipse at 100% 10%,#ffe7d2,transparent 38%),var(--app-bg);
+  }
+  & :is(.app-screen-header,.app-page-header,.app-tab-bar-nav,.app-bottom-sheet-header,.app-settings-group-head,.craft-tools,.craft-login,.app-template-card-title) {
+    font-family: ui-rounded,"Hiragino Maru Gothic ProN","Arial Rounded MT Bold",system-ui,sans-serif;
+  }
+  & :is(.app-screen-header,.app-page-header) h1 {
+    color: var(--app-text);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    text-decoration: underline #ffce99 5px;
+    text-underline-offset: 3px;
+    text-decoration-skip-ink: none;
+  }
+  & :is(.app-shell-card,.app-panel,.app-home-continue,.app-template-card--native,.app-guest-shell-details) {
+    border: 1px solid var(--app-border);
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: var(--paper-shadow);
+  }
+  & .app-works-card {
+    border-radius: 14px;
+    box-shadow: none;
+  }
+  & .app-template-catalog-rail .app-template-card-media {
+    aspect-ratio: 5 / 3;
+  }
+  & .app-template-catalog-rail .app-template-card-body {
+    padding: 0.6rem;
+  }
+  & .app-template-catalog-rail .app-template-card-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem;
+    padding-top: 0.5rem;
+  }
+  & .app-template-catalog-rail .app-template-card-actions button {
+    min-height: 44px;
+    padding-inline: 0.2rem;
+    border-radius: 10px;
+    font-size: 0.72rem;
+    overflow-wrap: anywhere;
+  }
+  & .app-tab-bar-nav {
+    background: #fffefa;
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -5px 18px #25453e0d;
+  }
+  & .app-tab-bar-nav a {font-size: clamp(10px, 2.8vw, 12px); padding-inline: 0; line-height: 1.2}
+  & .app-tab-bar-nav a[aria-current] svg {fill: #b2ebdb; transform: rotate(-6deg)}
+  & .craft-create {
+    flex: 0 0 19%;
+    display: grid;
+    justify-items: center;
+    align-content: end;
+    padding-bottom: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--app-accent);
+  }
+  & .craft-create span {
+    display:grid;
+    place-items:center;
+    width: 46px;
+    height: 46px;
+    margin: -17px 0 3px;
+    border-radius: 17px;
+    background: var(--app-accent);
+    box-shadow: 0 3px #055c53, 0 0 0 4px #fffefa;
+    color: white;
+    font: 700 28px/1 system-ui;
+    transform: rotate(-4deg);
+  }
+  & .craft-choices {display:grid;gap:12px;padding:10px 16px 22px}
+  & .craft-choices :is(a,button) {
+    display:flex; align-items:center; gap:15px; padding:14px;
+    background:#e4f4ff; border-radius:18px; font-weight:750;
+    color:var(--app-text); text-decoration:none;
+  }
+  & .craft-choices i {display:grid;place-items:center;background:white;width:40px;height:40px;border-radius:14px;font:24px system-ui}
+  & .craft-choices :nth-child(2) {background:#ffedd9}
+  & .craft-choices :nth-child(3) {background:#f2eaff}
+  & .app-home-continue__inner:has(.craft-cover) {flex-wrap:wrap}
+  & .app-home-continue__main:has(.craft-cover) {flex:1 0 100%;flex-wrap:wrap}
+  & .craft-cover {width:100%;aspect-ratio:2.2;background:center/cover;border-radius:14px;position:relative}
+  & .craft-cover::before {
+    content:"";position:absolute;left:40%;top:-9px;width:20%;height:19px;
+    background:repeating-linear-gradient(45deg,#ffdb9feb 0 6px,#ffedc9de 6px 12px);transform:rotate(-4deg);
+  }
+  & .craft-cover + .app-home-continue__thumb {display:none}
+  & .app-home-starter-grid {
+    display:flex; overflow-x:auto; scroll-snap-type:x proximity; gap:10px;
+    padding:6px 2px 10px;scrollbar-width:none;
+  }
+  & [data-craft="travel"] {--paper:#dbf1ff;--ink:#215880}
+  & [data-craft="oshi"] {--paper:#efe5ff;--ink:#60428c}
+  & [data-craft="personal"] {--paper:#ffe6ea;--ink:#953d52}
+  & [data-craft="food"] {--paper:#ffebce;--ink:#894311}
+  & [data-craft="lightbiz"] {--paper:#d7f5e9;--ink:#125f54}
+  & .app-home-starter-card {flex:0 0 42%;min-height:148px;scroll-snap-align:start;border:3px solid var(--paper);box-shadow:var(--paper-shadow)}
+  & :is(.app-home-starter-badge,.app-template-card-pill) {background:var(--paper,#fff);color:var(--ink,var(--app-text));border-radius:7px;transform:rotate(-3deg);font-weight:800}
+  & .app-template-card[data-craft] {border-color:var(--paper);border-width:2px}
+  & .app-template-card[data-craft] .app-template-card-use {background:var(--paper);color:var(--ink);box-shadow:none;border-radius:13px}
+  & .app-settings-group-icon {padding:6px;border-radius:12px;background:#c7f1e2;color:#135851}
+  & .app-settings-group:nth-child(even) .app-settings-group-icon {background:#ffe4c6;color:#804512}
+  & .app-touch-btn {border-radius:16px}
+  & .app-bottom-sheet-panel {border-radius:26px 26px 0 0}
+  & .app-bottom-sheet-handle {background:#98bbb1}
+  & .app-bottom-sheet-panel .app-sheet-action {border-radius:14px}
+  & .editor-app-topbar {background:#126b61}
+  & .app-editor-bottom-nav {background:#fffefa;border-radius:18px;box-shadow:var(--paper-shadow)}
+  & .app-editor-bottom-nav button:first-child {background:#d6f4e9;color:#11594e}
+  & .app-editor-bottom-nav button:last-child {background:#ffead6;color:#783f20}
+  & .app-segmented--filled .app-segmented-item--active {background:#176e63;color:white}
+  & .app-home-continue__eyebrow {flex-wrap:wrap}
+  & .app-works-preview .app-works-preview-live-copy span.craft-countdown,
+  & .craft-countdown {
+    display:inline-block; width:fit-content; background:#ffdfb6; color:#723d15;
+    padding:5px 9px; border-radius:6px; transform:rotate(-2deg); font:750 12px/1.2 system-ui;
+    text-shadow:none;
+  }
+  & .publish-modal-panel--app {border-radius:26px;border-color:var(--app-border)}
+  & .publish-modal-panel--app > div:first-child {background:linear-gradient(150deg,#d6f5eb,#fff5de)}
+  & .app-toast--success {border-radius:18px;box-shadow:var(--paper-shadow)}
+  & .app-card-library-header {background:linear-gradient(120deg,#f1fff9,#fff5e6)}
+  & .app-card-library section[aria-label] > h3 {border-left:5px solid #ffbd81;padding-left:9px}
+  & .app-card-library section[aria-label]:nth-child(even) > h3 {border-left-color:#b4a2e1}
+  & .app-native-settings-chrome .app-segmented--filled {background:#edf4f2}
+  & .craft-tools {display:flex;align-items:center;justify-content:center;gap:4px;padding-top:4px}
+  & .craft-tools button {min-height:44px;min-width:44px;font-size:13px;font-weight:750;border-radius:14px;color:var(--app-text)}
+  & .craft-tools button:nth-child(-n+2) {display:grid;place-items:center}
+  & .craft-tools button:nth-child(3) {flex:1;background:#f0e9ff}
+  & .craft-tools i {display:inline-block;width:14px;height:14px;margin-right:5px;vertical-align:-2px;border-radius:50%;background:conic-gradient(#ee9969,#f7d888,#70d2b9,#b7a0ea,#ee9969)}
+  & .craft-tools button:nth-child(4) {flex:1.5;background:var(--app-accent);color:white}
+  & :is(.craft-tools,.craft-choices) button:disabled {opacity:.42}
+  & .craft-swatches {display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:10px;padding:16px}
+  & .craft-swatches button {border-radius:18px;padding:14px 4px;font-size:14px;font-weight:650}
+  & .craft-swatches b {display:block;font-size:24px}
+  & .craft-photo {position:absolute;right:6px;top:6px;z-index:21;max-width:85%;text-align:right}
+  & .craft-photo button {min-height:44px;padding:0 12px;color:#173e39;background:#fffffff5;border-radius:15px;font:700 13px system-ui;box-shadow:0 2px 8px #0002}
+  & .craft-photo [role=alert] {display:block;background:white;color:#912335;padding:6px}
+  & .app-native-schedule-row:nth-child(3n+2) .app-native-schedule-dot {background:#ffead5;border-color:#edc196}
+  & .app-native-schedule-row:nth-child(3n) .app-native-schedule-dot {background:#efe6ff;border-color:#d5bfef}
+  & :is(.craft-tools,.craft-swatches,.craft-choices,.craft-photo) button:active:not(:disabled) {transform:scale(.96)}
+  @media (prefers-reduced-motion:no-preference) {
+    & :is(.craft-tools,.craft-swatches,.craft-choices,.craft-photo) button {transition:transform .18s var(--app-motion-spring)}
+    & .app-tab-bar-nav a[aria-current] svg {animation:craft-pop .28s var(--app-motion-spring)}
+  }
+}
+@keyframes craft-pop {from {transform:scale(.82)} to {transform:rotate(-6deg)}}

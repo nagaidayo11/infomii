@@ -4,7 +4,7 @@ import type { EditorCard } from "@/components/editor/types";
 import { getBodyFontSizeStyle } from "@/components/editor/types";
 import { EditorCoverImage } from "@/components/editor/EditorCoverImage";
 import { InlineEditable } from "@/components/editor/InlineEditable";
-import { ImageUpload } from "@/components/editor/ImageUpload";
+import { ImageUpload, ReplaceCardPhoto } from "@/components/editor/ImageUpload";
 import { imageFramingClassName, imageFramingStyle, readImageFraming } from "@/lib/image-framing";
 import { getLocalizedContent } from "@/lib/localized-content";
 import type { LocalizedString } from "@/lib/localized-content";
@@ -29,7 +29,7 @@ function isLocalizedObj(v: unknown): v is Record<string, string> {
 
 export function ImageCard({ card, isSelected, locale = "ja" }: ImageCardProps) {
   const { editable, onActivate } = useCardInlineEdit(card.id);
-  const { isNativeUi } = useClientShell();
+  const { isNativeUi, isAppShell } = useClientShell();
   const resolveGuestHref = useGuestPageHref();
   const updateCard = useEditor2Store((s) => s.updateCard);
   const c = card.content as Record<string, unknown> | undefined;
@@ -60,6 +60,7 @@ export function ImageCard({ card, isSelected, locale = "ja" }: ImageCardProps) {
       <div className="app-native-section app-native-guest-card">
         {src ? (
           <div className="app-native-media relative aspect-video w-full">
+            {editable && <ReplaceCardPhoto cardId={card.id} field="src" />}
             <EditorCoverImage src={src} alt={alt} sizes="420px" className={framingClass} style={framingStyle} />
           </div>
         ) : (
@@ -91,6 +92,7 @@ export function ImageCard({ card, isSelected, locale = "ja" }: ImageCardProps) {
           data-inner-surface
           className={`relative aspect-video w-full overflow-hidden ${editorInnerRadiusClassName} bg-transparent`}
         >
+          {editable && isAppShell && src && <ReplaceCardPhoto cardId={card.id} field="src" />}
           <EditorCoverImage src={src} alt={alt} sizes="420px" className={framingClass} style={framingStyle} />
         </div>
       ) : (

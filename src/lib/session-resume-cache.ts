@@ -42,7 +42,6 @@ export type DashboardViewCache = {
   bootstrap: DashboardBootstrapData | null;
   pages: PageRow[];
   role: "owner" | "admin" | "editor" | "viewer" | null;
-  totalViews7d: number;
 };
 
 let dashboardViewCache: DashboardViewCache | null = null;

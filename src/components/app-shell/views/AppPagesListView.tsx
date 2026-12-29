@@ -1,21 +1,21 @@
 "use client";
 
+import { useBlankWork } from "../useBlankWork";
 import { useSiteText } from "@/components/SiteLanguage";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import {
-  createBlankPage,
   deletePage,
   getCurrentUserHotelRole,
+  getCurrentHotelViewMetrics,
   getDashboardBootstrapData,
   listPageConnectionSetsForHotel,
-  PAGE_LIMIT_REACHED,
   setInformationStatusBySlug,
   type PageConnectionSet,
   type PageRow,
 } from "@/lib/storage";
 import { PlanLimitModal } from "@/components/plan-limit/PlanLimitModal";
+import { AppHomeStatsStrip } from "../AppHomeStatsStrip";
 import { AppPageSetsList } from "../AppPageSetsList";
 import { APP_PAGES_TAB_LABEL } from "@/lib/app-branding";
 import { AppEmptyState } from "../AppEmptyState";
@@ -24,8 +24,6 @@ import { AppShellLink } from "../AppShellLink";
 import { AppTabPage } from "../primitives/AppTabPage";
 import { useAppToast } from "../AppToastProvider";
 import { useAppDialog } from "../AppDialogProvider";
-import { AppFabPortal } from "../AppFabPortal";
-import { APP_SCROLL_WITH_FAB_PADDING } from "../app-tab-metrics";
 import { PageHelp } from "@/components/help/PageHelp";
 import { PAGE_HELP } from "@/lib/page-help-content";
 import {
@@ -54,24 +52,22 @@ function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
 
 export function AppPagesListView() {
   const tr = useSiteText();
-  const router = useRouter();
   const initialCache = getPagesListViewCache();
   const [sets, setSets] = useState<PageConnectionSet[]>(initialCache?.sets ?? []);
   const [infoBySlug, setInfoBySlug] = useState<
     Map<string, { status?: string; updatedAt?: string }>
   >(initialCache?.infoBySlug ?? new Map());
+  const [totalViews7d, setTotalViews7d] = useState<number | null>(null);
   const [loading, setLoading] = useState(!initialCache);
-  const [creating, setCreating] = useState(false);
-  const [planLimitModalOpen, setPlanLimitModalOpen] = useState(false);
   const [togglingId, setTogglingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [role, setRole] = useState<"owner" | "admin" | "editor" | "viewer" | null>(
     initialCache?.role ?? null,
   );
-  const createBusyRef = useRef(false);
   const deleteBusyRef = useRef(false);
   const { showToast } = useAppToast();
-  const { confirm, prompt } = useAppDialog();
+  const { confirm } = useAppDialog();
+  const { creating, handleCreate, planLimitModalOpen, setPlanLimitModalOpen } = useBlankWork();
 
   const canEdit = role === "owner" || role === "admin" || role === "editor";
   const pageCount = sets.reduce((acc, set) => acc + set.pageCount, 0);
@@ -117,6 +113,11 @@ export function AppPagesListView() {
 
   useEffect(() => {
     void load();
+    let active = true;
+    void getCurrentHotelViewMetrics().then((metrics) => {
+      if (active) setTotalViews7d(metrics?.totalViews7d ?? null);
+    }).catch(() => {});
+    return () => { active = false; };
   }, [load]);
 
   useEffect(() => {
@@ -129,31 +130,7 @@ export function AppPagesListView() {
     return () => document.removeEventListener("visibilitychange", onVisible);
   }, [load]);
 
-  async function handleCreate() {
-    if (createBusyRef.current) return;
-    const entered = await prompt({
-      title: "新しい作品",
-      message: "作りたい作品の名前を入力してください",
-      placeholder: "例: 京都2泊3日のしおり",
-      confirmLabel: "作成",
-    });
-    if (entered == null) return;
-    const title = entered.trim();
-    if (!title) return;
-    createBusyRef.current = true;
-    setCreating(true);
-    try {
-      const id = await createBlankPage(title);
-      if (id) router.push(`/editor/${id}`);
-    } catch (e) {
-      const err = e as Error & { code?: string };
-      if (err.code === PAGE_LIMIT_REACHED) setPlanLimitModalOpen(true);
-      else showToast(err.message || "作成に失敗しました", "error");
-    } finally {
-      createBusyRef.current = false;
-      setCreating(false);
-    }
-  }
+
 
   async function handleTogglePublish(id: string, nextStatus: "draft" | "published") {
     const target = sets.flatMap((s) => s.pages).find((p) => p.id === id);
@@ -218,8 +195,7 @@ export function AppPagesListView() {
       title={tr(APP_PAGES_TAB_LABEL)}
       description={loading ? undefined : pageCount === 1 ? tr("1件") : `${pageCount}${tr("件")}`}
       className="app-pages-tab"
-      contentClassName=""
-      style={{ paddingBottom: APP_SCROLL_WITH_FAB_PADDING }}
+      contentClassName="space-y-4"
       headerAction={
         <div className="flex items-center gap-2">
           {!loading && pageCount > 0 ? (
@@ -233,6 +209,7 @@ export function AppPagesListView() {
             </button>
           ) : null}
           <PageHelp
+            fullWidth
             title={PAGE_HELP.pages.title}
             description={PAGE_HELP.pages.description}
             items={[...PAGE_HELP.pages.items]}
@@ -240,6 +217,15 @@ export function AppPagesListView() {
         </div>
       }
     >
+      {!loading && pageCount > 0 ? (
+        <AppHomeStatsStrip
+          pageCount={pageCount}
+          publishedCount={sets.reduce((count, set) => count + set.pages.filter(
+            (page) => infoBySlug.get(page.slug)?.status === "published",
+          ).length, 0)}
+          totalViews7d={totalViews7d}
+        />
+      ) : null}
       {loading ? (
         <AppPageLoading />
       ) : pageCount === 0 ? (
@@ -257,6 +243,7 @@ export function AppPagesListView() {
               </AppShellLink>
               <button
                 type="button"
+                disabled={creating || !canEdit}
                 onClick={() => void handleCreate()}
                 className="app-touch-btn app-pressable border border-[var(--app-border)] bg-[var(--app-surface)] font-semibold text-[var(--app-text)]"
               >
@@ -277,7 +264,6 @@ export function AppPagesListView() {
         />
       )}
 
-      <AppFabPortal onClick={() => void handleCreate()} disabled={creating} />
 
       <PlanLimitModal open={planLimitModalOpen} onClose={() => setPlanLimitModalOpen(false)} />
     </AppTabPage>

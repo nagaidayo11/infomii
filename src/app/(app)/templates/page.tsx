@@ -3,7 +3,7 @@
 import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 import { localizeTemplatePreviewContent } from "@/lib/template-preview-locale";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -23,6 +23,7 @@ import { GuestBottomTabBar } from "@/components/guest/GuestBottomTabBar";
 import { GuestHamburgerMenu } from "@/components/guest/GuestHamburgerMenu";
 import { PhoneDeviceFrame, PHONE_SCREEN_WIDTH } from "@/components/ui/PhoneDeviceFrame";
 import { PRESET_HERO_SAMPLE_IMAGE } from "@/components/editor/types";
+import { prepareAppTemplateCards } from "@/lib/app-template-layout";
 import { MARKETPLACE_SEED_VERSION, stripDeprecatedIconCards } from "@/lib/template-marketplace";
 import {
   normalizeMarketplaceTemplateCardContent,
@@ -140,33 +141,6 @@ function summarizePreviewCardTypes(
 
 const HIDDEN_TEMPLATE_NAMES = new Set<string>([]);
 
-const APP_TEMPLATE_RECOMMENDS = [
-  {
-    href: "/templates?category=travel",
-    category: "travel",
-    kicker: "旅行",
-    title: "旅のしおりを作る",
-    body: "集合・日程・持ち物を1ページに",
-    image: "/templates/previews/travel/travel-itinerary.jpg",
-  },
-  {
-    href: "/templates?category=oshi",
-    category: "oshi",
-    kicker: "推し活",
-    title: "ライブ遠征まとめ",
-    body: "開演・グッズ・帰りの予定まで",
-    image: "/templates/previews/oshi/oshi-live-set.jpg",
-  },
-  {
-    href: "/templates?category=personal",
-    category: "personal",
-    kicker: "リンク",
-    title: "おでかけ・リンク集",
-    body: "友達に送る予定表やメモに",
-    image: "/templates/previews/personal/personal-link-collection.jpg",
-  },
-] as const;
-
 function templateSeedSyncStorageKey(version: number): string {
   return `infomii-template-seed-v${version}`;
 }
@@ -227,12 +201,12 @@ function TemplateRail({
   const tr = useSiteText();
   return (
     <div
-      className="app-template-rail -mx-4 overflow-x-auto px-4 pb-2 pt-3 [-ms-overflow-style:none] [scrollbar-width:thin] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300"
+      className={variant === "app" ? "app-template-catalog-rail overflow-x-auto pb-2" : "app-template-rail -mx-4 overflow-x-auto px-4 pb-2 pt-3 [-ms-overflow-style:none] [scrollbar-width:thin] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300"}
       role="region"
       aria-label={`${groupLabel} ${tr("テンプレート一覧（横スクロール）")}`}
       tabIndex={0}
     >
-      <div className={(variant === "app" ? "grid w-max min-w-full grid-flow-col auto-cols-[min(72vw,236px)] gap-3" : "grid w-max min-w-full grid-flow-col auto-cols-[min(88vw,280px)] gap-3 sm:auto-cols-[300px] sm:gap-4 lg:auto-cols-[320px]") + " ui-stagger"}>
+      <div className={(variant === "app" ? "grid w-max grid-flow-col auto-cols-[clamp(148px,44vw,200px)] gap-3" : "grid w-max min-w-full grid-flow-col auto-cols-[min(88vw,280px)] gap-3 sm:auto-cols-[300px] sm:gap-4 lg:auto-cols-[320px]") + " ui-stagger"}>
         {items.map((template) => {
           const highlighted = highlightSlug === template.slug;
           return (
@@ -571,9 +545,9 @@ export default function TemplatesPage() {
     setUsingId(templateId);
     setError(null);
     try {
-      const { pageId } = await createPageFromTemplate(templateId);
+      const { pageId } = await createPageFromTemplate(templateId, isAppShell ? { appLocale: lang } : undefined);
       if (pageId && typeof pageId === "string") {
-        router.push(`/editor/${pageId}?from=template&focus=hero`);
+        router.push(`/editor/${pageId}?from=template${isAppShell ? "&client=app" : "&focus=hero"}`);
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : "ページの作成に失敗しました");
@@ -604,7 +578,15 @@ export default function TemplatesPage() {
   }
 
   function buildPreviewCards(template: TemplateRow): EditorCard[] {
-    return stripDeprecatedIconCards(template.cards ?? []).map((card, index) => ({
+    const supportedCards = stripDeprecatedIconCards(template.cards ?? []);
+    const appCards = isAppShell ? prepareAppTemplateCards(template, supportedCards, lang) : null;
+    if (appCards) return appCards.map((card) => ({
+      ...card,
+      id: `${template.id}-${card.order}`,
+      type: card.type as CardType,
+    }));
+    const cards = supportedCards;
+    return cards.map((card, index) => ({
       id: `${template.id}-${index}`,
       type: (card.type ?? "text") as CardType,
       content: localizeTemplatePreviewContent(
@@ -682,15 +664,7 @@ export default function TemplatesPage() {
               >
                 {isAppShell ? (
                   <div className="flex min-h-0 flex-1 flex-col">
-                    <div className="flex shrink-0 items-center justify-between gap-3 px-4 py-3">
-                      <div className="min-w-0">
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--app-text-muted)]">
-                          {tr("テンプレートプレビュー")}
-                        </p>
-                        <p className="mt-0.5 truncate text-sm font-bold text-[var(--app-text)]">
-                          {tr(previewTemplate.name)}
-                        </p>
-                      </div>
+                    <div className="flex shrink-0 justify-end px-4 py-2">
                       <button
                         type="button"
                         onClick={closePreview}
@@ -830,38 +804,6 @@ export default function TemplatesPage() {
           className="pb-4"
           contentClassName="space-y-4"
         >
-          <AppSection revealDelay={0}>
-            <section className="app-template-intro">
-              <p className="app-template-intro-kicker">{tr("個人向けテンプレ")}</p>
-              <h2 className="app-template-intro-title">{tr("作りたい雰囲気から選ぶ")}</h2>
-              <p className="app-template-intro-body">
-                {tr("旅のしおり、ライブ遠征、リンクまとめ。あとから写真も文章も自由に変えられます。")}
-              </p>
-            </section>
-          </AppSection>
-          <AppSection revealDelay={0}>
-            <div className="app-template-recommend-rail" aria-label={tr("おすすめテンプレート")}>
-              {APP_TEMPLATE_RECOMMENDS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    setAudience("personal");
-                    setCategory(item.category);
-                    requestTemplateCategoryScroll(item.category);
-                    router.replace(item.href, { scroll: false });
-                  }}
-                  className="app-template-recommend-card app-pressable no-underline"
-                  style={{ "--template-recommend-image": `url(${item.image})` } as CSSProperties}
-                >
-                  <span className="app-template-recommend-kicker">{tr(item.kicker)}</span>
-                  <span className="app-template-recommend-title">{tr(item.title)}</span>
-                  <span className="app-template-recommend-body">{tr(item.body)}</span>
-                </Link>
-              ))}
-            </div>
-          </AppSection>
           <AppSection revealDelay={0}>
             <AppSegmentedControl
               options={TEMPLATE_AUDIENCE_OPTIONS.map(option => ({ ...option, label: tr(option.label) }))}

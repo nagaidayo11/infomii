@@ -2,12 +2,13 @@
 
 import { useSiteText } from "@/components/SiteLanguage";
 
-import { useMemo, useState, type CSSProperties } from "react";
+import { useId, useMemo, useState } from "react";
 import { PublishModal } from "@/components/editor/PublishModal";
 import { formatRelativeTime } from "@/lib/format-relative-time";
 import { buildPublicUrl } from "@/lib/storage";
 import { useAppToast } from "./AppToastProvider";
 import { AppShellLink } from "./AppShellLink";
+import { TabDrawing } from "./icons/TabDrawing";
 import { AppSwitch } from "./primitives/AppSwitch";
 import type { LiveOpsKey } from "@/lib/editor/live-ops";
 import { LiveOpsPageRowActions } from "@/components/ops/LiveOpsPageRowActions";
@@ -37,21 +38,6 @@ function TrashIcon() {
         strokeWidth={2}
         d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
       />
-    </svg>
-  );
-}
-
-function ChevronRight() {
-  return (
-    <svg
-      className="h-5 w-5 shrink-0 text-[var(--app-text-muted)] opacity-50"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-      strokeWidth={2}
-      aria-hidden
-    >
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
     </svg>
   );
 }
@@ -106,7 +92,7 @@ function firstTextFromContent(content: Record<string, unknown>): string | undefi
   );
 }
 
-function resolveWorkPreview(
+export function resolveWorkPreview(
   cards: AppWorksListItemProps["previewCards"],
   fallbackTitle: string,
 ): ResolvedWorkPreview {
@@ -121,14 +107,6 @@ function resolveWorkPreview(
     image: heroCard ? firstImageFromContent(heroCard.content) : undefined,
     title,
     subtitle,
-  };
-}
-
-function buildPreviewStyle(image?: string): CSSProperties | undefined {
-  if (!image) return undefined;
-  const safeImage = image.replace(/"/g, "%22");
-  return {
-    backgroundImage: `linear-gradient(180deg, rgba(15, 23, 42, 0.1), rgba(15, 23, 42, 0.62)), url("${safeImage}")`,
   };
 }
 
@@ -149,6 +127,8 @@ export function AppWorksListItem({
   const tr = useSiteText();
   const { showToast } = useAppToast();
   const [shareOpen, setShareOpen] = useState(false);
+  const [actionsOpen, setActionsOpen] = useState(false);
+  const actionsId = useId();
   const published = status === "published";
   const editHref = `/editor/${id}`;
   const publicUrl = slug ? buildPublicUrl(slug) : "";
@@ -172,90 +152,75 @@ export function AppWorksListItem({
   return (
     <>
       <article className="app-works-card app-shell-card ui-pop-card overflow-hidden">
-        <AppShellLink
-          href={editHref}
-          className={`app-works-preview app-pressable no-underline ${preview.image ? "has-image" : "has-no-image"}`}
-          aria-label={`${tr("編集")} · ${title || tr("無題")}`}
-          style={buildPreviewStyle(preview.image)}
-        >
-          <div className="app-works-preview-live">
-            <span className="app-works-preview-live-status">{published ? tr("公開中") : tr("下書き")}</span>
-            <div className="app-works-preview-live-copy">
-              <strong>{preview.title}</strong>
-              {preview.subtitle ? <span>{preview.subtitle}</span> : null}
-            </div>
-          </div>
-        </AppShellLink>
-
-        <div className="app-works-title-row flex items-center gap-1 px-4 py-3.5">
+        <div className="flex items-stretch gap-1 px-2 py-1">
           <AppShellLink
             href={editHref}
-            className="app-pressable flex min-w-0 flex-1 items-center gap-2 border-0 bg-transparent text-left no-underline"
+            className="app-pressable flex min-w-0 flex-1 items-center gap-3 rounded-lg p-1.5 text-left no-underline"
           >
-            <h3 className="min-w-0 flex-1 truncate text-base font-semibold text-[var(--app-text)]">
-              {title || tr("無題")}
-            </h3>
-            <ChevronRight />
+            <span aria-hidden className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[var(--app-surface-muted)]">
+              {preview.image ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img src={preview.image} alt="" loading="lazy" className="size-full object-cover" />
+              ) : <TabDrawing tab="works" />}
+            </span>
+            <div className="min-w-0 flex-1">
+              <h3 className="line-clamp-2 text-sm font-semibold text-[var(--app-text)]">{title || tr("無題")}</h3>
+              <p className="mt-0.5 truncate text-xs text-[var(--app-text-muted)]">
+                {published ? tr("公開中") : tr("下書き")} · {formatRelativeTime(updatedAt)}
+              </p>
+            </div>
           </AppShellLink>
-          {onDelete ? (
-            <button
-              type="button"
-              onClick={() => onDelete(id)}
-              disabled={deleting}
-              className="app-works-delete-btn ui-pop-tap shrink-0"
-              aria-label={deleting ? tr("削除中") : tr("削除")}
-            >
-              {deleting ? (
-                <span
-                  className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-[var(--app-text-muted)] border-t-transparent"
-                  aria-hidden
-                />
-              ) : (
-                <TrashIcon />
-              )}
-            </button>
-          ) : null}
-        </div>
-
-        <div className="app-works-meta-row border-t border-[var(--app-border)] px-4 py-2">
-          <span className="inline-flex shrink-0 items-center gap-1.5 text-sm text-[var(--app-text)]">
-            <span
-              className={
-                "app-status-dot " + (published ? "app-status-dot--published" : "app-status-dot--draft")
-              }
-              aria-hidden
-            />
-            <span>{published ? tr("公開中") : tr("下書き")}</span>
-          </span>
-
-          {showPublishSwitch && onTogglePublish ? (
-            <AppSwitch
-              label={tr("公開")}
-              checked={published}
-              loading={publishToggling}
-              onCheckedChange={(next) => {
-                void onTogglePublish(id, next ? "published" : "draft");
-              }}
-            />
-          ) : null}
-
-          <span className="app-meta shrink-0">{formatRelativeTime(updatedAt)}</span>
-
           <button
             type="button"
-            onClick={handleShareClick}
-            className="app-works-share-btn ui-pop-tap inline-flex shrink-0 items-center gap-0.5"
-            aria-label={tr("送る")}
+            aria-label={`${tr("操作")} · ${title || tr("無題")}`}
+            aria-expanded={actionsOpen}
+            aria-controls={actionsId}
+            onClick={() => setActionsOpen((open) => !open)}
+            className="app-pressable min-w-11 rounded-lg text-xl text-[var(--app-text-muted)]"
           >
-            <QrLinkIcon className="h-3.5 w-3.5" />
-            <span>{tr("送る")}</span>
+            <span aria-hidden>•••</span>
           </button>
         </div>
-        {liveOpsKeys.length > 0 ? (
-          <div className="border-t border-[var(--app-border)] px-4 py-2">
-            <LiveOpsPageRowActions pageId={id} keys={liveOpsKeys} />
+        <div id={actionsId} hidden={!actionsOpen} className="border-t border-[var(--app-border)]">
+          <div className="flex flex-wrap items-center gap-3 px-3 py-2">
+            {showPublishSwitch && onTogglePublish ? (
+              <AppSwitch
+                label={tr("公開")}
+                checked={published}
+                loading={publishToggling}
+                onCheckedChange={(next) => void onTogglePublish(id, next ? "published" : "draft")}
+              />
+            ) : null}
+            <button type="button" onClick={handleShareClick} className="app-pressable inline-flex min-h-11 items-center gap-1 px-2 text-sm font-semibold">
+              <QrLinkIcon className="size-4" />
+              {tr("送る")}
+            </button>
+            {onDelete ? (
+              <button
+                type="button"
+                onClick={() => onDelete(id)}
+                disabled={deleting}
+                className="app-works-delete-btn ui-pop-tap shrink-0"
+                aria-label={deleting ? tr("削除中") : tr("削除")}
+              >
+                {deleting ? (
+                  <span
+                    className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-[var(--app-text-muted)] border-t-transparent"
+                    aria-hidden
+                  />
+                ) : (
+                  <TrashIcon />
+                )}
+              </button>
+            ) : null}
           </div>
-        ) : null}
+
+          {liveOpsKeys.length > 0 ? (
+            <div className="border-t border-[var(--app-border)] px-3 py-2">
+              <LiveOpsPageRowActions pageId={id} keys={liveOpsKeys} />
+            </div>
+          ) : null}
+        </div>
       </article>
 
       {shareOpen && slug ? (

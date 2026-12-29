@@ -82,6 +82,7 @@ export function TemplateCard({
 
   return (
     <article
+      data-craft={isApp ? category : undefined}
       className={
         isApp
           ? "app-template-card app-template-card--native ui-pop-card flex h-full flex-col overflow-hidden border transition"
@@ -103,9 +104,9 @@ export function TemplateCard({
             <EditorCoverImage
               src={displaySrc}
               alt=""
-              priority
-              decoding="sync"
-              sizes="(max-width: 640px) 88vw, 320px"
+              priority={!isApp}
+              decoding={isApp ? "async" : "sync"}
+              sizes={isApp ? "(max-width: 640px) 50vw, 260px" : "(max-width: 640px) 88vw, 320px"}
               className={
                 "object-cover object-center transition-opacity duration-200 " +
                 (imageReady ? "opacity-100" : "opacity-0")
@@ -125,7 +126,7 @@ export function TemplateCard({
           <span className="px-4 text-center text-sm font-semibold text-slate-500">{name}</span>
         )}
         {isApp && categoryLabel ? (
-          <span className="app-template-card-pill">{categoryLabel}</span>
+          <span className="app-template-card-pill">{tr(categoryLabel)}</span>
         ) : null}
       </div>
       <div

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/app-shell.css";
+@import "../styles/app-craft.css";
 @import "../styles/presentation-blocks.css";
 
 /* ─── Design system v1 (Infomii) ───

@@ -18,6 +18,8 @@ export type PageHelpProps = {
   className?: string;
   /** Wider panel when content needs more room */
   wide?: boolean;
+  /** Fill the viewport width with standard side margins. */
+  fullWidth?: boolean;
   /** Panel horizontal alignment relative to the button */
   align?: "left" | "right";
   /** Compact ? for form field labels */
@@ -41,6 +43,7 @@ export function PageHelp({
   label,
   className = "",
   wide = false,
+  fullWidth = false,
   align = "right",
   size = "md",
 }: PageHelpProps) {
@@ -81,7 +84,8 @@ export function PageHelp({
     const margin = 12;
     const viewportWidth = window.innerWidth;
     const viewportHeight = window.innerHeight;
-    const width = Math.min(panelWidth, viewportWidth - margin * 2);
+    const availableWidth = viewportWidth - margin * 2;
+    const width = fullWidth ? availableWidth : Math.min(panelWidth, availableWidth);
 
     let left = align === "left" ? rect.left : rect.right - width;
     left = Math.max(margin, Math.min(left, viewportWidth - width - margin));
@@ -93,7 +97,7 @@ export function PageHelp({
     }
 
     setCoords({ top, left, width });
-  }, [align, panelWidth]);
+  }, [align, fullWidth, panelWidth]);
 
   useEffect(() => {
     return () => clearHoverTimer();
@@ -137,7 +141,7 @@ export function PageHelp({
           ? { top: coords.top, left: coords.left, width: coords.width }
           : { visibility: "hidden", top: 0, left: 0, width: panelWidth }
       }
-      className="fixed z-[200] rounded-lg border border-[#e6e8eb] bg-white p-3.5 text-left shadow-lg"
+      className={`fixed z-[200] rounded-lg border border-[#e6e8eb] bg-white p-3.5 text-left shadow-lg${fullWidth ? " max-h-[calc(100dvh-24px)] overflow-y-auto" : ""}`}
       onMouseEnter={openPanel}
       onMouseLeave={scheduleClose}
     >

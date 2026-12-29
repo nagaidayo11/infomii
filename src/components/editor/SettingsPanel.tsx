@@ -4034,7 +4034,8 @@ export function CardSettings({
   libraryAudience = "hotel",
 }: CardSettingsProps) {
   const tr = useSiteText();
-  setEditorContentLocale(useSiteLanguage());
+  const uiLanguage = useSiteLanguage();
+  setEditorContentLocale(uiLanguage);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activePalette, setActivePalette] = useState<SettingsPalette>("content");
   const { isNativeUi } = useClientShell();
@@ -4404,8 +4405,8 @@ export function CardSettings({
             }}
             options={[
               { id: "content", label: "内容" },
-              { id: "appearance", label: "見た目" },
-              { id: "appearance-spacing", label: "サイズ" },
+              { id: "appearance", label: { ja:"デザイン", en:"Design", ko:"디자인", zh:"设计", "zh-TW":"設計" }[uiLanguage] },
+              { id: "appearance-spacing", label: { ja:"大きさ", en:"Size", ko:"크기", zh:"大小", "zh-TW":"大小" }[uiLanguage] },
             ]}
           />
         </div>

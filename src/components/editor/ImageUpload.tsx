@@ -1,6 +1,6 @@
 "use client";
 
-import { useSiteText } from "@/components/SiteLanguage";
+import { useSiteText, useSiteLanguage } from "@/components/SiteLanguage";
 
 import { useCallback, useRef, useState } from "react";
 import { getBrowserSupabaseClient } from "@/lib/supabase-browser";
@@ -14,14 +14,17 @@ export function ImageUpload({
   onUploaded,
   disabled,
   className = "",
+  compact = false,
   previewUrl,
 }: {
   onUploaded: (url: string) => void;
   disabled?: boolean;
   className?: string;
   /** Image already saved on this block. Shown so the field is not an empty dropzone. */
+  compact?: boolean;
   previewUrl?: string;
 }) {
+  const lang = useSiteLanguage();
   const tr = useSiteText();
   const pageId = useEditor2Store((s) => s.pageMeta.pageId);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -89,6 +92,16 @@ export function ImageUpload({
   const onDragOver = (e: React.DragEvent) => e.preventDefault();
   const preview = previewUrl?.trim() ?? "";
 
+  if (compact) return (
+    <div className="craft-photo" onClick={e => e.stopPropagation()} onTouchStart={e => e.stopPropagation()} onPointerDown={e => e.stopPropagation()}>
+      <input hidden type="file" ref={inputRef} accept={ALLOWED_TYPES.join(",")} onChange={onInputChange} disabled={disabled || uploading} />
+      <button type="button" disabled={disabled || uploading} onClick={() => inputRef.current?.click()}>
+        {uploading ? "…" : <><span aria-hidden>✎ </span>{{ ja:"写真", en:"Photo", ko:"사진", zh:"照片", "zh-TW":"照片" }[lang]}</>}
+      </button>
+      {error && <span role="alert">{tr(error)}</span>}
+    </div>
+  );
+
   return (
     <div
       className={
@@ -127,5 +140,16 @@ export function ImageUpload({
       )}
       {error && <span className="mt-2 block text-xs text-red-600">{tr(error)}</span>}
     </div>
+  );
+}
+
+/** Resolve the latest content after upload so concurrent typing is retained. */
+export function ReplaceCardPhoto({ cardId, field }: { cardId: string; field: "image" | "src" }) {
+  return (
+    <ImageUpload compact onUploaded={url => {
+      const { cards, updateCard } = useEditor2Store.getState();
+      const current = cards.find(item => item.id === cardId);
+      if (current) updateCard(cardId, { content: { ...current.content, [field]: url } });
+    }} />
   );
 }

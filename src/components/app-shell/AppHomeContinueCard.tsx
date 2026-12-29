@@ -1,5 +1,10 @@
 "use client";
 
+import { WorkCountdown } from "./WorkCountdown";
+
+import { useEffect, useState } from "react";
+import { getPageCards } from "@/lib/storage";
+import { resolveWorkPreview } from "./AppWorksListItem";
 import { useSiteText } from "@/components/SiteLanguage";
 
 import { formatRelativeTime } from "@/lib/format-relative-time";
@@ -16,6 +21,14 @@ type AppHomeContinueCardProps = {
 
 export function AppHomeContinueCard({ pageId, title, status, updatedAt, onShare }: AppHomeContinueCardProps) {
   const tr = useSiteText();
+  const [cover, setCover] = useState<string>();
+  useEffect(() => {
+    let current = true;
+    getPageCards(pageId).then(cards => {
+      if (current) setCover(resolveWorkPreview(cards, "").image);
+    }).catch(() => { if (current) setCover(undefined); });
+    return () => { current = false; };
+  }, [pageId, updatedAt]);
   const published = status === "published";
   const displayTitle = title.trim() || "（無題）";
 
@@ -24,12 +37,16 @@ export function AppHomeContinueCard({ pageId, title, status, updatedAt, onShare 
       <div className="app-home-continue__glow" aria-hidden />
       <div className="app-home-continue__inner">
         <AppShellLink href={`/editor/${pageId}`} className="app-home-continue__main no-underline">
+          {cover && (
+            <div className="craft-cover" aria-hidden style={{ backgroundImage: `url("${cover.replace(/"/g, "%22")}")` }} />
+          )}
           <div className="app-home-continue__thumb" aria-hidden>
             <AppIconPages size={30} />
           </div>
           <div className="min-w-0 flex-1">
             <div className="app-home-continue__eyebrow">
               <span>{tr("続きから")}</span>
+              <WorkCountdown title={title} />
               <span className={published ? "app-home-continue__pill is-published" : "app-home-continue__pill"}>
                 {published ? tr("公開中") : tr("下書き")}
               </span>
@@ -38,7 +55,7 @@ export function AppHomeContinueCard({ pageId, title, status, updatedAt, onShare 
               {displayTitle}
             </p>
             <p className="app-home-continue__meta">
-              {formatRelativeTime(updatedAt)}
+              {updatedAt && formatRelativeTime(updatedAt)}
             </p>
           </div>
         </AppShellLink>

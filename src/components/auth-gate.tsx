@@ -56,7 +56,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
     clearCachedAuthScopeUserId();
     const nextPath = pathname ?? "/dashboard";
     const loginNext = isAppShell ? withAppClientQuery(nextPath) : nextPath;
-    router.replace(`/login?next=${encodeURIComponent(loginNext)}`);
+    router.replace(`/login?${isAppShell ? "client=app&" : ""}next=${encodeURIComponent(loginNext)}`);
   }, [enabled, isAppShell, loading, user, router, pathname]);
 
   useEffect(() => {
@@ -90,7 +90,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
         if (isAccessRevokedError(error)) {
           clearCachedAuthScopeUserId();
           const loginNext = isAppShell ? withAppClientQuery("/dashboard") : "/dashboard";
-          router.replace(`/login?access=revoked&next=${encodeURIComponent(loginNext)}`);
+          router.replace(`/login?access=revoked&${isAppShell ? "client=app&" : ""}next=${encodeURIComponent(loginNext)}`);
           return;
         }
         writeCachedAuthScopeUserId(userId);
@@ -132,7 +132,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
           variant={isEditor ? "editor" : "tabs"}
           recoverable={showRecovery}
           onRetry={() => window.location.reload()}
-          onLogin={() => router.replace(`/login?next=${encodeURIComponent(loginNext)}`)}
+          onLogin={() => router.replace(`/login?${isAppShell ? "client=app&" : ""}next=${encodeURIComponent(loginNext)}`)}
         />
       );
     }

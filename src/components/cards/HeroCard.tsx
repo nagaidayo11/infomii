@@ -6,7 +6,7 @@ import type { EditorCard } from "@/components/editor/types";
 import { EditorCoverImage } from "@/components/editor/EditorCoverImage";
 import { getTitleFontSizeStyle, getBodyFontSizeStyle } from "@/components/editor/types";
 import { InlineEditable } from "@/components/editor/InlineEditable";
-import { ImageUpload } from "@/components/editor/ImageUpload";
+import { ImageUpload, ReplaceCardPhoto } from "@/components/editor/ImageUpload";
 import { imageFramingClassName, imageFramingStyle, readImageFraming } from "@/lib/image-framing";
 import { editorInnerRadiusClassName } from "@/components/editor/inner-radius";
 import { useEditor2Store } from "@/components/editor/store";
@@ -23,7 +23,7 @@ type HeroCardProps = { card: EditorCard; isSelected?: boolean; locale?: string }
 
 export function HeroCard({ card, locale = "ja" }: HeroCardProps) {
   const { editable, onActivate } = useCardInlineEdit(card.id);
-  const { isNativeUi } = useClientShell();
+  const { isNativeUi, isAppShell } = useClientShell();
   const resolveGuestHref = useGuestPageHref();
   const updateCard = useEditor2Store((s) => s.updateCard);
   const c = card.content as Record<string, unknown> | undefined;
@@ -75,6 +75,7 @@ export function HeroCard({ card, locale = "ja" }: HeroCardProps) {
         mediaAspect
       }
     >
+      {editable && isAppShell && image && <ReplaceCardPhoto cardId={card.id} field="image" />}
       {image ? (
         <EditorCoverImage
           src={image}

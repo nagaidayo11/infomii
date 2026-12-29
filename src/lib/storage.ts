@@ -14,6 +14,8 @@ import { getMultiPageTemplate } from "@/lib/multi-page-templates/data";
 import { templatePageToInformationBlocks } from "@/lib/multi-page-templates/convert";
 import { canUseDevBusinessOverride } from "@/lib/dev-business-override";
 import { AccessRevokedError } from "@/lib/access-revoked";
+import type { SupportedLocale } from "@/lib/localized-content";
+import { prepareAppTemplateCards } from "@/lib/app-template-layout";
 import { applyMarketplaceTemplateImages } from "@/lib/template-preview";
 import { PRESET_HERO_SAMPLE_IMAGE } from "@/components/editor/types";
 import { normalizeCardWidthModeContent } from "@/lib/editor/card-width-mode";
@@ -4581,7 +4583,10 @@ export async function createBlankPage(title = ""): Promise<string> {
   }
 }
 
-export async function createPageFromTemplate(templateId: string): Promise<{ pageId: string }> {
+export async function createPageFromTemplate(
+  templateId: string,
+  options?: { appLocale?: SupportedLocale },
+): Promise<{ pageId: string }> {
   const supabase = getBrowserSupabaseClient();
   if (!supabase) throw new Error("Supabase設定が未完了です");
   const hotelId = await ensureUserHotelScope();
@@ -4589,11 +4594,12 @@ export async function createPageFromTemplate(templateId: string): Promise<{ page
 
   await assertCanCreatePage(hotelId);
 
-  const { data: template, error: tError } = await supabase
-    .from("templates")
-    .select("id,name,slug,cards")
-    .eq("id", templateId)
-    .single();
+  const templates = supabase.from("templates");
+  const { data: template, error: tError } = await (
+    options?.appLocale
+      ? templates.select("id,name,slug,cards,category,preview_image").eq("id", templateId).single()
+      : templates.select("id,name,slug,cards").eq("id", templateId).single()
+  );
   if (tError || !template) {
     throw toError(
       tError ?? new Error("Not found"),
@@ -4648,7 +4654,15 @@ export async function createPageFromTemplate(templateId: string): Promise<{ page
 
   const rawCards =
     (template.cards as Array<{ type: string; content?: Record<string, unknown>; order?: number }>) ?? [];
-  const cards = rawCards.filter((card) => card.type !== "icon");
+  const supportedCards = rawCards.filter((card) => card.type !== "icon");
+  const appCards = options?.appLocale
+    ? prepareAppTemplateCards(
+      { ...template, slug: templateSlug, name: title },
+      supportedCards,
+      options.appLocale,
+    )
+    : null;
+  const cards = appCards ?? supportedCards;
   if (cards.length > 0) {
     const normalizeTemplateContent = (
       type: string,
@@ -4685,7 +4699,7 @@ export async function createPageFromTemplate(templateId: string): Promise<{ page
     const rows = cards.map((c, i) => ({
       page_id: pageId,
       type: c.type ?? "text",
-      content: normalizeTemplateContent(c.type ?? "text", c.content),
+      content: appCards ? c.content : normalizeTemplateContent(c.type ?? "text", c.content),
       order: c.order ?? i,
     }));
     const { error: cError } = await supabase.from("cards").insert(rows);

@@ -27,7 +27,15 @@ export type EditorPageMeta = {
   publicUrl: string | null;
 };
 
+const textBlocks = new Set<CardType>([
+  "heading_body", "info", "text", "sectionTitle", "quote", "faq", "schedule", "dayTimeline",
+  "checklist", "notice", "welcome", "highlight", "wifi", "breakfast", "checkout", "nearby",
+  "restaurant", "taxi", "emergency", "laundry", "spa", "parking", "menu", "iconAccordion",
+]);
+export const canColor = (type: CardType) => textBlocks.has(type);
+
 export type Editor2State = {
+  applyCardPalette: (palette: { titleColor: string; textColor: string; backgroundColor: string }) => void;
   /** All cards for the current page, in display order. */
   cards: EditorCard[];
   /** Undo history (past states). */
@@ -411,6 +419,16 @@ export const useEditor2Store = create<Editor2State>((set, get) => ({
       });
     }
     return { cardsUpdated, occurrences };
+  },
+
+  applyCardPalette: (palette) => {
+    const { cards, historyPast } = get();
+    const next = cards.map(card => canColor(card.type)
+      ? { ...card, style: { ...card.style, ...palette } }
+      : card);
+    if (next.some((card, i) => card !== cards[i])) {
+      set({ cards: next, historyPast: pushHistory(historyPast, cards), historyFuture: [] });
+    }
   },
 
   applyFontFamilyAll: (fontFamily) => {

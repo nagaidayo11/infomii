@@ -12,6 +12,7 @@ import { resolveGuestNavLinkLimit } from "@/lib/plan-limits";
 import { useHotelPlanAccess } from "@/lib/hooks/use-hotel-plan-tier";
 import { LocaleProvider } from "@/components/locale-context";
 import { EditorAppTopBar } from "@/components/app-shell/EditorAppTopBar";
+import { CraftTools } from "../app-shell/CraftTools";
 import { AppBottomSheet } from "@/components/app-shell/primitives/AppBottomSheet";
 import { useClientShell } from "@/components/app-shell/useClientShell";
 import { useAppToast } from "@/components/app-shell/AppToastProvider";
@@ -1637,7 +1638,9 @@ export function Editor2({
           footerVariant={useAppEditorChrome ? "app" : "default"}
           closeLibraryNonce={useAppEditorChrome ? closeLibraryNonce : undefined}
           openSettingsNonce={useAppEditorChrome ? openSettingsNonce : undefined}
-          mobileActions={null}
+          mobileActions={useAppEditorChrome ? (
+            <CraftTools preview={handlePreviewClick} disabled={!pageMeta.publicUrl || previewBusy || localeTranslating} />
+          ) : null}
           library={
             <CardLibrary
               onAddCard={(type) => {

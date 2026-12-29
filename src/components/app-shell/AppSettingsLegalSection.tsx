@@ -7,7 +7,7 @@ import { AppSettingsCard } from "@/components/app-shell/AppSettingsCard";
 import { AppShellLink } from "@/components/app-shell/AppShellLink";
 import { getLegalPageUrl } from "@/lib/app-store-compliance";
 import { useClientShell } from "@/components/app-shell/useClientShell";
-import { AppSettingsIconLegal, AppSettingsIconSupport } from "./icons/AppSettingsIcons";
+import { AppSettingsIconLegal } from "./icons/AppSettingsIcons";
 
 const webLinkClass =
   "app-pressable flex min-h-[44px] items-center justify-between gap-2 px-4 py-3 text-left text-sm font-medium text-[var(--app-text)]";
@@ -20,12 +20,6 @@ export function AppSettingsLegalSection() {
     return (
       <AppSettingsCard className="app-settings-legal-card overflow-hidden p-0">
         <div className="app-settings-legal-list">
-          <AppListRow
-            href="/contact"
-            title={tr("ご意見・ご相談")}
-            subtitle={tr("使いづらさや機能の要望など")}
-            leading={<AppSettingsIconSupport size={24} />}
-          />
           <AppListRow
             href={getLegalPageUrl("/terms", isAppShell)}
             title={tr("利用規約")}
