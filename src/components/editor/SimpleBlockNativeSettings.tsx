@@ -404,7 +404,7 @@ export function CheckoutNativeSettings({
     content.show_note === true || (content.show_note !== false && Boolean(display("note")));
 
   return (
-    <div className="app-native-settings space-y-5">
+    <div className="app-native-settings space-y-2.5">
       <NativeField label={tr("タイトル")}>
         <AppFieldInput
           value={display("title")}
@@ -412,34 +412,38 @@ export function CheckoutNativeSettings({
           placeholder={tr("チェックアウト")}
         />
       </NativeField>
-      <NativeToggle
-        checked={showTime}
-        onChange={(v) => patchContent({ show_time: v })}
-        label={tr("時刻を表示")}
-      />
-      {showTime ? (
-        <NativeField label={tr("時間")}>
-          <AppFieldInput
-            value={display("time")}
-            onChange={(e) => updateLocalized("time", e.target.value)}
-            placeholder="11:00"
-          />
-        </NativeField>
-      ) : null}
-      <NativeToggle
-        checked={showNote}
-        onChange={(v) => patchContent({ show_note: v })}
-        label={tr("補足を表示")}
-      />
-      {showNote ? (
-        <NativeField label={tr("補足")}>
-          <AppFieldInput
-            value={display("note")}
-            onChange={(e) => updateLocalized("note", e.target.value)}
-            placeholder={tr("任意")}
-          />
-        </NativeField>
-      ) : null}
+      <div className="space-y-2">
+        <NativeToggle
+          checked={showTime}
+          onChange={(v) => patchContent({ show_time: v })}
+          label={tr("時刻を表示")}
+        />
+        {showTime ? (
+          <NativeField label={tr("時間")}>
+            <AppFieldInput
+              value={display("time")}
+              onChange={(e) => updateLocalized("time", e.target.value)}
+              placeholder="11:00"
+            />
+          </NativeField>
+        ) : null}
+      </div>
+      <div className="space-y-2">
+        <NativeToggle
+          checked={showNote}
+          onChange={(v) => patchContent({ show_note: v })}
+          label={tr("補足を表示")}
+        />
+        {showNote ? (
+          <NativeField label={tr("補足")}>
+            <AppFieldInput
+              value={display("note")}
+              onChange={(e) => updateLocalized("note", e.target.value)}
+              placeholder={tr("任意")}
+            />
+          </NativeField>
+        ) : null}
+      </div>
       <NativeField label={tr("リンクURL")}>
         <AppFieldInput
           value={display("linkUrl")}

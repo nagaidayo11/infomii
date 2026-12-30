@@ -4526,7 +4526,7 @@ export function CardSettings({
           (isNativeUi ? "app-native-settings-scroll" : "px-4 py-3 pb-8")
         }
       >
-        <div id={contentSectionId} hidden={activePalette !== "content"} className={isNativeUi ? "space-y-6" : "space-y-4"}>
+        <div id={contentSectionId} hidden={activePalette !== "content"} className={isNativeUi ? "space-y-3" : "space-y-4"}>
           {card.type === "welcome" && (
             isNativeUi ? (
               <WelcomeNativeSettings
@@ -7043,7 +7043,7 @@ export function CardSettings({
           )}
 
         </div>
-        <div hidden={activePalette === "content"} className={isNativeUi ? "space-y-6" : "space-y-4"}>
+        <div hidden={activePalette === "content"} className={isNativeUi ? "space-y-3" : "space-y-4"}>
           <SettingsSection title={isNativeUi ? "" : tr("見た目の調整")} sectionId={appearanceSectionId}>
             {activePalette === "appearance" ? (
             <>

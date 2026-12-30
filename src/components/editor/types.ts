@@ -179,7 +179,6 @@ export function getBodyFontSizeStyle(): import("react").CSSProperties {
       "var(--block-body-font-size, var(--block-font-size, var(--guest-body-size, 0.875rem)))",
     fontWeight: `var(${BLOCK_BODY_FONT_WEIGHT_VAR}, var(${BLOCK_FONT_WEIGHT_VAR}, ${DEFAULT_BLOCK_BODY_FONT_WEIGHT}))`,
     lineHeight: `var(${BLOCK_LINE_HEIGHT_VAR}, var(--guest-body-leading, 1.5))`,
-    // 細字 uses opacity — JP fonts rarely distinguish 300 vs 400 by weight alone.
   };
 }
 

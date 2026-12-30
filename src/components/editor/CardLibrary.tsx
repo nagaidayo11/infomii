@@ -1539,6 +1539,8 @@ function QuickPresetRow({
   const pressRef = useRef<{ x: number; y: number; timer: number; shown: boolean } | null>(null);
   const suppressClickUntil = useRef(0);
   const [pressOpen, setPressOpen] = useState(false);
+  const pressScrollRef = useRef<HTMLDivElement>(null);
+  usePresetAutoScroll(pressScrollRef, pressOpen);
   const tr = useSiteText();
   const [hoverOpen, setHoverOpen] = useState(false);
   const hoverPreviewEnabled = useEditorHoverPreviewEnabled(appVariant);
@@ -1685,7 +1687,7 @@ function QuickPresetRow({
         >
           <div className={MOBILE_BLOCK_PREVIEW_CARD_CLASS}>
             <p className="mb-2 text-sm font-semibold text-slate-900">{tr(preset.label)}</p>
-            <div className="max-h-[60dvh] space-y-2 overflow-hidden">
+            <div ref={pressScrollRef} className="max-h-[60dvh] space-y-2 overflow-hidden">
               {previewCards.map((card) => <LiveCardPreview key={card.id} card={card} expandInner={expandInner} />)}
             </div>
           </div>
@@ -1693,6 +1695,7 @@ function QuickPresetRow({
         document.body,
       ) : null}
       <QuickPresetPreviewPortal
+        autoScroll={appVariant}
         open={hoverPreviewEnabled && hoverOpen && !locked}
         anchorRef={rowRef}
         tooltipId={previewTooltipId}
@@ -1706,8 +1709,33 @@ function QuickPresetRow({
   );
 }
 
+function usePresetAutoScroll(scrollRef: React.RefObject<HTMLDivElement | null>, enabled: boolean) {
+  useEffect(() => {
+    const scroller = scrollRef.current;
+    if (!enabled || !scroller) return;
+    scroller.scrollTop = 0;
+    let frame = 0;
+    let start: number | undefined;
+    const advance = (now: number) => {
+      start ??= now;
+      scroller.scrollTop = Math.max(0, now - start - 750) * 0.035;
+      if (scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1) {
+        frame = requestAnimationFrame(advance);
+      }
+    };
+    frame = requestAnimationFrame(advance);
+    const stop = () => cancelAnimationFrame(frame);
+    scroller.addEventListener("wheel", stop, { passive: true });
+    return () => {
+      stop();
+      scroller.removeEventListener("wheel", stop);
+    };
+  }, [enabled, scrollRef]);
+}
+
 function QuickPresetPreviewPortal({
   open,
+  autoScroll,
   anchorRef,
   tooltipId,
   title,
@@ -1717,6 +1745,7 @@ function QuickPresetPreviewPortal({
   onPointerLeave,
 }: {
   open: boolean;
+  autoScroll: boolean;
   anchorRef: React.RefObject<HTMLElement | null>;
   tooltipId: string;
   title: string;
@@ -1830,27 +1859,7 @@ function QuickPresetPreviewPortal({
     };
   }, [mounted, anchorRef, cards.length]);
 
-  useEffect(() => {
-    const scroller = scrollRef.current;
-    if (!open || !placed || !scroller || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    scroller.scrollTop = 0;
-    let frame = 0;
-    let start: number | undefined;
-    const advance = (now: number) => {
-      start ??= now;
-      scroller.scrollTop = Math.max(0, now - start - 750) * 0.035;
-      if (scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1) {
-        frame = requestAnimationFrame(advance);
-      }
-    };
-    frame = requestAnimationFrame(advance);
-    const stop = () => cancelAnimationFrame(frame);
-    scroller.addEventListener("wheel", stop, { passive: true });
-    return () => {
-      stop();
-      scroller.removeEventListener("wheel", stop);
-    };
-  }, [open, placed]);
+  usePresetAutoScroll(scrollRef, autoScroll && open && placed);
 
   if (!mounted || typeof document === "undefined") return null;
 

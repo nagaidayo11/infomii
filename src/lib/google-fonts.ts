@@ -13,10 +13,10 @@ export const MARKETING_GOOGLE_FONTS_HREF =
 export const EDITOR_GOOGLE_FONTS_HREF =
   "https://fonts.googleapis.com/css2?" +
   [
-    "family=Inter:wght@400;500;600;700",
-    "family=M+PLUS+Rounded+1c:wght@400;700",
+    "family=Inter:wght@300;400;500;600;700",
+    "family=M+PLUS+Rounded+1c:wght@300;400;700",
     "family=Shippori+Mincho:wght@400;600",
-    "family=Noto+Sans+JP:wght@400;700",
-    "family=Noto+Serif+JP:wght@400;600",
+    "family=Noto+Sans+JP:wght@300;400;700",
+    "family=Noto+Serif+JP:wght@300;400;600",
   ].join("&") +
   "&display=swap";

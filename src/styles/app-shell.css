@@ -695,16 +695,16 @@
 }
 
 [data-client-shell="app"][data-app-ui="native"] .app-native-settings-scroll {
-  padding: 0.625rem 0.75rem 1rem;
+  padding: 0.5rem 0.75rem 0.75rem;
 }
 
 [data-client-shell="app"][data-app-ui="native"] .app-native-settings-root .app-native-settings > div:not(.app-native-chip-row) {
   border: 1px solid rgba(148, 163, 184, 0.20);
   border-radius: 1rem;
   background: rgba(255, 255, 255, 0.84);
-  padding: 0.7rem;
+  padding: 0.5rem;
   box-shadow:
-    0 10px 22px rgba(15, 23, 42, 0.045),
+    0 2px 8px rgba(15, 23, 42, 0.045),
     inset 0 1px 0 rgba(255, 255, 255, 0.74);
 }
 
