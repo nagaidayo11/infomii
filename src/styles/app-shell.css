@@ -770,11 +770,6 @@
   line-height: 1.25;
 }
 
-[data-client-shell="app"][data-app-ui="native"] .app-native-settings-chrome__hint {
-  font-size: 0.625rem;
-  line-height: 1.35;
-}
-
 [data-client-shell="app"][data-app-ui="native"] .app-native-check-row {
   display: flex;
   align-items: flex-start;

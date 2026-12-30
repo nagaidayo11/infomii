@@ -4391,11 +4391,6 @@ export function CardSettings({
               </div>
             ) : null}
           </div>
-          {isBusinessPlan && activePalette === "content" ? (
-            <p className="app-native-settings-chrome__hint text-[var(--app-text-muted)]">
-              {tr("プレビュー・公開・公開更新時に自動翻訳されます")}
-            </p>
-          ) : null}
           <AppSegmentedControl
             variant="filled"
             ariaLabel={tr("設定タブ")}
