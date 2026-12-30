@@ -1,5 +1,6 @@
 "use client";
 
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import type { EditorCard } from "@/components/editor/types";
 import { CARD_BLOCK_TITLE_CLASS, getTitleFontSizeStyle, getBodyFontSizeStyle } from "@/components/editor/types";
 import { InlineEditable } from "@/components/editor/InlineEditable";
@@ -12,7 +13,58 @@ import { useCardInlineEdit } from "./card-inline-edit";
 import { NativeCheckIcon } from "./native-guest-icons";
 import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
 
-type ChecklistItem = { text?: string; checked?: boolean };
+type ChecklistItem = { id?: string; text?: LocalizedString; checked?: boolean };
+
+export const GuestChecklistPageContext = createContext<string | null>(null);
+
+function GuestChecklistItem({ storageKey, initialChecked, text, native }: {
+  storageKey: string;
+  initialChecked: boolean;
+  text: string;
+  native: boolean;
+}) {
+  const [override, setOverride] = useState<boolean | null>(null);
+  useEffect(() => {
+    const restore = () => {
+      try {
+        const saved = window.localStorage.getItem(storageKey);
+        setOverride(saved === "1" ? true : saved === "0" ? false : null);
+      } catch {
+        // Storage can be disabled in embedded or private browser sessions.
+      }
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === storageKey || event.key === null) restore();
+    };
+    restore();
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, [storageKey]);
+
+  return (
+    <li data-inner-surface>
+      <label className={native
+        ? "app-native-check-row min-h-11 cursor-pointer focus-within:outline focus-within:outline-2"
+        : `flex min-h-11 cursor-pointer items-start gap-2 ${editorInnerRadiusClassName} bg-slate-50 px-2 py-2 focus-within:outline focus-within:outline-2`}>
+        <input
+          type="checkbox"
+          className="mt-0.5 size-5 shrink-0 accent-emerald-600"
+          checked={override ?? initialChecked}
+          onChange={(event) => {
+            const checked = event.currentTarget.checked;
+            setOverride(checked);
+            try {
+              window.localStorage.setItem(storageKey, checked ? "1" : "0");
+            } catch {
+              // The control remains usable for the current visit.
+            }
+          }}
+        />
+        <span className="min-w-0 flex-1 break-words">{text}</span>
+      </label>
+    </li>
+  );
+}
 
 type ChecklistCardProps = {
   card: EditorCard;
@@ -21,6 +73,7 @@ type ChecklistCardProps = {
 };
 
 export function ChecklistCard({ card, isSelected = false, locale = "ja" }: ChecklistCardProps) {
+  const guestPage = useContext(GuestChecklistPageContext);
   const { editable, onActivate } = useCardInlineEdit(card.id);
   const { isNativeUi } = useClientShell();
   const updateCard = useEditor2Store((s) => s.updateCard);
@@ -46,6 +99,17 @@ export function ChecklistCard({ card, isSelected = false, locale = "ja" }: Check
     update({ items: next });
   };
 
+  const occurrences = new Map<string, number>();
+  const guestItems = guestPage && !editable ? items.map((item) => {
+    const text = getLocalizedContent(item.text, locale);
+    const identity = item.id || getLocalizedContent(item.text, "ja").trim();
+    const occurrence = occurrences.get(identity) ?? 0;
+    occurrences.set(identity, occurrence + 1);
+    if (!text.trim()) return null;
+    const storageKey = `infomii:guest-checklist:v1:${JSON.stringify([guestPage, card.id, identity, occurrence])}`;
+    return <GuestChecklistItem key={storageKey} storageKey={storageKey} initialChecked={item.checked === true} text={text} native={isNativeUi} />;
+  }) : null;
+
   if (isNativeUi) {
     return (
       <div className="app-native-section app-native-guest-card">
@@ -57,7 +121,7 @@ export function ChecklistCard({ card, isSelected = false, locale = "ja" }: Check
           {items.length === 0 ? (
             <li className="text-sm text-[var(--app-text-muted)]">{labels.empty}</li>
           ) : (
-            items.map((item, i) => (
+            guestItems ?? items.map((item, i) => (
               <li key={i} className="app-native-check-row">
                 <span
                   className={"app-native-check-box " + (item.checked ? "app-native-check-box--on" : "")}
@@ -69,7 +133,7 @@ export function ChecklistCard({ card, isSelected = false, locale = "ja" }: Check
                 </span>
                 <span className="min-w-0 flex-1 text-[var(--app-text)]">
                   <InlineEditable
-                    value={item.text ?? ""}
+                    value={getLocalizedContent(item.text, locale)}
                     onSave={(v) => updateItemText(i, v)}
                     editable={editable}
                     onActivate={onActivate}
@@ -101,7 +165,7 @@ export function ChecklistCard({ card, isSelected = false, locale = "ja" }: Check
         {items.length === 0 ? (
           <li className="text-slate-500">{labels.empty}</li>
         ) : (
-          items.map((item, i) => (
+          guestItems ?? items.map((item, i) => (
             <li key={i} data-inner-surface className={`flex items-start gap-2 ${editorInnerRadiusClassName} bg-slate-50 px-2 py-1.5`}>
               <span
                 className={
@@ -116,7 +180,7 @@ export function ChecklistCard({ card, isSelected = false, locale = "ja" }: Check
               </span>
               <span className="min-w-0 flex-1 text-slate-700">
                 <InlineEditable
-                  value={item.text ?? ""}
+                  value={getLocalizedContent(item.text, locale)}
                   onSave={(v) => updateItemText(i, v)}
                   editable={editable}
                   onActivate={onActivate}

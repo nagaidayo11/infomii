@@ -224,7 +224,7 @@ function SingleCardRenderer({
     case "quote":
       return <QuoteCard card={resolvedCard} isSelected={isSelected} locale={locale} />;
     case "checklist":
-      return <ChecklistCard card={resolvedCard} isSelected={isSelected} locale={locale} />;
+      return <ChecklistCard card={card} isSelected={isSelected} locale={locale} />;
     case "steps":
       return <StepsCard card={resolvedCard} isSelected={isSelected} locale={locale} />;
     case "compare":

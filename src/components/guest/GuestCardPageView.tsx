@@ -3,6 +3,7 @@
 import type { FormEvent, MouseEvent, ReactNode } from "react";
 import { useEffect, useMemo, useState } from "react";
 import type { EditorCard } from "@/components/editor/types";
+import { GuestChecklistPageContext } from "@/components/cards/ChecklistCard";
 import { CardRenderer } from "@/components/cards/CardRenderer";
 import { LocaleProvider } from "@/components/locale-context";
 import { PublicPageShell } from "@/components/public-page/PublicPageShell";
@@ -98,6 +99,7 @@ export function GuestCardPageView({
   backButton,
   parentHref = null,
   disableInteractions = false,
+  unpublishedPreview = false,
   guestShell = null,
   currentSlug = "",
   preview = false,
@@ -239,7 +241,9 @@ export function GuestCardPageView({
           aria-disabled={disableInteractions || undefined}
         >
           <ClientShellContext.Provider value={{ ...clientShell, isNativeUi: false }}>
-            <CardRenderer cards={cards} businessFeaturesEnabled={businessFeaturesEnabled} />
+            <GuestChecklistPageContext.Provider value={!preview && !unpublishedPreview && !disableInteractions && !isEmbed && currentSlug ? currentSlug : null}>
+              <CardRenderer cards={cards} businessFeaturesEnabled={businessFeaturesEnabled} />
+            </GuestChecklistPageContext.Provider>
           </ClientShellContext.Provider>
         </div>
       </PublicPageShell>
