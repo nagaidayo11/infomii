@@ -40,28 +40,6 @@
   paint-order: stroke fill;
 }
 
-/* Body 細字 — inherited --block-body-thin-opacity (JP fonts often lack a true 300 face) */
-.pres-tabs__body,
-.pres-section-title__sub,
-.pres-accordion__body,
-.pres-welcome__body,
-.pres-hero__subtitle,
-.pres-hero__band-subtitle,
-.pres-story-band__caption,
-.pres-timeline__desc,
-.pres-scroll-cards__desc,
-.pres-photo-split__body,
-.pres-link-list__desc,
-.pres-link-poster__desc,
-.pres-card-grid__desc,
-.pres-map__address,
-.pres-map__pin-meta,
-.pres-gallery__caption,
-.pres-photo-compare__caption,
-.pres-editorial-cover__fact {
-  opacity: var(--block-body-thin-opacity, 1);
-}
-
 /* 1 — Card grid
  * Padding reserves room for tile box-shadows so phone/scroll overflow
  * ancestors cannot cut them into a hard edge. */

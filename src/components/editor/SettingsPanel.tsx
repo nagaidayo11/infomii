@@ -28,7 +28,7 @@ import { getCardTypeLabel, type LibraryAudience } from "@/lib/editor/card-librar
 import { HERO_SLIDER_MAX_ITEMS, createDefaultHeroSliderSlide } from "./types";
 import { createPersonalHeroSliderSlide } from "@/lib/editor/card-defaults-personal";
 import { readCardWidthMode, readTabsInfoImageWidthMode } from "@/lib/editor/card-width-mode";
-import { readHeroLayout } from "@/lib/editor/hero-layout";
+import { heroDefaultTextColors, readHeroLayout } from "@/lib/editor/hero-layout";
 import { readWelcomeLayout } from "@/lib/editor/welcome-layout";
 import { isFacilityInfoType } from "@/lib/editor/facility-info-presets";
 import {
@@ -7314,7 +7314,7 @@ export function CardSettings({
                     compact={isNativeUi}
                     label={card.type === "quote" ? tr("引用元の色") : tr("タイトルの色")}
                     value={(style.titleColor as string) ?? ""}
-                    fallback={DEFAULT_TITLE_COLOR}
+                    fallback={card.type === "hero" ? heroDefaultTextColors(readHeroLayout(content.layout)).title : DEFAULT_TITLE_COLOR}
                     onChange={(next) => updateStyle("titleColor", next)}
                   />
                 ) : null}
@@ -7323,7 +7323,7 @@ export function CardSettings({
                     compact={isNativeUi}
                     label={tr("本文の色")}
                     value={(style.textColor as string) ?? ""}
-                    fallback={DEFAULT_BODY_COLOR}
+                    fallback={card.type === "hero" ? heroDefaultTextColors(readHeroLayout(content.layout)).body : DEFAULT_BODY_COLOR}
                     onChange={(next) => updateStyle("textColor", next)}
                   />
                 ) : null}

@@ -115,10 +115,9 @@ const FONT_SIZE_MAP: Record<string, string> = {
 /**
  * Optional font-weight keys for block style (maps to numeric CSS weight).
  * Title 標準 is often already ~700–800, so 太字 must go to 900.
- * Body 細字 cannot rely on 300 (JP fonts ≈400) — use optical thin via --block-body-thin-opacity.
  */
 const FONT_WEIGHT_MAP: Record<string, string> = {
-  light: "400",
+  light: "300",
   normal: "400",
   medium: "700",
   semibold: "700",
@@ -181,7 +180,6 @@ export function getBodyFontSizeStyle(): import("react").CSSProperties {
     fontWeight: `var(${BLOCK_BODY_FONT_WEIGHT_VAR}, var(${BLOCK_FONT_WEIGHT_VAR}, ${DEFAULT_BLOCK_BODY_FONT_WEIGHT}))`,
     lineHeight: `var(${BLOCK_LINE_HEIGHT_VAR}, var(--guest-body-leading, 1.5))`,
     // 細字 uses opacity — JP fonts rarely distinguish 300 vs 400 by weight alone.
-    opacity: "var(--block-body-thin-opacity, 1)",
   };
 }
 
@@ -339,10 +337,6 @@ export function getBlockStyle(card: { style?: CardStyle; type?: CardType }): imp
     }
   }
   if (bodyFontWeight) (style as Record<string, string>)[BLOCK_BODY_FONT_WEIGHT_VAR] = bodyFontWeight;
-  // 細字: optical thin — weight 300≈400 on typical JP faces, so fade the ink instead.
-  if (bodyWeightKey === "light") {
-    (style as Record<string, string>)["--block-body-thin-opacity"] = "0.55";
-  }
   const titleColor = typeof s.titleColor === "string" ? s.titleColor.trim() : "";
   const titleGradientTo = typeof s.titleGradientTo === "string" ? s.titleGradientTo.trim() : "";
   if (titleColor) (style as Record<string, string>)["--block-title-color"] = titleColor;

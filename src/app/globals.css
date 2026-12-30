@@ -1641,7 +1641,6 @@ body.lux-shell:has(.lp-page)::before {
     --block-body-font-weight,
     var(--block-font-weight, 400)
   );
-  opacity: var(--block-body-thin-opacity, 1);
   color: var(--guest-body-color, #475569);
 }
 

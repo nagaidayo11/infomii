@@ -14,7 +14,7 @@ import { useClientShell } from "@/components/app-shell/useClientShell";
 import { useCardInlineEdit } from "./card-inline-edit";
 import { getLocalizedContent, type LocalizedString } from "@/lib/localized-content";
 import { readCardWidthMode, GUEST_HERO_FLUSH_TOP_CLASS } from "@/lib/editor/card-width-mode";
-import { readHeroLayout } from "@/lib/editor/hero-layout";
+import { heroDefaultTextColors, readHeroLayout } from "@/lib/editor/hero-layout";
 import { optionalText } from "@/lib/optional-text";
 import { useGuestPageHref } from "@/lib/use-guest-page-href";
 import { resolveCardNavigationHref } from "@/lib/editor/card-navigation";
@@ -36,6 +36,11 @@ export function HeroCard({ card, locale = "ja" }: HeroCardProps) {
   const subtitle = optionalText(getLocalizedContent(c?.subtitle as LocalizedString | undefined, locale));
   const overlayAlign = c?.overlayAlign === "center" ? "center" : "bottom";
   const layout = readHeroLayout(c?.layout);
+  const colors = heroDefaultTextColors(layout);
+  const savedTitleColor = card.style?.titleColor;
+  const savedBodyColor = card.style?.textColor;
+  const titleColor = (typeof savedTitleColor === "string" && savedTitleColor.trim()) || colors.title;
+  const bodyColor = (typeof savedBodyColor === "string" && savedBodyColor.trim()) || colors.body;
   const accent =
     typeof c?.accentColor === "string" && c.accentColor.trim() ? c.accentColor.trim() : BRAND_ACCENT;
   const fullBleed = readCardWidthMode(c, "full") === "full";
@@ -110,14 +115,13 @@ export function HeroCard({ card, locale = "ja" }: HeroCardProps) {
 
   const titleField = (className: string, style?: CSSProperties) =>
     editable || title ? (
-      <h2 data-block-title="" className={className} style={style}>
+      <h2 data-block-title="" className={className} style={{ ...style, color: titleColor }}>
         <InlineEditable
           value={title}
           onSave={(v) => update("title", v)}
           editable={editable}
           onActivate={onActivate}
-          className={className.includes("text-white") ? "text-white" : undefined}
-          placeholder={labels.titlePlaceholder}
+            placeholder={labels.titlePlaceholder}
           required={editable}
         />
       </h2>
@@ -125,14 +129,13 @@ export function HeroCard({ card, locale = "ja" }: HeroCardProps) {
 
   const subtitleField = (className: string, style?: CSSProperties) =>
     subtitle ? (
-      <p className={className} style={style}>
+      <p className={className} style={{ ...style, color: bodyColor }}>
         <InlineEditable
           value={subtitle}
           onSave={(v) => update("subtitle", v)}
           editable={editable}
           onActivate={onActivate}
-          className={className.includes("text-white") ? "text-white/95" : undefined}
-          placeholder={labels.subtitlePlaceholder}
+            placeholder={labels.subtitlePlaceholder}
         />
       </p>
     ) : null;
@@ -182,8 +185,8 @@ export function HeroCard({ card, locale = "ja" }: HeroCardProps) {
               : "bottom-0 left-0 right-0 p-4")
           }
         >
-          {titleField("app-native-hero-title leading-snug break-words [overflow-wrap:anywhere]")}
-          {subtitleField("app-native-hero-subtitle mt-1 opacity-95 break-words [overflow-wrap:anywhere]")}
+          {titleField("app-native-hero-title leading-snug break-words [overflow-wrap:anywhere]", getTitleFontSizeStyle())}
+          {subtitleField("app-native-hero-subtitle mt-1 break-words [overflow-wrap:anywhere]", getBodyFontSizeStyle())}
         </div>
       </div>,
     );
@@ -212,7 +215,7 @@ export function HeroCard({ card, locale = "ja" }: HeroCardProps) {
           getTitleFontSizeStyle(),
         )}
         {subtitleField(
-          "opacity-95 break-words [overflow-wrap:anywhere] " +
+          "break-words [overflow-wrap:anywhere] " +
             (overlayAlign === "center" ? "mt-2 tracking-wide" : "mt-1"),
           getBodyFontSizeStyle(),
         )}

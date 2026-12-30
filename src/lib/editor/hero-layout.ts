@@ -11,3 +11,9 @@ export const HERO_LAYOUT_OPTIONS = [
   { value: "stack", label: "下配置", hint: "写真の下に文字" },
   { value: "split", label: "帯付き", hint: "下に色帯" },
 ] as const;
+
+export function heroDefaultTextColors(layout: HeroLayout) {
+  return layout === "stack"
+    ? { title: "#0f172a", body: "#64748b" }
+    : { title: "#ffffff", body: "#ffffff" };
+}

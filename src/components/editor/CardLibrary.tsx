@@ -1188,16 +1188,16 @@ function LibraryItemButton({
               : "bg-slate-100")
         }
       >
-        {appVariant ? <AppBlockIcon type={item.type} size={22} /> : CARD_ICONS[item.type] ?? CARD_ICONS.text}
+        {appVariant ? <AppBlockIcon type={item.type} size={30} /> : CARD_ICONS[item.type] ?? CARD_ICONS.text}
       </span>
       <div className={`relative min-w-0 flex-1 ${usesPurposePicker && !appVariant ? "" : appVariant ? "pr-7" : "pr-9"}`}>
         <span
           className={
-            "flex h-9 items-center gap-1 truncate text-[13px] font-medium leading-none " +
+            (appVariant ? "flex min-h-9 items-center gap-1 py-1 text-[13px] font-medium leading-snug " : "flex h-9 items-center gap-1 truncate text-[13px] font-medium leading-none ") +
             (isGatedType ? (planGate === "business" ? "text-violet-700" : "text-sky-700") : "text-slate-800")
           }
         >
-          <span className="truncate">{tr(item.label)}</span>
+          <span className={appVariant ? "min-w-0 break-words" : "truncate"}>{tr(item.label)}</span>
           {isGatedType ? <PlanGateBadge plan={planGate === "business" ? "business" : "pro"} /> : null}
         </span>
         {!usesPurposePicker && !appVariant ? (
@@ -1726,6 +1726,7 @@ function QuickPresetPreviewPortal({
   onPointerLeave: () => void;
 }) {
   const tr = useSiteText();
+  const scrollRef = useRef<HTMLDivElement>(null);
   const tooltipRef = useRef<HTMLDivElement | null>(null);
   const [mounted, setMounted] = useState(false);
   const [placed, setPlaced] = useState(false);
@@ -1829,6 +1830,28 @@ function QuickPresetPreviewPortal({
     };
   }, [mounted, anchorRef, cards.length]);
 
+  useEffect(() => {
+    const scroller = scrollRef.current;
+    if (!open || !placed || !scroller || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    scroller.scrollTop = 0;
+    let frame = 0;
+    let start: number | undefined;
+    const advance = (now: number) => {
+      start ??= now;
+      scroller.scrollTop = Math.max(0, now - start - 750) * 0.035;
+      if (scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1) {
+        frame = requestAnimationFrame(advance);
+      }
+    };
+    frame = requestAnimationFrame(advance);
+    const stop = () => cancelAnimationFrame(frame);
+    scroller.addEventListener("wheel", stop, { passive: true });
+    return () => {
+      stop();
+      scroller.removeEventListener("wheel", stop);
+    };
+  }, [open, placed]);
+
   if (!mounted || typeof document === "undefined") return null;
 
   return createPortal(
@@ -1844,7 +1867,7 @@ function QuickPresetPreviewPortal({
       }
       style={{ left: position.left, top: position.top }}
     >
-      <div className="max-h-[min(70vh,560px)] space-y-2 overflow-y-auto overflow-x-hidden overscroll-contain">
+      <div ref={scrollRef} className="max-h-[min(70vh,560px)] space-y-2 overflow-y-auto overflow-x-hidden overscroll-contain">
         {cards.map((card) => (
           <div key={card.id} className={expandInner ? "w-full overflow-hidden" : "flex justify-center overflow-hidden"}>
             <LiveCardPreview card={card} expandInner={expandInner} />

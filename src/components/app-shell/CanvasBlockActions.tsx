@@ -1,5 +1,8 @@
 "use client";
 
+import { closestCenter, DndContext, KeyboardSensor, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
+import { SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 import { useState } from "react";
 import { useSiteLanguage, useSiteText } from "@/components/SiteLanguage";
 import { CARD_TYPE_LABELS, type EditorCard } from "@/components/editor/types";
@@ -52,6 +55,23 @@ function MoveButtons({ canUp, canDown, onMove }: {
   );
 }
 
+function SortableItem({ index, label, time }: { index: number; label: string; time: string }) {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: index });
+  return (
+    <li ref={setNodeRef} style={{ transform: CSS.Transform.toString(transform), transition, zIndex: isDragging ? 1 : undefined }}
+      className="relative border-b border-emerald-50 bg-white last:border-0">
+      <div className="flex min-h-11 items-center gap-2 px-1 text-sm text-emerald-950">
+        {time ? <span className="shrink-0 font-semibold tabular-nums text-emerald-700">{time}</span> : null}
+        <span className="min-w-0 flex-1 truncate">{label}</span>
+        <button type="button" {...attributes} {...listeners} aria-label={label}
+          className="grid size-11 shrink-0 touch-none cursor-grab place-items-center rounded-lg text-lg text-emerald-700 active:cursor-grabbing">
+          <span aria-hidden>⠿</span>
+        </button>
+      </div>
+    </li>
+  );
+}
+
 export function CanvasBlockActions({ card, canUp, canDown, onMove }: {
   card: EditorCard;
   canUp: boolean;
@@ -61,6 +81,10 @@ export function CanvasBlockActions({ card, canUp, canDown, onMove }: {
   const tr = useSiteText();
   const locale = useSiteLanguage();
   const moveItem = useEditor2Store((state) => state.moveCardItem);
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  );
   const [expanded, setExpanded] = useState(false);
   const field = listFields[card.type];
   const entries = field && !(card.type === "schedule" && card.content.dynamicEnabled)
@@ -80,19 +104,22 @@ export function CanvasBlockActions({ card, canUp, canDown, onMove }: {
             {tr("項目を並べ替え")}
           </button>
         ) : null}
-        <MoveButtons canUp={canUp} canDown={canDown} onMove={onMove} />
+        {expanded && items ? null : <MoveButtons canUp={canUp} canDown={canDown} onMove={onMove} />}
       </div>
       {expanded && items && field ? (
-        <ol className="mt-1 max-h-[min(36dvh,16rem)] overflow-y-auto overscroll-contain rounded-xl bg-white px-2">
-          {items.map((item, index) => (
-            <li key={index} className="flex items-center gap-2 border-b border-emerald-50 py-1 last:border-0">
-              <span className="min-w-0 flex-1 truncate text-sm text-emerald-950">
-                {itemLabel(item, locale) || `${tr("項目")} ${index + 1}`}
-              </span>
-              <MoveButtons canUp={index > 0} canDown={index < items.length - 1} onMove={(direction) => moveItem(card.id, field, index, index + direction)} />
-            </li>
-          ))}
-        </ol>
+        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={({ active, over }) => {
+          if (over && active.id !== over.id) moveItem(card.id, field, Number(active.id), Number(over.id));
+        }}>
+          <SortableContext items={items.map((_, index) => index)} strategy={verticalListSortingStrategy}>
+            <ol className="mt-1 max-h-[min(36dvh,16rem)] overflow-y-auto overscroll-contain rounded-xl bg-white px-2">
+              {items.map((item, index) => (
+                <SortableItem key={index} index={index}
+                  label={itemLabel(item, locale) || `${tr("項目")} ${index + 1}`}
+                  time={card.type === "dayTimeline" && typeof item?.time === "string" ? item.time : ""} />
+              ))}
+            </ol>
+          </SortableContext>
+        </DndContext>
       ) : null}
     </div>
   );

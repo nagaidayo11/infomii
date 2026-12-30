@@ -247,9 +247,9 @@
   & .craft-tools {display:flex;align-items:center;justify-content:center;gap:4px;padding-top:4px}
   & .craft-tools button {min-height:44px;min-width:44px;font-size:13px;font-weight:750;border-radius:14px;color:var(--app-text)}
   & .craft-tools button:nth-child(-n+2) {display:grid;place-items:center}
-  & .craft-tools button:nth-child(3) {flex:1;background:#f0e9ff}
+  & .craft-tools button:nth-child(3) {padding-inline:12px;background:#f0e9ff}
   & .craft-tools i {display:inline-block;width:14px;height:14px;margin-right:5px;vertical-align:-2px;border-radius:50%;background:conic-gradient(#ee9969,#f7d888,#70d2b9,#b7a0ea,#ee9969)}
-  & .craft-tools button:nth-child(4) {flex:1.5;background:var(--app-accent);color:white}
+  & .craft-tools button:nth-child(4) {padding-inline:14px;background:var(--app-accent);color:white}
   & :is(.craft-tools,.craft-choices) button:disabled {opacity:.42}
   & .craft-swatches {display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:10px;padding:16px}
   & .craft-swatches button {border-radius:18px;padding:14px 4px;font-size:14px;font-weight:650}

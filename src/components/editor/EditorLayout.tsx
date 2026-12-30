@@ -343,7 +343,7 @@ export function EditorLayout({
         <nav
           className={
             (isAppFooter
-              ? "app-editor-bottom-nav mx-3 mb-0.5 flex border px-1 pt-0.5"
+              ? "app-editor-bottom-nav mx-3 mb-0.5 flex gap-1.5 border p-1"
               : "flex border-t px-1 pt-1 shadow-[0_-4px_12px_rgba(15,23,42,0.1)] border-slate-200 bg-white")
           }
           style={{ paddingBottom: isAppFooter ? "max(0.18rem, env(safe-area-inset-bottom, 0px))" : "max(0.35rem, env(safe-area-inset-bottom, 0px))" }}
@@ -355,7 +355,7 @@ export function EditorLayout({
             aria-label={tr("ブロックを追加")}
             className={
               "ui-pop-tap flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 font-semibold transition-colors " +
-              (isAppFooter ? "min-h-[48px] text-xs" : "min-h-[50px] text-[11px]") +
+              (isAppFooter ? "min-h-[44px] flex-row gap-1 text-xs" : "min-h-[50px] text-[11px]") +
               " " +
               (sheet === "library"
                 ? "text-slate-900"
@@ -377,7 +377,7 @@ export function EditorLayout({
             aria-label={tr("キャンバスを表示")}
             className={
               "ui-pop-tap flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 font-semibold transition-colors " +
-              (isAppFooter ? "min-h-[48px] text-xs" : "min-h-[50px] text-[11px]") +
+              (isAppFooter ? "min-h-[44px] flex-row gap-1 text-xs" : "min-h-[50px] text-[11px]") +
               " " +
               (sheet === "none"
                 ? "text-slate-900"
@@ -399,7 +399,7 @@ export function EditorLayout({
             aria-label={tr("選択中ブロックを編集")}
             className={
               "ui-pop-tap flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 font-semibold transition-colors " +
-              (isAppFooter ? "min-h-[48px] text-xs" : "min-h-[50px] text-[11px]") +
+              (isAppFooter ? "min-h-[44px] flex-row gap-1 text-xs" : "min-h-[50px] text-[11px]") +
               " " +
               (sheet === "settings"
                 ? "text-slate-900"
@@ -423,6 +423,7 @@ export function EditorLayout({
           <AppBottomSheet
             open={sheet === "library"}
             title={tr("ブロックを追加")}
+            defaultHeight="min(86dvh, calc(100dvh - 3.25rem - env(safe-area-inset-top, 0px)))"
             onClose={() => applySheet("none")}
             size={mobileSheetSize}
             panelClassName="app-bottom-sheet-panel--editor"
@@ -432,7 +433,7 @@ export function EditorLayout({
           <AppBottomSheet
             open={sheet === "settings"}
             ariaLabel={tr("選択中ブロックを編集")}
-            defaultHeight={editingBlock ? "min(67dvh, calc(100dvh - 3.25rem - env(safe-area-inset-top, 0px)))" : undefined}
+            defaultHeight={editingBlock ? "min(72dvh, calc(100dvh - 3.25rem - env(safe-area-inset-top, 0px)))" : undefined}
             onClose={() => applySheet("none")}
             size={mobileSheetSize}
             panelClassName="app-bottom-sheet-panel--editor"

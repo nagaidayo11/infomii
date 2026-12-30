@@ -35,9 +35,10 @@ function BlockIconSticker(props: BlockIconProps) {
 function BlockIconHero(props: BlockIconProps) {
   return (
     <BlockIconFrame {...props}>
-      <rect x="5" y="8" width="22" height="16" rx="3" fill="#bae6fd" />
-      <circle cx="12" cy="14" r="3" fill="#fff" opacity="0.9" />
-      <path d="M5 22l6-5 4 3 5-4 7 6" fill="#0ea5e9" opacity="0.45" />
+      <rect x="4" y="6" width="24" height="20" rx="4" fill="#d9f3ff" stroke="#287493" strokeWidth="1.5" />
+      <circle cx="20.5" cy="11.5" r="2" fill="#e9a343" />
+      <path d="m5 20 7-7 4 4 4-3 7 6v2H5z" fill="#6bb7cf" />
+      <path d="M10 22h12" stroke="#154d69" strokeWidth="1.6" strokeLinecap="round" />
     </BlockIconFrame>
   );
 }
@@ -45,10 +46,11 @@ function BlockIconHero(props: BlockIconProps) {
 function BlockIconSlider(props: BlockIconProps) {
   return (
     <BlockIconFrame {...props}>
-      <rect x="5" y="9" width="22" height="14" rx="3" fill="#bae6fd" />
-      <rect x="8" y="19" width="4" height="1.6" rx="0.8" fill="#0ea5e9" />
-      <rect x="14" y="19" width="4" height="1.6" rx="0.8" fill="#fff" opacity="0.7" />
-      <rect x="20" y="19" width="4" height="1.6" rx="0.8" fill="#fff" opacity="0.5" />
+      <rect x="3" y="9" width="26" height="14" rx="3" fill="#c7e8f5" stroke="#6398ad" />
+      <rect x="8" y="6" width="16" height="16" rx="3" fill="#e6f6ff" stroke="#287493" strokeWidth="1.5" />
+      <path d="m9 18 5-6 4 4 2-2 3 4v2H9z" fill="#6bb7cf" />
+      <circle cx="12" cy="26" r="1" fill="#287493" />
+      <path d="M16 26h4" stroke="#287493" strokeWidth="1.6" strokeLinecap="round" />
     </BlockIconFrame>
   );
 }

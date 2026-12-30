@@ -271,17 +271,13 @@ export const FONT_WEIGHT_TITLE_CHOICES: StyleChoiceOption[] = [
   },
 ];
 
-/**
- * Subtext weight — 細字 uses optical thin (opacity), not weight 300
- * (JP UI fonts usually only ship Regular/Bold).
- */
 export const FONT_WEIGHT_BODY_CHOICES: StyleChoiceOption[] = [
   {
     value: "light",
     label: "細字",
     ariaLabel: "ウェイト：細字",
     title: "細字",
-    labelStyle: { fontWeight: 400, opacity: 0.55 },
+    labelStyle: { fontWeight: 300 },
   },
   {
     value: "normal",
